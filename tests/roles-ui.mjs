@@ -151,6 +151,22 @@ await check('builder: hiding a setting removes it from everyone, deleting too', 
 });
 
 const owner = await open('boss@example.com');
+await check('split: Settings has only personal items, no duplicates, no site-wide default language; it lives in Admin for full owners only', async () => {
+  for (const who of [plain, owner]) {
+    await go(who, '/settings');
+    const t = await text(who);
+    assert(!t.includes('اللغة الافتراضية للزوار') && !t.includes('Default language for visitors'), 'global default language shown in Settings');
+    const themes = await who.evaluate(() => [...document.querySelectorAll('label, .field, .pf-row')].filter((e) => /^(الثيم|Theme)$/.test((e.firstElementChild?.textContent || '').trim())).length);
+    const n = (t.match(/الثيم|Theme/g) || []).length;
+    assert(n <= 1, 'theme appears ' + n + ' times in Settings');
+    const f = (t.match(/حجم الخط|Font size/g) || []).length;
+    assert(f <= 1, 'font size appears ' + f + ' times');
+  }
+  await go(owner, '/admin');
+  assert(await owner.$('[data-testid=site-defaults]'), 'site defaults missing in Admin for a full owner');
+  await go(partial, '/admin');
+  assert(!(await partial.$('[data-testid=site-defaults]')), 'site defaults shown to a partial owner');
+});
 await check('matrix: a full owner sees the add-person box and the pending requests', async () => {
   await go(owner, '/admin');
   assert(await owner.$('.invite-box'), 'invite box missing for a full owner');
