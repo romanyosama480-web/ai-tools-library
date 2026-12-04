@@ -1,0 +1,69 @@
+// ---------------------------------------------------------------------------
+// Every guess in this app lives here, so it is easy to swap without touching UI.
+// Anything marked GUESS is a decision the owner can change in one line.
+// ---------------------------------------------------------------------------
+
+export type Lang = 'ar' | 'en';
+export type AuthProvider = 'firebase' | 'supabase' | 'local';
+export type DataProvider = 'firebase' | 'local';
+
+// Accounts need a real Firebase project (or the emulator). Without one the app runs in the
+// static profile: the library works, no sign-in link is shown, and nothing calls Firebase.
+const accountsConfigured = Boolean(import.meta.env.VITE_FB_API_KEY) || import.meta.env.VITE_EMULATOR === '1';
+
+export const appConfig = {
+  appName: 'EAI World',
+  tagline: 'Every AI. One world.',
+
+  // Owner identity. The same address is written into firestore.rules as the only account
+  // allowed to claim the first full-owner record, and that claim also needs a verified email.
+  // Change it in both places (or override at build time with VITE_OWNER_EMAIL).
+  ownerEmail: (import.meta.env.VITE_OWNER_EMAIL as string) || 'owner@example.com',
+
+  // GUESS: Arabic first, and the owner can change the default from Settings.
+  defaultLang: 'ar' as Lang,
+  ownerCanChangeDefaultLang: true,
+
+  providers: {
+    // GUESS: Firebase chosen because the whole role model was proven on its free tier.
+    // Override at build time for a no-account static deployment:
+    //   VITE_AUTH_PROVIDER=local VITE_DATA_PROVIDER=local npm run build
+    auth: (import.meta.env.VITE_AUTH_PROVIDER as AuthProvider) || ('firebase' as AuthProvider),
+    // GUESS: catalogue ships as a static file (zero database reads); Firestore holds roles only.
+    data: (import.meta.env.VITE_DATA_PROVIDER as DataProvider) || ('firebase' as DataProvider),
+    // Written but not implemented yet: swapping is semi-automatic, see docs.
+    authAlternatives: ['supabase'] as AuthProvider[],
+  },
+
+  hosting: {
+    // Cloudflare Pages: 500 builds/month, 20,000 files, no bandwidth limit stated on its limits page.
+    primary: 'cloudflare-pages',
+    // GitHub Pages: 1 GB site, 100 GB/month soft bandwidth, needs a public repo.
+    mirror: 'github-pages',
+    buildCommand: 'npm run build',
+    outputDir: 'dist',
+  },
+
+  emulator: {
+    // Build with VITE_EMULATOR=1 to point at the local Firebase Emulator Suite.
+    enabled: import.meta.env.VITE_EMULATOR === '1',
+    projectId: 'eai-app',
+    authPort: 9399,
+    firestorePort: 8383,
+  },
+
+  features: {
+    // Accounts are off in the static profile (no Firebase project needed at all).
+    accounts: (import.meta.env.VITE_ACCOUNTS || '1') === '1' && accountsConfigured,
+    accountsConfigured,
+    googleSignIn: true,
+    // The owner ruled Apple out. Flip to true only if he asks.
+    appleSignIn: false,
+    emailSignIn: true,
+  },
+
+  // GUESS: how many tools a page shows. Cheap to change.
+  pageSize: 40,
+};
+
+export type AppConfig = typeof appConfig;
