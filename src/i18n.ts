@@ -26,7 +26,7 @@ const dict = {
     en: 'An account is required to view and use this site. Continue with Google, or create an account with any email (including Outlook and Microsoft) and password.',
   },
   errEmailInUse: { ar: 'الإيميل ده عنده حساب بالفعل. اضغط "دخول" وادخل بيه (أو "نسيت الباسورد؟").', en: 'This email already has an account. Use "Sign in" (or "Forgot password?").' },
-  errBadLogin: { ar: 'الإيميل أو الباسورد غلط. لو سجلت بجوجل أو مايكروسوفت استخدم الزرار بتاعهم.', en: 'Wrong email or password. If you signed up with Google or Microsoft, use that button instead.' },
+  errBadLogin: { ar: 'الإيميل أو الباسورد غلط. لو سجلت بجوجل استخدم زرار جوجل.', en: 'Wrong email or password. If you signed up with Google, use the Google button instead.' },
   errWeak: { ar: 'الباسورد ضعيف: 6 حروف على الأقل.', en: 'Password too weak: at least 6 characters.' },
   errPopup: { ar: 'نافذة الدخول اتقفلت أو اتمنعت. اسمح بالنوافذ المنبثقة وجرّب تاني.', en: 'The sign-in window was closed or blocked. Allow pop-ups and try again.' },
   errNetwork: { ar: 'مشكلة في الاتصال. جرّب تاني.', en: 'Network problem. Try again.' },

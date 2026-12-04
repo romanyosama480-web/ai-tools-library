@@ -30,7 +30,7 @@ export function Backup() {
         const d = JSON.parse(String(rd.result));
         if (!d || !Array.isArray(d.favs)) throw new Error('bad');
         s.setPrefs({ ...(d.prefs || { view: 'cards', big: false }) });
-        const dc = (Array.isArray(d.custom) ? (d.custom as Tool[]).filter((t) => t && typeof t.n === 'string' && typeof t.id === 'number' && t.id >= 900000).map((t) => ({ pro: '', con: '', pd: '', note: '', who: '', u: '', d: '', p: 'Free', a: 'Unknown', c: '', src: 'user', ...t })) : []);
+        const dc = (Array.isArray(d.custom) ? (d.custom as Tool[]).filter((t) => t && typeof t.n === 'string' && typeof t.id === 'number' && t.id >= 900000).map((t) => ({ ...({ pro: '', con: '', pd: '', note: '', who: '', u: '', d: '', p: 'Free', a: 'Unknown', c: '', src: 'user' } as Partial<Tool>), ...t } as Tool)) : []);
         s.setCustomAll(dc);
         if (Array.isArray(d.ccats)) s.setCcatsAll((d.ccats as CCat[]).filter((c) => c && typeof c.key === 'string' && typeof c.ar === 'string'));
         if (Array.isArray(d.hidden)) s.setHiddenAll((d.hidden as number[]).filter((i) => toolById[i]));

@@ -184,3 +184,9 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
 .panel .list li bdi { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
 .panel .list .btn { padding: 0.25rem 0.7rem; min-height: 0; font-size: 0.85rem; }
 .panel textarea { width: 100%; font: inherit; }
+
+/* long emails must never widen the page on phones */
+.account-card, .acc-head, .acc-id { min-width: 0; max-width: 100%; }
+.acc-id strong, .acc-id bdi, .acc-rows dd bdi { overflow-wrap: anywhere; word-break: break-word; }
+.acc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.acc-rows > div { flex-wrap: wrap; }
