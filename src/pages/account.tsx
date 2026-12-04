@@ -112,7 +112,7 @@ export function SignInPage() {
   return (
     <section className="auth-card" aria-labelledby="auth-title">
       <h2 id="auth-title" className="auth-title">{mode === 'in' ? t('welcomeBack') : t('createTitle')}</h2>
-      <p className="auth-sub">{appConfig.features.requireLogin ? t('gateNote') : t('needAccount')}</p>
+      <p className="auth-sub">{appConfig.features.requireLogin ? (appConfig.features.microsoftSignIn ? t('gateNote') : t('gateNoteNoMs')) : t('needAccount')}</p>
 
       <div className="auth-tabs" role="tablist">
         <button role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => setMode('in')} type="button">{t('tabSignIn')}</button>

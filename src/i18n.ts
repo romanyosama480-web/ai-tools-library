@@ -21,6 +21,10 @@ const dict = {
     ar: 'لازم حساب عشان تشوف الموقع وتستخدمه. ادخل بجوجل أو مايكروسوفت، أو اعمل حساب بإيميل (جوجل، مايكروسوفت/Outlook، أو أي إيميل) وباسورد.',
     en: 'An account is required to view and use this site. Continue with Google or Microsoft, or create an account with an email (Google, Microsoft/Outlook or any other) and password.',
   },
+  gateNoteNoMs: {
+    ar: 'لازم حساب عشان تشوف الموقع وتستخدمه. ادخل بجوجل، أو اعمل حساب بإيميل (أي إيميل، بما فيه Outlook ومايكروسوفت) وباسورد.',
+    en: 'An account is required to view and use this site. Continue with Google, or create an account with any email (including Outlook and Microsoft) and password.',
+  },
   errEmailInUse: { ar: 'الإيميل ده عنده حساب بالفعل. اضغط "دخول" وادخل بيه (أو "نسيت الباسورد؟").', en: 'This email already has an account. Use "Sign in" (or "Forgot password?").' },
   errBadLogin: { ar: 'الإيميل أو الباسورد غلط. لو سجلت بجوجل أو مايكروسوفت استخدم الزرار بتاعهم.', en: 'Wrong email or password. If you signed up with Google or Microsoft, use that button instead.' },
   errWeak: { ar: 'الباسورد ضعيف: 6 حروف على الأقل.', en: 'Password too weak: at least 6 characters.' },
