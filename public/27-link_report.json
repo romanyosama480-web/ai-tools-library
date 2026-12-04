@@ -1,0 +1,23 @@
+{
+ "checked_at": "2026-12-04",
+ "total_with_url": 1170,
+ "no_url": 11,
+ "counts": {
+  "ok": 1082,
+  "blocked": 80,
+  "dead": 3,
+  "unclear": 5
+ },
+ "failing_first_time": [
+  148,
+  490,
+  503,
+  516,
+  579,
+  694,
+  814,
+  1010
+ ],
+ "suspects": [],
+ "duration_seconds": 31.9
+}
