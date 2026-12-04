@@ -14,6 +14,8 @@ export type ClaimState =
   | { state: 'refused'; phase: 'read' | 'claim'; code: string; message: string; emailVerified: boolean }
   | { state: 'mismatch' };
 
+export type InviteState = { state: 'none' } | { state: 'accepted'; role: string } | { state: 'failed'; code: string };
+
 const errorCode = (e: unknown): string => {
   const anyE = e as { code?: string; name?: string } | null;
   return String((anyE && (anyE.code || anyE.name)) || 'unknown');
@@ -38,8 +40,10 @@ type Ctx = {
   isFullOwner: boolean;
   canEdit: boolean;
   ready: boolean;
+  authReady: boolean;
   // owner claim / verification surface
   claim: ClaimState;
+  invite: InviteState;
   emailVerified: boolean;
   ownerEmailMatches: boolean;
   sendVerification: () => Promise<void>;
@@ -55,9 +59,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(auth.current());
   const [role, setRole] = useState<Role | null>(null);
   const [claim, setClaim] = useState<ClaimState>({ state: 'idle' });
+  const [invite, setInvite] = useState<InviteState>({ state: 'none' });
   const [defaultLang, setDefaultLangState] = useState<Lang>(appConfig.defaultLang);
   const [lang, setLangState] = useState<Lang>((localStorage.getItem(LANG_KEY) as Lang) || appConfig.defaultLang);
   const [ready, setReady] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
 
   // One read of the owner-set default, so a visitor gets it on first paint.
   useEffect(() => {
@@ -71,10 +77,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
-  useEffect(() => auth.onChange(setSession), []);
+  useEffect(() => {
+    auth.ready().catch(() => undefined).finally(() => setAuthReady(true));
+    return auth.onChange(setSession);
+  }, []);
 
   const resolveRole = useCallback(async (s: Session | null) => {
     setClaim({ state: 'idle' });
+    setInvite({ state: 'none' });
     if (!s) {
       setRole(null);
       return;
@@ -121,6 +131,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
+    // A pending invite for this verified address is claimed on sign-in. Unverified addresses
+    // never claim (the rules refuse it too); the account page offers verification instead.
+    if (!owners.includes(s.uid) && s.email && s.emailVerified) {
+      const inv = await roles.myInvite(s.email).catch(() => null);
+      if (inv) {
+        try {
+          await roles.acceptInvite(s.uid, s.email, inv);
+          setInvite({ state: 'accepted', role: inv });
+          if (inv === 'full_owner') owners = await roles.getOwners();
+        } catch (e) {
+          setInvite({ state: 'failed', code: errorCode(e) });
+        }
+      }
+    }
+
     if (owners.includes(s.uid)) {
       setRole('full_owner');
       return;
@@ -162,7 +187,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       isFullOwner: permissions.manageOwners(role),
       canEdit: permissions.editLibrary(role),
       ready,
+      authReady,
       claim,
+      invite,
       emailVerified: Boolean(session?.emailVerified),
       ownerEmailMatches: !!session?.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase(),
       sendVerification: async () => {
@@ -177,9 +204,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         await auth.signOut();
         setRole(null);
         setClaim({ state: 'idle' });
+        setInvite({ state: 'none' });
       },
     }),
-    [lang, setLang, defaultLang, setDefaultLang, session, role, ready, claim, resolveRole],
+    [lang, setLang, defaultLang, setDefaultLang, session, role, ready, authReady, claim, invite, resolveRole],
   );
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;

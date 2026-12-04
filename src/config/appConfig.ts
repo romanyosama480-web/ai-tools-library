@@ -57,6 +57,11 @@ export const appConfig = {
     accounts: (import.meta.env.VITE_ACCOUNTS || '1') === '1' && accountsConfigured,
     accountsConfigured,
     googleSignIn: true,
+    // Switch off with VITE_MS_SIGNIN=0 until the Microsoft provider is enabled in the Firebase console.
+    microsoftSignIn: (import.meta.env.VITE_MS_SIGNIN || '1') === '1',
+    // Login wall: nobody sees the library without an account. Client-side gate plus Firestore rules
+    // for the data in Firestore; the static catalogue files are still public URLs (see docs).
+    requireLogin: (import.meta.env.VITE_REQUIRE_LOGIN || '1') === '1',
     // The owner ruled Apple out. Flip to true only if he asks.
     appleSignIn: false,
     emailSignIn: true,

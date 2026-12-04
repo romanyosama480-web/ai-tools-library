@@ -1,31 +1,88 @@
-import React, { useState } from 'react';
-import { auth } from '../auth';
+import React, { useEffect, useState } from 'react';
+import { auth, type Session } from '../auth';
 import { useStore } from '../app/store';
 import { appConfig } from '../config/appConfig';
 import { roleLabels } from '../roles';
-import { Badge, Btn, Field, Notice } from '../ui/kit';
+import { Badge, Btn, Notice } from '../ui/kit';
+import { GoogleIcon, MailIcon, MicrosoftIcon } from '../ui/authicons';
+
+// Accounts used before on this device: email + method only, never a password or token.
+const RECENT_KEY = 'eai.recent.accounts';
+type Recent = { email: string; provider: Session['provider'] };
+const readRecent = (): Recent[] => {
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+  } catch {
+    return [];
+  }
+};
+// One place that turns Firebase auth errors into a clear message. Same email on a different
+// method (Google / Microsoft / password) never makes a second account: Firebase refuses with
+// account-exists-with-different-credential and we say which method to use.
+export const authErrorKey = (code: string): import('../i18n').TKey => {
+  switch (code) {
+    case 'auth/email-already-in-use':
+      return 'errEmailInUse';
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+    case 'auth/user-not-found':
+    case 'auth/invalid-login-credentials':
+      return 'errBadLogin';
+    case 'auth/weak-password':
+      return 'errWeak';
+    case 'auth/popup-closed-by-user':
+    case 'auth/popup-blocked':
+    case 'auth/cancelled-popup-request':
+      return 'errPopup';
+    case 'auth/network-request-failed':
+      return 'errNetwork';
+    case 'auth/too-many-requests':
+      return 'errTooMany';
+    case 'auth/account-exists-with-different-credential':
+      return 'accountExists';
+    default:
+      return 'errOther';
+  }
+};
+
+export const rememberAccount = (s: Session) => {
+  if (!s.email || s.provider === 'local') return;
+  const list = readRecent().filter((r) => r.email.toLowerCase() !== s.email!.toLowerCase());
+  list.unshift({ email: s.email, provider: s.provider });
+  localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4)));
+};
+
+const initials = (s: Session) => (s.name || s.email || '?').trim().slice(0, 1).toUpperCase();
+
+function Avatar({ s, big }: { s: Session; big?: boolean }) {
+  return s.photo ? (
+    <img className={`avatar${big ? ' avatar-big' : ''}`} src={s.photo} alt="" referrerPolicy="no-referrer" />
+  ) : (
+    <span className={`avatar${big ? ' avatar-big' : ''}`} aria-hidden="true">{initials(s)}</span>
+  );
+}
 
 export function SignInPage() {
   const { t, session } = useStore();
+  const [mode, setMode] = useState<'in' | 'up'>('in');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const [recent, setRecent] = useState<Recent[]>(readRecent());
 
   if (session) {
     return (
       <section>
-        <h1>{t('account')}</h1>
-        <p>
-          <bdi>{session.email}</bdi>
-        </p>
         <AccountPanel />
       </section>
     );
   }
 
-  const run = async (fn: () => Promise<void>, okMsg: string) => {
+  const run = async (fn: () => Promise<void>, okMsg = '') => {
     setBusy(true);
     setErr('');
     setMsg('');
@@ -33,39 +90,93 @@ export function SignInPage() {
       await fn();
       setMsg(okMsg);
     } catch (e: any) {
-      setErr(String(e?.message || e));
+      const key = authErrorKey(String(e?.code || ''));
+      setErr(key === 'errOther' ? `${t(key)} ${String(e?.code || e?.message || e)}` : t(key));
     } finally {
       setBusy(false);
     }
   };
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    run(() => (mode === 'in' ? auth.signInEmail(email, password) : auth.signUpEmail(email, password, name || undefined)));
+  };
+  const useRecent = (r: Recent) => {
+    if (r.provider === 'google') run(() => auth.signInGoogle());
+    else if (r.provider === 'microsoft') run(() => auth.signInMicrosoft());
+    else {
+      setMode('in');
+      setEmail(r.email);
+    }
+  };
 
   return (
-    <section className="authbox">
-      <h1>{t('signIn')}</h1>
-      <p className="notice">{t('needAccount')}</p>
-      <Field label={t('email')} value={email} onChange={setEmail} type="email" autoComplete="email" />
-      <Field label={t('password')} value={password} onChange={setPassword} type="password" autoComplete="current-password" />
-      <div className="row">
-        <Btn disabled={busy} onClick={() => run(() => auth.signInEmail(email, password), '')}>
-          {t('signIn')}
-        </Btn>
-        <Btn kind="ghost" disabled={busy} onClick={() => run(() => auth.signUpEmail(email, password), '')}>
-          {t('createAccount')}
-        </Btn>
+    <section className="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title" className="auth-title">{mode === 'in' ? t('welcomeBack') : t('createTitle')}</h2>
+      <p className="auth-sub">{appConfig.features.requireLogin ? t('gateNote') : t('needAccount')}</p>
+
+      <div className="auth-tabs" role="tablist">
+        <button role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => setMode('in')} type="button">{t('tabSignIn')}</button>
+        <button role="tab" aria-selected={mode === 'up'} className={mode === 'up' ? 'on' : ''} onClick={() => setMode('up')} type="button">{t('tabSignUp')}</button>
       </div>
-      {appConfig.features.googleSignIn && (
-        <div className="row">
-          <Btn kind="ghost" disabled={busy} onClick={() => run(() => auth.signInGoogle(), '')}>
-            {t('continueWithGoogle')}
-          </Btn>
+
+      {recent.length > 0 && mode === 'in' && (
+        <div className="recent">
+          <p className="recent-label">{t('recentAccounts')}</p>
+          {recent.map((r) => (
+            <div className="recent-row" key={r.email}>
+              <button type="button" className="recent-main" disabled={busy} onClick={() => useRecent(r)}>
+                <span className="avatar" aria-hidden="true">{r.email.slice(0, 1).toUpperCase()}</span>
+                <span className="recent-text"><bdi>{r.email}</bdi><small>{r.provider === 'google' ? t('viaGoogle') : r.provider === 'microsoft' ? t('viaMicrosoft') : t('viaPassword')}</small></span>
+              </button>
+              <button type="button" className="recent-x" aria-label={t('forget')} onClick={() => {
+                const n = readRecent().filter((x) => x.email !== r.email);
+                localStorage.setItem(RECENT_KEY, JSON.stringify(n));
+                setRecent(n);
+              }}>×</button>
+            </div>
+          ))}
         </div>
       )}
-      <div className="row">
-        <Btn kind="ghost" disabled={busy} onClick={() => run(() => auth.resetPassword(email), 'reset')}>
-          {t('resetPassword')}
-        </Btn>
+
+      <div className="oauth">
+        {appConfig.features.microsoftSignIn && (
+          <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInMicrosoft())}>
+            <MicrosoftIcon /> <span>{t('continueWithMicrosoft')}</span>
+          </button>
+        )}
+        {appConfig.features.googleSignIn && (
+          <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())}>
+            <GoogleIcon /> <span>{t('continueWithGoogle')}</span>
+          </button>
+        )}
       </div>
-      <p className="hint">{t('ownerBootstrap')}</p>
+
+      <div className="divider"><span><MailIcon /> {t('orWithEmail')}</span></div>
+
+      <form className="auth-form" onSubmit={submit}>
+        {mode === 'up' && (
+          <label className="af"><span>{t('fullName')}</span>
+            <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+        )}
+        <label className="af"><span>{t('email')}</span>
+          <input type="email" required autoComplete="email" inputMode="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} />
+        </label>
+        <label className="af"><span>{t('password')}</span>
+          <span className="pw">
+            <input type={show ? 'text' : 'password'} required minLength={6} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
+          </span>
+          {mode === 'up' && <small>{t('passwordHint')}</small>}
+        </label>
+        <Btn type="submit" disabled={busy}>{mode === 'in' ? t('signIn') : t('createAccount')}</Btn>
+        {mode === 'in' && (
+          <button type="button" className="linkish" disabled={busy || !email} onClick={() => run(() => auth.resetPassword(email), t('resetSent'))}>
+            {t('resetPassword')}
+          </button>
+        )}
+      </form>
+
       {msg && <Notice tone="plain">{msg}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
     </section>
@@ -73,21 +184,14 @@ export function SignInPage() {
 }
 
 export function AccountPanel() {
-  const {
-    t,
-    lang,
-    session,
-    role,
-    claim,
-    emailVerified,
-    ownerEmailMatches,
-    sendVerification,
-    refreshAccount,
-    signOut,
-  } = useStore();
+  const { t, lang, session, role, claim, invite, emailVerified, ownerEmailMatches, sendVerification, refreshAccount, signOut } = useStore();
   const [busy, setBusy] = useState<'send' | 'refresh' | null>(null);
   const [sent, setSent] = useState('');
   const [verifyErr, setVerifyErr] = useState('');
+
+  useEffect(() => {
+    if (session) rememberAccount(session);
+  }, [session]);
 
   if (!session) return null;
 
@@ -104,7 +208,6 @@ export function AccountPanel() {
       setBusy(null);
     }
   };
-
   const doRefresh = async () => {
     setBusy('refresh');
     try {
@@ -113,30 +216,37 @@ export function AccountPanel() {
       setBusy(null);
     }
   };
+  const via = session.provider === 'google' ? t('viaGoogle') : session.provider === 'microsoft' ? t('viaMicrosoft') : t('viaPassword');
+  const roleHelp = role === 'full_owner' ? t('roleHelpFull') : role === 'partial_owner' ? t('roleHelpPartial') : t('roleHelpUser');
 
   return (
-    <div className="panel account">
-      <p className="kv">
-        <span>{t('role')}</span>
-        <strong>{role ? roleLabels[role][lang] : '—'}</strong>
-        {claim.state === 'refused' && <Badge tone="warn">{t('claimBadge')}</Badge>}
-      </p>
-      <p className="kv">
-        <span>{t('emailStatus')}</span>
-        <bdi>{session.email}</bdi>
-        {emailVerified ? <Badge tone="accent">{t('verified')}</Badge> : <Badge tone="warn">{t('notVerified')}</Badge>}
-      </p>
+    <div className="account-card">
+      <div className="acc-head">
+        <Avatar s={session} big />
+        <div className="acc-id">
+          <strong>{session.name || <bdi>{session.email}</bdi>}</strong>
+          {session.name && <bdi className="acc-mail">{session.email}</bdi>}
+          <div className="acc-badges">
+            <Badge tone="accent">{role ? roleLabels[role][lang] : '—'}</Badge>
+            {claim.state === 'refused' && <Badge tone="warn">{t('claimBadge')}</Badge>}
+            {emailVerified ? <Badge tone="accent">{t('verified')}</Badge> : <Badge tone="warn">{t('notVerified')}</Badge>}
+          </div>
+        </div>
+      </div>
+      <p className="acc-help">{roleHelp}</p>
+
+      <dl className="acc-rows">
+        <div><dt>{t('role')}</dt><dd>{role ? roleLabels[role][lang] : '—'}</dd></div>
+        <div><dt>{t('signedInWith')}</dt><dd>{via}</dd></div>
+        <div><dt>{t('emailStatus')}</dt><dd><bdi>{session.email}</bdi></dd></div>
+      </dl>
 
       {!emailVerified && (
         <div className="notice notice-warn claim">
           <p>{t('unverifiedNotice')}</p>
           <div className="row">
-            <Btn kind="ghost" disabled={busy !== null} onClick={doSend}>
-              {t('sendVerification')}
-            </Btn>
-            <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>
-              {t('iVerified')}
-            </Btn>
+            <Btn kind="ghost" disabled={busy !== null} onClick={doSend}>{t('sendVerification')}</Btn>
+            <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>{t('iVerified')}</Btn>
           </div>
           {sent && <Notice tone="plain">{sent}</Notice>}
           {verifyErr && <Notice tone="error">{verifyErr}</Notice>}
@@ -145,22 +255,14 @@ export function AccountPanel() {
 
       {claim.state === 'refused' && (
         <div className="notice notice-error claim" role="alert">
-          <p>
-            <strong>{t('claimFailedTitle')}</strong>
-          </p>
+          <p><strong>{t('claimFailedTitle')}</strong></p>
           <p>{claim.code === 'permission-denied' ? t('claimFailedDenied') : t('claimFailedOther')}</p>
           <p className="hint">
             {t('technicalDetails')}: <bdi className="code">{claim.code}</bdi> · <bdi className="code">{claim.message}</bdi>
           </p>
           <div className="row">
-            {!claim.emailVerified && (
-              <Btn kind="ghost" disabled={busy !== null} onClick={doSend}>
-                {t('sendVerification')}
-              </Btn>
-            )}
-            <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>
-              {t('retryClaim')}
-            </Btn>
+            {!claim.emailVerified && <Btn kind="ghost" disabled={busy !== null} onClick={doSend}>{t('sendVerification')}</Btn>}
+            <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>{t('retryClaim')}</Btn>
           </div>
           {sent && <Notice tone="plain">{sent}</Notice>}
           {verifyErr && <Notice tone="error">{verifyErr}</Notice>}
@@ -168,23 +270,19 @@ export function AccountPanel() {
       )}
 
       {claim.state === 'mismatch' && (
-        <div className="notice notice-warn claim" role="status">
-          <p>{t('claimMismatch')}</p>
-        </div>
+        <div className="notice notice-warn claim" role="status"><p>{t('claimMismatch')}</p></div>
       )}
-
+      {invite.state === 'accepted' && <Notice tone="plain">{t('inviteAccepted')} {roleLabels[invite.role as keyof typeof roleLabels]?.[lang]}</Notice>}
+      {invite.state === 'failed' && <Notice tone="error">{t('inviteFailed')} <bdi className="code">{invite.code}</bdi></Notice>}
       {claim.state === 'claimed' && <Notice tone="plain">{t('claimDone')}</Notice>}
-
       {ownerEmailMatches && claim.state === 'idle' && <p className="hint">{t('ownerBootstrap')}</p>}
 
-      <div className="row">
-        <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>
-          {t('iVerified')}
-        </Btn>
-        <Btn kind="ghost" onClick={() => signOut()}>
-          {t('signOut')}
-        </Btn>
+      <div className="acc-actions">
+        <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>{t('iVerified')}</Btn>
+        <Btn kind="ghost" onClick={() => signOut()}>{t('switchAccount')}</Btn>
+        <Btn kind="danger" onClick={() => signOut()}>{t('signOutAll')}</Btn>
       </div>
+      <p className="hint">{t('switchHint')}</p>
     </div>
   );
 }
@@ -194,10 +292,7 @@ export function AccountPage() {
   if (!session) return <SignInPage />;
   return (
     <section>
-      <h1>{t('account')}</h1>
-      <p>
-        <bdi>{session.email}</bdi>
-      </p>
+      <h1>{t('accountTitle')}</h1>
       <AccountPanel />
     </section>
   );

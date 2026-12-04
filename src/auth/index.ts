@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
+  OAuthProvider,
   onAuthStateChanged,
   reload as reloadUser,
   sendEmailVerification,
@@ -20,6 +21,8 @@ export type Session = {
   // Firebase only sets this after the person clicks the link in the verification email.
   // The owner claim in firestore.rules needs it, so the UI has to know it too.
   emailVerified: boolean;
+  provider: 'google' | 'microsoft' | 'password' | 'local';
+  photo: string | null;
 };
 
 export interface AuthAdapter {
@@ -29,15 +32,30 @@ export interface AuthAdapter {
   signUpEmail(email: string, password: string, name?: string): Promise<void>;
   signInEmail(email: string, password: string): Promise<void>;
   signInGoogle(): Promise<void>;
+  signInMicrosoft(): Promise<void>;
+  ready(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   sendVerificationEmail(): Promise<void>;
   reload(): Promise<void>;
   signOut(): Promise<void>;
 }
 
-const toSession = (
-  u: { uid: string; email: string | null; displayName: string | null; emailVerified?: boolean } | null,
-): Session | null => (u ? { uid: u.uid, email: u.email, name: u.displayName, emailVerified: Boolean(u.emailVerified) } : null);
+type FbUserLike = {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  emailVerified?: boolean;
+  photoURL?: string | null;
+  providerData?: { providerId: string }[];
+};
+const providerOf = (u: FbUserLike): Session['provider'] => {
+  const id = u.providerData?.[0]?.providerId;
+  return id === 'google.com' ? 'google' : id === 'microsoft.com' ? 'microsoft' : 'password';
+};
+const toSession = (u: FbUserLike | null): Session | null =>
+  u
+    ? { uid: u.uid, email: u.email, name: u.displayName, emailVerified: Boolean(u.emailVerified), provider: providerOf(u), photo: u.photoURL || null }
+    : null;
 
 // ---------- Firebase implementation (the one that was proven on the emulator)
 function firebaseAuth(): AuthAdapter {
@@ -68,7 +86,18 @@ function firebaseAuth(): AuthAdapter {
     },
     signInGoogle: async () => {
       if (!appConfig.features.googleSignIn) throw new Error('Google sign-in is switched off in config.');
-      await signInWithPopup(auth, new GoogleAuthProvider());
+      const g = new GoogleAuthProvider();
+      g.setCustomParameters({ prompt: 'select_account' });
+      await signInWithPopup(auth, g);
+    },
+    signInMicrosoft: async () => {
+      if (!appConfig.features.microsoftSignIn) throw new Error('Microsoft sign-in is switched off in config.');
+      const p = new OAuthProvider('microsoft.com');
+      p.setCustomParameters({ prompt: 'select_account' });
+      await signInWithPopup(auth, p);
+    },
+    ready: async () => {
+      await auth.authStateReady();
     },
     resetPassword: async (email) => {
       await sendPasswordResetEmail(auth, email);
@@ -112,9 +141,11 @@ function localAuth(): AuthAdapter {
       cb(session);
       return () => subs.delete(cb);
     },
-    signUpEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true }),
-    signInEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true }),
-    signInGoogle: async () => set({ uid: 'demo-google', email: 'demo@google.local', name: 'Demo', emailVerified: true }),
+    signUpEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
+    signInEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
+    signInGoogle: async () => set({ uid: 'demo-google', email: 'demo@google.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),
+    signInMicrosoft: async () => set({ uid: 'demo-microsoft', email: 'demo@microsoft.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),
+    ready: async () => undefined,
     resetPassword: async () => undefined,
     sendVerificationEmail: async () => undefined,
     reload: async () => undefined,
@@ -139,6 +170,8 @@ function supabaseAuth(): AuthAdapter {
     signUpEmail: fail,
     signInEmail: fail,
     signInGoogle: fail,
+    signInMicrosoft: fail,
+    ready: async () => undefined,
     resetPassword: fail,
     sendVerificationEmail: fail,
     reload: fail,

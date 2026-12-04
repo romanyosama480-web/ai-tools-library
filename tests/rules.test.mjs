@@ -33,6 +33,9 @@ const reset = () =>
     const d = ctx.firestore();
     await deleteDoc(doc(d, 'meta/owners')).catch(() => undefined);
     await deleteDoc(doc(d, 'meta/settings')).catch(() => undefined);
+    for (const mail of ['friend@outlook.com', 'other@x.com', 'x@y.com']) await deleteDoc(doc(d, 'invites', mail)).catch(() => undefined);
+    for (const k of ['s1', 'schema_ready']) await deleteDoc(doc(d, 'settingsSchema', k)).catch(() => undefined);
+    for (const k of ['r1', 'r2']) await deleteDoc(doc(d, 'requests', k)).catch(() => undefined);
     for (const uid of ['ownerUid', 'strangerUid', 'userUid', 'plainUid', 'partialUid', 'otherUid', 'friendUid']) {
       await deleteDoc(doc(d, 'members', uid)).catch(() => undefined);
     }
@@ -130,7 +133,15 @@ await check('members: a normal user cannot promote themselves', async () => {
 // ---------------------------------------------------------------------------
 // 3. library data and settings
 // ---------------------------------------------------------------------------
-await check('tools: anyone can read the library', () => assertSucceeds(getDoc(doc(anon(), 'tools/1'))));
+await check('tools: signed-out visitors CANNOT read the library (login wall)', () => assertFails(getDoc(doc(anon(), 'tools/1'))));
+
+await check('tools: any signed-in user (Google, Microsoft or email) can read the library', () =>
+  assertSucceeds(getDoc(doc(plainUser(), 'tools/1'))),
+);
+
+await check('tools: a signed-in Microsoft-provider user can read the library', () =>
+  assertSucceeds(getDoc(doc(db('msUid', { email: 'someone@outlook.com', email_verified: true, firebase: { sign_in_provider: 'microsoft.com' } }), 'tools/1'))),
+);
 
 await check('tools: a normal user cannot write the library', () =>
   assertFails(setDoc(doc(plainUser(), 'tools/1'), { n: 'x' })),
@@ -167,6 +178,109 @@ await check('prefs: a person reads and writes their own preferences', async () =
 await check("prefs: a person cannot read somebody else's preferences", () =>
   assertFails(getDoc(doc(plainUser(), 'users/otherUid'))),
 );
+
+// ---------------------------------------------------------------------------
+// 4. invites (add a Google / Microsoft / any email from the site itself)
+// ---------------------------------------------------------------------------
+const friendTok = (verified = true, mail = 'friend@outlook.com') => db('friendUid', { email: mail, email_verified: verified });
+const seedOwner = (d) => setDoc(doc(d, 'meta/owners'), { owners: ['ownerUid'] });
+const invite = (mail, role) => setDoc(doc(ownerVerified(), 'invites', mail), { role, invitedBy: 'ownerUid', createdAt: new Date() });
+
+await check('invites: a full owner can invite an email as full owner', async () => {
+  await seed(seedOwner);
+  await assertSucceeds(invite('friend@outlook.com', 'full_owner'));
+});
+await check('invites: an upper-case email id is refused (ids are lowercase)', async () => {
+  await seed(seedOwner);
+  await assertFails(invite('Friend@Outlook.com', 'full_owner'));
+});
+await check('invites: a normal user cannot invite anyone', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'members', 'plainUid'), { role: 'user', email: 'user@example.com' }); });
+  await assertFails(setDoc(doc(plainUser(), 'invites', 'x@y.com'), { role: 'full_owner', invitedBy: 'plainUid', createdAt: new Date() }));
+});
+await check('invites: an unknown role is refused', async () => {
+  await seed(seedOwner);
+  await assertFails(invite('friend@outlook.com', 'god'));
+});
+await check('invites: the invited person (verified) can read only their own invite', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'full_owner', invitedBy: 'ownerUid' }); await setDoc(doc(d, 'invites', 'other@x.com'), { role: 'user', invitedBy: 'ownerUid' }); });
+  await assertSucceeds(getDoc(doc(friendTok(), 'invites/friend@outlook.com')));
+  await assertFails(getDoc(doc(friendTok(), 'invites/other@x.com')));
+});
+await check('invites: an UNVERIFIED address cannot read or use the invite', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'full_owner', invitedBy: 'ownerUid' }); });
+  await assertFails(getDoc(doc(friendTok(false), 'invites/friend@outlook.com')));
+  await assertFails(updateDoc(doc(friendTok(false), 'meta/owners'), { owners: ['ownerUid', 'friendUid'] }));
+});
+await check('invites: verified invitee claims full owner (adds only their own uid)', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'full_owner', invitedBy: 'ownerUid' }); });
+  await assertSucceeds(updateDoc(doc(friendTok(), 'meta/owners'), { owners: ['ownerUid', 'friendUid'] }));
+  await assertSucceeds(deleteDoc(doc(friendTok(), 'invites/friend@outlook.com')));
+});
+await check('invites: the invitee cannot add somebody else or remove the owner', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'full_owner', invitedBy: 'ownerUid' }); });
+  await assertFails(updateDoc(doc(friendTok(), 'meta/owners'), { owners: ['ownerUid', 'otherUid'] }));
+  await assertFails(updateDoc(doc(friendTok(), 'meta/owners'), { owners: ['friendUid'] }));
+  await assertFails(updateDoc(doc(friendTok(), 'meta/owners'), { owners: ['ownerUid', 'friendUid', 'otherUid'] }));
+});
+await check('invites: a partial-owner invite does not allow claiming full owner', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'partial_owner', invitedBy: 'ownerUid' }); });
+  await assertFails(updateDoc(doc(friendTok(), 'meta/owners'), { owners: ['ownerUid', 'friendUid'] }));
+});
+await check('invites: partial-owner invite lets the invitee take exactly that role', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'partial_owner', invitedBy: 'ownerUid' }); await setDoc(doc(d, 'members', 'friendUid'), { role: 'user', email: 'friend@outlook.com' }); });
+  await assertSucceeds(updateDoc(doc(friendTok(), 'members/friendUid'), { role: 'partial_owner', email: 'friend@outlook.com' }));
+});
+await check('invites: with no invite a user cannot promote themselves (collision: other email)', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'partial_owner', invitedBy: 'ownerUid' }); await setDoc(doc(d, 'members', 'otherUid'), { role: 'user', email: 'other@x.com' }); });
+  await assertFails(updateDoc(doc(db('otherUid', { email: 'other@x.com', email_verified: true }), 'members/otherUid'), { role: 'partial_owner', email: 'other@x.com' }));
+});
+await check('invites: an invite for a different uid with the same email still needs the verified email', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'full_owner', invitedBy: 'ownerUid' }); });
+  await assertFails(updateDoc(doc(db('otherUid', { email: 'friend@outlook.com', email_verified: false }), 'meta/owners'), { owners: ['ownerUid', 'otherUid'] }));
+});
+await check('invites: the owner can revoke; the last full owner still cannot be removed', async () => {
+  await seed(async (d) => { await seedOwner(d); await setDoc(doc(d, 'invites', 'friend@outlook.com'), { role: 'full_owner', invitedBy: 'ownerUid' }); });
+  await assertSucceeds(deleteDoc(doc(ownerVerified(), 'invites/friend@outlook.com')));
+  await assertFails(updateDoc(doc(ownerVerified(), 'meta/owners'), { owners: [] }));
+});
+
+// ---------------------------------------------------------------------------
+// 4. permission matrix, settings schema, partial-owner requests
+// ---------------------------------------------------------------------------
+const setupRoles = (d) => seed(async (x) => {
+  await setDoc(doc(x, 'meta/owners'), { owners: ['ownerUid'] });
+  await setDoc(doc(x, 'members/partialUid'), { role: 'partial_owner', email: 'partial@example.com' });
+  await setDoc(doc(x, 'members/plainUid'), { role: 'user', email: 'user@example.com' });
+});
+const def = { type: 'toggle', ar: 'اختبار', en: 'Test', group: 'other', order: 1, def: false, enabled: true };
+const setting = (c) => doc(c, 'settingsSchema/s1');
+await check('schema: signed-out cannot read the schema', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def)); await assertFails(getDoc(setting(anon()))); });
+await check('schema: every signed-in role can read it', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def)); await assertSucceeds(getDoc(setting(plainUser()))); await assertSucceeds(getDoc(setting(partialUser()))); });
+await check('schema: a normal user cannot create, edit or delete settings', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def)); await assertFails(setDoc(setting(plainUser()), def)); await assertFails(updateDoc(setting(plainUser()), { enabled: false })); await assertFails(deleteDoc(setting(plainUser()))); });
+await check('schema: a partial owner can create, edit and delete settings', async () => { await setupRoles(); await assertSucceeds(setDoc(setting(partialUser()), def)); await assertSucceeds(setDoc(setting(partialUser()), { ...def, enabled: false })); await assertSucceeds(deleteDoc(setting(partialUser()))); });
+await check('schema: a full owner can create settings', async () => { await setupRoles(); await assertSucceeds(setDoc(setting(ownerVerified()), def)); });
+await check('schema: invalid type or unknown field is refused', async () => { await setupRoles(); await assertFails(setDoc(setting(ownerVerified()), { ...def, type: 'script' })); await assertFails(setDoc(setting(ownerVerified()), { ...def, evil: 1 })); await assertFails(setDoc(doc(ownerVerified(), 'settingsSchema/Bad Key'), def)); });
+await check('prefs: a person writes only their own values', async () => { await setupRoles(); await assertSucceeds(setDoc(doc(plainUser(), 'users/plainUid'), { prefs: { theme: 'dark' } }, { merge: true })); await assertFails(setDoc(doc(plainUser(), 'users/partialUid'), { prefs: { theme: 'dark' } })); await assertFails(getDoc(doc(plainUser(), 'users/partialUid'))); });
+
+const preq = (over = {}) => ({ type: 'promote_self', requesterUid: 'partialUid', requesterEmail: 'partial@example.com', targetEmail: 'partial@example.com', status: 'pending', ...over });
+await check('owners: a partial owner cannot add a full owner directly', async () => { await setupRoles(); await assertFails(updateDoc(doc(partialUser(), 'meta/owners'), { owners: ['ownerUid', 'partialUid'] })); });
+await check('owners: a partial owner cannot create an invite or change roles', async () => { await setupRoles(); await assertFails(setDoc(doc(partialUser(), 'invites/x@y.com'), { role: 'partial_owner', invitedBy: 'partialUid' })); await assertFails(updateDoc(doc(partialUser(), 'members/plainUid'), { role: 'partial_owner' })); });
+await check('owners: a normal user cannot add owners', async () => { await setupRoles(); await assertFails(updateDoc(doc(plainUser(), 'meta/owners'), { owners: ['ownerUid', 'plainUid'] })); });
+await check('requests: a partial owner can ask to become full owner (for themselves)', async () => { await setupRoles(); await assertSucceeds(setDoc(doc(partialUser(), 'requests/r1'), preq())); });
+await check('requests: promote_self for somebody else is refused', async () => { await setupRoles(); await assertFails(setDoc(doc(partialUser(), 'requests/r1'), preq({ targetEmail: 'plainother@example.com' }))); });
+await check('requests: a partial owner can ask to add another partial owner (any email)', async () => { await setupRoles(); await assertSucceeds(setDoc(doc(partialUser(), 'requests/r1'), preq({ type: 'add_partial', targetEmail: 'new@outlook.com' }))); });
+await check('requests: a request cannot be pre-approved or carry extra fields', async () => { await setupRoles(); await assertFails(setDoc(doc(partialUser(), 'requests/r1'), preq({ status: 'approved' }))); await assertFails(setDoc(doc(partialUser(), 'requests/r1'), preq({ extra: 1 }))); });
+await check('requests: a partial owner cannot file as someone else', async () => { await setupRoles(); await assertFails(setDoc(doc(partialUser(), 'requests/r1'), preq({ requesterUid: 'otherUid' }))); await assertFails(setDoc(doc(partialUser(), 'requests/r1'), preq({ requesterEmail: 'owner@example.com', targetEmail: 'owner@example.com' }))); });
+await check('requests: a normal user and a signed-out visitor cannot file', async () => { await setupRoles(); await assertFails(setDoc(doc(plainUser(), 'requests/r1'), preq({ requesterUid: 'plainUid', requesterEmail: 'user@example.com', targetEmail: 'user@example.com' }))); await assertFails(setDoc(doc(anon(), 'requests/r1'), preq())); });
+await check('requests: a partial owner cannot approve their own request', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'requests/r1'), preq())); await assertFails(updateDoc(doc(partialUser(), 'requests/r1'), { status: 'approved', decidedBy: 'partialUid' })); });
+await check('requests: a full owner approves, then adds the requester (promote_self flow)', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'requests/r1'), preq())); const o = ownerVerified(); await assertSucceeds(updateDoc(doc(o, 'meta/owners'), { owners: ['ownerUid', 'partialUid'] })); await assertSucceeds(updateDoc(doc(o, 'requests/r1'), { status: 'approved', decidedBy: 'ownerUid' })); });
+await check('requests: approving an add_partial request is an invite by a full owner', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'requests/r1'), preq({ type: 'add_partial', targetEmail: 'new@outlook.com' }))); const o = ownerVerified(); await assertSucceeds(setDoc(doc(o, 'invites/new@outlook.com'), { role: 'partial_owner', invitedBy: 'ownerUid' })); await assertSucceeds(updateDoc(doc(o, 'requests/r1'), { status: 'approved', decidedBy: 'ownerUid' })); });
+await check('requests: a full owner can reject; only status/decidedBy can change', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'requests/r1'), preq())); await assertFails(updateDoc(doc(ownerVerified(), 'requests/r1'), { status: 'approved', targetEmail: 'x@y.com' })); await assertSucceeds(updateDoc(doc(ownerVerified(), 'requests/r1'), { status: 'rejected', decidedBy: 'ownerUid' })); });
+await check('requests: visibility is full owners plus the requester only', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'requests/r1'), preq())); await assertSucceeds(getDoc(doc(partialUser(), 'requests/r1'))); await assertSucceeds(getDoc(doc(ownerVerified(), 'requests/r1'))); await assertFails(getDoc(doc(plainUser(), 'requests/r1'))); await assertFails(getDoc(doc(anon(), 'requests/r1'))); });
+await check('requests: the requester can cancel a pending one, not a decided one', async () => { await setupRoles(); await seed(async (x) => { await setDoc(doc(x, 'requests/r1'), preq()); await setDoc(doc(x, 'requests/r2'), preq({ status: 'approved' })); }); await assertSucceeds(deleteDoc(doc(partialUser(), 'requests/r1'))); await assertFails(deleteDoc(doc(partialUser(), 'requests/r2'))); });
+await check('last owner: still cannot be emptied even by approving requests', async () => { await setupRoles(); await assertFails(updateDoc(doc(ownerVerified(), 'meta/owners'), { owners: [] })); await assertFails(deleteDoc(doc(ownerVerified(), 'meta/owners'))); });
+await check('admin data: invites are invisible to partial owners and users', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'invites/x@y.com'), { role: 'user', invitedBy: 'ownerUid' })); await assertFails(getDoc(doc(partialUser(), 'invites/x@y.com'))); await assertFails(getDoc(doc(plainUser(), 'invites/x@y.com'))); await assertSucceeds(getDoc(doc(ownerVerified(), 'invites/x@y.com'))); });
 
 await env.cleanup();
 

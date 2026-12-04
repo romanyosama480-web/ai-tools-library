@@ -11,7 +11,7 @@
     "rules:test": "firebase emulators:exec --only firestore,auth --project eai-app \"node tests/rules.test.mjs\"",
     "e2e": "node tests/e2e.mjs",
     "test:rules": "firebase emulators:exec --only firestore,auth --project eai-app \"node tests/rules.test.mjs\"",
-    "test:ui": "npm run build:emulator && firebase emulators:exec --only firestore,auth --project eai-app \"node tests/claim-ui.mjs\""
+    "test:ui": "npm run build:emulator && firebase emulators:exec --only firestore,auth --project eai-app \"node tests/claim-ui.mjs && node tests/roles-ui.mjs\""
   },
   "dependencies": {
     "firebase": "^11.10.0",

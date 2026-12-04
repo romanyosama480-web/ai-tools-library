@@ -1,4 +1,5 @@
 import {
+  addDoc,
   arrayRemove,
   arrayUnion,
   collection,
@@ -6,6 +7,9 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
+  where,
+  serverTimestamp,
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
@@ -13,7 +17,14 @@ import { firebaseReady } from '../firebase';
 import { appConfig } from '../config/appConfig';
 import type { Lang } from '../config/appConfig';
 import type { Role } from '../roles';
+import { toDoc, type SettingDef } from './settingsSchema';
 
+export type ReqType = 'promote_self' | 'add_partial';
+export type ReqStatus = 'pending' | 'approved' | 'rejected';
+export type RoleRequest = { id: string; type: ReqType; requesterUid: string; requesterEmail: string; targetEmail: string; status: ReqStatus };
+
+export type InviteRole = 'full_owner' | 'partial_owner' | 'user';
+export type Invite = { email: string; role: InviteRole };
 export type Member = { uid: string; email: string | null; role: Role };
 
 export interface RolesRepo {
@@ -27,6 +38,20 @@ export interface RolesRepo {
   removeMember(uid: string): Promise<void>;
   addFullOwner(uid: string): Promise<void>;
   removeFullOwner(uid: string): Promise<void>;
+  listInvites(): Promise<Invite[]>;
+  createInvite(email: string, role: InviteRole, byUid: string): Promise<void>;
+  revokeInvite(email: string): Promise<void>;
+  myInvite(email: string): Promise<InviteRole | null>;
+  acceptInvite(uid: string, email: string, role: InviteRole): Promise<void>;
+  listSchema(): Promise<SettingDef[]>;
+  saveSetting(def: SettingDef): Promise<void>;
+  deleteSetting(key: string): Promise<void>;
+  getPrefs(uid: string): Promise<Record<string, unknown>>;
+  setPref(uid: string, key: string, value: unknown): Promise<void>;
+  listRequests(uid: string, all: boolean): Promise<RoleRequest[]>;
+  createRequest(type: ReqType, uid: string, email: string, targetEmail: string): Promise<void>;
+  decideRequest(id: string, status: 'approved' | 'rejected', byUid: string): Promise<void>;
+  cancelRequest(id: string): Promise<void>;
   getDefaultLang(): Promise<Lang>;
   setDefaultLang(lang: Lang): Promise<void>;
   getMyLang(uid: string): Promise<Lang | null>;
@@ -38,6 +63,7 @@ export interface RolesRepo {
 //   meta/owners    { owners: [uid, ...] }
 //   meta/settings  { defaultLang: 'ar' | 'en' }
 //   members/{uid}  { role: 'partial_owner' | 'user', email }
+//   invites/{lowercase email} { role, invitedBy, createdAt }
 //   users/{uid}    { lang }
 function firestoreRoles(): RolesRepo {
   const { db } = firebaseReady();
@@ -78,6 +104,56 @@ function firestoreRoles(): RolesRepo {
     },
     removeFullOwner: async (uid) => {
       await updateDoc(ownersRef, { owners: arrayRemove(uid) });
+    },
+    listInvites: async () => {
+      const snap = await getDocs(collection(db, 'invites'));
+      return snap.docs.map((d) => ({ email: d.id, role: d.data().role as InviteRole }));
+    },
+    createInvite: async (email, role, byUid) => {
+      await setDoc(doc(db, 'invites', email.trim().toLowerCase()), { role, invitedBy: byUid, createdAt: serverTimestamp() });
+    },
+    revokeInvite: async (email) => {
+      await deleteDoc(doc(db, 'invites', email.trim().toLowerCase()));
+    },
+    myInvite: async (email) => {
+      const snap = await getDoc(doc(db, 'invites', email.trim().toLowerCase()));
+      return snap.exists() ? (snap.data().role as InviteRole) : null;
+    },
+    acceptInvite: async (uid, email, role) => {
+      if (role === 'full_owner') await updateDoc(ownersRef, { owners: arrayUnion(uid) });
+      else await updateDoc(doc(db, 'members', uid), { role, email });
+      await deleteDoc(doc(db, 'invites', email.trim().toLowerCase()));
+    },
+    listSchema: async () => {
+      const snap = await getDocs(collection(db, 'settingsSchema'));
+      return snap.docs.map((d) => ({ key: d.id, ...(d.data() as Omit<SettingDef, 'key'>) }));
+    },
+    saveSetting: async (def) => {
+      await setDoc(doc(db, 'settingsSchema', def.key), toDoc(def));
+    },
+    deleteSetting: async (key) => {
+      await deleteDoc(doc(db, 'settingsSchema', key));
+    },
+    getPrefs: async (uid) => {
+      const snap = await getDoc(doc(db, 'users', uid));
+      return snap.exists() ? ((snap.data().prefs as Record<string, unknown>) || {}) : {};
+    },
+    setPref: async (uid, key, value) => {
+      await setDoc(doc(db, 'users', uid), { prefs: { [key]: value } }, { merge: true });
+    },
+    listRequests: async (uid, all) => {
+      const q = all ? collection(db, 'requests') : query(collection(db, 'requests'), where('requesterUid', '==', uid));
+      const snap = await getDocs(q);
+      return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<RoleRequest, 'id'>) }));
+    },
+    createRequest: async (type, uid, email, targetEmail) => {
+      await addDoc(collection(db, 'requests'), { type, requesterUid: uid, requesterEmail: email.trim().toLowerCase(), targetEmail: targetEmail.trim().toLowerCase(), status: 'pending', createdAt: serverTimestamp() });
+    },
+    decideRequest: async (id, status, byUid) => {
+      await updateDoc(doc(db, 'requests', id), { status, decidedBy: byUid });
+    },
+    cancelRequest: async (id) => {
+      await deleteDoc(doc(db, 'requests', id));
     },
     getDefaultLang: async () => {
       const snap = await getDoc(settingsRef);
@@ -138,6 +214,30 @@ function localRoles(): RolesRepo {
       v.owners = v.owners.filter((x) => x !== uid);
       write(v);
     },
+    listInvites: async () => [],
+    createInvite: async () => undefined,
+    revokeInvite: async () => undefined,
+    myInvite: async () => null,
+    acceptInvite: async () => undefined,
+    listSchema: async () => JSON.parse(localStorage.getItem('eai.local.schema') || '[]'),
+    saveSetting: async (def) => {
+      const a: SettingDef[] = JSON.parse(localStorage.getItem('eai.local.schema') || '[]');
+      localStorage.setItem('eai.local.schema', JSON.stringify([...a.filter((x) => x.key !== def.key), def]));
+    },
+    deleteSetting: async (key) => {
+      const a: SettingDef[] = JSON.parse(localStorage.getItem('eai.local.schema') || '[]');
+      localStorage.setItem('eai.local.schema', JSON.stringify(a.filter((x) => x.key !== key)));
+    },
+    getPrefs: async (uid) => JSON.parse(localStorage.getItem('eai.local.prefs.' + uid) || '{}'),
+    setPref: async (uid, key, value) => {
+      const p = JSON.parse(localStorage.getItem('eai.local.prefs.' + uid) || '{}');
+      p[key] = value;
+      localStorage.setItem('eai.local.prefs.' + uid, JSON.stringify(p));
+    },
+    listRequests: async () => [],
+    createRequest: async () => undefined,
+    decideRequest: async () => undefined,
+    cancelRequest: async () => undefined,
     getDefaultLang: async () => read().defaultLang,
     setDefaultLang: async (lang) => {
       const v = read();

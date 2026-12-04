@@ -1,13 +1,17 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { roles, type Member } from '../data/roles';
+import { roles, type Invite, type InviteRole, type Member } from '../data/roles';
 import { useStore } from '../app/store';
 import { grantableRoles, roleLabels, type Role } from '../roles';
 import { Badge, Btn, Notice, Select, Spinner } from '../ui/kit';
+import { RequestsPanel, SchemaBuilder } from './personalize';
 
 export function AdminPage() {
   const { t, lang, isFullOwner, session, role } = useStore();
   const [owners, setOwners] = useState<string[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
+  const [invites, setInvites] = useState<Invite[]>([]);
+  const [invEmail, setInvEmail] = useState('');
+  const [invRole, setInvRole] = useState<InviteRole>('full_owner');
   const [busy, setBusy] = useState(true);
   const [err, setErr] = useState('');
   const [ok, setOk] = useState('');
@@ -16,9 +20,10 @@ export function AdminPage() {
     setBusy(true);
     setErr('');
     try {
-      const [o, m] = await Promise.all([roles.getOwners(), roles.listMembers()]);
+      const [o, m, inv] = await Promise.all([roles.getOwners(), roles.listMembers(), roles.listInvites().catch(() => [])]);
       setOwners(o);
       setMembers(m);
+      setInvites(inv);
     } catch (e: any) {
       setErr(String(e?.message || e));
     } finally {
@@ -54,6 +59,58 @@ export function AdminPage() {
       <h1>{t('admin')}</h1>
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
+
+      <RequestsPanel onChanged={reload} />
+      <SchemaBuilder />
+
+      {isFullOwner && (
+        <div className="panel invite-box">
+          <h2>{t('inviteTitle')}</h2>
+          <p className="hint">{t('inviteHelp')}</p>
+          <form
+            className="row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const mail = invEmail.trim().toLowerCase();
+              if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
+                setErr(t('inviteBadEmail'));
+                return;
+              }
+              act(async () => {
+                await roles.createInvite(mail, invRole, session.uid);
+                setInvEmail('');
+              }, t('inviteSaved'));
+            }}
+          >
+            <label className="field">
+              <span>{t('inviteEmail')}</span>
+              <input type="email" dir="ltr" required value={invEmail} onChange={(e) => setInvEmail(e.target.value)} />
+            </label>
+            <label className="field">
+              <span>{t('inviteRole')}</span>
+              <select value={invRole} onChange={(e) => setInvRole(e.target.value as InviteRole)}>
+                {(['full_owner', 'partial_owner', 'user'] as InviteRole[]).map((r) => (
+                  <option key={r} value={r}>{roleLabels[r][lang]}</option>
+                ))}
+              </select>
+            </label>
+            <Btn type="submit">{t('inviteSend')}</Btn>
+          </form>
+          <h3>{t('invitePending')}</h3>
+          {invites.length === 0 ? (
+            <p className="hint">{t('inviteNone')}</p>
+          ) : (
+            <ul className="list">
+              {invites.map((i) => (
+                <li key={i.email}>
+                  <bdi>{i.email}</bdi> <Badge>{roleLabels[i.role][lang]}</Badge>
+                  <Btn kind="danger" onClick={() => act(() => roles.revokeInvite(i.email), '')}>{t('inviteRevoke')}</Btn>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       <h2>{t('fullOwners')}</h2>
       <p className="hint">{t('lastOwnerWarning')}</p>
