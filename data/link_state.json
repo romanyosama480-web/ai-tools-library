@@ -98,7 +98,7 @@
 "url": "https://pixlr.com"
 },
 "1010": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "dead",
 "last_code": 404,
@@ -479,7 +479,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://runwayml.com"
 },
 "1060": {
@@ -633,7 +633,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://lumalabs.ai/dream-machine"
 },
 "1080": {
@@ -1542,8 +1542,8 @@
 "133": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.topazlabs.com/topaz-video-ai"
 },
 "134": {
@@ -1591,8 +1591,8 @@
 "14": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://poe.com"
 },
 "140": {
@@ -1648,11 +1648,11 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://cartesia.ai"
 },
 "148": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "unclear",
 "last_code": 402,
@@ -1669,7 +1669,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://huggingface.co/chat"
 },
 "150": {
@@ -2102,15 +2102,15 @@
 "205": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.genspark.ai"
 },
 "206": {
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://felo.ai"
 },
 "207": {
@@ -2522,8 +2522,8 @@
 "26": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.getmerlin.in"
 },
 "260": {
@@ -2592,8 +2592,8 @@
 "269": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.tripo3d.ai"
 },
 "27": {
@@ -2627,8 +2627,8 @@
 "273": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://julius.ai"
 },
 "274": {
@@ -2676,8 +2676,8 @@
 "28": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://sider.ai"
 },
 "280": {
@@ -2816,8 +2816,8 @@
 "298": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.genspark.ai"
 },
 "299": {
@@ -2852,7 +2852,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.crewai.com"
 },
 "302": {
@@ -2950,7 +2950,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.intercom.com/fin"
 },
 "315": {
@@ -3069,7 +3069,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://windsurf.com"
 },
 "330": {
@@ -3362,8 +3362,8 @@
 "368": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "ok",
-"last_code": 200,
+"last_class": "blocked",
+"last_code": 403,
 "url": "https://www.deeplearning.ai"
 },
 "369": {
@@ -3384,7 +3384,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.cloudskillsboost.google"
 },
 "371": {
@@ -3439,8 +3439,8 @@
 "378": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.tealhq.com"
 },
 "379": {
@@ -3684,8 +3684,8 @@
 "409": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://web.meetcleo.com"
 },
 "41": {
@@ -3740,8 +3740,8 @@
 "416": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.humain.ai"
 },
 "417": {
@@ -3978,8 +3978,8 @@
 "447": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://unsloth.ai"
 },
 "448": {
@@ -4083,8 +4083,8 @@
 "460": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://x.ai/api"
 },
 "461": {
@@ -4168,7 +4168,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://docs.perplexity.ai"
 },
 "472": {
@@ -4312,7 +4312,7 @@
 "url": "https://opencode.ai"
 },
 "490": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "unclear",
 "last_code": null,
@@ -4322,7 +4322,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.heidihealth.com"
 },
 "492": {
@@ -4410,7 +4410,7 @@
 "url": "https://www.everlaw.com"
 },
 "503": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "dead",
 "last_code": null,
@@ -4483,7 +4483,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.quadratic.ai"
 },
 "513": {
@@ -4508,7 +4508,7 @@
 "url": "https://booke.ai"
 },
 "516": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "unclear",
 "last_code": null,
@@ -4636,8 +4636,8 @@
 "532": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://carta.com"
 },
 "533": {
@@ -4693,7 +4693,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://factory.ai"
 },
 "540": {
@@ -4734,8 +4734,8 @@
 "545": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.rippling.com"
 },
 "546": {
@@ -4991,7 +4991,7 @@
 "url": "https://www.dealmachine.com"
 },
 "579": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "unclear",
 "last_code": null,
@@ -5078,7 +5078,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://codeium.com"
 },
 "590": {
@@ -5442,7 +5442,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://cerebellumlabs.ai"
 },
 "641": {
@@ -5469,8 +5469,8 @@
 "644": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://copyleaks.com"
 },
 "645": {
@@ -5694,7 +5694,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.getalai.com"
 },
 "674": {
@@ -5743,7 +5743,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://replit.com/ai"
 },
 "680": {
@@ -5792,7 +5792,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://quivly.com"
 },
 "687": {
@@ -5852,7 +5852,7 @@
 "url": "https://www.freshworks.com/freshdesk/"
 },
 "694": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "unclear",
 "last_code": null,
@@ -5875,8 +5875,8 @@
 "697": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://x.ai"
 },
 "698": {
@@ -5924,8 +5924,8 @@
 "702": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://x.ai"
 },
 "703": {
@@ -6065,14 +6065,14 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://audiopen.ai"
 },
 "721": {
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://elevenlabs.io/reader"
 },
 "722": {
@@ -6135,7 +6135,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://retool.com/products/ai"
 },
 "730": {
@@ -6149,7 +6149,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://lumalabs.ai/genie"
 },
 "732": {
@@ -6191,7 +6191,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://plask.ai"
 },
 "738": {
@@ -6212,7 +6212,7 @@
 "fails": 0,
 "last_checked": "2026-12-04",
 "last_class": "ok",
-"last_code": 308,
+"last_code": 200,
 "url": "https://www.postman.com/product/postbot/"
 },
 "740": {
@@ -6225,8 +6225,8 @@
 "741": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.humain.ai"
 },
 "742": {
@@ -6239,15 +6239,15 @@
 "744": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "ok",
-"last_code": 200,
+"last_class": "blocked",
+"last_code": 403,
 "url": "https://wittify.ai"
 },
 "747": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://humain.ai"
 },
 "748": {
@@ -6302,8 +6302,8 @@
 "754": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://x.ai"
 },
 "755": {
@@ -6456,8 +6456,8 @@
 "775": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://x.ai"
 },
 "776": {
@@ -6755,7 +6755,7 @@
 "url": "https://theszn.ai"
 },
 "814": {
-"fails": 1,
+"fails": 2,
 "last_checked": "2026-12-04",
 "last_class": "dead",
 "last_code": 404,
@@ -7961,8 +7961,8 @@
 "97": {
 "fails": 0,
 "last_checked": "2026-12-04",
-"last_class": "blocked",
-"last_code": 403,
+"last_class": "ok",
+"last_code": 200,
 "url": "https://www.topazlabs.com/topaz-photo-ai"
 },
 "970": {
