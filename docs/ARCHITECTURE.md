@@ -107,3 +107,7 @@ Firebase نفسه: Spark فيه 50 ألف مستخدم شهريًا، وFirestor
 
 ### Typecheck
 `npm run typecheck` (tsc --noEmit) now passes with exit 0.
+
+### Settings vs Admin (split)
+- Settings (every user): personal items only. The schema-driven personal settings, language, device-local custom tools/hiding/categories, account status, reset. Each affects only that person. When signed out (static mirror) the legacy local groups show instead, so nothing is duplicated.
+- Admin (owners): everything that affects other people: invites, owners, members, requests, the settings builder, and the site default language (full owners only, `data-testid=site-defaults`).

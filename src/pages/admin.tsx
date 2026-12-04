@@ -6,7 +6,7 @@ import { Badge, Btn, Notice, Select, Spinner } from '../ui/kit';
 import { RequestsPanel, SchemaBuilder } from './personalize';
 
 export function AdminPage() {
-  const { t, lang, isFullOwner, session, role } = useStore();
+  const { t, lang, isFullOwner, session, role, defaultLang, setDefaultLang } = useStore();
   const [owners, setOwners] = useState<string[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [invites, setInvites] = useState<Invite[]>([]);
@@ -59,6 +59,18 @@ export function AdminPage() {
       <h1>{t('admin')}</h1>
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
+
+      {isFullOwner && (
+        <div className="panel" data-testid="site-defaults">
+          <h2>{lang === 'ar' ? 'إعدادات الموقع (بتأثر على كل الزوار)' : 'Site settings (affect every visitor)'}</h2>
+          <Select
+            label={t('defaultLanguage')}
+            value={defaultLang}
+            onChange={(v) => act(() => setDefaultLang(v as 'ar' | 'en'), '')}
+            options={[{ value: 'ar', label: 'العربية (مصري)' }, { value: 'en', label: 'English' }]}
+          />
+        </div>
+      )}
 
       <RequestsPanel onChanged={reload} />
       <SchemaBuilder />
