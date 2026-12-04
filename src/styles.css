@@ -190,3 +190,12 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
 .acc-id strong, .acc-id bdi, .acc-rows dd bdi { overflow-wrap: anywhere; word-break: break-word; }
 .acc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .acc-rows > div { flex-wrap: wrap; }
+
+.counts { background: #fff; }
+.counts .count-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.counts .count-grid > div { border: 1px solid var(--mist); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; text-align: center; background: var(--paper, #fcfaf8); }
+.counts .count-grid > div:first-child { background: #3b2d24; border-color: #3b2d24; }
+.counts .count-grid > div:first-child strong, .counts .count-grid > div:first-child span { color: #fff; }
+.counts .count-grid strong { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.counts .count-grid span { color: var(--ash); font-size: 13px; line-height: 1.3; }
+@media (max-width: 720px) { .counts .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .counts .count-grid > div:first-child { grid-column: 1 / -1; } }
