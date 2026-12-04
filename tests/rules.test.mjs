@@ -7,7 +7,7 @@
 // earlier check left behind.
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 
 const OWNER_EMAIL = 'owner@example.com';
 const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
@@ -255,6 +255,10 @@ const setupRoles = (d) => seed(async (x) => {
 });
 const def = { type: 'toggle', ar: 'اختبار', en: 'Test', group: 'other', order: 1, def: false, enabled: true };
 const setting = (c) => doc(c, 'settingsSchema/s1');
+await check('members: a normal user cannot read other people\'s records (no email leak) but can read their own', async () => { await setupRoles(); await assertFails(getDoc(doc(plainUser(), 'members/partialUid'))); await assertFails(getDocs(collection(plainUser(), 'members'))); await assertSucceeds(getDoc(doc(plainUser(), 'members/plainUid'))); });
+await check('members: full and partial owners can list the roster (live counts)', async () => { await setupRoles(); await assertSucceeds(getDocs(collection(ownerVerified(), 'members'))); await assertSucceeds(getDocs(collection(partialUser(), 'members'))); });
+await check('members: signed-out cannot read the roster', async () => { await setupRoles(); await assertFails(getDocs(collection(anon(), 'members'))); });
+await check('members: a normal user cannot tamper with the roster (delete or edit others, forge a count)', async () => { await setupRoles(); await assertFails(deleteDoc(doc(plainUser(), 'members/partialUid'))); await assertFails(updateDoc(doc(plainUser(), 'members/partialUid'), { role: 'user' })); await assertFails(setDoc(doc(plainUser(), 'meta/counts'), { total: 999 })); });
 await check('schema: signed-out cannot read the schema', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def)); await assertFails(getDoc(setting(anon()))); });
 await check('schema: every signed-in role can read it', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def)); await assertSucceeds(getDoc(setting(plainUser()))); await assertSucceeds(getDoc(setting(partialUser()))); });
 await check('schema: a normal user cannot create, edit or delete settings', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def)); await assertFails(setDoc(setting(plainUser()), def)); await assertFails(updateDoc(setting(plainUser()), { enabled: false })); await assertFails(deleteDoc(setting(plainUser()))); });

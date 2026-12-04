@@ -7,6 +7,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  onSnapshot,
   query,
   where,
   serverTimestamp,
@@ -27,8 +28,19 @@ export type InviteRole = 'full_owner' | 'partial_owner' | 'user';
 export type Invite = { email: string; role: InviteRole };
 export type Member = { uid: string; email: string | null; role: Role };
 
+export type Counts = { total: number; users: number; owners: number; fullOwners: number; partialOwners: number };
+// Registered accounts = everybody with a members record (made on first sign-in) plus every full owner.
+// A full owner counts once, as a full owner, even if they also have a members record.
+export function rosterCounts(owners: string[], members: Member[]): Counts {
+  const full = new Set(owners);
+  const ids = new Set<string>([...owners, ...members.map((m) => m.uid)]);
+  const partial = members.filter((m) => !full.has(m.uid) && m.role === 'partial_owner').length;
+  return { total: ids.size, fullOwners: full.size, partialOwners: partial, owners: full.size + partial, users: ids.size - full.size - partial };
+}
+
 export interface RolesRepo {
   readonly name: string;
+  watchRoster(cb: (r: { owners: string[]; members: Member[] }) => void, onError?: (e: unknown) => void): () => void;
   getOwners(): Promise<string[]>;
   claimFirstFullOwner(uid: string): Promise<void>;
   getMember(uid: string): Promise<Role | null>;
@@ -72,6 +84,17 @@ function firestoreRoles(): RolesRepo {
 
   return {
     name: 'firestore',
+    watchRoster: (cb, onError) => {
+      let owners: string[] | null = null;
+      let members: Member[] | null = null;
+      const emit = () => { if (owners && members) cb({ owners, members }); };
+      const u1 = onSnapshot(ownersRef, (snap) => { owners = snap.exists() ? ((snap.data().owners as string[]) || []) : []; emit(); }, (e) => onError?.(e));
+      const u2 = onSnapshot(collection(db, 'members'), (snap) => {
+        members = snap.docs.map((d) => ({ uid: d.id, email: (d.data().email as string) || null, role: (d.data().role as Role) || 'user' }));
+        emit();
+      }, (e) => onError?.(e));
+      return () => { u1(); u2(); };
+    },
     getOwners: async () => {
       const snap = await getDoc(ownersRef);
       return snap.exists() ? ((snap.data().owners as string[]) || []) : [];
@@ -180,6 +203,7 @@ function localRoles(): RolesRepo {
   const write = (v: ReturnType<typeof read>) => localStorage.setItem(KEY, JSON.stringify(v));
   return {
     name: 'local',
+    watchRoster: (cb) => { cb({ owners: read().owners, members: read().members }); return () => undefined; },
     getOwners: async () => read().owners,
     claimFirstFullOwner: async (uid) => {
       const v = read();

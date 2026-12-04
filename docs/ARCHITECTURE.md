@@ -111,3 +111,6 @@ Firebase نفسه: Spark فيه 50 ألف مستخدم شهريًا، وFirestor
 ### Settings vs Admin (split)
 - Settings (every user): personal items only. The schema-driven personal settings, language, device-local custom tools/hiding/categories, account status, reset. Each affects only that person. When signed out (static mirror) the legacy local groups show instead, so nothing is duplicated.
 - Admin (owners): everything that affects other people: invites, owners, members, requests, the settings builder, and the site default language (full owners only, `data-testid=site-defaults`).
+
+### Account counts (Admin summary)
+Admin (full and partial owners only) shows total registered, users, owners (full + partial), full owners, partial owners. Computed live in the browser from `members` (created on first sign-in) plus `meta/owners`; a full owner counts once. No separate counter doc, so nothing can drift or be forged. `members` is now readable only by its own person and by owners (no email list for normal users).

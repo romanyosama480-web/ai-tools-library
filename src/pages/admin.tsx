@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { roles, type Invite, type InviteRole, type Member } from '../data/roles';
+import { roles, rosterCounts, type Counts, type Invite, type InviteRole, type Member } from '../data/roles';
 import { useStore } from '../app/store';
 import { grantableRoles, roleLabels, type Role } from '../roles';
 import { Badge, Btn, Notice, Select, Spinner } from '../ui/kit';
@@ -15,6 +15,13 @@ export function AdminPage() {
   const [busy, setBusy] = useState(true);
   const [err, setErr] = useState('');
   const [ok, setOk] = useState('');
+  const [counts, setCounts] = useState<Counts | null>(null);
+
+  // Live totals: recomputed whenever the members or owners records change.
+  useEffect(() => {
+    if (!session || (!isFullOwner && role !== 'partial_owner')) return;
+    return roles.watchRoster((r) => setCounts(rosterCounts(r.owners, r.members)), () => undefined);
+  }, [session, isFullOwner, role]);
 
   const reload = useCallback(async () => {
     setBusy(true);
@@ -59,6 +66,19 @@ export function AdminPage() {
       <h1>{t('admin')}</h1>
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
+
+      {counts && (
+        <div className="panel counts" data-testid="user-counts">
+          <h2>{lang === 'ar' ? 'ملخص الحسابات' : 'Accounts summary'}</h2>
+          <div className="count-grid">
+            <div><strong data-testid="count-total">{counts.total}</strong><span>{lang === 'ar' ? 'إجمالي المسجلين' : 'Total registered'}</span></div>
+            <div><strong data-testid="count-users">{counts.users}</strong><span>{lang === 'ar' ? 'المستخدمين' : 'Users'}</span></div>
+            <div><strong data-testid="count-owners">{counts.owners}</strong><span>{lang === 'ar' ? 'الملاك (كاملين وجزئيين)' : 'Owners (full and partial)'}</span></div>
+            <div><strong data-testid="count-full">{counts.fullOwners}</strong><span>{lang === 'ar' ? 'الملاك الكاملين' : 'Full owners'}</span></div>
+            <div><strong data-testid="count-partial">{counts.partialOwners}</strong><span>{lang === 'ar' ? 'الملاك الجزئيين' : 'Partial owners'}</span></div>
+          </div>
+        </div>
+      )}
 
       {isFullOwner && (
         <div className="panel" data-testid="site-defaults">

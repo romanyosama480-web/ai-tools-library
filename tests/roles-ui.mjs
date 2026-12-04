@@ -167,6 +167,26 @@ await check('split: Settings has only personal items, no duplicates, no site-wid
   await go(partial, '/admin');
   assert(!(await partial.$('[data-testid=site-defaults]')), 'site defaults shown to a partial owner');
 });
+await check('counts: owners and partial owners see accurate live totals; a normal user sees none', async () => {
+  const num = (p, id) => p.evaluate((i) => Number(document.querySelector(`[data-testid=${i}]`)?.textContent), id);
+  const expect = async () => {
+    const ms = await docs('members'); const ow = (await fs.doc('meta/owners').get()).data().owners;
+    const ids = new Set([...ow, ...ms.map((m) => m.id)]);
+    const partialN = ms.filter((m) => !ow.includes(m.id) && m.role === 'partial_owner').length;
+    return { total: ids.size, full: ow.length, partial: partialN, owners: ow.length + partialN, users: ids.size - ow.length - partialN };
+  };
+  await go(owner, '/admin');
+  let e = await expect();
+  assert((await num(owner, 'count-total')) === e.total && (await num(owner, 'count-users')) === e.users && (await num(owner, 'count-full')) === e.full && (await num(owner, 'count-partial')) === e.partial && (await num(owner, 'count-owners')) === e.owners, 'counts wrong ' + JSON.stringify(e));
+  await fs.doc('members/liveNew1').set({ role: 'user', email: 'live1@example.com' });
+  await owner.waitForFunction((n) => Number(document.querySelector('[data-testid=count-total]')?.textContent) === n, { timeout: 10000 }, e.total + 1);
+  await fs.doc('members/liveNew1').delete();
+  await owner.waitForFunction((n) => Number(document.querySelector('[data-testid=count-total]')?.textContent) === n, { timeout: 10000 }, e.total);
+  await go(partial, '/admin');
+  assert((await num(partial, 'count-total')) === e.total, 'partial owner sees wrong total');
+  await go(plain, '/admin');
+  assert(!(await plain.$('[data-testid=user-counts]')), 'counts shown to a normal user');
+});
 await check('matrix: a full owner sees the add-person box and the pending requests', async () => {
   await go(owner, '/admin');
   assert(await owner.$('.invite-box'), 'invite box missing for a full owner');
@@ -175,12 +195,12 @@ await check('matrix: a full owner sees the add-person box and the pending reques
 });
 await check('requests: approving add_partial creates an invite; approving promote_self makes the partial owner a full owner', async () => {
   await owner.waitForSelector('[data-request=add_partial]', { timeout: 15000 });
-  await owner.evaluate(() => { const li = document.querySelector('[data-request=add_partial]'); [...li.querySelectorAll('button')].find((b) => b.textContent.includes('قبول')).click(); });
+  await owner.waitForFunction(() => { const li = document.querySelector('[data-request=add_partial]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.includes('قبول')); if (!b) return false; b.click(); return true; }, { timeout: 15000 });
   await waitText(owner, 'اتقبل الطلب');
   const inv = await docs('invites');
   assert(inv.some((i) => i.id === 'newpartial@outlook.com' && i.role === 'partial_owner'), 'invite missing');
   await owner.waitForSelector('[data-request=promote_self]', { timeout: 15000 });
-  await owner.evaluate(() => { const li = document.querySelector('[data-request=promote_self]'); [...li.querySelectorAll('button')].find((b) => b.textContent.includes('قبول')).click(); });
+  await owner.waitForFunction(() => { const li = document.querySelector('[data-request=promote_self]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.includes('قبول')); if (!b) return false; b.click(); return true; }, { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 2000));
   const owners = (await fs.doc('meta/owners').get()).data().owners;
   assert(owners.includes(partialUid), 'requester not added to owners');
