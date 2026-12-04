@@ -1,0 +1,85 @@
+rules_version = '2';
+// EAI World standalone app — role model with the owner's own role names.
+//
+//   full owner    (مالك كامل)   listed in meta/owners
+//   partial owner (مالك جزئي)   members/{uid}.role == 'partial_owner'
+//   normal user   (مستخدم عادي) members/{uid}.role == 'user'
+//
+// Two invariants are enforced here, on the server, on the free tier:
+//   1. the owners list can never be emptied, so the last full owner cannot be removed;
+//   2. only the configured owner email can create that first owners record.
+// Security Rules cannot count documents, so owners live in ONE document and the rule checks its size.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function ownersRef() {
+      return /databases/$(database)/documents/meta/owners;
+    }
+    function owners() {
+      return get(ownersRef()).data.owners;
+    }
+    function isFullOwner() {
+      return signedIn() && request.auth.uid in owners();
+    }
+    function myRole() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role;
+    }
+    function isPartialOwner() {
+      return signedIn() && myRole() == 'partial_owner';
+    }
+    function canEditLibrary() {
+      return isFullOwner() || isPartialOwner();
+    }
+
+    // ---- the owners register (full owners only)
+    match /meta/owners {
+      allow read: if signedIn();
+      // Bootstrap: only this address may claim the first full-owner record, and only as itself,
+      // and only once the address is verified. Change the address together with appConfig.ownerEmail.
+      // An unverified email/password account is refused here even when the address is the owner's:
+      // that is the guard, not a bug. The account page shows the refusal and offers to verify.
+      allow create: if signedIn()
+        && request.auth.token.email == 'owner@example.com'
+        && request.auth.token.email_verified == true
+        && request.resource.data.owners.size() == 1
+        && request.resource.data.owners[0] == request.auth.uid;
+      // Never empty, never delete.
+      allow update: if isFullOwner() && request.resource.data.owners.size() >= 1;
+      allow delete: if false;
+    }
+
+    // ---- public settings (the visitor default language lives here)
+    match /meta/settings {
+      allow read: if true;
+      allow write: if isFullOwner();
+    }
+
+    // ---- member roles
+    match /members/{uid} {
+      allow read: if signedIn();
+      // A signed-in person creates their own record, as a normal user only.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'user'
+        && request.resource.data.email == request.auth.token.email;
+      // Only a full owner hands out partial ownership or changes roles.
+      allow update: if isFullOwner() && request.resource.data.role in ['partial_owner', 'user'];
+      // Full owners are removed in the owners register, not here.
+      allow delete: if isFullOwner() && !(uid in owners());
+    }
+
+    // ---- per-user preferences
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ---- library data (shipped as a static file today; editable by owners when it moves to Firestore)
+    match /tools/{id} {
+      allow read: if true;
+      allow write: if canEditLibrary();
+    }
+  }
+}
