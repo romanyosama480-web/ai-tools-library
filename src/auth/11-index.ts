@@ -1,0 +1,160 @@
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  reload as reloadUser,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut as fbSignOut,
+  updateProfile,
+} from 'firebase/auth';
+import { firebaseReady } from '../firebase';
+import { appConfig } from '../config/appConfig';
+
+export type Session = {
+  uid: string;
+  email: string | null;
+  name: string | null;
+  // Firebase only sets this after the person clicks the link in the verification email.
+  // The owner claim in firestore.rules needs it, so the UI has to know it too.
+  emailVerified: boolean;
+};
+
+export interface AuthAdapter {
+  readonly name: string;
+  current(): Session | null;
+  onChange(cb: (s: Session | null) => void): () => void;
+  signUpEmail(email: string, password: string, name?: string): Promise<void>;
+  signInEmail(email: string, password: string): Promise<void>;
+  signInGoogle(): Promise<void>;
+  resetPassword(email: string): Promise<void>;
+  sendVerificationEmail(): Promise<void>;
+  reload(): Promise<void>;
+  signOut(): Promise<void>;
+}
+
+const toSession = (
+  u: { uid: string; email: string | null; displayName: string | null; emailVerified?: boolean } | null,
+): Session | null => (u ? { uid: u.uid, email: u.email, name: u.displayName, emailVerified: Boolean(u.emailVerified) } : null);
+
+// ---------- Firebase implementation (the one that was proven on the emulator)
+function firebaseAuth(): AuthAdapter {
+  const { auth } = firebaseReady();
+  const subs = new Set<(s: Session | null) => void>();
+  const emit = (s: Session | null) => subs.forEach((cb) => cb(s));
+  onAuthStateChanged(auth, (u) => emit(toSession(u)));
+
+  return {
+    name: 'firebase',
+    current: () => toSession(auth.currentUser),
+    onChange: (cb) => {
+      subs.add(cb);
+      cb(toSession(auth.currentUser));
+      return () => {
+        subs.delete(cb);
+      };
+    },
+    signUpEmail: async (email, password, name) => {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      if (name) await updateProfile(cred.user, { displayName: name });
+      // Best effort: the account exists either way, and the account page always offers the
+      // "send verification email" button again if this one never arrives.
+      await sendEmailVerification(cred.user).catch(() => undefined);
+    },
+    signInEmail: async (email, password) => {
+      await signInWithEmailAndPassword(auth, email, password);
+    },
+    signInGoogle: async () => {
+      if (!appConfig.features.googleSignIn) throw new Error('Google sign-in is switched off in config.');
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    },
+    resetPassword: async (email) => {
+      await sendPasswordResetEmail(auth, email);
+    },
+    sendVerificationEmail: async () => {
+      if (!auth.currentUser) throw new Error('no-session');
+      await sendEmailVerification(auth.currentUser);
+    },
+    reload: async () => {
+      const u = auth.currentUser;
+      if (!u) return;
+      await reloadUser(u);
+      // The Firestore rules read the token's email_verified claim, and the cached token keeps the
+      // old value for up to an hour. Force a refresh so "I verified it, refresh" works at once.
+      await u.getIdToken(true).catch(() => undefined);
+      emit(toSession(auth.currentUser));
+    },
+    signOut: async () => {
+      await fbSignOut(auth);
+    },
+  };
+}
+
+// ---------- Local implementation: no accounts, used for offline UI work
+function localAuth(): AuthAdapter {
+  const KEY = 'eai.demo.session';
+  let session: Session | null = JSON.parse(localStorage.getItem(KEY) || 'null');
+  const subs = new Set<(s: Session | null) => void>();
+  const emit = () => subs.forEach((cb) => cb(session));
+  const set = (s: Session | null) => {
+    session = s;
+    if (s) localStorage.setItem(KEY, JSON.stringify(s));
+    else localStorage.removeItem(KEY);
+    emit();
+  };
+  return {
+    name: 'local',
+    current: () => session,
+    onChange: (cb) => {
+      subs.add(cb);
+      cb(session);
+      return () => subs.delete(cb);
+    },
+    signUpEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true }),
+    signInEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true }),
+    signInGoogle: async () => set({ uid: 'demo-google', email: 'demo@google.local', name: 'Demo', emailVerified: true }),
+    resetPassword: async () => undefined,
+    sendVerificationEmail: async () => undefined,
+    reload: async () => undefined,
+    signOut: async () => set(null),
+  };
+}
+
+// ---------- Supabase implementation: not written yet, on purpose.
+// Swapping to it means implementing this interface and the role queries in src/data/roles.ts.
+// The role model itself (owners register, last full owner) would need equivalent Row Level Security.
+function supabaseAuth(): AuthAdapter {
+  const fail = async () => {
+    throw new Error('Supabase adapter is not implemented yet. Keep providers.auth = firebase.');
+  };
+  return {
+    name: 'supabase',
+    current: () => null,
+    onChange: (cb) => {
+      cb(null);
+      return () => undefined;
+    },
+    signUpEmail: fail,
+    signInEmail: fail,
+    signInGoogle: fail,
+    resetPassword: fail,
+    sendVerificationEmail: fail,
+    reload: fail,
+    signOut: fail,
+  };
+}
+
+export function createAuth(): AuthAdapter {
+  switch (appConfig.providers.auth) {
+    case 'local':
+      return localAuth();
+    case 'supabase':
+      return supabaseAuth();
+    default:
+      return firebaseAuth();
+  }
+}
+
+export const auth = createAuth();
