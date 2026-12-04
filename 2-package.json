@@ -1,0 +1,30 @@
+{
+  "name": "eai-world-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:emulator": "VITE_EMULATOR=1 vite build --outDir dist-emu",
+    "preview": "vite preview",
+    "rules:test": "firebase emulators:exec --only firestore,auth --project eai-app \"node tests/rules.test.mjs\"",
+    "e2e": "node tests/e2e.mjs",
+    "test:rules": "firebase emulators:exec --only firestore,auth --project eai-app \"node tests/rules.test.mjs\"",
+    "test:ui": "npm run build:emulator && firebase emulators:exec --only firestore,auth --project eai-app \"node tests/claim-ui.mjs\""
+  },
+  "dependencies": {
+    "firebase": "^11.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "firebase-admin": "^12.7.0",
+    "firebase-tools": "^13.35.1",
+    "puppeteer-core": "^23.11.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
