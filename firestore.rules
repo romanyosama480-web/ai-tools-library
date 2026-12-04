@@ -30,6 +30,19 @@ service cloud.firestore {
     function isPartialOwner() {
       return signedIn() && myRole() == 'partial_owner';
     }
+    // ---- invites: a full owner invites an email; the person claims it on first VERIFIED sign-in
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function inviteRef() {
+      return /databases/$(database)/documents/invites/$(myEmail());
+    }
+    function verifiedMail() {
+      return signedIn() && request.auth.token.email != null && request.auth.token.email_verified == true;
+    }
+    function myInviteRole() {
+      return verifiedMail() && exists(inviteRef()) ? get(inviteRef()).data.role : null;
+    }
     function canEditLibrary() {
       return isFullOwner() || isPartialOwner();
     }
@@ -47,7 +60,12 @@ service cloud.firestore {
         && request.resource.data.owners.size() == 1
         && request.resource.data.owners[0] == request.auth.uid;
       // Never empty, never delete.
-      allow update: if isFullOwner() && request.resource.data.owners.size() >= 1;
+      allow update: if (isFullOwner() && request.resource.data.owners.size() >= 1)
+        // Claiming a full-owner invite: add exactly my own uid, keep everyone already there.
+        || (myInviteRole() == 'full_owner'
+            && request.resource.data.owners.size() == resource.data.owners.size() + 1
+            && request.resource.data.owners.hasAll(resource.data.owners)
+            && request.auth.uid in request.resource.data.owners);
       allow delete: if false;
     }
 
@@ -65,10 +83,59 @@ service cloud.firestore {
         && request.auth.uid == uid
         && request.resource.data.role == 'user'
         && request.resource.data.email == request.auth.token.email;
-      // Only a full owner hands out partial ownership or changes roles.
-      allow update: if isFullOwner() && request.resource.data.role in ['partial_owner', 'user'];
+      // Only a full owner hands out partial ownership or changes roles, or the invited person
+      // takes exactly the role in their own pending invite (verified email only).
+      allow update: if (isFullOwner() && request.resource.data.role in ['partial_owner', 'user'])
+        || (request.auth.uid == uid
+            && myInviteRole() in ['partial_owner', 'user']
+            && request.resource.data.role == myInviteRole()
+            && request.resource.data.email == request.auth.token.email);
       // Full owners are removed in the owners register, not here.
       allow delete: if isFullOwner() && !(uid in owners());
+    }
+
+    // ---- pending invites, keyed by the lowercase email address
+    match /invites/{mail} {
+      allow read: if isFullOwner() || (verifiedMail() && mail == myEmail());
+      allow create, update: if isFullOwner()
+        && mail == mail.lower()
+        && request.resource.data.role in ['full_owner', 'partial_owner', 'user']
+        && request.resource.data.keys().hasOnly(['role', 'invitedBy', 'createdAt']);
+      // The owner revokes; the invited person removes their own invite once it is used.
+      allow delete: if isFullOwner() || (verifiedMail() && mail == myEmail());
+    }
+
+
+    // ---- settings schema: which personal settings exist (full and partial owners edit it)
+    match /settingsSchema/{key} {
+      allow read: if signedIn();
+      allow create, update: if canEditLibrary()
+        && key.matches('[a-z][a-z0-9_]{1,39}')
+        && request.resource.data.type in ['toggle', 'choice', 'number']
+        && request.resource.data.ar is string && request.resource.data.en is string
+        && request.resource.data.enabled is bool
+        && request.resource.data.group in ['appearance', 'reading', 'browsing', 'accessibility', 'other']
+        && request.resource.data.order is number
+        && request.resource.data.keys().hasOnly(['type', 'ar', 'en', 'hintAr', 'hintEn', 'group', 'order', 'def', 'options', 'min', 'max', 'enabled', 'lib']);
+      allow delete: if canEditLibrary();
+    }
+
+    // ---- requests from partial owners: promote me to full owner, or add another partial owner.
+    // Nothing changes until a full owner approves; approving is done by a full owner's own writes.
+    match /requests/{id} {
+      allow read: if isFullOwner() || (signedIn() && resource.data.requesterUid == request.auth.uid);
+      allow create: if isPartialOwner() && verifiedMail()
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.requesterEmail == myEmail()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['type', 'requesterUid', 'requesterEmail', 'targetEmail', 'status', 'createdAt'])
+        && request.resource.data.targetEmail == request.resource.data.targetEmail.lower()
+        && ((request.resource.data.type == 'promote_self' && request.resource.data.targetEmail == myEmail())
+            || request.resource.data.type == 'add_partial');
+      allow update: if isFullOwner()
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decidedBy']);
+      allow delete: if isFullOwner() || (signedIn() && resource.data.requesterUid == request.auth.uid && resource.data.status == 'pending');
     }
 
     // ---- per-user preferences
@@ -76,9 +143,9 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // ---- library data (shipped as a static file today; editable by owners when it moves to Firestore)
+    // ---- library data (signed-in only: the login wall; editable by owners when it moves to Firestore)
     match /tools/{id} {
-      allow read: if true;
+      allow read: if signedIn();
       allow write: if canEditLibrary();
     }
   }

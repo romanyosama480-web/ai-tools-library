@@ -120,3 +120,73 @@ main { flex: 1; width: min(1080px, 100%); margin: 0 auto; padding: 22px; }
   word-break: break-word;
   color: inherit;
 }
+
+/* ---- sign-in / create account card and account management ---- */
+.auth-card { width: min(440px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: 4px 0 8px; }
+.auth-title { margin: 0; font-size: 26px; line-height: 1.25; }
+.auth-sub { margin: 0; color: var(--ash); font-size: 14px; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #efe9e0; border-radius: 12px; padding: 4px; gap: 4px; }
+.auth-tabs button { font: inherit; border: 0; background: transparent; border-radius: 9px; padding: 9px 8px; cursor: pointer; color: var(--ash); min-height: 44px; }
+.auth-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+.oauth { display: flex; flex-direction: column; gap: 10px; }
+.oauth-btn { display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; min-height: 48px; background: #fff; border: 1px solid #cfc7bb; border-radius: 12px; cursor: pointer; color: var(--ink); padding: 0 14px; }
+.oauth-btn:hover:not(:disabled) { border-color: var(--umber); background: #fbf9f5; }
+.oauth-btn:disabled { opacity: .5; cursor: not-allowed; }
+.divider { display: flex; align-items: center; gap: 10px; color: var(--ash); font-size: 13px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--mist); }
+.divider span { display: inline-flex; gap: 6px; align-items: center; }
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.af { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--ash); }
+.af input { font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #cfc7bb; border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
+.af input:focus { outline: 2px solid var(--umber); outline-offset: 1px; border-color: var(--umber); }
+.pw { position: relative; display: block; }
+.pw input { padding-inline-end: 64px; }
+.pw-toggle { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--umber); cursor: pointer; font: inherit; font-size: 13px; padding: 8px; }
+.auth-form .btn { min-height: 48px; border-radius: 12px; font-weight: 600; }
+.linkish { align-self: center; border: 0; background: none; color: var(--umber); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; padding: 6px; }
+.linkish:disabled { opacity: .4; cursor: not-allowed; }
+.recent { display: flex; flex-direction: column; gap: 6px; }
+.recent-label { margin: 0; font-size: 12px; color: var(--ash); }
+.recent-row { display: flex; align-items: center; border: 1px solid var(--mist); border-radius: 12px; background: #fff; }
+.recent-main { flex: 1; display: flex; align-items: center; gap: 10px; font: inherit; background: none; border: 0; cursor: pointer; padding: 8px 10px; text-align: start; color: var(--ink); min-width: 0; }
+.recent-text { display: flex; flex-direction: column; min-width: 0; }
+.recent-text bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-text small { color: var(--ash); }
+.recent-x { border: 0; background: none; font-size: 20px; color: var(--ash); cursor: pointer; padding: 6px 12px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--umber); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; flex: none; object-fit: cover; }
+.avatar-big { width: 64px; height: 64px; font-size: 26px; }
+.account-card { display: flex; flex-direction: column; gap: 14px; max-width: 560px; border: 1px solid var(--mist); border-radius: 16px; padding: 18px; background: #fff; }
+.acc-head { display: flex; gap: 14px; align-items: center; }
+.acc-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.acc-mail { color: var(--ash); font-size: 13px; overflow-wrap: anywhere; }
+.acc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.acc-help { margin: 0; color: var(--ash); font-size: 14px; }
+.acc-rows { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--mist); border-radius: 12px; }
+.acc-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--mist); font-size: 14px; }
+.acc-rows > div:last-child { border-bottom: 0; }
+.acc-rows dt { color: var(--ash); } .acc-rows dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.acc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.acc-actions .btn { min-height: 44px; }
+.acc-actions .btn-danger { padding: 9px 16px; font-size: inherit; }
+.gate { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+/* owner-managed personal settings (data-eai-<key> set by PrefsProvider) */
+html[data-eai-motion="true"] *, html[data-eai-motion="true"] *::before, html[data-eai-motion="true"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+html[data-eai-links="true"] a { text-decoration: underline !important; }
+html[data-eai-contrast="true"] body { filter: contrast(1.18); }
+html[data-eai-leading="relaxed"] .lib-main { line-height: 1.8; }
+html[data-eai-leading="loose"] .lib-main { line-height: 2.1; }
+html[data-eai-width="wide"] .lib-main { max-width: none; }
+html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
+
+/* admin rows: compact, wrap cleanly on a phone */
+.panel .list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; }
+.panel .list li bdi { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.panel .list .btn { padding: 0.25rem 0.7rem; min-height: 0; font-size: 0.85rem; }
+.panel textarea { width: 100%; font: inherit; }
+
+/* long emails must never widen the page on phones */
+.account-card, .acc-head, .acc-id { min-width: 0; max-width: 100%; }
+.acc-id strong, .acc-id bdi, .acc-rows dd bdi { overflow-wrap: anywhere; word-break: break-word; }
+.acc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.acc-rows > div { flex-wrap: wrap; }

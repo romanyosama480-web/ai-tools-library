@@ -24,13 +24,16 @@ import { AboutPage } from './pages/about';
 import { AccountPage, SignInPage } from '../pages/account';
 import { AdminPage } from '../pages/admin';
 import { useStore as useSession } from '../app/store';
+import { PrefsProvider } from '../pages/personalize';
 import { appConfig } from '../config/appConfig';
 
 // App shell + routes only. Pages/components/state live in their own modules.
 export function App() {
   return (
     <Provider>
+    <PrefsProvider>
     <Shell />
+    </PrefsProvider>
     </Provider>
   );
 }
@@ -47,6 +50,27 @@ function Shell() {
   React.useEffect(() => {
     if (store.prefs.lang && store.prefs.lang !== session.lang) session.setLang(store.prefs.lang);
   }, [store.prefs.lang]);
+  const gated = appConfig.features.accounts && appConfig.features.requireLogin;
+  const hero = (
+    <div className="eai-hero">
+      <img className="eai-lockup" src={lockupRevUrl} alt="EAI World" />
+      <p className="eai-tag"><bdi dir="ltr">Every AI. One world.</bdi></p>
+    </div>
+  );
+  if (gated && !session.authReady) {
+    return <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>{hero}<p className="file-fact">{tx('بيحمّل…', 'Loading…')}</p></FileCard>;
+  }
+  if (gated && !session.session) {
+    return (
+      <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        {hero}
+        <div className="gate" data-testid="login-gate">
+          <p className="file-fact"><button className="lang" type="button" onClick={() => store.setPrefs({ ...store.prefs, lang: lang === 'ar' ? 'en' : 'ar' })}>{lang === 'ar' ? 'EN' : 'عربي'}</button></p>
+          <SignInPage />
+        </div>
+      </FileCard>
+    );
+  }
   return (
     <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="eai-hero">
