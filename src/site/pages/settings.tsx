@@ -127,6 +127,8 @@ export function SettingsPage() {
         <ChoiceRow label={tx('اللغة', 'Language')} value={p.lang || 'ar'} onChange={(v: string) => set({ lang: v as Prefs['lang'] })} options={[{ value: 'ar', label: 'العربية (مصري)' }, { value: 'en', label: 'English' }]} />
         <p className="lib-meta">{tx('العربية هي الافتراضية. الإنجليزية بتنقل الواجهة كلها من اليمين للشمال. ترجمة المحتوى الطويل (الأدلة والتحليلات) بتتضاف على مراحل، وأسماء الأدوات إنجليزي في اللغتين. اللغة الافتراضية لكل الزوار هتتحدد من حساب المالك في مرحلة الحسابات.', 'Arabic is the default. English flips the whole interface left-to-right. Long-form content (guides and deep dives) is being translated in stages; tool names stay English in both. The site-wide default for all visitors will be owner-controlled in the accounts stage.')}</p>
       </Group>
+      {signedIn ? null : (
+        <>
       <Group label={tx('المظهر', 'Appearance')} heading={tx('الإعدادات', 'Settings')}>
         <ChoiceRow label={tx('الثيم', 'Theme')} value={p.theme || 'auto'} onChange={(v: string) => set({ theme: v as Prefs['theme'] })} options={[{ value: 'auto', label: tx('حسب الجهاز', 'Follow device') }, { value: 'light', label: tx('فاتح دايمًا', 'Always light') }, { value: 'dark', label: tx('غامق دايمًا', 'Always dark') }]} />
         <p className="lib-meta">{tx('الثيم بيغيّر محتوى الموسوعة كلها (الخلفيات والخطوط والجداول). الشريط الخارجي للصفحة بيفضل تابع لإعداد جهازك.', 'The theme changes the whole library content (backgrounds, fonts, tables). The outer page bar still follows your device setting.')}</p>
@@ -141,6 +143,8 @@ export function SettingsPage() {
         <ChoiceRow label={tx('الترتيب الافتراضي', 'Default sort')} value={p.sort || 'id'} onChange={(v: string) => set({ sort: v as Prefs['sort'] })} options={[{ value: 'id', label: tx('حسب الرقم', 'By number') }, { value: 'name', label: tx('أبجدي بالاسم', 'By name') }, { value: 'guide', label: tx('أصحاب الأدلة أولًا', 'Guided tools first') }]} />
         <p className="lib-meta">{tx('بيشتغل في صفحة بحث واستكشاف من أول فتحة. تقدر تغيّر الترتيب جوا الصفحة نفسها من غير ما تأثر على الافتراضي.', 'Applies to search and explore on first open. You can re-sort inside the page without changing the default.')}</p>
       </Group>
+        </>
+      )}
       <ProviderSettings />
       <CustomTools />
       <HiddenTools />
@@ -167,14 +171,6 @@ export function ProviderSettings() {
           { label: tx('الدور', 'Role'), value: role },
         ]}
       />
-      {session.isFullOwner ? (
-        <ChoiceRow
-          label={tx('اللغة الافتراضية للزوار', 'Default language for visitors')}
-          value={session.defaultLang}
-          onChange={(v: string) => { void session.setDefaultLang(v as 'ar' | 'en'); }}
-          options={[{ value: 'ar', label: tx('عربي', 'Arabic') }, { value: 'en', label: 'English' }]}
-        />
-      ) : null}
       <p className="lib-meta">
         <a className="pf-link" href="#/account">{tx('صفحة حسابي', 'My account')}</a>
         {session.isFullOwner || session.role === 'partial_owner' ? <> · <a className="pf-link" href="#/admin">{tx('الإدارة', 'Admin')}</a></> : null}
