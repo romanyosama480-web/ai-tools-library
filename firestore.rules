@@ -77,7 +77,9 @@ service cloud.firestore {
 
     // ---- member roles
     match /members/{uid} {
-      allow read: if signedIn();
+      // Own record, or owners (full and partial) who see the roster and the live counts.
+      // A normal user cannot list other people's emails.
+      allow read: if signedIn() && (request.auth.uid == uid || isFullOwner() || isPartialOwner());
       // A signed-in person creates their own record, as a normal user only.
       allow create: if signedIn()
         && request.auth.uid == uid
