@@ -1,0 +1,8192 @@
+{
+"1": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chatgpt.com"
+},
+"10": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chat.qwen.ai"
+},
+"100": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.adobe.com/products/photoshop.html"
+},
+"1000": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ghostwriter-ai-lyrics/id1613196347"
+},
+"1001": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-art-generator/id1527512896"
+},
+"1002": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/study-buddy-ai-homework-help/id6751208703"
+},
+"1003": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/japer-ai-writer-ai-chatbot/id1671683184"
+},
+"1004": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translator-voice-camera-ai/id6751367298"
+},
+"1005": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/magic-avatars-ai-generator/id1658508811"
+},
+"1006": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chat-chatty-ai-chatbot/id1673808529"
+},
+"1007": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/genzart-ai-image-generator/id1669915100"
+},
+"1008": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-translator-voice-translate/id6736405677"
+},
+"1009": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-image-generator-creart/id6458535840"
+},
+"101": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pixlr.com"
+},
+"1010": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "dead",
+"last_code": 404,
+"url": "https://apps.apple.com/us/app/poly-pals-buzz-any-character/id1671341729"
+},
+"1011": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-copy-ai-writer-chatbot/id6450441881"
+},
+"1012": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/vidy-ai-video-chat/id6764243030"
+},
+"1013": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-translator-voice-text-photo/id6462119099"
+},
+"1014": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-writer-writing-assistant/id1663626137"
+},
+"1015": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-type-al-keyboard-extension/id6464475567"
+},
+"1016": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/wordtune-ai-writing-keyboard/id1628773284"
+},
+"1017": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/cuddmi-ai-companion-chat/id6761260959"
+},
+"1018": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/studyx-ai-homework-study/id1571844479"
+},
+"1019": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/rilla-the-ai-sales-coach/id1488233758"
+},
+"102": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.fotor.com"
+},
+"1020": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voicewave-ai-voice-generator/id6753059094"
+},
+"1021": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/studyai-homework-web-tutor/id1664039953"
+},
+"1022": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/typeless-ai-voice-keyboard/id6749257650"
+},
+"1023": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-essay-writer-papermate/id1670680306"
+},
+"1024": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/transcribe-ai-voice-to-text/id6451265628"
+},
+"1025": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/monet-ai-art-generator/id1642052142"
+},
+"1026": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chacha-the-playable-anime/id6748977935"
+},
+"1027": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator-openvideo/id6737982649"
+},
+"1028": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator/id6730124637"
+},
+"1029": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/socratic-homework-ai/id6751516855"
+},
+"103": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://skylum.com/luminar"
+},
+"1030": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chatapp-ai-assistant/id6756631696"
+},
+"1031": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/muyi-ai-chat-stories/id6817265244"
+},
+"1032": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/affaan-m/ECC"
+},
+"1033": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/NousResearch/hermes-agent"
+},
+"1034": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/DietrichGebert/ponytail"
+},
+"1035": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Significant-Gravitas/AutoGPT"
+},
+"1036": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/f/prompts.chat"
+},
+"1037": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/huggingface/transformers"
+},
+"1038": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/open-webui/open-webui"
+},
+"1039": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Graphify-Labs/graphify"
+},
+"104": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openai.com/sora/"
+},
+"1040": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/harry0703/MoneyPrinterTurbo"
+},
+"1041": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/shadcn-ui/ui"
+},
+"1042": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/microsoft/generative-ai-for-beginners"
+},
+"1043": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/JuliusBrussee/caveman"
+},
+"1044": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/TauricResearch/TradingAgents"
+},
+"1045": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/browser-use/browser-use"
+},
+"1046": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/thedotmack/claude-mem"
+},
+"1047": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/paperclipai/paperclip"
+},
+"1048": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Panniantong/Agent-Reach"
+},
+"1049": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/rasbt/LLMs-from-scratch"
+},
+"105": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://deepmind.google/models/veo/"
+},
+"1050": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/tt-a1i/archify"
+},
+"1051": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/hacksider/Deep-Live-Cam"
+},
+"1052": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/OpenHands/OpenHands"
+},
+"1053": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+},
+"1054": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/rtk-ai/rtk"
+},
+"1055": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/datawhalechina/hello-agents"
+},
+"1056": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/pingdotgg/t3code"
+},
+"1057": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/unclecode/crawl4ai"
+},
+"1058": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/career-ops-hq/career-ops"
+},
+"1059": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/bytedance/deer-flow"
+},
+"106": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://runwayml.com"
+},
+"1060": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/mlabonne/llm-course"
+},
+"1061": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/hugohe3/ppt-master"
+},
+"1062": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/microsoft/ai-agents-for-beginners"
+},
+"1063": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/rohitg00/ai-engineering-from-scratch"
+},
+"1064": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/headroomlabs-ai/headroom"
+},
+"1065": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/shareAI-lab/learn-claude-code"
+},
+"1066": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/dair-ai/Prompt-Engineering-Guide"
+},
+"1067": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/mvanhorn/last30days-skill"
+},
+"1068": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/usestrix/strix"
+},
+"1069": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/openai/openai-cookbook"
+},
+"107": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pika.art"
+},
+"1070": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/blader/humanizer"
+},
+"1071": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/hiyouga/LlamaFactory"
+},
+"1072": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+},
+"1073": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/jingyaogong/minimind"
+},
+"1074": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/thedaviddias/Front-End-Checklist"
+},
+"1075": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/asgeirtj/system_prompts_leaks"
+},
+"1076": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/binary-husky/gpt_academic"
+},
+"1077": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/FoundationAgents/MetaGPT"
+},
+"1078": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/microsoft/AI-For-Beginners"
+},
+"1079": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/code-yeongyu/oh-my-openagent"
+},
+"108": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://lumalabs.ai/dream-machine"
+},
+"1080": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Mintplex-Labs/anything-llm"
+},
+"1081": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/xtekky/gpt4free"
+},
+"1082": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/upstash/context7"
+},
+"1083": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/BerriAI/litellm"
+},
+"1084": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/tw93/Pake"
+},
+"1085": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/sansan0/TrendRadar"
+},
+"1086": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/MemPalace/mempalace"
+},
+"1087": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/bojieli/ai-agent-book"
+},
+"1088": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/hesreallyhim/awesome-claude-code"
+},
+"1089": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/pathwaycom/serviette"
+},
+"109": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://klingai.com"
+},
+"1090": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/obsidianmd/obsidian-skills"
+},
+"1091": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/CherryHQ/cherry-studio"
+},
+"1092": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/elder-plinius/CL4R1T4S"
+},
+"1093": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/run-llama/llama_index"
+},
+"1094": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/mudler/LocalAI"
+},
+"1095": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/HKUDS/nanobot"
+},
+"1096": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/paperless-ngx/paperless-ngx"
+},
+"1097": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/jeecgboot/JeecgBoot"
+},
+"1098": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/zhayujie/CowAgent"
+},
+"1099": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/AstrBotDevs/AstrBot"
+},
+"11": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.kimi.com"
+},
+"110": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hailuoai.video"
+},
+"1100": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/siyuan-note/siyuan"
+},
+"1101": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/chatanywhere/GPT_API_free"
+},
+"1102": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/yetone/magpie"
+},
+"1103": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Kong/kong"
+},
+"1104": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/lyogavin/airllm"
+},
+"1105": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/chatboxai/chatbox"
+},
+"1106": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/LC044/WeChatMsg"
+},
+"1107": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/codewhale-hq/Codewhale"
+},
+"1108": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/can1357/oh-my-pi"
+},
+"1109": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/2noise/ChatTTS"
+},
+"111": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://higgsfield.ai"
+},
+"1110": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/The-Vibe-Company/quivr"
+},
+"1111": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/HKUDS/Vibe-Trading"
+},
+"1112": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/CopilotKit/CopilotKit"
+},
+"1113": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Tencent/WeKnora"
+},
+"1114": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/chatchat-space/Langchain-Chatchat"
+},
+"1115": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/agentscope-ai/QwenPaw"
+},
+"1116": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ItzCrazyKns/Vane"
+},
+"1117": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/khoj-ai/khoj"
+},
+"1118": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/mouredev/Hello-Python"
+},
+"1119": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code"
+},
+"112": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pixverse.ai"
+},
+"1120": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ccch1mneyyy/dsh-Go"
+},
+"1121": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Anil-matcha/Open-Generative-AI"
+},
+"1122": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/songquanpeng/one-api"
+},
+"1123": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/LAION-AI/Open-Assistant"
+},
+"1124": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ahujasid/mcp-for-blender"
+},
+"1125": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/freestylefly/awesome-gpt-image-2"
+},
+"1126": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/esengine/DeepSeek-Reasonix"
+},
+"1127": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/XingangPan/DragGAN"
+},
+"1128": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Twigpine/openclaude"
+},
+"1129": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/iOfficeAI/AionUi"
+},
+"113": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Wan-Video/Wan2.1"
+},
+"1130": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/explosion/spaCy"
+},
+"1131": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/trycua/cua"
+},
+"1132": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/onyx-dot-app/onyx"
+},
+"1133": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/decolua/9router"
+},
+"1134": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent"
+},
+"1135": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/googleworkspace/cli"
+},
+"1136": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/hypit-ai/hypit"
+},
+"1137": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/facebookresearch/fairseq"
+},
+"1138": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/nautechsystems/nautilus_trader"
+},
+"1139": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/jackwener/OpenCLI"
+},
+"114": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.genmo.ai"
+},
+"1140": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Lightning-AI/pytorch-lightning"
+},
+"1141": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/AMAI-GmbH/AI-Expert-Roadmap"
+},
+"1142": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+},
+"1143": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/e2b-dev/awesome-ai-agents"
+},
+"1144": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/QwenLM/qwen-code"
+},
+"1145": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/op7418/guizang-ppt-skill"
+},
+"1146": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/NirDiamant/RAG_Techniques"
+},
+"1147": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models"
+},
+"1148": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/The-Art-of-Hacking/h4cker"
+},
+"1149": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/aishwaryanr/awesome-generative-ai-guide"
+},
+"115": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.heygen.com"
+},
+"1150": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/harvard-edge/cs249r_book"
+},
+"1151": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/simstudioai/sim"
+},
+"1152": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/guillaumemeyer/watermarks-remover"
+},
+"1153": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/yamadashy/repomix"
+},
+"1154": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/pppscn/SmsForwarder"
+},
+"1155": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ZuzooVn/machine-learning-for-software-engineers"
+},
+"1156": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/microsoft/semantic-kernel"
+},
+"1157": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/voideditor/void"
+},
+"1158": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/vercel/ai"
+},
+"1159": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Kilo-Org/kilocode"
+},
+"116": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.synthesia.io"
+},
+"1160": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/deepset-ai/haystack"
+},
+"1161": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/titanwings/distilly"
+},
+"1162": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/a2aproject/A2A"
+},
+"1163": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/walkinglabs/learn-harness-engineering"
+},
+"1164": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/citrolabs/ego-lite"
+},
+"1165": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/activepieces/activepieces"
+},
+"1166": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/lucidrains/vit-pytorch"
+},
+"1167": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/NirDiamant/GenAI_Agents"
+},
+"1168": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/nextai-translator/nextai-translator"
+},
+"1169": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/haotian-liu/LLaVA"
+},
+"117": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.d-id.com"
+},
+"1170": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/different-ai/openwork"
+},
+"1171": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/QwenAudio/CosyVoice"
+},
+"1172": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Tencent/ncnn"
+},
+"1173": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/lukasmasuch/best-of-ml-python"
+},
+"1174": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/marimo-team/marimo"
+},
+"1175": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/elder-plinius/L1B3RT4S"
+},
+"1176": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/HBAI-Ltd/Toonflow-app"
+},
+"1177": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/wandb/openui"
+},
+"1178": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/dipakkr/awesome-ai-engineering"
+},
+"1179": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/liyupi/ai-guide"
+},
+"118": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.captions.ai"
+},
+"1180": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/dyad-sh/dyad"
+},
+"1181": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/1jehuang/jcode"
+},
+"119": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.capcut.com"
+},
+"12": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chat.z.ai"
+},
+"120": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.descript.com"
+},
+"121": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.opus.pro"
+},
+"122": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://vizard.ai"
+},
+"123": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.submagic.co"
+},
+"124": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pictory.ai"
+},
+"125": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://invideo.io"
+},
+"126": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fliki.ai"
+},
+"127": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lumen5.com"
+},
+"128": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.veed.io"
+},
+"129": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.kapwing.com"
+},
+"13": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://pi.ai"
+},
+"130": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://filmora.wondershare.com"
+},
+"131": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.adobe.com/products/premiere.html"
+},
+"132": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.blackmagicdesign.com/products/davinciresolve"
+},
+"133": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.topazlabs.com/topaz-video-ai"
+},
+"134": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hedra.com"
+},
+"135": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elevenlabs.io"
+},
+"136": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://suno.com"
+},
+"137": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.udio.com"
+},
+"138": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://stableaudio.com"
+},
+"139": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.aiva.ai"
+},
+"14": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://poe.com"
+},
+"140": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://soundraw.io"
+},
+"141": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mubert.com"
+},
+"142": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.beatoven.ai"
+},
+"143": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://murf.ai"
+},
+"144": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://speechify.com"
+},
+"145": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://wellsaid.io"
+},
+"146": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.resemble.ai"
+},
+"147": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://cartesia.ai"
+},
+"148": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "unclear",
+"last_code": 402,
+"url": "https://lovo.ai"
+},
+"149": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.naturalreaders.com"
+},
+"15": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://huggingface.co/chat"
+},
+"150": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/openai/whisper"
+},
+"151": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://otter.ai"
+},
+"152": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.rev.com"
+},
+"153": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://trint.com"
+},
+"154": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.assemblyai.com"
+},
+"155": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://deepgram.com"
+},
+"156": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://krisp.ai"
+},
+"157": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://podcast.adobe.com"
+},
+"158": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://auphonic.com"
+},
+"159": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lalal.ai"
+},
+"16": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://character.ai"
+},
+"160": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://moises.ai"
+},
+"161": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://vapi.ai"
+},
+"162": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.retellai.com"
+},
+"163": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hume.ai"
+},
+"164": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/suno-ai/bark"
+},
+"165": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/coqui-ai/TTS"
+},
+"166": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.plaud.ai"
+},
+"167": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.grammarly.com"
+},
+"168": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.jasper.ai"
+},
+"169": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.copy.ai"
+},
+"17": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://replika.com"
+},
+"170": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://writesonic.com"
+},
+"171": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rytr.me"
+},
+"172": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://quillbot.com"
+},
+"173": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.wordtune.com"
+},
+"174": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.notion.com/product/ai"
+},
+"175": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.sudowrite.com"
+},
+"176": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://novelai.net"
+},
+"177": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://languagetool.org"
+},
+"178": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hemingwayapp.com"
+},
+"179": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://prowritingaid.com"
+},
+"18": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://you.com"
+},
+"180": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://undetectable.ai"
+},
+"181": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://gptzero.me"
+},
+"182": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.turnitin.com"
+},
+"183": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://anyword.com"
+},
+"184": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://textio.com"
+},
+"185": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://superhuman.com"
+},
+"186": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.shortwave.com"
+},
+"187": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.perplexity.ai"
+},
+"188": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chatgpt.com"
+},
+"189": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://gemini.google.com"
+},
+"19": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://duck.ai"
+},
+"190": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.google.com/ai"
+},
+"191": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.bing.com"
+},
+"192": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 429,
+"url": "https://search.brave.com"
+},
+"193": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://kagi.com"
+},
+"194": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://exa.ai"
+},
+"195": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tavily.com"
+},
+"196": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://consensus.app"
+},
+"197": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elicit.com"
+},
+"198": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://scite.ai"
+},
+"199": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.semanticscholar.org"
+},
+"2": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://gemini.google.com"
+},
+"20": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://brave.com/leo/"
+},
+"200": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 202,
+"url": "https://scispace.com"
+},
+"201": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.researchrabbit.ai"
+},
+"202": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.connectedpapers.com"
+},
+"203": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.undermind.ai"
+},
+"204": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://notebooklm.google"
+},
+"205": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.genspark.ai"
+},
+"206": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://felo.ai"
+},
+"207": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://andisearch.com"
+},
+"208": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.glean.com"
+},
+"209": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.atlassian.com/software/rovo"
+},
+"21": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.apple.com/apple-intelligence/"
+},
+"210": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fireflies.ai"
+},
+"211": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fathom.video"
+},
+"212": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.granola.ai"
+},
+"213": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://tldv.io"
+},
+"214": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.read.ai"
+},
+"215": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.avoma.com"
+},
+"216": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.notta.ai"
+},
+"217": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.sembly.ai"
+},
+"218": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.zoom.com/en/ai-assistant/"
+},
+"219": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/microsoft-365/copilot"
+},
+"22": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chatgpt.com/atlas"
+},
+"220": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://workspace.google.com/solutions/ai/"
+},
+"221": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.notion.com"
+},
+"222": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://get.mem.ai"
+},
+"223": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://reflect.app"
+},
+"224": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://obsidian.md"
+},
+"225": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://evernote.com"
+},
+"226": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.todoist.com"
+},
+"227": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.usemotion.com"
+},
+"228": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://reclaim.ai"
+},
+"229": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.getclockwise.com"
+},
+"23": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.diabrowser.com"
+},
+"230": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://calendly.com"
+},
+"231": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.raycast.com"
+},
+"232": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://linear.app"
+},
+"233": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://asana.com/ai"
+},
+"234": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://clickup.com/ai"
+},
+"235": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.airtable.com/platform/ai"
+},
+"236": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.taskade.com"
+},
+"237": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://tana.inc"
+},
+"238": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.adobe.com/acrobat/generative-ai-pdf.html"
+},
+"239": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.chatpdf.com"
+},
+"24": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.opera.com/features/aria"
+},
+"240": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.humata.ai"
+},
+"241": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://askyourpdf.com"
+},
+"242": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://scribehow.com"
+},
+"243": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.loom.com"
+},
+"244": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tella.com"
+},
+"245": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://gamma.app"
+},
+"246": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.beautiful.ai"
+},
+"247": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pitch.com"
+},
+"248": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.plusdocs.com"
+},
+"249": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.slidesai.io"
+},
+"25": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.perplexity.ai/comet"
+},
+"250": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://prezi.com"
+},
+"251": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.canva.com"
+},
+"252": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.figma.com"
+},
+"253": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.figma.com/make/"
+},
+"254": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.framer.com"
+},
+"255": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://uizard.io"
+},
+"256": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://stitch.withgoogle.com"
+},
+"257": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.relume.io"
+},
+"258": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://looka.com"
+},
+"259": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://brandmark.io"
+},
+"26": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.getmerlin.in"
+},
+"260": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.khroma.co"
+},
+"261": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.adobe.com/express/"
+},
+"262": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://designer.microsoft.com"
+},
+"263": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.visme.co"
+},
+"264": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://spline.design"
+},
+"265": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://webflow.com"
+},
+"266": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.wix.com/ai-website-builder"
+},
+"267": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://durable.co"
+},
+"268": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.meshy.ai"
+},
+"269": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.tripo3d.ai"
+},
+"27": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://monica.im"
+},
+"270": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hyper3d.ai"
+},
+"271": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.kaedim3d.com"
+},
+"272": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 429,
+"url": "https://www.scenario.com"
+},
+"273": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://julius.ai"
+},
+"274": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/power-platform/products/power-bi"
+},
+"275": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.tableau.com/products/tableau-ai"
+},
+"276": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hex.tech"
+},
+"277": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://deepnote.com"
+},
+"278": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.datawrapper.de"
+},
+"279": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rows.com"
+},
+"28": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://sider.ai"
+},
+"280": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.formulabot.com"
+},
+"281": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/microsoft-365/excel"
+},
+"282": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.databricks.com/product/ai-bi"
+},
+"283": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.snowflake.com/en/product/features/cortex/"
+},
+"284": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.pinecone.io"
+},
+"285": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://weaviate.io"
+},
+"286": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://qdrant.tech"
+},
+"287": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.trychroma.com"
+},
+"288": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mathpix.com"
+},
+"289": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://zapier.com"
+},
+"29": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cursor.com"
+},
+"290": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.make.com"
+},
+"291": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://n8n.io"
+},
+"292": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ifttt.com"
+},
+"293": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pipedream.com"
+},
+"294": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://relevanceai.com"
+},
+"295": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lindy.ai"
+},
+"296": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://manus.im"
+},
+"297": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chatgpt.com"
+},
+"298": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.genspark.ai"
+},
+"299": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://browser-use.com"
+},
+"3": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://claude.ai"
+},
+"30": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/features/copilot"
+},
+"300": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.browserbase.com"
+},
+"301": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.crewai.com"
+},
+"302": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/microsoft/autogen"
+},
+"303": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.langchain.com/langgraph"
+},
+"304": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openai.github.io/openai-agents-python/"
+},
+"305": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://dify.ai"
+},
+"306": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://flowiseai.com"
+},
+"307": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.langflow.org"
+},
+"308": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.voiceflow.com"
+},
+"309": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://botpress.com"
+},
+"31": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.anthropic.com/claude-code"
+},
+"310": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.stack-ai.com"
+},
+"311": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.gumloop.com"
+},
+"312": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://zapier.com/agents"
+},
+"313": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.bardeen.ai"
+},
+"314": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.intercom.com/fin"
+},
+"315": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.zendesk.com/service/ai/"
+},
+"316": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.ada.cx"
+},
+"317": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tidio.com"
+},
+"318": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://crisp.chat"
+},
+"319": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.chatbase.co"
+},
+"32": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openai.com/codex/"
+},
+"320": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://customgpt.ai"
+},
+"321": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://sierra.ai"
+},
+"322": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://decagon.ai"
+},
+"323": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.kustomer.com"
+},
+"324": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.gorgias.com"
+},
+"325": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://manychat.com"
+},
+"326": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://respond.io"
+},
+"327": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.wati.io"
+},
+"328": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hubspot.com/products/artificial-intelligence"
+},
+"329": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.salesforce.com/agentforce/"
+},
+"33": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://windsurf.com"
+},
+"330": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.apollo.io"
+},
+"331": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.clay.com"
+},
+"332": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.outreach.io"
+},
+"333": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.gong.io"
+},
+"334": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.clari.com"
+},
+"335": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.11x.ai"
+},
+"336": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://instantly.ai"
+},
+"337": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lemlist.com"
+},
+"338": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mailchimp.com"
+},
+"339": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.klaviyo.com"
+},
+"34": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://replit.com"
+},
+"340": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.semrush.com"
+},
+"341": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://surferseo.com"
+},
+"342": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ahrefs.com"
+},
+"343": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.marketmuse.com"
+},
+"344": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.facebook.com/business/ads/meta-advantage"
+},
+"345": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ads.google.com"
+},
+"346": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.adcreative.ai"
+},
+"347": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://predis.ai"
+},
+"348": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://buffer.com"
+},
+"349": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hootsuite.com"
+},
+"35": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://lovable.dev"
+},
+"350": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://brand24.com"
+},
+"351": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.duolingo.com"
+},
+"352": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.khanacademy.org/khan-labs"
+},
+"353": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.coursera.org"
+},
+"354": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://quizlet.com"
+},
+"355": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://socratic.org"
+},
+"356": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://photomath.com"
+},
+"357": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.wolframalpha.com"
+},
+"358": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://brainly.com"
+},
+"359": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.gauthmath.com"
+},
+"36": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://bolt.new"
+},
+"360": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.mathway.com"
+},
+"361": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.ankiweb.net"
+},
+"362": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.speak.com"
+},
+"363": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elsaspeak.com"
+},
+"364": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://praktika.ai"
+},
+"365": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.memrise.com"
+},
+"366": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.busuu.com"
+},
+"367": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hellotalk.com"
+},
+"368": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.deeplearning.ai"
+},
+"369": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.fast.ai"
+},
+"37": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://v0.dev"
+},
+"370": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.cloudskillsboost.google"
+},
+"371": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://kahoot.com"
+},
+"372": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.magicschool.ai"
+},
+"373": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://web.diffit.me"
+},
+"374": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mindgrasp.ai"
+},
+"375": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.studyfetch.com"
+},
+"376": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://knowt.com"
+},
+"377": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://resumeworded.com"
+},
+"378": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.tealhq.com"
+},
+"379": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.kickresume.com"
+},
+"38": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aistudio.google.com"
+},
+"380": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.rezi.ai"
+},
+"381": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.finalroundai.com"
+},
+"382": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://grow.google/certificates/interview-warmup/"
+},
+"383": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.deepl.com"
+},
+"384": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://translate.google.com"
+},
+"385": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://translator.microsoft.com"
+},
+"386": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.reverso.net"
+},
+"387": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://papago.naver.com"
+},
+"388": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.smartcat.com"
+},
+"389": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lokalise.com"
+},
+"39": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/google-gemini/gemini-cli"
+},
+"390": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://crowdin.com"
+},
+"391": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.rask.ai"
+},
+"392": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.wordly.ai"
+},
+"393": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.linguee.com"
+},
+"394": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.abridge.com"
+},
+"395": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.nuance.com/healthcare/dragon-ambient-experience.html"
+},
+"396": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ada.com"
+},
+"397": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ubiehealth.com"
+},
+"398": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://glass.health"
+},
+"399": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.openevidence.com"
+},
+"4": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://copilot.microsoft.com"
+},
+"40": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://codeassist.google"
+},
+"400": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.harvey.ai"
+},
+"401": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://casetext.com"
+},
+"402": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.spellbook.legal"
+},
+"403": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://donotpay.com"
+},
+"404": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.legalzoom.com"
+},
+"405": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ironcladapp.com"
+},
+"406": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.luminance.com"
+},
+"407": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://kensho.com"
+},
+"408": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.alpha-sense.com"
+},
+"409": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://web.meetcleo.com"
+},
+"41": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/q/developer/"
+},
+"410": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.copilot.money"
+},
+"411": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://dext.com"
+},
+"412": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ramp.com"
+},
+"413": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.expensify.com"
+},
+"414": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://huggingface.co/inceptionai"
+},
+"415": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://falconllm.tii.ae"
+},
+"416": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.humain.ai"
+},
+"417": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/aub-mind/arabert"
+},
+"418": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/CAMeL-Lab/camel_tools"
+},
+"419": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/linuxscout/mishkal"
+},
+"42": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.jetbrains.com/ai/"
+},
+"420": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tarteel.ai"
+},
+"421": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://azure.microsoft.com/products/ai-services/text-to-speech"
+},
+"422": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cloud.google.com/text-to-speech"
+},
+"423": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://huggingface.co/models?search=whisper%20arabic"
+},
+"424": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ollama.com"
+},
+"425": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lmstudio.ai"
+},
+"426": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ggml-org/llama.cpp"
+},
+"427": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://jan.ai"
+},
+"428": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.nomic.ai/gpt4all"
+},
+"429": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openwebui.com"
+},
+"43": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tabnine.com"
+},
+"430": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.librechat.ai"
+},
+"431": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://anythingllm.com"
+},
+"432": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/oobabooga/text-generation-webui"
+},
+"433": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/vllm-project/vllm"
+},
+"434": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui"
+},
+"435": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.comfy.org"
+},
+"436": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://invoke.ai"
+},
+"437": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/lllyasviel/Fooocus"
+},
+"438": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.llama.com"
+},
+"439": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ai.google.dev/gemma"
+},
+"44": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://sourcegraph.com/cody"
+},
+"440": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://azure.microsoft.com/products/phi"
+},
+"441": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mistral.ai"
+},
+"442": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/QwenLM/Qwen3"
+},
+"443": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/deepseek-ai/DeepSeek-V3"
+},
+"444": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openai.com/open-models/"
+},
+"445": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://immich.app"
+},
+"446": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/zylon-ai/private-gpt"
+},
+"447": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://unsloth.ai"
+},
+"448": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/axolotl-ai-cloud/axolotl"
+},
+"449": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pytorch.org"
+},
+"45": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cline.bot"
+},
+"450": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tensorflow.org"
+},
+"451": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://scikit-learn.org"
+},
+"452": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://platform.openai.com"
+},
+"453": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.anthropic.com/api"
+},
+"454": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ai.google.dev"
+},
+"455": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cloud.google.com/vertex-ai"
+},
+"456": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://azure.microsoft.com/products/ai-foundry"
+},
+"457": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/bedrock/"
+},
+"458": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mistral.ai/products/la-plateforme"
+},
+"459": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cohere.com"
+},
+"46": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://roocode.com"
+},
+"460": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://x.ai/api"
+},
+"461": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 202,
+"url": "https://platform.deepseek.com"
+},
+"462": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.alibabacloud.com/product/modelstudio"
+},
+"463": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://groq.com"
+},
+"464": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.together.ai"
+},
+"465": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fireworks.ai"
+},
+"466": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openrouter.ai"
+},
+"467": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://replicate.com"
+},
+"468": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fal.ai"
+},
+"469": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://huggingface.co/inference-endpoints"
+},
+"47": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.continue.dev"
+},
+"470": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://build.nvidia.com"
+},
+"471": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://docs.perplexity.ai"
+},
+"472": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.cerebras.ai"
+},
+"473": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://sambanova.ai"
+},
+"474": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://developers.cloudflare.com/workers-ai/"
+},
+"475": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://modal.com"
+},
+"476": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.runpod.io"
+},
+"477": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lambda.ai"
+},
+"478": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://wandb.ai"
+},
+"479": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.langchain.com/langsmith"
+},
+"48": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aider.chat"
+},
+"480": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://langfuse.com"
+},
+"481": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mem0.ai"
+},
+"482": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.firecrawl.dev"
+},
+"483": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elevenlabs.io/api"
+},
+"484": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://platform.stability.ai"
+},
+"485": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://docs.dev.runwayml.com"
+},
+"486": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://evidencemd.ai"
+},
+"487": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.doximity.com"
+},
+"488": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.wolterskluwer.com/en/solutions/uptodate"
+},
+"489": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.dynamed.com"
+},
+"49": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://opencode.ai"
+},
+"490": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "unclear",
+"last_code": null,
+"url": "https://www.clinicalkey.ai"
+},
+"491": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.heidihealth.com"
+},
+"492": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.amboss.com"
+},
+"493": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.isabelhealthcare.com"
+},
+"494": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.visualdx.com"
+},
+"496": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.suki.ai"
+},
+"497": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.ambiencehealthcare.com"
+},
+"498": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lexisnexis.com/en-us/products/lexis-plus-ai.page"
+},
+"499": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.clio.com"
+},
+"5": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://grok.com"
+},
+"50": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://zed.dev"
+},
+"500": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.clio.com"
+},
+"501": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.8am.com"
+},
+"502": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.everlaw.com"
+},
+"503": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "dead",
+"last_code": null,
+"url": "https://www.legalon.com"
+},
+"504": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.paxton.ai"
+},
+"505": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.clerx.com"
+},
+"506": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/microsoft-365/copilot"
+},
+"507": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.koyfin.com"
+},
+"508": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://quartr.com"
+},
+"509": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 429,
+"url": "https://fiscal.ai"
+},
+"51": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://kiro.dev"
+},
+"510": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tikr.com"
+},
+"511": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.shortcut.ai"
+},
+"512": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.quadratic.ai"
+},
+"513": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.pigment.com"
+},
+"514": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://digits.com"
+},
+"515": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://booke.ai"
+},
+"516": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "unclear",
+"last_code": null,
+"url": "https://quickbooks.intuit.com"
+},
+"517": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.xero.com"
+},
+"518": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.zoho.com/books"
+},
+"519": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.floqast.com"
+},
+"52": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://devin.ai"
+},
+"520": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.blackline.com"
+},
+"521": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.numeric.io"
+},
+"522": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.vic.ai"
+},
+"523": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://tipalti.com"
+},
+"524": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.highradius.com"
+},
+"525": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.chargebee.com"
+},
+"526": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.brex.com"
+},
+"527": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://navan.com"
+},
+"528": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.mindbridge.ai"
+},
+"529": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.datasnipper.com"
+},
+"53": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://jules.google"
+},
+"530": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.bluej.com"
+},
+"531": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.keepertax.com"
+},
+"532": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://carta.com"
+},
+"533": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hebbia.com"
+},
+"534": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rogo.ai"
+},
+"535": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.monarchmoney.com"
+},
+"536": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.rocketmoney.com"
+},
+"537": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://puzzle.io"
+},
+"538": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.zeni.ai"
+},
+"539": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mercury.com"
+},
+"54": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://factory.ai"
+},
+"540": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.pleo.io"
+},
+"541": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.paddle.com"
+},
+"542": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rossum.ai"
+},
+"543": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://nanonets.com"
+},
+"544": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://gusto.com"
+},
+"545": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.rippling.com"
+},
+"546": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.deel.com"
+},
+"547": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.teamtailor.com"
+},
+"548": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.greenhouse.com"
+},
+"549": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.ashbyhq.com"
+},
+"55": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.warp.dev"
+},
+"550": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lever.co"
+},
+"551": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.workable.com"
+},
+"552": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://recruitee.com"
+},
+"553": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hireez.com"
+},
+"554": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.gem.com"
+},
+"555": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.metaview.ai"
+},
+"556": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.paradox.ai"
+},
+"557": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 429,
+"url": "https://www.personio.com"
+},
+"558": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://factorialhr.com"
+},
+"559": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hibob.com"
+},
+"56": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.qodo.ai"
+},
+"560": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.leapsome.com"
+},
+"561": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lattice.com"
+},
+"562": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://payfit.com"
+},
+"563": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.welcometothejungle.com"
+},
+"564": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.housecanary.com"
+},
+"565": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.eliseai.com"
+},
+"566": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.appfolio.com"
+},
+"567": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://matterport.com"
+},
+"568": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cherre.com"
+},
+"569": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.realscout.com"
+},
+"57": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.coderabbit.ai"
+},
+"570": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.reimaginehome.ai"
+},
+"571": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.propstream.com"
+},
+"572": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.testfit.io"
+},
+"573": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lofty.com"
+},
+"574": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.followupboss.com"
+},
+"575": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.ylopo.com"
+},
+"576": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://listingcopy.ai"
+},
+"577": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rechat.com"
+},
+"578": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.dealmachine.com"
+},
+"579": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "unclear",
+"last_code": null,
+"url": "https://www.smartzip.com"
+},
+"58": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.greptile.com"
+},
+"580": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.offrs.com"
+},
+"581": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.roofai.com"
+},
+"582": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.listedkit.com"
+},
+"583": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.figure.ai"
+},
+"584": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.agibot.com"
+},
+"585": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.unitree.com"
+},
+"586": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.tesla.com/AI"
+},
+"587": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.ubtrobot.com"
+},
+"588": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apptronik.com"
+},
+"589": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://bostondynamics.com"
+},
+"59": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://codeium.com"
+},
+"590": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.nvidia.com"
+},
+"591": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.amd.com/en/products/accelerators/instinct.html"
+},
+"592": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cloud.google.com/tpu"
+},
+"593": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/ai/machine-learning/trainium/"
+},
+"594": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.apple.com/apple-intelligence/"
+},
+"595": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.qualcomm.com/artificial-intelligence"
+},
+"596": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://phoenix.arize.com"
+},
+"597": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.braintrust.dev"
+},
+"598": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://wandb.ai/site/weave"
+},
+"599": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.helicone.ai"
+},
+"6": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.meta.ai"
+},
+"60": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://supabase.com"
+},
+"600": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/confident-ai/deepeval"
+},
+"601": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.trulens.org"
+},
+"602": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.comet.com/site/products/opik/"
+},
+"603": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://galileo.ai"
+},
+"604": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://humanloop.com"
+},
+"605": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://langwatch.ai"
+},
+"606": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.promptlayer.com"
+},
+"608": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.datadoghq.com"
+},
+"609": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.fiddler.ai"
+},
+"61": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://sdk.vercel.ai"
+},
+"610": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 429,
+"url": "https://www.sentinelone.com"
+},
+"611": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://darktrace.com"
+},
+"612": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.vectra.ai"
+},
+"613": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.wiz.io"
+},
+"614": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.crowdstrike.com"
+},
+"615": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.cyera.com"
+},
+"616": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://protectai.com"
+},
+"617": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hiddenlayer.com"
+},
+"618": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lakera.ai"
+},
+"619": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.cisco.com"
+},
+"62": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.langchain.com"
+},
+"620": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.lasso.security"
+},
+"621": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.prompt.security"
+},
+"623": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cranium.ai"
+},
+"624": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mindgard.ai"
+},
+"625": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://zenity.io"
+},
+"626": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://salt.security"
+},
+"627": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://mastra.ai"
+},
+"628": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://learn.microsoft.com/agent-framework/"
+},
+"629": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/microsoft-copilot/microsoft-copilot-studio"
+},
+"63": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.llamaindex.ai"
+},
+"630": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/bedrock/agentcore/"
+},
+"631": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ai.azure.com"
+},
+"632": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://claude.ai"
+},
+"633": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chatgpt.com"
+},
+"634": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.hubspot.com/products/artificial-intelligence"
+},
+"635": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://boxes.dev"
+},
+"636": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://islo.dev"
+},
+"64": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://huggingface.co"
+},
+"640": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://cerebellumlabs.ai"
+},
+"641": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.sarvam.ai"
+},
+"642": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://antinuous.com"
+},
+"643": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://originality.ai"
+},
+"644": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://copyleaks.com"
+},
+"645": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://stealthwriter.ai"
+},
+"646": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://writehuman.ai"
+},
+"647": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://humbot.ai"
+},
+"648": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.zerogpt.com"
+},
+"649": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hix.ai"
+},
+"65": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.kaggle.com"
+},
+"650": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aibusted.com"
+},
+"651": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://paperpal.com"
+},
+"652": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.bluedothq.com"
+},
+"653": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.meetjamie.ai"
+},
+"654": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.reline.so"
+},
+"655": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://turbo.ai"
+},
+"656": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://capacities.io"
+},
+"657": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://heptabase.com"
+},
+"658": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.zoom.com"
+},
+"659": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 429,
+"url": "https://www.slashy.ai"
+},
+"66": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://colab.research.google.com"
+},
+"660": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.fyxer.com"
+},
+"661": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://sparkmailapp.com"
+},
+"662": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://canarymail.io"
+},
+"663": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.sanebox.com"
+},
+"664": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://corvus.email"
+},
+"665": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://workspace.google.com/products/gmail/"
+},
+"666": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/microsoft-365/outlook"
+},
+"667": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://powerdrill.ai"
+},
+"668": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://workspace.google.com/products/sheets/"
+},
+"669": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://spreadsight.com"
+},
+"67": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.phind.com"
+},
+"670": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.presentations.ai"
+},
+"671": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.decktopus.com"
+},
+"672": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.storydoc.com"
+},
+"673": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.getalai.com"
+},
+"674": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://wonderslide.com"
+},
+"675": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://workspace.google.com/products/slides/"
+},
+"676": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.microsoft.com/microsoft-365/powerpoint"
+},
+"677": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://claude.ai"
+},
+"678": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.eduaide.ai"
+},
+"679": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elsaspeak.com"
+},
+"68": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://replit.com/ai"
+},
+"680": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.flick.social"
+},
+"681": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.semrush.com"
+},
+"682": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.clearscope.io"
+},
+"683": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openseo.so"
+},
+"684": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://exa.ai"
+},
+"685": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://dreamteam.ai"
+},
+"686": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://quivly.com"
+},
+"687": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://altercontacts.com"
+},
+"688": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.salesforce.com/service/ai/"
+},
+"689": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tidio.com/lyro/"
+},
+"69": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://base44.com"
+},
+"690": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.text.com"
+},
+"691": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://denser.ai"
+},
+"692": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.customerly.io"
+},
+"693": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.freshworks.com/freshdesk/"
+},
+"694": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "unclear",
+"last_code": null,
+"url": "https://www.servicenow.com"
+},
+"695": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.jotform.com/ai/agents/"
+},
+"696": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://seed.bytedance.com/en/seedream"
+},
+"697": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://x.ai"
+},
+"698": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.meta.ai"
+},
+"699": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.imagine.art"
+},
+"7": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 202,
+"url": "https://chat.deepseek.com"
+},
+"70": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://emergent.sh"
+},
+"700": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://flow.google"
+},
+"701": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://seed.bytedance.com/en/seedance"
+},
+"702": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://x.ai"
+},
+"703": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.minimax.io"
+},
+"704": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.chatcut.io"
+},
+"705": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://perso.ai"
+},
+"706": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://support.google.com/youtube/answer/15569972"
+},
+"707": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.camb.ai"
+},
+"708": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elevenlabs.io/music"
+},
+"709": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.mureka.ai"
+},
+"71": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://bubble.io"
+},
+"710": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://acemusic.ai"
+},
+"711": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://deepmind.google/models/lyria/"
+},
+"712": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://stability.ai/stable-audio"
+},
+"713": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/ace-step/ACE-Step"
+},
+"714": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fish.audio"
+},
+"715": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://inworld.ai/tts"
+},
+"716": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://typecast.ai"
+},
+"717": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.rime.ai"
+},
+"718": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/polly/"
+},
+"719": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.speechmatics.com"
+},
+"72": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.glideapps.com"
+},
+"720": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://audiopen.ai"
+},
+"721": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://elevenlabs.io/reader"
+},
+"722": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://3d.hunyuan.tencent.com"
+},
+"723": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/microsoft/TRELLIS"
+},
+"724": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hi3d.ai"
+},
+"725": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.3daistudio.com"
+},
+"726": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://stability.ai"
+},
+"727": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://github.com/Roblox/cube"
+},
+"728": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.sloyd.ai"
+},
+"729": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://masterpiecex.com"
+},
+"73": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://retool.com/products/ai"
+},
+"730": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://poly.cam"
+},
+"731": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://lumalabs.ai/genie"
+},
+"732": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://cascadeur.com"
+},
+"733": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.autodesk.com"
+},
+"734": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.move.ai"
+},
+"735": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.deepmotion.com"
+},
+"736": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.rokoko.com"
+},
+"737": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://plask.ai"
+},
+"738": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://inworld.ai"
+},
+"739": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://convai.com"
+},
+"74": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 308,
+"url": "https://www.postman.com/product/postbot/"
+},
+"740": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ludo.ai"
+},
+"741": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.humain.ai"
+},
+"742": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lahajati.ai"
+},
+"744": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://wittify.ai"
+},
+"747": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://humain.ai"
+},
+"748": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fanar.qa"
+},
+"749": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.meta.ai"
+},
+"75": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://snyk.io"
+},
+"750": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.perplexity.ai"
+},
+"751": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://gemini.google.com"
+},
+"752": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://devin.ai"
+},
+"753": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://antigravity.google"
+},
+"754": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://x.ai"
+},
+"755": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hermes-agent.nousresearch.com"
+},
+"756": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.anthropic.com/claude-code"
+},
+"757": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.anthropic.com/claude-code"
+},
+"758": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.google.com/chrome/"
+},
+"759": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.operaneon.com"
+},
+"76": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://sentry.io"
+},
+"760": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://claude.ai/chrome"
+},
+"761": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.perplexity.ai"
+},
+"763": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://huggingface.co"
+},
+"764": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.isomorphiclabs.com"
+},
+"765": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://alphafold.ebi.ac.uk"
+},
+"766": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://elicit.com"
+},
+"767": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://consensus.app"
+},
+"768": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://microsoft.ai"
+},
+"769": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://klingai.com"
+},
+"77": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.midjourney.com"
+},
+"770": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ideogram.ai"
+},
+"771": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.heygen.com"
+},
+"772": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://klingai.com"
+},
+"773": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://openai.com"
+},
+"774": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ai.google.dev"
+},
+"775": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://x.ai"
+},
+"776": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.ibm.com/granite"
+},
+"777": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://allenai.org/olmo"
+},
+"778": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://developer.nvidia.com/nemotron"
+},
+"779": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.meta.ai"
+},
+"78": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://chatgpt.com"
+},
+"780": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://hunyuan.tencent.com"
+},
+"781": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://thinkingmachines.ai"
+},
+"782": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/bedrock/"
+},
+"783": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://huggingface.co"
+},
+"784": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.sarvam.ai"
+},
+"785": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://aws.amazon.com/ai/generative-ai/nova/"
+},
+"786": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://thinkingmachines.ai"
+},
+"787": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rork.com"
+},
+"788": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.anything.com"
+},
+"789": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.vibecodeapp.com"
+},
+"79": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://gemini.google.com"
+},
+"790": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://firebase.google.com/docs/studio"
+},
+"792": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://poke.com"
+},
+"793": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://pally.com"
+},
+"794": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://heydana.ai"
+},
+"795": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.trymartin.com"
+},
+"796": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://usemaverick.io"
+},
+"797": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.tomo.ai"
+},
+"798": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.folk.com"
+},
+"799": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://caddy.app"
+},
+"8": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://chat.mistral.ai"
+},
+"80": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://firefly.adobe.com"
+},
+"800": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://comma.surf"
+},
+"801": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://wajo.ai"
+},
+"802": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://askproxy.com"
+},
+"803": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://rene.co"
+},
+"804": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://app.ihermes.co"
+},
+"805": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://miso.com"
+},
+"806": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://tab.bot"
+},
+"807": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.town.com"
+},
+"808": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://fambot.com"
+},
+"809": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.ohai.ai"
+},
+"81": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://leonardo.ai"
+},
+"810": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://tryorbits.com"
+},
+"811": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://my.hellohaven.ai"
+},
+"812": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://getstanley.ai"
+},
+"813": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://theszn.ai"
+},
+"814": {
+"fails": 1,
+"last_checked": "2026-12-04",
+"last_class": "dead",
+"last_code": 404,
+"url": "https://apps.apple.com/us/app/skye-personal-ai-agent/id6748042747"
+},
+"815": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://husky.underdog.ai"
+},
+"816": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/canva-ai-video-photo-editor/id897446215"
+},
+"817": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/google-gemini/id6477489729"
+},
+"818": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/gauth-ai-study-companion/id1542571008"
+},
+"819": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/picsart-ai-photo-editor-video/id587366035"
+},
+"82": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://ideogram.ai"
+},
+"820": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883"
+},
+"821": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/muse-from-meta/id6760173601"
+},
+"822": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818"
+},
+"823": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334"
+},
+"824": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/lensa-ai-photo-editor/id1436732536"
+},
+"825": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translate-now-ai-translator/id1348028646"
+},
+"826": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/remini-ai-photo-enhancer/id1470373330"
+},
+"827": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684"
+},
+"828": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/lightroom-photo-editor-video/id878783582"
+},
+"829": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chat-ai-ask-agent-anything/id1668787639"
+},
+"83": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://stability.ai"
+},
+"830": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chaton-ai-chat-bot-assistant/id1661308505"
+},
+"831": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/vsco-photo-video-editor/id588013838"
+},
+"832": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/bazaart-ai-photo-editor-design/id515094775"
+},
+"833": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/photoroom-ai-photo-video/id1455009060"
+},
+"834": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/grammarly-ai-keyboard-voice/id1158877342"
+},
+"835": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867"
+},
+"836": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/pixelcut-ai-photo-video/id1534785237"
+},
+"837": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/airbrush-face-photo-editor/id998411110"
+},
+"838": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chatbot-ai-assistant-genie/id1658377526"
+},
+"839": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/zoomerang-ai-video-maker/id1361030006"
+},
+"84": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://bfl.ai"
+},
+"840": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/answer-ai-your-ai-tutor/id6446047896"
+},
+"841": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chatbox-ai-agent-chatbot/id6447763703"
+},
+"842": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/question-ai-math-calculator/id6449486871"
+},
+"843": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chat-assistant-chatnow/id1667518571"
+},
+"844": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/videoleap-ai-video-editor/id1255135442"
+},
+"845": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/wombo-dream-ai-art-generator/id1586366816"
+},
+"846": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/parrot-ai-video-photo/id6443546763"
+},
+"847": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/mojo-ai-video-reels-editor/id1434861974"
+},
+"848": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/photoleap-ai-photo-generator/id1191337894"
+},
+"849": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/cantina-ai-video-characters/id1018368216"
+},
+"85": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.recraft.ai"
+},
+"850": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chat-ai-ask-anything/id1660877567"
+},
+"851": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chatbot-nova/id1669007652"
+},
+"852": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/youcam-perfect-ai-photo-editor/id768469908"
+},
+"853": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/toonme-ai-cartoon-face-maker/id1508120751"
+},
+"854": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voice-translator-ai-translate/id1036725690"
+},
+"855": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/filmora-ai-video-editor-maker/id1019382747"
+},
+"856": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/vllo-ai-video-editor/id952050883"
+},
+"857": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-phone-call-voice-translator/id6465173251"
+},
+"858": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voil%C3%A0-ai-artist-cartoon-filter/id1558421405"
+},
+"859": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/spark-mail-ai-email-assistant/id997102246"
+},
+"86": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.krea.ai"
+},
+"860": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-photo-generator-arta/id1642969698"
+},
+"861": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/meitu-photo-video-editor/id416048305"
+},
+"862": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/davinci-image-generator-ai/id1630366866"
+},
+"863": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/course-hero-ai-homework-help/id922208952"
+},
+"864": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/new-profile-pic-avatar-maker/id1605986793"
+},
+"865": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/quizard-ai-homework-helper/id1667996582"
+},
+"866": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/videogpt-ai-video-generator/id6451396274"
+},
+"867": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/hello-ai-chatbot-assistant/id1157181090"
+},
+"868": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/retake-ai-face-selfie-editor/id6466298983"
+},
+"869": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-mirror-ai-photo-editor/id6444888896"
+},
+"87": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://playground.com"
+},
+"870": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/swerve-ai-chat-stories/id6754301136"
+},
+"871": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/videoshow-ai-video-editor/id930380089"
+},
+"872": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/avatarify-ai-face-animator/id1512669147"
+},
+"873": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/kinemaster-ai-video-editor/id1609369954"
+},
+"874": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/solvely-ai-study-tools/id6446930976"
+},
+"875": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/fotor-ai-photo-editor-video/id440159265"
+},
+"876": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/banger-ai-music-generator/id6452017015"
+},
+"877": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/mytunes-ai-music-generator/id6447001239"
+},
+"878": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/pixelup-ai-photo-enhancer-app/id1589599169"
+},
+"879": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/snow-ai-profile/id1022267439"
+},
+"88": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://creator.nightcafe.studio"
+},
+"880": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/kling-ai-ai-image-video-maker/id6738049229"
+},
+"881": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-avatar-generator-heygen/id6711356409"
+},
+"882": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-photo-video-editor-enhance/id6447604690"
+},
+"883": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/jupi-ai-life-simulator-town/id1668337467"
+},
+"884": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/nerd-ai-math-problem-solver/id6449704549"
+},
+"885": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/lightx-ai-generator-editor/id1400740705"
+},
+"886": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chatbot-assistant-askeasy/id6447290444"
+},
+"887": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/math-ai-homework-helper-solver/id1565102390"
+},
+"888": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/dawn-ai-avatar-generator/id1643890882"
+},
+"889": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/grok-bot/id6794501026"
+},
+"89": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.canva.com/ai-image-generator/"
+},
+"890": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-ai-video-generator/id6478868302"
+},
+"891": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/yandex-with-alice-ai/id1050704155"
+},
+"892": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/faceplay-ai-video-photo-maker/id1559859897"
+},
+"893": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voices-ai-change-your-voice/id6461268224"
+},
+"894": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/invideo-ai-video-editor/id6471394316"
+},
+"895": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/elevenlabs-ai-voice-generator/id6743162587"
+},
+"896": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/tokkingheads-ai-magic-avatars/id1536511845"
+},
+"897": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/zeely-ai-marketing-platform/id1586861768"
+},
+"898": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/sakura-chat-with-ai-bots/id6467520779"
+},
+"899": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/lloyd-your-ai-superpower/id588199307"
+},
+"9": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.perplexity.ai"
+},
+"90": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.bing.com/images/create"
+},
+"900": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-homework-helper-scan-solve/id6466178934"
+},
+"901": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/live-translator-ai-translate/id6740606431"
+},
+"902": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/emochi-world-ai-story-chat/id6758488675"
+},
+"903": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/camera-translator-ai-picture/id1268937966"
+},
+"904": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/starryai-ai-image-generator/id1580512844"
+},
+"905": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/runway-ai-image-video/id1665024375"
+},
+"906": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translator-go-ai-translate/id1570134612"
+},
+"907": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chat-al-video-generator/id6447537694"
+},
+"908": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/knowunity-ai-study-homework/id1484296272"
+},
+"909": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/typeai-ai-keyboard-writer/id6448661220"
+},
+"91": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://lexica.art"
+},
+"910": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/photo-edit%D0%BEr/id530957470"
+},
+"911": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/roboai-chat-ask-ai-chatbot/id1662905686"
+},
+"912": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/cloneai-ai-video-generator/id6444766851"
+},
+"913": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chatbot-ask-me-anything/id1668805457"
+},
+"914": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-song-generator-zona/id6499261254"
+},
+"915": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/revoice-ai-voice-changer/id1546185776"
+},
+"916": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chat-ai-ask-chatbot-assistant/id1661016696"
+},
+"917": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator-creator/id6446647507"
+},
+"918": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chatbot-ai-smart-search-bot/id6476502171"
+},
+"919": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/pollo-ai-ai-video-image/id6740024098"
+},
+"92": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://civitai.com"
+},
+"920": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349"
+},
+"921": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/artist-ai-ai-art-generator/id6443737787"
+},
+"922": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator-videomax/id6737295005"
+},
+"923": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/studdy-ai-tutor-math-solver/id6450114499"
+},
+"924": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/talk-translate-ai-translator/id1102728735"
+},
+"925": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/flashloop-ai-video-generator/id6746771178"
+},
+"926": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/adobe-firefly-ai-generator/id6742595426"
+},
+"927": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-voice-changer-sound-effects/id6736637530"
+},
+"928": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161"
+},
+"929": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/leonardo-ai-image-generator/id1662773014"
+},
+"93": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.freepik.com/ai"
+},
+"930": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/professional-headshot-ai-leap/id1110639444"
+},
+"931": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/quiz-ai-ai-homework-helper/id6444201819"
+},
+"932": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-photo-image-generator/id6448706191"
+},
+"933": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voice-translator-translate-ai/id1526102742"
+},
+"934": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/narrators-voice/id1061319002"
+},
+"935": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/flibbo-ai-video-image-music/id6470238006"
+},
+"936": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translate-ai-pocket-translator/id1375535400"
+},
+"937": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/speakapp-ai-voice-notes/id6468764490"
+},
+"938": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/friday-ai-email-writer/id1661969777"
+},
+"939": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-photo-editor-bgmaster/id6499191999"
+},
+"94": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://www.photoroom.com"
+},
+"940": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/beside-m1-ai-receptionist/id6453521926"
+},
+"941": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-chatbot-design-assistant/id6743953410"
+},
+"942": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-photo-translator/id1532634290"
+},
+"943": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/comet-ai-browser-assistant/id6748622471"
+},
+"944": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voice-recorder-ai-note-taker/id6503227362"
+},
+"945": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chatbot-app-ai-assistant/id6711347033"
+},
+"946": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/mymood-ai-ai-photo-generator/id1669952628"
+},
+"947": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-voice-generator-video-maker/id6449628538"
+},
+"948": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/photic-ai-headshot-generator/id1484108330"
+},
+"949": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voicer-famous-ai-voice-changer/id1484480839"
+},
+"95": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.remove.bg/faq"
+},
+"950": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/monica-ai-ultimate-ai-assist/id6450770590"
+},
+"951": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-assistant-images-writing/id1671489865"
+},
+"952": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/socratic-ai-homework-helper/id1605965391"
+},
+"953": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-writer-email-letter-essay/id1639845219"
+},
+"954": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/chatbot-ai-ai-chat-assistant/id6745492622"
+},
+"955": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/voice-ai-changer-clone/id6451109845"
+},
+"956": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/solvo-ai-homework-helper/id6447069698"
+},
+"957": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator-vidmor/id6737960820"
+},
+"958": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/quiz-ai-homework-helper/id6479678271"
+},
+"959": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/instanttranslator-ai-translate/id6636468891"
+},
+"96": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://clipdrop.co"
+},
+"960": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-voice-changer-generator/id1672164972"
+},
+"961": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator-ai-studio/id6747102687"
+},
+"962": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/homework-ai-math-helper/id6450256489"
+},
+"963": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translate-ai-live-translate/id6738304985"
+},
+"964": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translate-your-voice-talk-ai/id6476104118"
+},
+"965": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/uknow-ai-homework-math-solver/id1447618956"
+},
+"966": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178"
+},
+"967": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-assistant-integrated-clean/id6476857861"
+},
+"968": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/spellai-ai-art-maker/id6446022340"
+},
+"969": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translator-ai-voice-translate/id1635105994"
+},
+"97": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://www.topazlabs.com/topaz-photo-ai"
+},
+"970": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/naver-papago-ai-translator/id1147874819"
+},
+"971": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/pic-answer-ai-solver/id1669210256"
+},
+"972": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/j-ai-ai-friends-chat/id6475421259"
+},
+"973": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translate-ai-ar-translator/id1352328874"
+},
+"974": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/photo-enhancer-enhancefox-ai/id1544212575"
+},
+"975": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/quillbot-ai-writing-keyboard/id6463116243"
+},
+"976": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/gram-ai-art-creator/id1664863107"
+},
+"977": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/talk-ai-chat-with-characters/id6739770913"
+},
+"978": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/dokichat-romantic-ai-chat/id6642711442"
+},
+"979": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/clony-ai-voice-face-cloning/id6445868360"
+},
+"98": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://upscayl.org"
+},
+"980": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/rizzkey-ai-emoji-keyboard/id6475035053"
+},
+"981": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/photosolve-ai-homework-helper/id6450759207"
+},
+"982": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/pi-your-personal-ai/id6445815935"
+},
+"983": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/write-this-ai-text-generator/id6444346785"
+},
+"984": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/paragraphai-writer-keyboard/id1638350379"
+},
+"985": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-voice-changer-prankster/id1659583821"
+},
+"986": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/cutai-ai-video-editor/id6775648274"
+},
+"987": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/homework-helper-scan-solve/id6503296352"
+},
+"988": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/funny-voice-changer-ai-effect/id6476814839"
+},
+"989": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/whispy-ai-create-your-story/id6770413766"
+},
+"99": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "blocked",
+"last_code": 403,
+"url": "https://magnific.ai"
+},
+"990": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/answersai-snap-solve/id6459510321"
+},
+"991": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-video-generator-vidioai/id6478830556"
+},
+"992": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/labs-ai-voice-text-to-speech/id6737813580"
+},
+"993": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/gencraft-ai-image-generator/id1670810819"
+},
+"994": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/ai-marvels-ai-photo-video/id6444902792"
+},
+"995": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/moescape-ai-characters-art/id6738207910"
+},
+"996": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/magnific-ai-video-generator/id1664092086"
+},
+"997": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/translator-ai-translate/id1580767247"
+},
+"998": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/aitubo-ai-video-generator/id6449269673"
+},
+"999": {
+"fails": 0,
+"last_checked": "2026-12-04",
+"last_class": "ok",
+"last_code": 200,
+"url": "https://apps.apple.com/us/app/writely-ai-keyboard-writer/id6445944642"
+}
+}
