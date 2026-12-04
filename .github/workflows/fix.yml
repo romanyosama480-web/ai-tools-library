@@ -1,0 +1,18 @@
+name: fix-names
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git ls-files | grep -v '^\.github/' | while read -r f; do
+            d=$(dirname "$f"); b=$(basename "$f")
+            n=$(echo "$b" | sed -E 's/^[0-9]+-//')
+            if [ "$b" != "$n" ]; then git mv "$f" "$d/$n"; fi
+          done
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git commit -am "Fix uploaded file names" && git push
