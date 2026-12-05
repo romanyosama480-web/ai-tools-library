@@ -55,6 +55,59 @@ const signJwt = async (clientEmail: string, privateKeyPem: string, uid: string, 
   return `${header}.${payload}.${b64url(new Uint8Array(sig))}`;
 };
 
+
+// Same service-account access token trick the linking door uses: needed to ask Firestore
+// whether this Telegram identity is already attached to an account. This signs its own OAuth
+// assertion; the custom-token helper above has a different payload shape.
+const oauthAssertion = async (clientEmail: string, privateKeyPem: string) => {
+  const now = Math.floor(Date.now() / 1000);
+  const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const payload = b64url(
+    JSON.stringify({
+      iss: clientEmail,
+      sub: clientEmail,
+      scope: 'https://www.googleapis.com/auth/datastore',
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600,
+    }),
+  );
+  const key = await crypto.subtle.importKey(
+    'pkcs8',
+    pemToPkcs8(privateKeyPem),
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${header}.${payload}`));
+  return `${header}.${payload}.${b64url(new Uint8Array(sig))}`;
+};
+
+const accessToken = async (clientEmail: string, privateKey: string) => {
+  const assertion = await oauthAssertion(clientEmail, privateKey);
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${assertion}`,
+  });
+  const j = (await r.json().catch(() => ({}))) as { access_token?: string };
+  return j.access_token || '';
+};
+
+// A Telegram identity that was attached to an account by the linking door signs back into
+// that account, never into a fresh tg_ one.
+const linkedUid = async (project: string, tgId: string, clientEmail: string, privateKey: string) => {
+  const bearer = await accessToken(clientEmail, privateKey);
+  if (!bearer) return '';
+  const r = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/tgLinks/${tgId}`,
+    { headers: { authorization: `Bearer ${bearer}` } },
+  );
+  if (!r.ok) return '';
+  const doc = (await r.json().catch(() => ({}))) as any;
+  return doc?.fields?.uid?.stringValue || '';
+};
+
 export const onRequestPost = async (context: any) => {
   const { request, env } = context;
   let token = '';
@@ -84,7 +137,17 @@ export const onRequestPost = async (context: any) => {
     }
     const tgId = String(session.tgUserId).replace(/[^0-9]/g, '');
     if (!tgId) return json({ ok: false, error: 'not_verified' }, 403);
-    uid = `tg_${tgId}`;
+    let saEarly: { client_email?: string; private_key?: string; project_id?: string } = {};
+    try {
+      saEarly = JSON.parse(String(env.FIREBASE_SA));
+    } catch {
+      saEarly = {};
+    }
+    const attachedTo =
+      saEarly.client_email && saEarly.private_key && saEarly.project_id
+        ? await linkedUid(saEarly.project_id, tgId, saEarly.client_email, saEarly.private_key)
+        : '';
+    uid = attachedTo || `tg_${tgId}`;
     claims = { telegram_id: tgId, telegram_verified: true };
     shown = session.tgUsername ? `@${session.tgUsername}` : tgId;
   } else {

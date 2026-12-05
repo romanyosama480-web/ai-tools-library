@@ -788,6 +788,7 @@ export function AccountPage() {
     <section>
       <h1>{t('accountTitle')}</h1>
       <AccountPanel />
+      <LinkTelegramCard />
     </section>
   );
 }
