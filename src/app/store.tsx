@@ -45,6 +45,9 @@ type Ctx = {
   claim: ClaimState;
   invite: InviteState;
   emailVerified: boolean;
+  // Signed in with an address that has not been confirmed yet: the app shows the verification
+  // wall instead of the library, the account page and admin.
+  needsVerification: boolean;
   ownerEmailMatches: boolean;
   sendVerification: () => Promise<void>;
   refreshAccount: () => Promise<void>;
@@ -89,9 +92,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setRole(null);
       return;
     }
-    await roles.ensureMember(s.uid, s.email).catch(() => undefined);
-
     const isOwnerEmail = !!s.email && s.email.toLowerCase() === appConfig.ownerEmail.toLowerCase();
+    // An address that is not confirmed yet gets no role, no member record and no claim attempt:
+    // the gate keeps it out of the app and the rules refuse its reads. The owner address is the
+    // one exception, so the owner can never be locked out of his own site.
+    if (!s.emailVerified && !isOwnerEmail) {
+      setRole(null);
+      return;
+    }
+    await roles.ensureMember(s.uid, s.email).catch(() => undefined);
 
     let owners: string[];
     try {
@@ -191,6 +200,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       claim,
       invite,
       emailVerified: Boolean(session?.emailVerified),
+      needsVerification:
+        !!session && !session.emailVerified && !(!!session.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase()),
       ownerEmailMatches: !!session?.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase(),
       sendVerification: async () => {
         await auth.sendVerificationEmail();
