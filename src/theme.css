@@ -849,6 +849,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .app-shell, .app-main, .cat, .tgrid, .tcard { min-width: 0; }
 /* the app shell owns its own width; the old document rule capped <main> at 1080 */
 main.app-main { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+/* page titles inside the shell stay compact and consistent */
+main h1 { font-family: var(--t-font-head); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; margin: 0 0 12px; }
+/* a single-card page sits in the middle of its column, not hugging one edge */
+.account-card { margin-inline: auto !important; width: min(560px, 100%); }
 /* wide tables scroll inside their own box, they never bleed past the column */
 .file-table-scroll { margin-inline: 0 !important; padding-inline: 0 !important; max-width: 100% !important; }
 @media (max-width: 520px) {
