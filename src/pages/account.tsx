@@ -563,6 +563,29 @@ function LinkTelegramCard() {
     }
   };
 
+  useEffect(() => {
+    let stop = false;
+    (async () => {
+      try {
+        const idToken = await auth.idToken();
+        if (!idToken) return;
+        const r = await fetch('/api/tg/linked', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
+        });
+        const j = (await r.json().catch(() => ({}))) as { ok?: boolean; linked?: boolean; telegram?: { shown?: string } };
+        if (stop || !j?.ok || !j.linked) return;
+        setShown(j.telegram?.shown || '');
+        setStage('done');
+      } catch {
+        /* leave the card idle */
+      }
+    })();
+    return () => {
+      stop = true;
+    };
+  }, []);
+
   const finish = async (tok: string) => {
     setErr('');
     try {
