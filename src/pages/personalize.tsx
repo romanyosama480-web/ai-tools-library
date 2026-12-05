@@ -324,9 +324,11 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
           <section className="req-group" data-group={g.type} key={g.type}>
             <header className="req-head">
               <h3>{tx(g.ar, g.en)}</h3>
-              <Badge tone={waiting ? 'warn' : 'plain'}>
-                {waiting ? tx(`${waiting} منتظر`, `${waiting} pending`) : tx('مفيش منتظر', 'None pending')}
-              </Badge>
+              {waiting > 0 ? (
+                <Badge tone="warn">{tx(`${waiting} منتظر`, `${waiting} pending`)}</Badge>
+              ) : rows.length > 0 ? (
+                <span className="req-decided">{tx(`${rows.length} متقرر`, `${rows.length} decided`)}</span>
+              ) : null}
             </header>
             <p className="hint">{tx(g.arHint, g.enHint)}</p>
             {!isFullOwner && g.type === 'promote_self' && (
@@ -350,7 +352,7 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
             ) : (
               <ul className="list">
                 {rows.map((r) => (
-                  <li key={r.id} className="req-row" data-request={r.type}>
+                  <li key={r.id} className="req-row" data-request={r.type} data-status={r.status}>
                     <div className="req-meta">
                       <span className="req-line"><span className="req-k">{tx('الطالب', 'Asked by')}</span><bdi>{r.requesterEmail}</bdi></span>
                       {r.type === 'add_partial' && (
@@ -359,7 +361,13 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
                       <span className="req-line"><span className="req-k">{tx('الطلب', 'Asking for')}</span><span className="req-v">{askOf(r)}</span></span>
                     </div>
                     <div className="req-actions">
-                      <Badge tone={r.status === 'pending' ? 'warn' : 'plain'}>{statusLabel(r.status)}</Badge>
+                      {r.status === 'pending' ? (
+                        <Badge tone="warn">{statusLabel(r.status)}</Badge>
+                      ) : (
+                        <span className={`req-outcome req-${r.status}`}>
+                          {r.status === 'approved' ? tx('اتقبل ✓', 'Approved ✓') : tx('اترفض ✕', 'Rejected ✕')}
+                        </span>
+                      )}
                       {isFullOwner && r.status === 'pending' && (
                         <>
                           <Btn onClick={() => approve(r)}>{tx('قبول', 'Approve')}</Btn>

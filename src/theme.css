@@ -1038,3 +1038,13 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 /* Pending invite rows: keep the revoke button on the email's line at phone width
    instead of dropping it to a line of its own. */
 .invite-box .list li bdi { flex: 1 1 auto; min-width: 0; }
+
+/* A decided request is not a request any more: it shows its outcome as a plain
+   verdict, never as a control that looks clickable, and the group reads as decided
+   rather than "nothing waiting". */
+.req-decided { color: var(--t-text2); font-size: 0.8rem; }
+.req-outcome { font-size: 0.82rem; font-weight: 600; }
+.req-outcome.req-approved { color: var(--t-ok); }
+.req-outcome.req-rejected { color: var(--t-danger); }
+.req-row[data-status='approved'] .req-meta,
+.req-row[data-status='rejected'] .req-meta { opacity: 0.85; }
