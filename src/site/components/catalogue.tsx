@@ -80,6 +80,14 @@ export function Catalogue({ list, title, sub, initialQuery }: { list: Tool[]; ti
                 <span className="tcard-price" data-price={t.p}>{P[t.p] || t.p}</span>
               </div>
               <p className="tcard-desc">{oneLine(t.d)}</p>
+              <div className="tcard-actions">
+                <button type="button" className={store.favs.includes(t.id) ? 'tact is-on' : 'tact'} aria-pressed={store.favs.includes(t.id)} onClick={() => store.toggleFav(t.id)}>
+                  {store.favs.includes(t.id) ? tx('في قائمتي', 'In my list') : tx('أضف لقائمتي', 'Add to my list')}
+                </button>
+                <button type="button" className={store.cmp.includes(t.id) ? 'tact is-on' : 'tact'} aria-pressed={store.cmp.includes(t.id)} onClick={() => store.toggleCmp(t.id)}>
+                  {store.cmp.includes(t.id) ? tx('للمقارنة', 'In compare') : tx('قارن', 'Compare')}
+                </button>
+              </div>
               <div className="tcard-foot">
                 {t.a === 'Yes' && <span className="tcard-tag is-ar">{tx('عربي', 'Arabic')}</span>}
                 {plats.map((p) => <span className="tcard-tag" key={p}>{p}</span>)}

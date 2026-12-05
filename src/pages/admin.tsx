@@ -5,6 +5,7 @@ import { grantableRoles, roleLabels, type Role } from '../roles';
 import { Badge, Btn, Notice, Select, Spinner } from '../ui/kit';
 import { RequestsPanel, SchemaBuilder } from './personalize';
 import { ThemeEditor } from './theme-editor';
+import { CustomTools } from '../site/pages/settings';
 
 export function AdminPage() {
   const { t, lang, isFullOwner, session, role, defaultLang, setDefaultLang } = useStore();
@@ -179,6 +180,9 @@ export function AdminPage() {
         </div>
       )}
 
+      <h2>{lang === 'ar' ? 'إضافة أداة للمكتبة' : 'Add a tool to the library'}</h2>
+      <CustomTools />
+
       <h2>{t('members')}</h2>
       <ul className="list">
         {members.map((m) => {
@@ -191,9 +195,12 @@ export function AdminPage() {
               {isFullOwner && !isOwner && (
                 <select
                   value={m.role}
-                  onChange={(e) => act(() => roles.setRole(m.uid, e.target.value as Role), '')}
+                  onChange={(e) => {
+                    const v = e.target.value as Role;
+                    act(() => (v === 'full_owner' ? roles.addFullOwner(m.uid) : roles.setRole(m.uid, v)), '');
+                  }}
                 >
-                  {grantableRoles.map((r) => (
+                  {(['full_owner', 'partial_owner', 'user'] as Role[]).map((r) => (
                     <option key={r} value={r}>
                       {roleLabels[r][lang]}
                     </option>

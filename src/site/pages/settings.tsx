@@ -146,7 +146,6 @@ export function SettingsPage() {
         </>
       )}
       <ProviderSettings />
-      <CustomTools />
       <HiddenTools />
       <CustomCats />
       <Group label={tx('إعادة ضبط', 'Reset')} heading={tx('رجوع للوضع الأصلي', 'Back to defaults')}>
