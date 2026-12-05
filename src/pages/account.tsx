@@ -4,7 +4,7 @@ import { useStore } from '../app/store';
 import { appConfig } from '../config/appConfig';
 import { roleLabels } from '../roles';
 import { Badge, Btn, Notice } from '../ui/kit';
-import { GoogleIcon, MailIcon, MicrosoftIcon } from '../ui/authicons';
+import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon } from '../ui/authicons';
 
 // Accounts used before on this device: email + method only, never a password or token.
 const RECENT_KEY = 'eai.recent.accounts';
@@ -78,6 +78,48 @@ export function SignInPage() {
   const [stage, setStage] = useState<'form' | 'code'>('form');
   const [code, setCode] = useState('');
   const [emailKind, setEmailKind] = useState<'any' | 'google' | 'microsoft'>('any');
+
+  // The fifth option: a number confirmed through Telegram. It stops at "confirmed by
+  // Telegram" while the account decision is open; nothing here creates an account.
+  const [phoneStage, setPhoneStage] = useState<'off' | 'waiting' | 'code' | 'done' | 'expired'>('off');
+  const [phoneToken, setPhoneToken] = useState('');
+  const [phoneLink, setPhoneLink] = useState('');
+  const [phoneShown, setPhoneShown] = useState('');
+  const [phoneCode, setPhoneCode] = useState('');
+  const [phoneErr, setPhoneErr] = useState('');
+  const [phoneBusy, setPhoneBusy] = useState(false);
+
+  // While the visitor is in Telegram, this tab asks the server whether the code went out.
+  // It stops on its own when the stage changes or the session expires.
+  useEffect(() => {
+    if (phoneStage !== 'waiting' || !phoneToken) return;
+    let stop = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      try {
+        const r = await fetch(`/api/tg/status?token=${phoneToken}`);
+        const j = (await r.json().catch(() => ({}))) as { status?: string; phone?: string };
+        if (stop) return;
+        if (j.status === 'code_sent') {
+          setPhoneShown(j.phone || '');
+          setPhoneStage('code');
+          return;
+        }
+        if (j.status === 'expired') {
+          setPhoneStage('expired');
+          return;
+        }
+      } catch {
+        /* keep waiting */
+      }
+      if (!stop) timer = setTimeout(tick, 3000);
+    };
+    timer = setTimeout(tick, 2000);
+    return () => {
+      stop = true;
+      clearTimeout(timer);
+    };
+  }, [phoneStage, phoneToken]);
 
   if (session) {
     return (
@@ -158,6 +200,51 @@ export function SignInPage() {
       setCode('');
     });
   };
+  const startPhone = async () => {
+    setPhoneErr('');
+    setPhoneBusy(true);
+    try {
+      const r = await fetch('/api/tg/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; token?: string; link?: string };
+      if (!r.ok || !j.ok || !j.token || !j.link) throw new Error('start_failed');
+      setPhoneToken(j.token);
+      setPhoneLink(j.link);
+      setPhoneCode('');
+      setPhoneShown('');
+      setPhoneStage('waiting');
+    } catch {
+      setPhoneErr(t('phoneUnavailable'));
+    } finally {
+      setPhoneBusy(false);
+    }
+  };
+
+  const verifyPhone = async () => {
+    setPhoneErr('');
+    setPhoneBusy(true);
+    try {
+      const r = await fetch('/api/tg/verify', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token: phoneToken, code: phoneCode.trim() }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; phone?: string };
+      if (!r.ok || !j.ok) {
+        const key =
+          j.error === 'wrong' ? 'phoneWrong' : j.error === 'expired' || j.error === 'no_code' ? 'phoneExpired' : j.error === 'too_many' ? 'phoneTooMany' : 'phoneUnavailable';
+        setPhoneErr(t(key));
+        if (j.error === 'expired' || j.error === 'no_code' || j.error === 'too_many') setPhoneStage('expired');
+        return;
+      }
+      setPhoneShown(j.phone || '');
+      setPhoneStage('done');
+    } catch {
+      setPhoneErr(t('phoneUnavailable'));
+    } finally {
+      setPhoneBusy(false);
+    }
+  };
+
   const useRecent = (r: Recent) => {
     if (r.provider === 'google') run(() => auth.signInGoogle());
     else if (r.provider === 'microsoft') run(() => auth.signInMicrosoft());
@@ -208,6 +295,59 @@ export function SignInPage() {
           </button>
         )}
       </div>
+
+      {appConfig.features.phoneSignIn && (
+        <div className="phone-opt" data-testid="phone-option">
+          {phoneStage === 'off' && (
+            <button type="button" className="oauth-btn" disabled={phoneBusy} onClick={startPhone}>
+              <PhoneIcon /> <span>{t('phoneOption')}</span>
+            </button>
+          )}
+          {phoneStage === 'waiting' && (
+            <div className="phone-panel">
+              <p className="phone-lead">{t('phoneWaitLead')}</p>
+              <a className="btn phone-open" href={phoneLink} target="_blank" rel="noreferrer">{t('phoneOpenTelegram')}</a>
+              <p className="hint">{t('phoneWaitHint')}</p>
+              <button type="button" className="linkish" onClick={() => { setPhoneStage('off'); setPhoneToken(''); setPhoneErr(''); }}>
+                {t('phoneCancel')}
+              </button>
+            </div>
+          )}
+          {phoneStage === 'code' && (
+            <div className="phone-panel">
+              <p className="phone-lead">
+                {t('phoneCodeLead')} <bdi dir="ltr">{phoneShown}</bdi>
+              </p>
+              <label className="af"><span>{t('otpLabel')}</span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  dir="ltr"
+                  maxLength={6}
+                  value={phoneCode}
+                  onChange={(e) => setPhoneCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                />
+              </label>
+              <Btn type="button" disabled={phoneBusy || phoneCode.length !== 6} onClick={verifyPhone}>{t('otpVerifyBtn')}</Btn>
+            </div>
+          )}
+          {phoneStage === 'done' && (
+            <div className="phone-panel phone-done">
+              <Badge tone="accent">{t('phoneConfirmed')}</Badge>
+              <p className="phone-lead" dir="ltr"><bdi>{phoneShown}</bdi></p>
+              <p className="hint">{t('phoneConfirmedNote')}</p>
+            </div>
+          )}
+          {phoneStage === 'expired' && (
+            <div className="phone-panel">
+              <p className="phone-lead">{t('phoneExpired')}</p>
+              <Btn type="button" disabled={phoneBusy} onClick={startPhone}>{t('phoneRestart')}</Btn>
+            </div>
+          )}
+          {phoneErr && <Notice tone="error">{phoneErr}</Notice>}
+        </div>
+      )}
 
       <div className="divider"><span><MailIcon /> {t('orWithEmail')}</span></div>
 

@@ -1048,3 +1048,22 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 .req-outcome.req-rejected { color: var(--t-danger); }
 .req-row[data-status='approved'] .req-meta,
 .req-row[data-status='rejected'] .req-meta { opacity: 0.85; }
+
+/* ---------- the fifth option: a number confirmed through Telegram ----------
+   The button sits with the other ways in; the panel that follows is one surface
+   with its own steps (waiting, code, confirmed). Tokens only. */
+.phone-opt { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 10px; }
+.phone-opt > .oauth-btn { width: 100%; justify-content: center; gap: 8px; }
+.phone-opt > .oauth-btn svg { flex: none; }
+.phone-panel {
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  background: var(--ctl-hover);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phone-lead { margin: 0; font-size: 0.95rem; line-height: 1.65; color: var(--t-text); }
+.phone-open { align-self: flex-start; text-decoration: none; }
+.phone-done { background: color-mix(in srgb, var(--t-ok) 8%, var(--t-surface)); }

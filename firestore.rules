@@ -44,9 +44,15 @@ service cloud.firestore {
     function verifiedMail() {
       return signedIn() && request.auth.token.email != null && request.auth.token.email_verified == true;
     }
-    // Confirmed address, or an existing full owner (who cannot be locked out of his own site).
+    // A number Telegram confirmed: the claim is set only by the custom token the server signs
+    // after the bot sends the code into that chat, so it cannot be written by a client.
+    function phoneVerified() {
+      return signedIn() && request.auth.token.phone_verified == true;
+    }
+    // Confirmed address, a Telegram-verified number, or an existing full owner (who cannot be
+    // locked out of his own site).
     function confirmed() {
-      return verifiedMail() || isFullOwner();
+      return verifiedMail() || phoneVerified() || isFullOwner();
     }
     function myInviteRole() {
       return verifiedMail() && exists(inviteRef()) ? get(inviteRef()).data.role : null;
@@ -99,7 +105,8 @@ service cloud.firestore {
       allow create: if confirmed()
         && request.auth.uid == uid
         && request.resource.data.role == 'user'
-        && request.resource.data.email == request.auth.token.email;
+        && ((request.auth.token.email != null && request.resource.data.email == request.auth.token.email)
+            || (phoneVerified() && request.resource.data.phone == request.auth.token.phone));
       // Only a full owner hands out partial ownership or changes roles, or the invited person
       // takes exactly the role in their own pending invite (verified email only).
       allow update: if (isFullOwner() && request.resource.data.role in ['partial_owner', 'user'])
