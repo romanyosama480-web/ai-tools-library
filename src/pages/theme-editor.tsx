@@ -17,10 +17,12 @@ const FAMILY_EN: Record<Family, string> = {
   red: 'Red', blue: 'Blue', green: 'Green', yellow: 'Yellow',
 };
 
-const ORDER: TokenKey[] = [
-  'bg', 'surface', 'surface2', 'line', 'text', 'text2',
-  'brand', 'brand2', 'brandInk', 'accent', 'accentInk', 'warm', 'warmLine',
-  'ok', 'warn', 'danger', 'logoInk', 'logoMark',
+const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
+  { ar: 'الأسطح والخلفيات', en: 'Surfaces', keys: ['bg', 'surface', 'surface2', 'warm', 'warmLine'] },
+  { ar: 'النص والخطوط', en: 'Text and lines', keys: ['text', 'text2', 'line'] },
+  { ar: 'الهوية والشعار', en: 'Brand and logo', keys: ['brand', 'brand2', 'brandInk', 'logoInk', 'logoMark'] },
+  { ar: 'التمييز', en: 'Accent', keys: ['accent', 'accentInk'] },
+  { ar: 'الحالة', en: 'Status', keys: ['ok', 'warn', 'danger'] },
 ];
 
 // Admin → theme. The owner picks, for any single thing on the site, any shade of
@@ -72,21 +74,28 @@ export function ThemeEditor() {
       {err && <Notice tone="error">{err}</Notice>}
 
       <div className="theme-grid">
-        <ul className="theme-tokens">
-          {ORDER.map((k) => (
-            <li key={k}>
-              <button
-                type="button"
-                className={k === active ? 'is-on' : ''}
-                onClick={() => setActive(k)}
-                data-testid={`token-${k}`}
-              >
-                <span className="theme-dot" style={{ background: colorOf(theme.tokens[k]) }} />
-                <span>{label(k)}</span>
-              </button>
-            </li>
+        <div className="theme-tokens">
+          {GROUPS.map((g) => (
+            <div className="theme-group" key={g.en}>
+              <p className="theme-group-label">{ar ? g.ar : g.en}</p>
+              <ul>
+                {g.keys.map((k) => (
+                  <li key={k}>
+                    <button
+                      type="button"
+                      className={k === active ? 'is-on' : ''}
+                      onClick={() => setActive(k)}
+                      data-testid={`token-${k}`}
+                    >
+                      <span className="theme-dot" style={{ background: colorOf(theme.tokens[k]) }} />
+                      <span>{label(k)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
 
         <div className="theme-palette">
           <p className="theme-now">
@@ -94,6 +103,13 @@ export function ThemeEditor() {
             <b>{label(active)}</b>
             <code dir="ltr">{colorOf(spec)}</code>
           </p>
+          <div className="theme-matrix">
+            <div className="theme-row is-head">
+              <span className="theme-fam" />
+              <div className="theme-swatches">
+                {SHADES.map((sh) => <span key={sh} className="theme-shade-label">{sh}</span>)}
+              </div>
+            </div>
           {FAMILIES.map((f) => (
             <div className="theme-row" key={f}>
               <span className="theme-fam">{ar ? FAMILY_AR[f] : FAMILY_EN[f]}</span>
@@ -118,6 +134,7 @@ export function ThemeEditor() {
               </div>
             </div>
           ))}
+          </div>
         </div>
       </div>
 

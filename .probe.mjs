@@ -1,0 +1,23 @@
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+const ROOT='/tmp/mirror/dist-emu/'; const PORT=4178;
+const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=createServer(async(req,res)=>{try{const u=(req.url||'/').split('?')[0];const p=normalize(join(ROOT,u==='/'?'index.html':decodeURIComponent(u)));const i=await stat(p);if(!i.isFile())throw 0;res.writeHead(200,{'content-type':MIME[extname(p)]||'application/octet-stream'});res.end(await readFile(p));}catch{res.writeHead(404);res.end('x');}});
+await new Promise(r=>server.listen(PORT,r));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+await p.evaluateOnNewDocument(()=>localStorage.setItem('ailib.prefs.v1',JSON.stringify({lang:'ar',view:'cards',big:false})));
+await p.goto(`http://127.0.0.1:${PORT}/#/`,{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,1500));
+const info = await p.evaluate(()=>{
+  const el=document.querySelector('.eai-logo'); if(!el) return 'no .eai-logo';
+  const cs=getComputedStyle(el); const r=el.getBoundingClientRect();
+  const m=document.querySelector('.eai-logo-mark');
+  const t=el.querySelector('.logo-word'); const tb=t?t.getBoundingClientRect():null; const tr=el.querySelector('rect').getBoundingClientRect();
+  return {text:[tb&&Math.round(tb.x),tb&&Math.round(tb.width)], tile:[Math.round(tr.x),Math.round(tr.width)], rect:[Math.round(r.width),Math.round(r.height)], css:[cs.width,cs.height,cs.display,cs.maxWidth], mark:m?getComputedStyle(m).display:'none', attrs:[el.getAttribute('width'),el.getAttribute('height'),el.getAttribute('viewBox')], parent:el.parentElement.className};
+});
+console.log(JSON.stringify(info));
+await p.screenshot({path:'/tmp/probe.png'});
+await b.close(); server.close(); process.exit(0);
