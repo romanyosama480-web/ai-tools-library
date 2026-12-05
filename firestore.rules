@@ -5,9 +5,13 @@ rules_version = '2';
 //   partial owner (مالك جزئي)   members/{uid}.role == 'partial_owner'
 //   normal user   (مستخدم عادي) members/{uid}.role == 'user'
 //
-// Two invariants are enforced here, on the server, on the free tier:
+// Three invariants are enforced here, on the server, on the free tier:
 //   1. the owners list can never be emptied, so the last full owner cannot be removed;
-//   2. only the configured owner email can create that first owners record.
+//   2. only the configured owner email can create that first owners record;
+//   3. no account reads or writes any data until its address is CONFIRMED. Firebase creates an
+//      email/password account before anyone proves they own the address, so an unverified token
+//      is treated as a stranger here: the app's wall hides the UI and these rules are the wall
+//      behind it. A full owner is let through so the owner can never be locked out of his site.
 // Security Rules cannot count documents, so owners live in ONE document and the rule checks its size.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -40,6 +44,10 @@ service cloud.firestore {
     function verifiedMail() {
       return signedIn() && request.auth.token.email != null && request.auth.token.email_verified == true;
     }
+    // Confirmed address, or an existing full owner (who cannot be locked out of his own site).
+    function confirmed() {
+      return verifiedMail() || isFullOwner();
+    }
     function myInviteRole() {
       return verifiedMail() && exists(inviteRef()) ? get(inviteRef()).data.role : null;
     }
@@ -49,7 +57,7 @@ service cloud.firestore {
 
     // ---- the owners register (full owners only)
     match /meta/owners {
-      allow read: if signedIn();
+      allow read: if confirmed();
       // Bootstrap: only this address may claim the first full-owner record, and only as itself,
       // and only once the address is verified. Change the address together with appConfig.ownerEmail.
       // An unverified email/password account is refused here even when the address is the owner's:
@@ -79,9 +87,9 @@ service cloud.firestore {
     match /members/{uid} {
       // Own record, or owners (full and partial) who see the roster and the live counts.
       // A normal user cannot list other people's emails.
-      allow read: if signedIn() && (request.auth.uid == uid || isFullOwner() || isPartialOwner());
-      // A signed-in person creates their own record, as a normal user only.
-      allow create: if signedIn()
+      allow read: if confirmed() && (request.auth.uid == uid || isFullOwner() || isPartialOwner());
+      // A person with a CONFIRMED address creates their own record, as a normal user only.
+      allow create: if confirmed()
         && request.auth.uid == uid
         && request.resource.data.role == 'user'
         && request.resource.data.email == request.auth.token.email;
@@ -110,7 +118,7 @@ service cloud.firestore {
 
     // ---- settings schema: which personal settings exist (full and partial owners edit it)
     match /settingsSchema/{key} {
-      allow read: if signedIn();
+      allow read: if confirmed();
       allow create, update: if canEditLibrary()
         && key.matches('[a-z][a-z0-9_]{1,39}')
         && request.resource.data.type in ['toggle', 'choice', 'number']
@@ -125,7 +133,7 @@ service cloud.firestore {
     // ---- requests from partial owners: promote me to full owner, or add another partial owner.
     // Nothing changes until a full owner approves; approving is done by a full owner's own writes.
     match /requests/{id} {
-      allow read: if isFullOwner() || (signedIn() && resource.data.requesterUid == request.auth.uid);
+      allow read: if isFullOwner() || (confirmed() && resource.data.requesterUid == request.auth.uid);
       allow create: if isPartialOwner() && verifiedMail()
         && request.resource.data.requesterUid == request.auth.uid
         && request.resource.data.requesterEmail == myEmail()
@@ -142,12 +150,12 @@ service cloud.firestore {
 
     // ---- per-user preferences
     match /users/{uid} {
-      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read, write: if confirmed() && request.auth.uid == uid;
     }
 
     // ---- library data (signed-in only: the login wall; editable by owners when it moves to Firestore)
     match /tools/{id} {
-      allow read: if signedIn();
+      allow read: if confirmed();
       allow write: if canEditLibrary();
     }
   }
