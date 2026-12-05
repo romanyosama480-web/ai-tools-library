@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { filterTools, loadLibrary, type Library, type Tool } from '../data/library';
 import { useStore } from '../app/store';
 import { appConfig } from '../config/appConfig';
-import { Badge, Btn, Field, Spinner } from '../ui/kit';
+import { Badge, Btn, Field, Pick, Spinner } from '../ui/kit';
 
 function useLibrary() {
   const [lib, setLib] = useState<Library | null>(null);
@@ -32,17 +32,15 @@ export function LibraryPage() {
     <section>
       <div className="toolbar">
         <Field label={t('search')} value={q} onChange={setQ} placeholder={t('searchPlaceholder')} />
-        <label className="field">
-          <span>{t('category')}</span>
-          <select value={cat} onChange={(e) => { setCat(e.target.value); setLimit(appConfig.pageSize); }}>
-            <option value="">{t('all')}</option>
-            {lib.cats.map((c) => (
-              <option key={c.key} value={c.key}>
-                {lang === 'en' ? c.en || c.ar : c.ar}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Pick
+          label={t('category')}
+          value={cat}
+          onChange={(v) => { setCat(v); setLimit(appConfig.pageSize); }}
+          options={[
+            { value: '', label: t('all') },
+            ...lib.cats.map((c) => ({ value: c.key, label: lang === 'en' ? c.en || c.ar : c.ar })),
+          ]}
+        />
       </div>
 
       <p className="count">

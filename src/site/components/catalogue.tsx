@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from '../../ui/instinct';
+import { Pick } from '../../ui/kit';
 import { type Tool } from '../data/tools';
 import { A, P, guideById, toolPath } from '../lib/lookup';
 import { platformsOf } from './parts';
@@ -47,19 +48,28 @@ export function Catalogue({ list, title, sub, initialQuery }: { list: Tool[]; ti
         </label>
         <label className="cat-field">
           <span className="cat-sr">{tx('السعر', 'Price')}</span>
-          <select value={price} onChange={(e) => { setPrice(e.target.value); setShown(PAGE); }}>
-            {['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => (
-              <option key={p} value={p}>{p === 'All' ? tx('أي سعر', 'Any price') : (P[p] || p)}</option>
-            ))}
-          </select>
+          <Pick
+            ariaLabel={tx('السعر', 'Price')}
+            value={price}
+            onChange={(v) => { setPrice(v); setShown(PAGE); }}
+            options={['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => ({
+              value: p,
+              label: p === 'All' ? tx('أي سعر', 'Any price') : (P[p] || p),
+            }))}
+          />
         </label>
         <label className="cat-field">
           <span className="cat-sr">{tx('الترتيب', 'Sort')}</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="id">{tx('الترتيب: افتراضي', 'Sort: default')}</option>
-            <option value="name">{tx('الترتيب: الاسم', 'Sort: name')}</option>
-            <option value="price">{tx('الترتيب: السعر', 'Sort: price')}</option>
-          </select>
+          <Pick
+            ariaLabel={tx('الترتيب', 'Sort')}
+            value={sort}
+            onChange={setSort}
+            options={[
+              { value: 'id', label: tx('الترتيب: افتراضي', 'Sort: default') },
+              { value: 'name', label: tx('الترتيب: الاسم', 'Sort: name') },
+              { value: 'price', label: tx('الترتيب: السعر', 'Sort: price') },
+            ]}
+          />
         </label>
         <div className="cat-view" role="group" aria-label={tx('طريقة العرض', 'View')}>
           <button type="button" className={view === 'grid' ? 'is-on' : ''} onClick={() => setView('grid')} aria-pressed={view === 'grid'}>{tx('شبكة', 'Grid')}</button>

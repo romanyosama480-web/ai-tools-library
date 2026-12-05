@@ -3,7 +3,7 @@ import { roles, type RoleRequest } from '../data/roles';
 import { useStore as useSession } from '../app/store';
 import { useStore as useLib } from '../site/state/store';
 import { ChoiceRow, Group } from '../ui/instinct';
-import { Badge, Btn, Notice } from '../ui/kit';
+import { Badge, Btn, Notice, Pick } from '../ui/kit';
 import { BUILTIN, GROUPS, coerce, sortDefs, validKey, type Opt, type SettingDef } from '../data/settingsSchema';
 
 const SENTINEL = 'schema_ready';
@@ -195,12 +195,22 @@ export function SchemaBuilder() {
       <h3>{editing ? tx('تعديل إعداد', 'Edit setting') : tx('إضافة إعداد', 'Add a setting')}</h3>
       <div className="row">
         <label className="field"><span>{tx('المفتاح', 'Key')}</span><input dir="ltr" value={f.key} disabled={editing} onChange={(e) => setF({ ...f, key: e.target.value })} /></label>
-        <label className="field"><span>{tx('النوع', 'Type')}</span>
-          <select value={f.type} onChange={(e) => setF({ ...f, type: e.target.value as SettingDef['type'], def: e.target.value === 'toggle' ? false : e.target.value === 'number' ? 0 : '' })}>
-            <option value="choice">{tx('اختيار', 'Choice')}</option><option value="toggle">{tx('تشغيل/إيقاف', 'On/off')}</option><option value="number">{tx('رقم', 'Number')}</option>
-          </select></label>
-        <label className="field"><span>{tx('المجموعة', 'Group')}</span>
-          <select value={f.group} onChange={(e) => setF({ ...f, group: e.target.value as SettingDef['group'] })}>{GROUPS.map((g) => <option key={g.id} value={g.id}>{lbl(g, lang)}</option>)}</select></label>
+        <Pick
+          label={tx('النوع', 'Type')}
+          value={f.type}
+          onChange={(v) => setF({ ...f, type: v as SettingDef['type'], def: v === 'toggle' ? false : v === 'number' ? 0 : '' })}
+          options={[
+            { value: 'choice', label: tx('اختيار', 'Choice') },
+            { value: 'toggle', label: tx('تشغيل/إيقاف', 'On/off') },
+            { value: 'number', label: tx('رقم', 'Number') },
+          ]}
+        />
+        <Pick
+          label={tx('المجموعة', 'Group')}
+          value={f.group}
+          onChange={(v) => setF({ ...f, group: v as SettingDef['group'] })}
+          options={GROUPS.map((g) => ({ value: g.id, label: lbl(g, lang) }))}
+        />
         <label className="field"><span>{tx('الترتيب', 'Order')}</span><input type="number" value={f.order} onChange={(e) => setF({ ...f, order: Number(e.target.value) })} /></label>
       </div>
       <div className="row">
@@ -223,8 +233,15 @@ export function SchemaBuilder() {
         </div>
       )}
       {f.type === 'toggle' && (
-        <label className="field"><span>{tx('الافتراضي', 'Default')}</span>
-          <select value={String(f.def === true)} onChange={(e) => setF({ ...f, def: e.target.value === 'true' })}><option value="false">{tx('إيقاف', 'Off')}</option><option value="true">{tx('تشغيل', 'On')}</option></select></label>
+        <Pick
+          label={tx('الافتراضي', 'Default')}
+          value={String(f.def === true)}
+          onChange={(v) => setF({ ...f, def: v === 'true' })}
+          options={[
+            { value: 'false', label: tx('إيقاف', 'Off') },
+            { value: 'true', label: tx('تشغيل', 'On') },
+          ]}
+        />
       )}
       {f.type === 'choice' && (
         <label className="field"><span>{tx('القيمة الافتراضية (من القيم فوق)', 'Default value (one of the values above)')}</span><input dir="ltr" value={String(f.def)} onChange={(e) => setF({ ...f, def: e.target.value })} /></label>

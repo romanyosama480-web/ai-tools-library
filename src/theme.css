@@ -929,3 +929,57 @@ dialog::backdrop, [role='dialog']::backdrop { background: color-mix(in srgb, var
 }
 :where(.app-main, .auth-card) :where(input, textarea):focus-visible { outline: 2px solid var(--t-accent); outline-offset: 1px; }
 :where(.app-main) :where(button, .btn):focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+
+/* ---------- one picker everywhere: closed control and open list are both ours ---------- */
+.pick { position: relative; display: inline-flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pick-label { font-size: 13px; color: var(--t-text2); }
+.pick-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 40px; min-width: 140px; max-width: 100%;
+  padding: 0 12px; font: inherit; font-size: 14px; text-align: start;
+  color: var(--ctl-text); background: var(--ctl-surface);
+  border: 1px solid var(--ctl-line); border-radius: var(--ctl-radius); cursor: pointer;
+}
+.pick-btn:hover { border-color: var(--ctl-mark); }
+.pick-btn.is-open { border-color: var(--ctl-mark); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ctl-mark) 24%, transparent); }
+.pick-btn:focus-visible { outline: 2px solid var(--ctl-mark); outline-offset: 1px; }
+.pick-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-caret { flex: none; width: 0; height: 0; border-inline: 5px solid transparent; border-top: 6px solid var(--ctl-mark); }
+.pick-list {
+  position: absolute; z-index: 60; inset-inline-start: 0; top: calc(100% + 6px);
+  min-width: 100%; max-height: min(60vh, 320px); overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--ctl-surface); color: var(--ctl-text);
+  border: 1px solid var(--ctl-line); border-radius: var(--ctl-radius); box-shadow: var(--ctl-shadow);
+}
+.pick-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: calc(var(--ctl-radius) - 4px);
+  font-size: 14px; cursor: pointer;
+}
+.pick-item.is-active { background: var(--ctl-hover); }
+.pick-item.is-on { background: var(--ctl-selected); color: var(--ctl-text); }
+.pick-check { color: var(--ctl-mark); font-weight: 700; }
+.pick-compact .pick-btn { min-height: 36px; font-size: 13px; }
+
+/* ---------- plain inputs, textareas and search fields on the same control tokens ---------- */
+input[type='text'], input[type='email'], input[type='password'], input[type='search'], input[type='number'],
+input[type='tel'], input[type='url'], input:not([type]), textarea,
+.field input, .af input, .cat-field input, .search input {
+  color: var(--ctl-text) !important;
+  background: color-mix(in srgb, var(--ctl-surface) 45%, var(--ctl-hover)) !important;
+  border: 1px solid var(--ctl-line) !important;
+  border-radius: var(--ctl-radius) !important;
+}
+input[type='text']:hover, input[type='email']:hover, input[type='password']:hover, input[type='search']:hover,
+input[type='number']:hover, textarea:hover, .field input:hover, .af input:hover {
+  border-color: color-mix(in srgb, var(--ctl-mark) 55%, var(--ctl-line)) !important;
+}
+input[type='text']:focus, input[type='email']:focus, input[type='password']:focus, input[type='search']:focus,
+input[type='number']:focus, input[type='tel']:focus, input[type='url']:focus, textarea:focus, .field input:focus, .af input:focus {
+  outline: none !important;
+  border-color: var(--ctl-mark) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ctl-mark) 22%, transparent) !important;
+}
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--ctl-text) 45%, var(--ctl-surface)); }
+input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: var(--ctl-mark); }

@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { roles, rosterCounts, type Counts, type Invite, type InviteRole, type Member } from '../data/roles';
 import { useStore } from '../app/store';
 import { grantableRoles, roleLabels, type Role } from '../roles';
-import { Badge, Btn, Notice, Select, Spinner } from '../ui/kit';
+import { Badge, Btn, Notice, Pick, Select, Spinner } from '../ui/kit';
 import { RequestsPanel, SchemaBuilder } from './personalize';
 import { ThemeEditor } from './theme-editor';
-import { CustomTools } from '../site/pages/settings';
+import { CustomCats, CustomTools, HiddenTools } from '../site/pages/settings';
 
 export function AdminPage() {
   const { t, lang, isFullOwner, session, role, defaultLang, setDefaultLang } = useStore();
@@ -122,14 +122,15 @@ export function AdminPage() {
               <span>{t('inviteEmail')}</span>
               <input type="email" dir="ltr" required value={invEmail} onChange={(e) => setInvEmail(e.target.value)} />
             </label>
-            <label className="field">
-              <span>{t('inviteRole')}</span>
-              <select value={invRole} onChange={(e) => setInvRole(e.target.value as InviteRole)}>
-                {(['full_owner', 'partial_owner', 'user'] as InviteRole[]).map((r) => (
-                  <option key={r} value={r}>{roleLabels[r][lang]}</option>
-                ))}
-              </select>
-            </label>
+            <Pick
+              label={t('inviteRole')}
+              value={invRole}
+              onChange={(v) => setInvRole(v as InviteRole)}
+              options={(['full_owner', 'partial_owner', 'user'] as InviteRole[]).map((r) => ({
+                value: r,
+                label: roleLabels[r][lang],
+              }))}
+            />
             <Btn type="submit">{t('inviteSend')}</Btn>
           </form>
           <h3>{t('invitePending')}</h3>
@@ -183,6 +184,10 @@ export function AdminPage() {
       <h2>{lang === 'ar' ? 'إضافة أداة للمكتبة' : 'Add a tool to the library'}</h2>
       <CustomTools />
 
+      {/* These two used to sit in Settings. The owner asked for them in Admin, once, not twice. */}
+      <HiddenTools />
+      <CustomCats />
+
       <h2>{t('members')}</h2>
       <ul className="list">
         {members.map((m) => {
@@ -193,19 +198,18 @@ export function AdminPage() {
               <bdi>{m.email || m.uid}</bdi>
               <Badge tone={isOwner ? 'accent' : 'plain'}>{roleLabels[isOwner ? 'full_owner' : m.role][lang]}</Badge>
               {isFullOwner && !isOwner && (
-                <select
+                <Pick
+                  compact
+                  ariaLabel={m.email || m.uid}
                   value={m.role}
-                  onChange={(e) => {
-                    const v = e.target.value as Role;
-                    act(() => (v === 'full_owner' ? roles.addFullOwner(m.uid) : roles.setRole(m.uid, v)), '');
+                  onChange={(v) => {
+                    act(() => (v === 'full_owner' ? roles.addFullOwner(m.uid) : roles.setRole(m.uid, v as Role)), '');
                   }}
-                >
-                  {(['full_owner', 'partial_owner', 'user'] as Role[]).map((r) => (
-                    <option key={r} value={r}>
-                      {roleLabels[r][lang]}
-                    </option>
-                  ))}
-                </select>
+                  options={(['full_owner', 'partial_owner', 'user'] as Role[]).map((r) => ({
+                    value: r,
+                    label: roleLabels[r][lang],
+                  }))}
+                />
               )}
               {isFullOwner && !isOwner && (
                 <Btn kind="ghost" onClick={() => act(() => roles.removeMember(m.uid), '')}>

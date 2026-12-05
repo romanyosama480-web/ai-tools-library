@@ -146,8 +146,6 @@ export function SettingsPage() {
         </>
       )}
       <ProviderSettings />
-      <HiddenTools />
-      <CustomCats />
       <Group label={tx('إعادة ضبط', 'Reset')} heading={tx('رجوع للوضع الأصلي', 'Back to defaults')}>
         <FileButton variant="secondary" onClick={() => s.setPrefs({ view: 'cards', big: false })}>{tx('إعادة ضبط كل الإعدادات', 'Reset all settings')}</FileButton>
         <p className="lib-meta">{tx('إعداداتك بتتحفظ على جهازك ده. من صفحة قائمتي تقدر تصدّر نسخة احتياطية JSON بتشمل الإعدادات وترجّعها على أي جهاز تاني.', 'Your settings are saved on this device. From My list you can export a JSON backup that includes settings and restore it on any other device.')}</p>
