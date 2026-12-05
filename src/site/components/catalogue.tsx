@@ -15,7 +15,7 @@ const oneLine = (s: string, max = 120) => {
   return cut;
 };
 
-export function Catalogue({ list, heading, sub, initialQuery }: { list: Tool[]; heading?: React.ReactNode; sub?: React.ReactNode; initialQuery?: string }) {
+export function Catalogue({ list, title, sub, initialQuery }: { list: Tool[]; title?: React.ReactNode; sub?: React.ReactNode; initialQuery?: string }) {
   const store = useStore();
   const tx = useTx();
   const [q, setQ] = useState(initialQuery || '');
@@ -35,7 +35,7 @@ export function Catalogue({ list, heading, sub, initialQuery }: { list: Tool[]; 
 
   return (
     <section className="cat" data-testid="catalogue">
-      {heading && <h2 className="cat-heading">{heading}</h2>}
+      {title && <h1 className="cat-title">{title}</h1>}
       {sub && <div className="cat-sub">{sub}</div>}
 
       <div className="cat-toolbar">

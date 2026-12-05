@@ -19,7 +19,7 @@ export function CategoryPage({ c, i }: { c: CatMeta; i: number }) {
   const next = catMeta[i + 1];
   return (
     <>
-      <Catalogue list={list} heading={c.ar} sub={<T s={c.intro} />} />
+      <Catalogue list={list} title={c.ar} />
       <Group label={tx('رأيي', 'My take')} heading={tx('رأيي في القسم', 'My take on this category')}>
         <Callout title={tx('رأيي في القسم', 'My take on this category')} tone="note"><T s={c.pick} /></Callout>
       </Group>
@@ -64,7 +64,7 @@ export function CustomCatPage({ c }: { c: CCat }) {
   const tx = useTx();
   const list = store.merged.filter((t) => t.c === c.key && !store.hidden.includes(t.id));
   return (
-    <Catalogue list={list} heading={c.ar} sub={tx('قسم مخصص أضفته بنفسك من الإعدادات. تقدر تضيف وتعدل أدواته من صفحة الإعدادات.', 'A custom category you added yourself in Settings. You can add and edit its tools from the Settings page.')} />
+    <Catalogue list={list} title={c.ar} />
   );
 }
 

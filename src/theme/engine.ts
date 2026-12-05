@@ -28,7 +28,7 @@ export const SCALES: Record<Family, Partial<Record<Shade, string>>> = {
   red: { 50: '#FBEDEA', 100: '#F6DAD4', 200: '#EDB9AE', 300: '#DE8C7C', 400: '#C86656', 500: '#B3402F', 600: '#962F22', 700: '#7A2418', 800: '#5C1C14', 900: '#42130E', 950: '#42130E' },
   blue: { 50: '#EDF1F8', 100: '#DCE4F2', 200: '#C0CDE6', 300: '#8FA3C8', 400: '#5C769F', 500: '#2E4A7D', 600: '#243C68', 700: '#1E3358', 800: '#162744', 900: '#12203A', 950: '#0A1526' },
   green: { 50: '#EDF4EF', 100: '#DAE8DE', 200: '#B7D2C0', 300: '#87B295', 400: '#5B8E70', 500: '#2F6B4A', 600: '#275A3E', 700: '#1F4A33', 800: '#173A28', 900: '#12301F', 950: '#12301F' },
-  yellow: { 50: '#FBF3DA', 100: '#F7E9BE', 200: '#EFD894', 300: '#E4C46E', 400: '#D9B34E', 500: '#D4A63C', 600: '#B98A24', 700: '#966C16', 800: '#6F4F10', 900: '#4A340A', 950: '#4A340A' },
+  yellow: { 50: '#FEFAE6', 100: '#FCF2B8', 200: '#F9E674', 300: '#F5D83A', 400: '#EFC81A', 500: '#E4B400', 600: '#C09500', 700: '#997500', 800: '#705600', 900: '#4C3A00', 950: '#4C3A00' },
 };
 
 export const FAMILIES: Family[] = ['black', 'white', 'grey', 'brown', 'red', 'blue', 'green', 'yellow'];
@@ -54,10 +54,10 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   brand: { family: 'green', shade: '800', labelAr: 'اللون الأساسي', labelEn: 'Brand' },
   brand2: { family: 'black', shade: '900', labelAr: 'الأساسي الغامق', labelEn: 'Brand deep' },
   brandInk: { family: 'white', shade: '50', labelAr: 'نص على الأساسي', labelEn: 'Text on brand' },
-  accent: { family: 'yellow', shade: '500', labelAr: 'لون التمييز', labelEn: 'Accent' },
+  accent: { family: 'yellow', shade: '400', labelAr: 'لون التمييز', labelEn: 'Accent' },
   accentInk: { family: 'black', shade: '900', labelAr: 'نص على التمييز', labelEn: 'Text on accent' },
-  warm: { family: 'brown', shade: '100', labelAr: 'دفء الخلفية', labelEn: 'Warm wash' },
-  warmLine: { family: 'brown', shade: '200', labelAr: 'خط دافئ', labelEn: 'Warm line' },
+  warm: { family: 'grey', shade: '100', labelAr: 'دفء الخلفية', labelEn: 'Warm wash' },
+  warmLine: { family: 'grey', shade: '200', labelAr: 'خط دافئ', labelEn: 'Warm line' },
   ok: { family: 'green', shade: '700', labelAr: 'نجاح', labelEn: 'Success' },
   warn: { family: 'yellow', shade: '700', labelAr: 'تحذير', labelEn: 'Warning' },
   danger: { family: 'red', shade: '800', labelAr: 'خطأ', labelEn: 'Danger' },

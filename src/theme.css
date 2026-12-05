@@ -792,6 +792,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* ================= catalogue ================= */
 .cat { display: grid; gap: 12px; }
+.cat-title { margin: 0 0 10px; font-family: var(--t-font-head); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; color: var(--t-text); }
 .cat-heading { margin: 0; font-family: var(--t-font-head); font-size: clamp(21px, 2.4vw, 30px); color: var(--t-text); }
 .cat-sub { color: var(--t-text2); font-size: 14px; line-height: 1.6; }
 .cat-toolbar {
@@ -813,7 +814,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .tgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .tgrid.is-list { grid-template-columns: 1fr; }
 .tcard {
-  display: flex; flex-direction: column; gap: 6px; padding: 14px;
+  display: flex; flex-direction: column; gap: 6px; padding: 14px; height: 100%;
   background: var(--t-surface); border: 1px solid var(--t-line);
   border-radius: var(--t-radius); box-shadow: var(--eai-shadow-sm);
 }
@@ -821,12 +822,12 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .tcard-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .tcard-name { font-weight: 700; font-size: 15.5px; color: var(--t-brand); text-decoration: none; }
 .tcard-name:hover { text-decoration: underline; }
-.tcard-price { flex: none; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--t-warm); color: var(--t-text); }
-.tcard-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--t-text2); }
+.tcard-price { flex: none; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--t-accent) 34%, var(--t-surface)); border: 1px solid color-mix(in srgb, var(--t-accent) 62%, transparent); color: var(--t-text); }
+.tcard-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--t-text2); flex: 1 1 auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tcard-foot { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
 .tcard-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--t-line); color: var(--t-text2); }
 .tcard-tag.is-ar { border-color: var(--t-ok); color: var(--t-ok); }
-.tcard-tag.is-guide { border-color: var(--t-accent); color: var(--t-text); background: var(--t-warm); }
+.tcard-tag.is-guide { border-color: color-mix(in srgb, var(--t-accent) 62%, transparent); color: var(--t-text); background: color-mix(in srgb, var(--t-accent) 30%, var(--t-surface)); }
 .cat-more {
   justify-self: start; margin-top: 6px; height: 40px; padding-inline: 18px;
   border-radius: var(--t-radius-pill); border: 1px solid var(--t-line);

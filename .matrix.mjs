@@ -73,7 +73,15 @@ const audit = (p) => p.evaluate(() => {
 });
 
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
+const EXTRA = [390, 1440, 1920];
 const report = [];
+const fails = [];
+const check = (label, w, res) => {
+  const bad = res.scrollWidth > w || res.offenders.length > 0;
+  if (bad) fails.push({ page: label, w, scrollWidth: res.scrollWidth, off: res.offenders.slice(0, 4) });
+  console.log(label, w, res.scrollWidth, res.offenders.length, 'offenders', JSON.stringify(res.offenders.slice(0, 3)));
+  return bad;
+};
 for (const lang of ['ar', 'en']) {
   const p = await newPage(1440, 900, lang);
   await signIn(p);
@@ -86,13 +94,29 @@ for (const lang of ['ar', 'en']) {
     const cat = await audit(p);
     await p.screenshot({ path: `/tmp/mx-cat-${w}-${lang}.png`, fullPage: false });
     report.push({ lang, width: w, home, cat });
-    console.log(lang, w, 'home', home.scrollWidth, 'cat', cat.scrollWidth, home.offenders.length + cat.offenders.length, 'offenders', JSON.stringify(home.offenders.concat(cat.offenders)));
+    check('home', w, home); check('cat', w, cat);
+    if (EXTRA.includes(w)) {
+      for (const [name, hash] of [['admin', '/admin'], ['account', '/account']]) {
+        await go(p, hash);
+        const r = await audit(p);
+        await p.screenshot({ path: `/tmp/mx-${name}-${w}-${lang}.png`, fullPage: false });
+        check(name, w, r);
+      }
+    }
   }
   await p.close();
+  const g = await newPage(1440, 900, lang);
+  for (const w of EXTRA) {
+    await g.setViewport({ width: w, height: w < 500 ? 844 : 900 });
+    await go(g, '/');
+    const r = await audit(g);
+    await g.screenshot({ path: `/tmp/mx-gate-${w}-${lang}.png`, fullPage: false });
+    check('gate', w, r);
+  }
+  await g.close();
 }
 await writeFile('/tmp/overflow.json', JSON.stringify(report, null, 1));
-const fails = report.filter((r) => r.home.scrollWidth > r.width || r.cat.scrollWidth > r.width);
-console.log(fails.length === 0 ? 'NO HORIZONTAL OVERFLOW AT ANY WIDTH' : 'OVERFLOW: ' + JSON.stringify(fails.map((f) => ({ lang: f.lang, w: f.width, home: f.home.scrollWidth, cat: f.cat.scrollWidth, off: f.home.offenders.concat(f.cat.offenders).slice(0, 4) }))));
+console.log(fails.length === 0 ? 'NO HORIZONTAL OVERFLOW ON ANY PAGE AT ANY WIDTH' : 'OVERFLOW: ' + JSON.stringify(fails));
 await browser.close();
 server.close();
 process.exit(0);
