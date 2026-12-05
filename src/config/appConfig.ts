@@ -59,6 +59,12 @@ export const appConfig = {
     googleSignIn: true,
     // Switch off with VITE_MS_SIGNIN=0 until the Microsoft provider is enabled in the Firebase console.
     microsoftSignIn: (import.meta.env.VITE_MS_SIGNIN || '1') === '1',
+    // Phone sign-in stays off until there is a free SMS route. While it is false nothing renders,
+    // so a visitor never sees a half-built option.
+    phoneSignIn: (import.meta.env.VITE_PHONE_SIGNIN || '0') === '1',
+    // Email codes need a sender that reaches any inbox. Until one exists the sign-up uses
+    // Firebase's own verification email, so the switch stays off and nothing looks broken.
+    otpCodes: (import.meta.env.VITE_OTP_CODES || '0') === '1',
     // Login wall: nobody sees the library without an account. Client-side gate plus Firestore rules
     // for the data in Firestore; the static catalogue files are still public URLs (see docs).
     requireLogin: (import.meta.env.VITE_REQUIRE_LOGIN || '1') === '1',

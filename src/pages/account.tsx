@@ -73,6 +73,11 @@ export function SignInPage() {
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [recent, setRecent] = useState<Recent[]>(readRecent());
+  // Email sign-up is two steps: ask for a code, then create the account only once the code is
+  // right. Nothing is created for an address nobody has proved they can read.
+  const [stage, setStage] = useState<'form' | 'code'>('form');
+  const [code, setCode] = useState('');
+  const [emailKind, setEmailKind] = useState<'any' | 'google' | 'microsoft'>('any');
 
   if (session) {
     return (
@@ -90,15 +95,68 @@ export function SignInPage() {
       await fn();
       setMsg(okMsg);
     } catch (e: any) {
+      const raw = String(e?.message || '');
+      if (raw.startsWith('otp')) {
+        setErr(t(raw as any));
+        return;
+      }
       const key = authErrorKey(String(e?.code || ''));
       setErr(key === 'errOther' ? `${t(key)} ${String(e?.code || e?.message || e)}` : t(key));
     } finally {
       setBusy(false);
     }
   };
+  const otpErrorKey = (raw: string): import('../i18n').TKey => {
+    switch (raw) {
+      case 'wrong':
+        return 'otpWrong';
+      case 'expired':
+        return 'otpExpired';
+      case 'too_many':
+        return 'otpTooMany';
+      case 'rate_limited':
+        return 'otpRateLimited';
+      case 'not_configured':
+        return 'otpNotConfigured';
+      case 'bad_email':
+        return 'otpBadEmail';
+      default:
+        return 'otpSendFailed';
+    }
+  };
+  const postOtp = async (path: 'send' | 'verify') => {
+    const r = await fetch(`/api/otp/${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(path === 'send' ? { email } : { email, code: code.trim() }),
+    });
+    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (!r.ok || !j.ok) throw new Error(otpErrorKey(String(j.error || 'send_failed')));
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    run(() => (mode === 'in' ? auth.signInEmail(email, password) : auth.signUpEmail(email, password, name || undefined)));
+    if (mode === 'in') {
+      run(() => auth.signInEmail(email, password));
+      return;
+    }
+    if (!appConfig.features.otpCodes) {
+      // No code sender configured: the address is proven with Firebase's own verification email.
+      run(() => auth.signUpEmail(email, password, name || undefined));
+      return;
+    }
+    if (stage === 'form') {
+      run(async () => {
+        await postOtp('send');
+        setStage('code');
+      }, t('otpSent'));
+      return;
+    }
+    run(async () => {
+      await postOtp('verify');
+      await auth.signUpEmail(email, password, name || undefined);
+      setStage('form');
+      setCode('');
+    });
   };
   const useRecent = (r: Recent) => {
     if (r.provider === 'google') run(() => auth.signInGoogle());
@@ -111,7 +169,7 @@ export function SignInPage() {
 
   return (
     <section className="auth-card" aria-labelledby="auth-title">
-      <h2 id="auth-title" className="auth-title">{mode === 'in' ? t('welcomeBack') : t('createTitle')}</h2>
+      <h2 id="auth-title" className="auth-title">{stage === 'code' ? t('otpTitle') : mode === 'in' ? t('welcomeBack') : t('createTitle')}</h2>
       <p className="auth-sub">{appConfig.features.requireLogin ? (appConfig.features.microsoftSignIn ? t('gateNote') : t('gateNoteNoMs')) : t('needAccount')}</p>
 
       <div className="auth-tabs" role="tablist">
@@ -139,41 +197,95 @@ export function SignInPage() {
       )}
 
       <div className="oauth">
-        {appConfig.features.microsoftSignIn && (
-          <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInMicrosoft())}>
-            <MicrosoftIcon /> <span>{t('continueWithMicrosoft')}</span>
-          </button>
-        )}
         {appConfig.features.googleSignIn && (
           <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())}>
             <GoogleIcon /> <span>{t('continueWithGoogle')}</span>
+          </button>
+        )}
+        {appConfig.features.microsoftSignIn && (
+          <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInMicrosoft())}>
+            <MicrosoftIcon /> <span>{t('continueWithMicrosoft')}</span>
           </button>
         )}
       </div>
 
       <div className="divider"><span><MailIcon /> {t('orWithEmail')}</span></div>
 
+      <div className="email-kinds" role="group" aria-label={t('orWithEmail')}>
+        <button
+          type="button"
+          className={`kind${emailKind === 'google' ? ' on' : ''}`}
+          onClick={() => { setEmailKind('google'); setMode('up'); setStage('form'); }}
+        >
+          <GoogleIcon /> <span>{t('emailGoogleOpt')}</span>
+        </button>
+        <button
+          type="button"
+          className={`kind${emailKind === 'microsoft' ? ' on' : ''}`}
+          onClick={() => { setEmailKind('microsoft'); setMode('up'); setStage('form'); }}
+        >
+          <MicrosoftIcon /> <span>{t('emailMicrosoftOpt')}</span>
+        </button>
+      </div>
+
       <form className="auth-form" onSubmit={submit}>
-        {mode === 'up' && (
-          <label className="af"><span>{t('fullName')}</span>
-            <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
-        )}
-        <label className="af"><span>{t('email')}</span>
-          <input type="email" required autoComplete="email" inputMode="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label className="af"><span>{t('password')}</span>
-          <span className="pw">
-            <input type={show ? 'text' : 'password'} required minLength={mode === 'up' ? 8 : undefined} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
-            <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
-          </span>
-          {mode === 'up' && <small>{t('passwordHint')}</small>}
-        </label>
-        <Btn type="submit" disabled={busy}>{mode === 'in' ? t('signIn') : t('createAccount')}</Btn>
-        {mode === 'in' && (
-          <button type="button" className="linkish" disabled={busy || !email} onClick={() => run(() => auth.resetPassword(email), t('resetSent'))}>
-            {t('resetPassword')}
-          </button>
+        {mode === 'up' && stage === 'code' ? (
+          <>
+            <p className="otp-lead">
+              {t('otpLead')} <bdi>{email}</bdi>
+            </p>
+            <label className="af"><span>{t('otpLabel')}</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                dir="ltr"
+                maxLength={6}
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              />
+            </label>
+            <Btn type="submit" disabled={busy || code.length !== 6}>{t('otpVerifyBtn')}</Btn>
+            <button type="button" className="linkish" disabled={busy} onClick={() => run(async () => { await postOtp('send'); }, t('otpSent'))}>
+              {t('otpResend')}
+            </button>
+            <button type="button" className="linkish" disabled={busy} onClick={() => { setStage('form'); setCode(''); setMsg(''); setErr(''); }}>
+              {t('otpBack')}
+            </button>
+          </>
+        ) : (
+          <>
+            {mode === 'up' && (
+              <label className="af"><span>{t('fullName')}</span>
+                <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+              </label>
+            )}
+            <label className="af"><span>{t('email')}</span>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                inputMode="email"
+                dir="ltr"
+                placeholder={emailKind === 'google' ? 'name@gmail.com' : emailKind === 'microsoft' ? 'name@outlook.com' : ''}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </label>
+            <label className="af"><span>{t('password')}</span>
+              <span className="pw">
+                <input type={show ? 'text' : 'password'} required minLength={mode === 'up' ? 8 : undefined} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
+              </span>
+              {mode === 'up' && <small>{t('passwordHint')}</small>}
+            </label>
+            <Btn type="submit" disabled={busy}>{mode === 'in' ? t('signIn') : t('createAccount')}</Btn>
+            {mode === 'in' && (
+              <button type="button" className="linkish" disabled={busy || !email} onClick={() => run(() => auth.resetPassword(email), t('resetSent'))}>
+                {t('resetPassword')}
+              </button>
+            )}
+          </>
         )}
       </form>
 
