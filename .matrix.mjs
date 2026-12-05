@@ -72,7 +72,7 @@ const audit = (p) => p.evaluate(() => {
   return { vw, scrollWidth: document.documentElement.scrollWidth, bodyScroll: document.body.scrollWidth, chain, boxes: { card: box('.file-card'), shell: box('.app-shell'), main: box('.app-main'), rail: box('.app-rail'), cat: box('.cat'), grid: box('.tgrid') }, offenders: bad.slice(0, 6) };
 });
 
-const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
+const WIDTHS = [320, 360, 390, 768, 820, 1024, 1440, 1920];
 const EXTRA = [390, 1440, 1920];
 const report = [];
 const fails = [];

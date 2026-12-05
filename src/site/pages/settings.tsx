@@ -171,8 +171,7 @@ export function ProviderSettings() {
         ]}
       />
       <p className="lib-meta">
-        <a className="pf-link" href="#/account">{tx('صفحة حسابي', 'My account')}</a>
-        {session.isFullOwner || session.role === 'partial_owner' ? <> · <a className="pf-link" href="#/admin">{tx('الإدارة', 'Admin')}</a></> : null}
+        {tx('الحساب والإدارة بقوا أقسام لوحدهم في القائمة الجانبية، مش جوه الإعدادات.', 'Account and Admin are their own sections in the side rail now, not part of Settings.')}
       </p>
     </Group>
   );
