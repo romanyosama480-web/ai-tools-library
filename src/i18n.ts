@@ -105,6 +105,10 @@ const dict = {
   },
   tgIdentityDone: { ar: 'تيليجرام اتأكد', en: 'Telegram confirmed' },
   tgIdentityNote: { ar: 'اتأكدنا من حساب تيليجرام بتاعك.', en: 'Your Telegram account is confirmed.' },
+  tgLinkLead: { ar: 'اربط حساب تيليجرام بالحساب ده من غير ما تعمل حساب جديد.', en: 'Attach a Telegram account to this account, without opening a new one.' },
+  openTelegram: { ar: 'افتح تيليجرام', en: 'Open Telegram' },
+  tryAgain: { ar: 'جرّب تاني', en: 'Try again' },
+  tgAlreadyLinked: { ar: 'حساب تيليجرام ده مربوط بحساب تاني بالفعل.', en: 'That Telegram account is already attached to another account.' },
   tgSigningIn: { ar: 'بندخّلك على حسابك...', en: 'Signing you in...' },
   tgNoKey: {
     ar: 'تم التأكيد. الدخول التلقائي بيتشغّل أول ما مفتاح السيرفر يتضاف.',

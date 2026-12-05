@@ -116,6 +116,33 @@ export function SignInPage() {
     setTgStage('signing');
     setTgErr('');
     try {
+      // Signed in already, with the linking door on: attach this Telegram identity to the
+      // account in front of us instead of opening a second one for it.
+      if (appConfig.features.tgLink && auth.current()) {
+        const idToken = await auth.idToken();
+        const lr = await fetch('/api/tg/link', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
+          body: JSON.stringify({ token }),
+        });
+        const lj = (await lr.json().catch(() => ({}))) as { ok?: boolean; error?: string; telegram?: { shown?: string } };
+        if (!lr.ok || !lj.ok) {
+          setTgErr(
+            t(
+              lj.error === 'already_linked'
+                ? 'tgAlreadyLinked'
+                : lj.error === 'expired' || lj.error === 'not_verified'
+                  ? 'phoneExpired'
+                  : 'phoneUnavailable',
+            ),
+          );
+          setTgStage('expired');
+          return;
+        }
+        setTgShown(lj.telegram?.shown || '');
+        setTgStage('done');
+        return;
+      }
       const r = await fetch('/api/tg/session', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -179,6 +206,7 @@ export function SignInPage() {
     return (
       <section>
         <AccountPanel />
+        <LinkTelegramCard />
       </section>
     );
   }
@@ -501,7 +529,134 @@ export function SignInPage() {
   );
 }
 
-export function AccountPanel() {
+export 
+// The linking door, for a person who is already signed in: Telegram gets attached to the
+// account in front of them. It reuses the same server session the sign-in door uses, then
+// hands the session to /api/tg/link with this account's own ID token.
+function LinkTelegramCard() {
+  const { t } = useStore();
+  const [stage, setStage] = useState<'idle' | 'waiting' | 'done' | 'expired'>('idle');
+  const [link, setLink] = useState('');
+  const [token, setToken] = useState('');
+  const [shown, setShown] = useState('');
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const start = async () => {
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await fetch('/api/tg/start', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ mode: 'identity' }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; token?: string; link?: string };
+      if (!r.ok || !j.ok || !j.token || !j.link) throw new Error('start_failed');
+      setToken(j.token);
+      setLink(j.link);
+      setStage('waiting');
+    } catch {
+      setErr(t('phoneUnavailable'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const finish = async (tok: string) => {
+    setErr('');
+    try {
+      const idToken = await auth.idToken();
+      const r = await fetch('/api/tg/link', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
+        body: JSON.stringify({ token: tok }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; telegram?: { shown?: string } };
+      if (!r.ok || !j.ok) {
+        setErr(t(j.error === 'already_linked' ? 'tgAlreadyLinked' : j.error === 'expired' ? 'phoneExpired' : 'phoneUnavailable'));
+        setStage('expired');
+        return;
+      }
+      setShown(j.telegram?.shown || '');
+      setStage('done');
+    } catch {
+      setErr(t('phoneUnavailable'));
+      setStage('expired');
+    }
+  };
+
+  useEffect(() => {
+    if (stage !== 'waiting' || !token) return;
+    let stop = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      try {
+        const r = await fetch(`/api/tg/status?token=${token}`);
+        const j = (await r.json().catch(() => ({}))) as { status?: string };
+        if (stop) return;
+        if (j.status === 'identity_confirmed') {
+          void finish(token);
+          return;
+        }
+        if (j.status === 'expired' || j.status === 'linked' || j.status === 'minted') {
+          setStage('expired');
+          return;
+        }
+      } catch {
+        /* keep waiting */
+      }
+      if (!stop) timer = setTimeout(tick, 3000);
+    };
+    timer = setTimeout(tick, 2000);
+    return () => {
+      stop = true;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, token]);
+
+  if (!appConfig.features.tgLink) return null;
+
+  return (
+    <div className="acc-card" data-testid="tg-link-card">
+      <h3>{t('tgIdentityOption')}</h3>
+      {stage === 'idle' && (
+        <>
+          <p className="hint">{t('tgLinkLead')}</p>
+          {err && <Notice tone="warn">{err}</Notice>}
+          <Btn onClick={start} disabled={busy}>
+            {t('tgIdentityOption')}
+          </Btn>
+        </>
+      )}
+      {stage === 'waiting' && (
+        <>
+          <p className="phone-lead">{t('tgIdentityWaitLead')}</p>
+          <a className="oauth-btn" href={link} target="_blank" rel="noreferrer">
+            <TelegramIcon /> <span>{t('openTelegram')}</span>
+          </a>
+          <p className="hint">{t('tgIdentityWaitHint')}</p>
+        </>
+      )}
+      {stage === 'done' && (
+        <>
+          <Badge tone="accent">{t('tgIdentityDone')}</Badge>
+          {shown && <p className="hint"><bdi>{shown}</bdi></p>}
+          <p className="hint">{t('tgIdentityNote')}</p>
+        </>
+      )}
+      {stage === 'expired' && (
+        <>
+          {err && <Notice tone="warn">{err}</Notice>}
+          <Btn onClick={() => { setStage('idle'); setErr(''); }}>{t('tryAgain')}</Btn>
+        </>
+      )}
+    </div>
+  );
+}
+
+function AccountPanel() {
   const { t, lang, session, role, claim, invite, emailVerified, ownerEmailMatches, sendVerification, refreshAccount, signOut } = useStore();
   const [busy, setBusy] = useState<'send' | 'refresh' | null>(null);
   const [sent, setSent] = useState('');

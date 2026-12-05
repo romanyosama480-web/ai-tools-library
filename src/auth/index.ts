@@ -49,6 +49,8 @@ export interface AuthAdapter {
   ready(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   sendVerificationEmail(): Promise<void>;
+  // The signed-in person's Firebase ID token, for endpoints that must know who is asking.
+  idToken(): Promise<string>;
   reload(): Promise<void>;
   signOut(): Promise<void>;
 }
@@ -169,6 +171,11 @@ function firebaseAuth(): AuthAdapter {
       if (!auth.currentUser) throw new Error('no-session');
       await sendVerify(auth.currentUser);
     },
+    idToken: async () => {
+      const u = auth.currentUser;
+      if (!u) return '';
+      return u.getIdToken().catch(() => '');
+    },
     reload: async () => {
       const u = auth.currentUser;
       if (!u) return;
@@ -212,6 +219,7 @@ function localAuth(): AuthAdapter {
     ready: async () => undefined,
     resetPassword: async () => undefined,
     sendVerificationEmail: async () => undefined,
+    idToken: async () => '',
     reload: async () => undefined,
     signOut: async () => set(null),
   };
@@ -236,6 +244,7 @@ function supabaseAuth(): AuthAdapter {
     signInGoogle: fail,
     signInMicrosoft: fail,
     signInCustom: fail,
+    idToken: async () => '',
     ready: async () => undefined,
     resetPassword: fail,
     sendVerificationEmail: fail,

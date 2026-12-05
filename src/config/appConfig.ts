@@ -65,6 +65,10 @@ export const appConfig = {
     // Email codes need a sender that reaches any inbox. Until one exists the sign-up uses
     // Firebase's own verification email, so the switch stays off and nothing looks broken.
     otpCodes: (import.meta.env.VITE_OTP_CODES || '0') === '1',
+    // Telegram can be attached to the account that is already signed in, not only used to open a
+    // separate one. Off by default: the linking door is new and nothing on the live sign-in path
+    // depends on it.
+    tgLink: (import.meta.env.VITE_TG_LINK || '0') === '1',
     // Login wall: nobody sees the library without an account. Client-side gate plus Firestore rules
     // for the data in Firestore; the static catalogue files are still public URLs (see docs).
     requireLogin: (import.meta.env.VITE_REQUIRE_LOGIN || '1') === '1',
