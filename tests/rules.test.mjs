@@ -37,7 +37,7 @@ const reset = () =>
     for (const mail of ['friend@outlook.com', 'other@x.com', 'x@y.com']) await deleteDoc(doc(d, 'invites', mail)).catch(() => undefined);
     for (const k of ['s1', 'schema_ready']) await deleteDoc(doc(d, 'settingsSchema', k)).catch(() => undefined);
     for (const k of ['r1', 'r2']) await deleteDoc(doc(d, 'requests', k)).catch(() => undefined);
-    for (const uid of ['ownerUid', 'strangerUid', 'userUid', 'plainUid', 'partialUid', 'otherUid', 'friendUid', 'unverifiedUid']) {
+    for (const uid of ['ownerUid', 'strangerUid', 'userUid', 'plainUid', 'partialUid', 'otherUid', 'friendUid', 'unverifiedUid', 'phone_200970000000', 'tg_4242']) {
       await deleteDoc(doc(d, 'members', uid)).catch(() => undefined);
     }
   });
@@ -359,6 +359,35 @@ await check('theme: a full owner saves the theme', async () => {
 });
 
 
+
+// ---------------------------------------------------------------------------
+// 9. the two Telegram doors: a number, or an account, the bot itself confirmed
+// ---------------------------------------------------------------------------
+const phoneUser = () => db('phone_200970000000', { phone_verified: true, phone: '+200970000000', firebase: { sign_in_provider: 'custom' } });
+const tgUser = () => db('tg_4242', { telegram_verified: true, telegram_id: '4242', firebase: { sign_in_provider: 'custom' } });
+
+await check('telegram: a Telegram-verified account reads the library', () => assertSucceeds(getDoc(doc(tgUser(), 'tools/1'))));
+
+await check('telegram: it creates its own record with its own Telegram id', () =>
+  assertSucceeds(setDoc(doc(tgUser(), 'members/tg_4242'), { role: 'user', telegram_id: '4242' })));
+
+await check("telegram: it cannot create a record carrying someone else's Telegram id", () =>
+  assertFails(setDoc(doc(tgUser(), 'members/tg_4242'), { role: 'user', telegram_id: '9999' })));
+
+await check('telegram: it cannot make itself a full owner', () =>
+  assertFails(setDoc(doc(tgUser(), 'members/tg_4242'), { role: 'full_owner', telegram_id: '4242' })));
+
+await check('telegram: a phone-verified account creates its record with its own number', () =>
+  assertSucceeds(setDoc(doc(phoneUser(), 'members/phone_200970000000'), { role: 'user', phone: '+200970000000' })));
+
+await check('telegram: a phone-verified account cannot write a different number', () =>
+  assertFails(setDoc(doc(phoneUser(), 'members/phone_200970000000'), { role: 'user', phone: '+200999999999' })));
+
+await check('telegram: neither can claim the owners register', () =>
+  assertFails(setDoc(doc(tgUser(), 'meta/owners'), { owners: ['tg_4242'] })));
+
+await check('telegram: an unverified custom token is still outside the wall', () =>
+  assertFails(getDoc(doc(db('phone_200970000001', { firebase: { sign_in_provider: 'custom' } }), 'tools/1'))));
 
 await env.cleanup();
 

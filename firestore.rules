@@ -49,10 +49,14 @@ service cloud.firestore {
     function phoneVerified() {
       return signedIn() && request.auth.token.phone_verified == true;
     }
-    // Confirmed address, a Telegram-verified number, or an existing full owner (who cannot be
-    // locked out of his own site).
+    // A Telegram account confirmed by the bot itself: no code, no password, no email.
+    function telegramVerified() {
+      return signedIn() && request.auth.token.telegram_verified == true;
+    }
+    // Confirmed address, a Telegram-verified number or account, or an existing full owner
+    // (who cannot be locked out of his own site).
     function confirmed() {
-      return verifiedMail() || phoneVerified() || isFullOwner();
+      return verifiedMail() || phoneVerified() || telegramVerified() || isFullOwner();
     }
     function myInviteRole() {
       return verifiedMail() && exists(inviteRef()) ? get(inviteRef()).data.role : null;
@@ -106,7 +110,8 @@ service cloud.firestore {
         && request.auth.uid == uid
         && request.resource.data.role == 'user'
         && ((request.auth.token.email != null && request.resource.data.email == request.auth.token.email)
-            || (phoneVerified() && request.resource.data.phone == request.auth.token.phone));
+            || (phoneVerified() && request.resource.data.phone == request.auth.token.phone)
+            || (telegramVerified() && request.resource.data.telegram_id == request.auth.token.telegram_id));
       // Only a full owner hands out partial ownership or changes roles, or the invited person
       // takes exactly the role in their own pending invite (verified email only).
       allow update: if (isFullOwner() && request.resource.data.role in ['partial_owner', 'user'])

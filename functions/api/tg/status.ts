@@ -27,6 +27,7 @@ export const onRequestGet = async (context: any) => {
   return json({
     ok: true,
     status: session.status,
+    mode: session.mode || 'phone',
     phone: session.status === 'verified' ? session.phone : session.phone ? mask(session.phone) : null,
     verifiedBy: session.status === 'verified' ? session.phoneVerifiedBy : null,
   });

@@ -4,7 +4,7 @@ import { useStore } from '../app/store';
 import { appConfig } from '../config/appConfig';
 import { roleLabels } from '../roles';
 import { Badge, Btn, Notice } from '../ui/kit';
-import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon } from '../ui/authicons';
+import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '../ui/authicons';
 
 // Accounts used before on this device: email + method only, never a password or token.
 const RECENT_KEY = 'eai.recent.accounts';
@@ -79,34 +79,80 @@ export function SignInPage() {
   const [code, setCode] = useState('');
   const [emailKind, setEmailKind] = useState<'any' | 'google' | 'microsoft'>('any');
 
-  // The fifth option: a number confirmed through Telegram. It stops at "confirmed by
-  // Telegram" while the account decision is open; nothing here creates an account.
-  const [phoneStage, setPhoneStage] = useState<'off' | 'waiting' | 'code' | 'done' | 'expired'>('off');
-  const [phoneToken, setPhoneToken] = useState('');
-  const [phoneLink, setPhoneLink] = useState('');
-  const [phoneShown, setPhoneShown] = useState('');
-  const [phoneCode, setPhoneCode] = useState('');
-  const [phoneErr, setPhoneErr] = useState('');
-  const [phoneBusy, setPhoneBusy] = useState(false);
+  // Two Telegram doors share one state machine: a confirmed number (the fifth option) and a
+  // confirmed Telegram account (the sixth option). Both end at the same server-minted session.
+  const [tgMode, setTgMode] = useState<'phone' | 'identity' | null>(null);
+  const [tgStage, setTgStage] = useState<'off' | 'waiting' | 'code' | 'signing' | 'done' | 'expired'>('off');
+  const [tgToken, setTgToken] = useState('');
+  const [tgLink, setTgLink] = useState('');
+  const [tgShown, setTgShown] = useState('');
+  const [tgCode, setTgCode] = useState('');
+  const [tgErr, setTgErr] = useState('');
+  const [tgBusy, setTgBusy] = useState(false);
+  const [tgNoKey, setTgNoKey] = useState(false);
 
-  // While the visitor is in Telegram, this tab asks the server whether the code went out.
+  const resetTg = () => {
+    setTgMode(null);
+    setTgStage('off');
+    setTgToken('');
+    setTgLink('');
+    setTgShown('');
+    setTgCode('');
+    setTgErr('');
+    setTgNoKey(false);
+  };
+
+  // The server mints a session only for what Telegram itself confirmed. If its signing key is
+  // not configured yet, the door says so instead of pretending the person is signed in.
+  const finishTg = async (token: string) => {
+    setTgStage('signing');
+    setTgErr('');
+    try {
+      const r = await fetch('/api/tg/session', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; customToken?: string; error?: string };
+      if (!r.ok || !j.ok || !j.customToken) {
+        if (j.error === 'not_configured' || r.status === 503) {
+          setTgNoKey(true);
+          setTgStage('done');
+          return;
+        }
+        setTgErr(j.error === 'not_verified' ? t('phoneExpired') : t('phoneUnavailable'));
+        setTgStage(j.error === 'not_verified' || j.error === 'expired' ? 'expired' : 'done');
+        return;
+      }
+      await auth.signInCustom(j.customToken);
+    } catch {
+      setTgErr(t('phoneUnavailable'));
+      setTgStage('expired');
+    }
+  };
+
+  // While the visitor is in Telegram, this tab asks the server what happened there.
   // It stops on its own when the stage changes or the session expires.
   useEffect(() => {
-    if (phoneStage !== 'waiting' || !phoneToken) return;
+    if (tgStage !== 'waiting' || !tgToken) return;
     let stop = false;
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
       try {
-        const r = await fetch(`/api/tg/status?token=${phoneToken}`);
+        const r = await fetch(`/api/tg/status?token=${tgToken}`);
         const j = (await r.json().catch(() => ({}))) as { status?: string; phone?: string };
         if (stop) return;
+        if (j.status === 'identity_confirmed') {
+          void finishTg(tgToken);
+          return;
+        }
         if (j.status === 'code_sent') {
-          setPhoneShown(j.phone || '');
-          setPhoneStage('code');
+          setTgShown(j.phone || '');
+          setTgStage('code');
           return;
         }
         if (j.status === 'expired') {
-          setPhoneStage('expired');
+          setTgStage('expired');
           return;
         }
       } catch {
@@ -119,7 +165,7 @@ export function SignInPage() {
       stop = true;
       clearTimeout(timer);
     };
-  }, [phoneStage, phoneToken]);
+  }, [tgStage, tgToken]);
 
   if (session) {
     return (
@@ -200,48 +246,55 @@ export function SignInPage() {
       setCode('');
     });
   };
-  const startPhone = async () => {
-    setPhoneErr('');
-    setPhoneBusy(true);
+  const startTg = async (mode: 'phone' | 'identity') => {
+    setTgMode(mode);
+    setTgErr('');
+    setTgNoKey(false);
+    setTgBusy(true);
     try {
-      const r = await fetch('/api/tg/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      const r = await fetch('/api/tg/start', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ mode }),
+      });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; token?: string; link?: string };
       if (!r.ok || !j.ok || !j.token || !j.link) throw new Error('start_failed');
-      setPhoneToken(j.token);
-      setPhoneLink(j.link);
-      setPhoneCode('');
-      setPhoneShown('');
-      setPhoneStage('waiting');
+      setTgToken(j.token);
+      setTgLink(j.link);
+      setTgCode('');
+      setTgShown('');
+      setTgStage('waiting');
     } catch {
-      setPhoneErr(t('phoneUnavailable'));
+      setTgErr(t('phoneUnavailable'));
+      setTgStage('off');
     } finally {
-      setPhoneBusy(false);
+      setTgBusy(false);
     }
   };
 
-  const verifyPhone = async () => {
-    setPhoneErr('');
-    setPhoneBusy(true);
+  const verifyTg = async () => {
+    setTgErr('');
+    setTgBusy(true);
     try {
       const r = await fetch('/api/tg/verify', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ token: phoneToken, code: phoneCode.trim() }),
+        body: JSON.stringify({ token: tgToken, code: tgCode.trim() }),
       });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; phone?: string };
       if (!r.ok || !j.ok) {
         const key =
           j.error === 'wrong' ? 'phoneWrong' : j.error === 'expired' || j.error === 'no_code' ? 'phoneExpired' : j.error === 'too_many' ? 'phoneTooMany' : 'phoneUnavailable';
-        setPhoneErr(t(key));
-        if (j.error === 'expired' || j.error === 'no_code' || j.error === 'too_many') setPhoneStage('expired');
+        setTgErr(t(key));
+        if (j.error === 'expired' || j.error === 'no_code' || j.error === 'too_many') setTgStage('expired');
         return;
       }
-      setPhoneShown(j.phone || '');
-      setPhoneStage('done');
+      setTgShown(j.phone || '');
+      await finishTg(tgToken);
     } catch {
-      setPhoneErr(t('phoneUnavailable'));
+      setTgErr(t('phoneUnavailable'));
     } finally {
-      setPhoneBusy(false);
+      setTgBusy(false);
     }
   };
 
@@ -253,6 +306,55 @@ export function SignInPage() {
       setEmail(r.email);
     }
   };
+
+  // One panel, two doors. The phone door adds the code step; the Telegram door has none.
+  const tgPanel = (
+    <div className="phone-panel" data-testid={tgMode === 'identity' ? 'tg-panel' : 'phone-panel'}>
+      {tgStage === 'waiting' && (
+        <>
+          <p className="phone-lead">{tgMode === 'identity' ? t('tgIdentityWaitLead') : t('phoneWaitLead')}</p>
+          <a className="btn phone-open" href={tgLink} target="_blank" rel="noreferrer">{t('phoneOpenTelegram')}</a>
+          <p className="hint">{tgMode === 'identity' ? t('tgIdentityWaitHint') : t('phoneWaitHint')}</p>
+          <button type="button" className="linkish" onClick={resetTg}>{t('phoneCancel')}</button>
+        </>
+      )}
+      {tgStage === 'code' && (
+        <>
+          <p className="phone-lead">
+            {t('phoneCodeLead')} <bdi dir="ltr">{tgShown}</bdi>
+          </p>
+          <label className="af"><span>{t('otpLabel')}</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              dir="ltr"
+              maxLength={6}
+              value={tgCode}
+              onChange={(e) => setTgCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
+            />
+          </label>
+          <Btn type="button" disabled={tgBusy || tgCode.length !== 6} onClick={verifyTg}>{t('otpVerifyBtn')}</Btn>
+        </>
+      )}
+      {tgStage === 'signing' && <p className="phone-lead">{t('tgSigningIn')}</p>}
+      {tgStage === 'done' && (
+        <div className="phone-done">
+          <Badge tone="accent">{tgMode === 'identity' ? t('tgIdentityDone') : t('phoneConfirmed')}</Badge>
+          {tgShown && <p className="phone-lead" dir="ltr"><bdi>{tgShown}</bdi></p>}
+          <p className="hint">{tgMode === 'identity' ? t('tgIdentityNote') : t('phoneConfirmedNote')}</p>
+          {tgNoKey && <p className="hint">{t('tgNoKey')}</p>}
+        </div>
+      )}
+      {tgStage === 'expired' && (
+        <>
+          <p className="phone-lead">{t('phoneExpired')}</p>
+          <Btn type="button" disabled={tgBusy} onClick={() => startTg(tgMode || 'phone')}>{t('phoneRestart')}</Btn>
+        </>
+      )}
+      {tgErr && <Notice tone="error">{tgErr}</Notice>}
+    </div>
+  );
 
   return (
     <section className="auth-card" aria-labelledby="auth-title">
@@ -283,75 +385,32 @@ export function SignInPage() {
         </div>
       )}
 
-      <div className="oauth">
-        {appConfig.features.googleSignIn && (
-          <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())}>
-            <GoogleIcon /> <span>{t('continueWithGoogle')}</span>
-          </button>
-        )}
-        {appConfig.features.microsoftSignIn && (
-          <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInMicrosoft())}>
-            <MicrosoftIcon /> <span>{t('continueWithMicrosoft')}</span>
-          </button>
-        )}
-      </div>
-
-      {appConfig.features.phoneSignIn && (
-        <div className="phone-opt" data-testid="phone-option">
-          {phoneStage === 'off' && (
-            <button type="button" className="oauth-btn" disabled={phoneBusy} onClick={startPhone}>
-              <PhoneIcon /> <span>{t('phoneOption')}</span>
+      <div className="gate-group">
+        <p className="gate-group-title">{t('gateGroupTap')}</p>
+        <div className="oauth">
+          {appConfig.features.googleSignIn && (
+            <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())}>
+              <GoogleIcon /> <span>{t('continueWithGoogle')}</span>
             </button>
           )}
-          {phoneStage === 'waiting' && (
-            <div className="phone-panel">
-              <p className="phone-lead">{t('phoneWaitLead')}</p>
-              <a className="btn phone-open" href={phoneLink} target="_blank" rel="noreferrer">{t('phoneOpenTelegram')}</a>
-              <p className="hint">{t('phoneWaitHint')}</p>
-              <button type="button" className="linkish" onClick={() => { setPhoneStage('off'); setPhoneToken(''); setPhoneErr(''); }}>
-                {t('phoneCancel')}
+          {appConfig.features.microsoftSignIn && (
+            <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInMicrosoft())}>
+              <MicrosoftIcon /> <span>{t('continueWithMicrosoft')}</span>
+            </button>
+          )}
+          {appConfig.features.phoneSignIn && (tgMode === null || tgMode === 'identity') && (
+            tgMode === 'identity' && tgStage !== 'off' ? tgPanel : (
+              <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('identity')} data-testid="tg-option">
+                <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
               </button>
-            </div>
+            )
           )}
-          {phoneStage === 'code' && (
-            <div className="phone-panel">
-              <p className="phone-lead">
-                {t('phoneCodeLead')} <bdi dir="ltr">{phoneShown}</bdi>
-              </p>
-              <label className="af"><span>{t('otpLabel')}</span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  dir="ltr"
-                  maxLength={6}
-                  value={phoneCode}
-                  onChange={(e) => setPhoneCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                />
-              </label>
-              <Btn type="button" disabled={phoneBusy || phoneCode.length !== 6} onClick={verifyPhone}>{t('otpVerifyBtn')}</Btn>
-            </div>
-          )}
-          {phoneStage === 'done' && (
-            <div className="phone-panel phone-done">
-              <Badge tone="accent">{t('phoneConfirmed')}</Badge>
-              <p className="phone-lead" dir="ltr"><bdi>{phoneShown}</bdi></p>
-              <p className="hint">{t('phoneConfirmedNote')}</p>
-            </div>
-          )}
-          {phoneStage === 'expired' && (
-            <div className="phone-panel">
-              <p className="phone-lead">{t('phoneExpired')}</p>
-              <Btn type="button" disabled={phoneBusy} onClick={startPhone}>{t('phoneRestart')}</Btn>
-            </div>
-          )}
-          {phoneErr && <Notice tone="error">{phoneErr}</Notice>}
         </div>
-      )}
+      </div>
 
-      <div className="divider"><span><MailIcon /> {t('orWithEmail')}</span></div>
-
-      <div className="email-kinds" role="group" aria-label={t('orWithEmail')}>
+      <div className="gate-group">
+        <p className="gate-group-title"><MailIcon /> {t('gateGroupEmail')}</p>
+        <div className="email-kinds" role="group" aria-label={t('gateGroupEmail')}>
         <button
           type="button"
           className={`kind${emailKind === 'google' ? ' on' : ''}`}
@@ -428,6 +487,21 @@ export function SignInPage() {
           </>
         )}
       </form>
+      </div>
+
+      {appConfig.features.phoneSignIn && (
+        <div className="gate-group">
+          <p className="gate-group-title"><PhoneIcon /> {t('gateGroupPhone')}</p>
+          <div className="phone-opt" data-testid="phone-option">
+            {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : tgMode === null || tgMode === 'phone' ? (
+              <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')}>
+                <PhoneIcon /> <span>{t('phoneOption')}</span>
+              </button>
+            ) : null}
+          </div>
+        </div>
+      )}
+
 
       {msg && <Notice tone="plain">{msg}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}

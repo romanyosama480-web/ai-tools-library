@@ -81,7 +81,23 @@ export const onRequestPost = async (context: any) => {
     const token = text.split(/\s+/)[1] || '';
     if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: true });
     const session = await readSession(env, token);
-    if (!session || session.status === 'verified') return json({ ok: true });
+    if (!session || session.status !== 'awaiting_chat') return json({ ok: true });
+
+    // Telegram identity: opening the link from that account is the whole proof. No code,
+    // no contact request, one line back so the person knows to return to the site.
+    if (session.mode === 'identity') {
+      await writeSession(env, token, {
+        ...session,
+        status: 'identity_confirmed',
+        chatId,
+        tgUserId: String(fromId),
+        tgUsername: message.from?.username || null,
+        confirmedAt: Date.now(),
+      });
+      await send(env, chatId, 'تم التأكيد. ارجع للموقع.\nConfirmed. Go back to the site.');
+      return json({ ok: true });
+    }
+
     await writeSession(env, token, { ...session, status: 'awaiting_contact', chatId, fromId });
     await env.OTP_CODES.put(`tgchat:${chatId}`, token, { expirationTtl: TTL_SECONDS });
     await send(

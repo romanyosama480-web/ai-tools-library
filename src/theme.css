@@ -1067,3 +1067,31 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 .phone-lead { margin: 0; font-size: 0.95rem; line-height: 1.65; color: var(--t-text); }
 .phone-open { align-self: flex-start; text-decoration: none; }
 .phone-done { background: color-mix(in srgb, var(--t-ok) 8%, var(--t-surface)); }
+
+/* ---------- the sign-in gate: three groups ----------
+   One tap (Google, Microsoft, Telegram), an email account, a phone number.
+   Each group is a title with a hairline, then its controls. */
+.auth-card .gate-group { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.gate-group-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--t-muted);
+}
+.gate-group-title::after { content: ''; flex: 1; height: 1px; background: var(--t-line); }
+.gate-group-title svg { flex: none; width: 16px; height: 16px; }
+.gate-group .phone-opt { margin: 0; }
+.gate-group .email-kinds { margin-top: 0; }
+.gate-group .kind {
+  border-radius: 999px;
+  border: 1px solid var(--eai-line);
+  background: var(--eai-paper);
+  color: var(--t-brand);
+  font-weight: 600;
+  min-height: 46px;
+}
+.gate-group .kind:hover { border-color: var(--t-accent); background: var(--eai-gold-wash); }
+.gate-group .kind.on { border-color: var(--t-accent); box-shadow: inset 0 0 0 1px var(--t-accent); }

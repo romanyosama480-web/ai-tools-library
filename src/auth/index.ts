@@ -6,6 +6,7 @@ import {
   reload as reloadUser,
   sendEmailVerification,
   sendPasswordResetEmail,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut as fbSignOut,
@@ -23,7 +24,7 @@ export type Session = {
   // Firebase only sets this after the person clicks the link in the verification email.
   // The owner claim in firestore.rules needs it, so the UI has to know it too.
   emailVerified: boolean;
-  provider: 'google' | 'microsoft' | 'password' | 'local';
+  provider: 'google' | 'microsoft' | 'password' | 'phone' | 'telegram' | 'local';
   photo: string | null;
 };
 
@@ -35,6 +36,8 @@ export interface AuthAdapter {
   signInEmail(email: string, password: string): Promise<void>;
   signInGoogle(): Promise<void>;
   signInMicrosoft(): Promise<void>;
+  // A session the server minted after Telegram confirmed a number or an identity.
+  signInCustom(customToken: string): Promise<void>;
   ready(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   sendVerificationEmail(): Promise<void>;
@@ -51,6 +54,9 @@ type FbUserLike = {
   providerData?: { providerId: string }[];
 };
 const providerOf = (u: FbUserLike): Session['provider'] => {
+  // Server-minted sessions have no providerData; their uid says which door they came through.
+  if (u.uid.startsWith('phone_')) return 'phone';
+  if (u.uid.startsWith('tg_')) return 'telegram';
   const id = u.providerData?.[0]?.providerId;
   return id === 'google.com' ? 'google' : id === 'microsoft.com' ? 'microsoft' : 'password';
 };
@@ -119,6 +125,9 @@ function firebaseAuth(): AuthAdapter {
       p.setCustomParameters({ prompt: 'select_account' });
       await signInWithPopup(auth, p);
     },
+    signInCustom: async (customToken) => {
+      await signInWithCustomToken(auth, customToken);
+    },
     ready: async () => {
       await auth.authStateReady();
     },
@@ -168,6 +177,7 @@ function localAuth(): AuthAdapter {
     signInEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
     signInGoogle: async () => set({ uid: 'demo-google', email: 'demo@google.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),
     signInMicrosoft: async () => set({ uid: 'demo-microsoft', email: 'demo@microsoft.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),
+    signInCustom: async (token) => set({ uid: 'demo-custom-' + token.slice(0, 8), email: null, name: null, emailVerified: true, provider: 'telegram', photo: null }),
     ready: async () => undefined,
     resetPassword: async () => undefined,
     sendVerificationEmail: async () => undefined,
@@ -194,6 +204,7 @@ function supabaseAuth(): AuthAdapter {
     signInEmail: fail,
     signInGoogle: fail,
     signInMicrosoft: fail,
+    signInCustom: fail,
     ready: async () => undefined,
     resetPassword: fail,
     sendVerificationEmail: fail,

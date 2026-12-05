@@ -2,10 +2,10 @@
 // The last step of the phone door: a session that was verified through Telegram becomes
 // a Firebase custom token for that number's account.
 //
-// The minting rule, in code and nowhere else: this endpoint signs a token for exactly one
-// uid shape, phone_<digits of the number Telegram confirmed>, and for nothing else. There
-// is no parameter that names a uid, no email path, no owner path. If the session was not
-// verified by Telegram, nothing is signed.
+// The minting rule, in code and nowhere else: this endpoint signs a token for exactly two
+// uid shapes - phone_<digits of the number Telegram confirmed>, and tg_<the Telegram account
+// that opened the link> - and for nothing else. There is no parameter that names a uid, no
+// email path, no owner path. If the session was not confirmed through Telegram, nothing is signed.
 //
 // Bindings: OTP_CODES (KV), FIREBASE_SA (secret, the service account JSON).
 
@@ -71,13 +71,32 @@ export const onRequestPost = async (context: any) => {
   if (!raw) return json({ ok: false, error: 'expired' }, 400);
 
   const session = JSON.parse(raw) as Record<string, any>;
-  // The only door: Telegram verified this number in this session.
-  if (session.status !== 'verified' || session.phoneVerifiedBy !== 'telegram' || !session.phone) {
-    return json({ ok: false, error: 'not_verified' }, 403);
-  }
 
-  const digits = String(session.phone).replace(/[^0-9]/g, '');
-  if (digits.length < 6) return json({ ok: false, error: 'not_verified' }, 403);
+  // The two doors, and only these two. A phone session needs the code Telegram sent into
+  // that chat; an identity session needs the /start that arrived from that Telegram account.
+  let uid = '';
+  let claims: Record<string, unknown> = {};
+  let shown = '';
+
+  if (session.mode === 'identity') {
+    if (session.status !== 'identity_confirmed' || !session.tgUserId) {
+      return json({ ok: false, error: 'not_verified' }, 403);
+    }
+    const tgId = String(session.tgUserId).replace(/[^0-9]/g, '');
+    if (!tgId) return json({ ok: false, error: 'not_verified' }, 403);
+    uid = `tg_${tgId}`;
+    claims = { telegram_id: tgId, telegram_verified: true };
+    shown = session.tgUsername ? `@${session.tgUsername}` : tgId;
+  } else {
+    if (session.status !== 'verified' || session.phoneVerifiedBy !== 'telegram' || !session.phone) {
+      return json({ ok: false, error: 'not_verified' }, 403);
+    }
+    const digits = String(session.phone).replace(/[^0-9]/g, '');
+    if (digits.length < 6) return json({ ok: false, error: 'not_verified' }, 403);
+    uid = `phone_${digits}`;
+    claims = { phone: `+${digits}`, phone_verified: true };
+    shown = `+${digits}`;
+  }
 
   let sa: { client_email?: string; private_key?: string } = {};
   try {
@@ -87,16 +106,12 @@ export const onRequestPost = async (context: any) => {
   }
   if (!sa.client_email || !sa.private_key) return json({ ok: false, error: 'not_configured' }, 503);
 
-  const uid = `phone_${digits}`;
-  const customToken = await signJwt(sa.client_email, sa.private_key, uid, {
-    phone: `+${digits}`,
-    phone_verified: true,
-  });
+  const customToken = await signJwt(sa.client_email, sa.private_key, uid, claims);
 
   // One session, one account: the session is spent.
   await env.OTP_CODES.put(`tgsess:${token}`, JSON.stringify({ ...session, status: 'minted' }), {
     expirationTtl: 900,
   });
 
-  return json({ ok: true, customToken, uid, phone: `+${digits}` });
+  return json({ ok: true, customToken, uid, mode: session.mode || 'phone', shown });
 };

@@ -1,7 +1,10 @@
-// POST /api/tg/start  {}
-// Opens a phone-verification session: a random token, kept in KV for 15 minutes,
-// and the deep link the browser sends the visitor to. The token is the only thing
-// that ties a Telegram chat to this browser tab.
+// POST /api/tg/start  { mode }
+// Opens a Telegram session: a random token, kept in KV for 15 minutes, and the deep
+// link the browser sends the visitor to. The token is the only thing that ties a
+// Telegram chat to this browser tab.
+//
+//   mode 'phone'    the bot asks for a contact share and sends a code into the chat
+//   mode 'identity' no code at all: opening the link from a Telegram account is the proof
 //
 // Bindings (Cloudflare Pages -> Settings):
 //   OTP_CODES          KV namespace: holds the session and the hashed code
@@ -23,19 +26,27 @@ const token = () => {
 };
 
 export const onRequestPost = async (context: any) => {
-  const { env } = context;
+  const { request, env } = context;
+  let mode = 'phone';
+  try {
+    const body = await request.json();
+    if (body?.mode === 'identity') mode = 'identity';
+  } catch {
+    /* no body: the phone mode */
+  }
   if (!env?.OTP_CODES || !env?.TELEGRAM_BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
 
   const bot = String(env.TG_BOT_USERNAME || 'eaiworld_verify_bot').replace(/^@/, '');
   const id = token();
   await env.OTP_CODES.put(
     `tgsess:${id}`,
-    JSON.stringify({ status: 'awaiting_chat', createdAt: Date.now() }),
+    JSON.stringify({ status: 'awaiting_chat', mode, createdAt: Date.now() }),
     { expirationTtl: TTL_SECONDS },
   );
 
   return json({
     ok: true,
+    mode,
     token: id,
     link: `https://t.me/${bot}?start=${id}`,
     bot,

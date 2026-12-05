@@ -75,7 +75,7 @@ for (const [w, h, tag] of [[390, 844, '390'], [1280, 900, '1280']]) {
   await go(p, '/admin');
   const adminFacts = await p.evaluate(() => {
     const t = document.body.innerText;
-    return { hideBlock: t.includes('إخفاء أدوات من المكتبة'), catsBlock: t.includes('أقسام مخصصة وإخفاء أقسام'), nativeSelects: document.querySelectorAll('select').length };
+    return { hideBlock: t.includes('إخفاء أدوات من المكتبة'), catsBlock: t.includes('أقسام مخصصة وإخفاء أقسام'), addFullBlock: t.includes('أضف مالك كامل'), nativeSelects: document.querySelectorAll('select').length, memberPicks: document.querySelectorAll('[data-pick],button[aria-label]').length };
   });
   console.log('admin', tag, JSON.stringify(adminFacts));
   await shot(p, `admin-${tag}-ar`);
