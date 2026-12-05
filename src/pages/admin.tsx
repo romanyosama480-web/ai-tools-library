@@ -4,6 +4,7 @@ import { useStore } from '../app/store';
 import { grantableRoles, roleLabels, type Role } from '../roles';
 import { Badge, Btn, Notice, Select, Spinner } from '../ui/kit';
 import { RequestsPanel, SchemaBuilder } from './personalize';
+import { ThemeEditor } from './theme-editor';
 
 export function AdminPage() {
   const { t, lang, isFullOwner, session, role, defaultLang, setDefaultLang } = useStore();
@@ -91,6 +92,8 @@ export function AdminPage() {
           />
         </div>
       )}
+
+      {isFullOwner && <ThemeEditor />}
 
       <RequestsPanel onChanged={reload} />
       <SchemaBuilder />

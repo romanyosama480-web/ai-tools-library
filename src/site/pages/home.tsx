@@ -14,22 +14,41 @@ export function Home() {
   const tx = useTx();
   return (
     <>
-      <Group label={tx('المنصة (المرحلة الأولى)', 'The platform (stage one)')} heading={tx('ابدأ من هنا', 'Start here')}>
-        <Rows>
-          <Row number={1} name={tx('استكشاف متقدم', 'Advanced explore')} detail={tx('فلتر بالقسم والسعر والعربي والمنصة (Android وiOS وكمبيوتر)، وعرض مضغوط أو مفصل.', 'Filter by category, price, Arabic support and platform (Android, iOS, desktop), with compact or detailed view.')} />
-          <Row number={2} name={tx(`${guides.length} دليل كامل`, `${guides.length} full guides`)} detail={tx('روابط رسمية للتحميل والتسجيل، وخطوات التثبيت وإنشاء الحساب وأول استخدام.', 'Official download and signup links, with install, account creation and first-use steps.')} />
-          <Row number={3} name={tx(`${cos.length} شركة`, `${cos.length} companies`)} detail={tx('شركة ← موديل ← تطبيق، وخريطة علاقات لكل أداة.', 'Company, model, app, and a relationship map for every tool.')} />
-          <Row number={4} name={tx('قائمتي والمقارنة', 'My list and compare')} detail={tx('اختار أدواتك وقارن لحد 4 أدوات، وبيتحفظوا على جهازك.', 'Pick your tools and compare up to 4; they are saved on your device.')} />
-        </Rows>
-        <div className="lib-cta">
-          <Link className="file-button is-compact" to="/explore">{tx('استكشف', 'Explore')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/surfaces">{tx('بيشتغل فين؟', 'Where does it run?')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/companies">{tx('الشركات', 'Companies')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/tree">{tx('الهيكل', 'Tree')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/compare">{tx('قارن', 'Compare')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/mine">{tx('قائمتي', 'My list')}</Link>
+      <div className="dash" data-testid="dash">
+        <ul className="dash-stats">
+          <li><b>{tools.length}</b><span>{tx('أداة','tools')}</span></li>
+          <li><b>{catMeta.length}</b><span>{tx('قسم','categories')}</span></li>
+          <li><b>{guides.length}</b><span>{tx('دليل كامل','full guides')}</span></li>
+          <li><b>{cos.length}</b><span>{tx('شركة','companies')}</span></li>
+          <li><b>{deepTotal}</b><span>{tx('تحليل معمّق','deep dives')}</span></li>
+        </ul>
+        <div className="dash-actions">
+          <Link className="dash-action is-main" to="/explore">
+            <b>{tx('استكشاف متقدم','Advanced explore')}</b>
+            <span>{tx('فلتر بالقسم والسعر والعربي والمنصة، وعرض مضغوط أو مفصل.','Filter by category, price, Arabic support and platform, compact or detailed.')}</span>
+          </Link>
+          <Link className="dash-action" to="/search">
+            <b>{tx('دوّر على أداة','Find a tool')}</b>
+            <span>{tx('بالاسم أو بالاستخدام، في كل الأدوات.','By name or by what you need, across every tool.')}</span>
+          </Link>
+          <Link className="dash-action" to="/mine">
+            <b>{tx('قائمتي','My list')}</b>
+            <span>{tx('الأدوات اللي اخترتها، ومحفوظة على جهازك.','The tools you picked, saved on your device.')}</span>
+          </Link>
+          <Link className="dash-action" to="/compare">
+            <b>{tx('قارن','Compare')}</b>
+            <span>{tx('قارن لحد 4 أدوات جنب بعض.','Put up to 4 tools side by side.')}</span>
+          </Link>
+          <Link className="dash-action" to="/guide">
+            <b>{tx('الدليل','Guide')}</b>
+            <span>{tx('لو تايه: موديل ولا منتج ولا وكيل، وخطة من 3 أدوات.','If you are lost: model vs product vs agent, and a 3-tool plan.')}</span>
+          </Link>
+          <Link className="dash-action" to="/surfaces">
+            <b>{tx('بيشتغل فين؟','Where does it run?')}</b>
+            <span>{tx('Android وiOS وكمبيوتر وويب.','Android, iOS, desktop and web.')}</span>
+          </Link>
         </div>
-      </Group>
+      </div>
 
       <Group label={tx('الأقدم', 'The classics')} heading={tx('تحب تبدأ منين؟', 'Where would you like to start?')}>
         <Rows>

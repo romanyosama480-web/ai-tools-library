@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif; background: #fff; }
+  .opt { display: grid; grid-template-columns: 1fr 1fr; width: 900px; }
+  .pane { padding: 34px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .light { background: #f4f5f6; color: #101214; }
+  .dark { background: #0b0c0e; color: #f2f3f4; }
+  .pane svg { width: 360px; height: 130px; }
+  .cap { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
+  .name { font-size: 13px; letter-spacing: .04em; opacity: .8; }
+  #palette { width: 900px; background: #fff; padding: 26px 30px 30px; font-family: 'Inter','DejaVu Sans',system-ui,sans-serif; color: #101214; }
+  #palette h3 { margin: 0 0 14px; font-size: 15px; letter-spacing: .02em; }
+  .bar { display: flex; height: 56px; border-radius: 10px; overflow: hidden; }
+  .bar div { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 18px; margin-top: 16px; font-size: 12px; }
+  .legend b { display: block; font-size: 12.5px; }
+  .legend span { color: #5b6167; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+
+<!-- A: orbit monogram -->
+<section class="opt" id="optA">
+  <div class="pane light">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Option A light">
+      <circle cx="58" cy="75" r="40" fill="none" stroke="#101214" stroke-width="7"/>
+      <path d="M42 56h34M42 75h26M42 94h34" stroke="#101214" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="92" cy="43" r="7" fill="#12704f"/>
+      <text x="118" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#101214">EAI</text>
+      <text x="121" y="112" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="#5b6167">WORLD</text>
+    </svg>
+    <div class="cap">Option A · light</div>
+  </div>
+  <div class="pane dark">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Option A dark">
+      <circle cx="58" cy="75" r="40" fill="none" stroke="#f2f3f4" stroke-width="7"/>
+      <path d="M42 56h34M42 75h26M42 94h34" stroke="#f2f3f4" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="92" cy="43" r="7" fill="#3ecf8e"/>
+      <text x="118" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#f2f3f4">EAI</text>
+      <text x="121" y="112" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="#9aa1a8">WORLD</text>
+    </svg>
+    <div class="cap">Option A · dark</div>
+  </div>
+</section>
+
+<!-- B: four tiles -->
+<section class="opt" id="optB">
+  <div class="pane light">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Option B light">
+      <rect x="22" y="42" width="26" height="26" rx="7" fill="#101214"/>
+      <rect x="54" y="42" width="26" height="26" rx="7" fill="#101214"/>
+      <rect x="22" y="74" width="26" height="26" rx="7" fill="#101214"/>
+      <rect x="54" y="74" width="26" height="26" rx="7" fill="#b3261e" transform="rotate(-14 67 87)"/>
+      <text x="110" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#101214">EAI</text>
+      <text x="113" y="112" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="#5b6167">WORLD</text>
+    </svg>
+    <div class="cap">Option B · light</div>
+  </div>
+  <div class="pane dark">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Option B dark">
+      <rect x="22" y="42" width="26" height="26" rx="7" fill="#f2f3f4"/>
+      <rect x="54" y="42" width="26" height="26" rx="7" fill="#f2f3f4"/>
+      <rect x="22" y="74" width="26" height="26" rx="7" fill="#f2f3f4"/>
+      <rect x="54" y="74" width="26" height="26" rx="7" fill="#ff6b5e" transform="rotate(-14 67 87)"/>
+      <text x="110" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#f2f3f4">EAI</text>
+      <text x="113" y="112" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="#9aa1a8">WORLD</text>
+    </svg>
+    <div class="cap">Option B · dark</div>
+  </div>
+</section>
+
+<!-- C: aperture -->
+<section class="opt" id="optC">
+  <div class="pane light">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Option C light">
+      <rect x="18" y="35" width="80" height="80" rx="22" fill="#101214"/>
+      <path d="M58 52 L76 98 H40 Z" fill="#f4f5f6"/>
+      <path d="M58 70 L66 90 H50 Z" fill="#12704f"/>
+      <text x="118" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#101214">EAI</text>
+      <text x="121" y="112" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="#5b6167">WORLD</text>
+    </svg>
+    <div class="cap">Option C · light</div>
+  </div>
+  <div class="pane dark">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Option C dark">
+      <rect x="18" y="35" width="80" height="80" rx="22" fill="#f2f3f4"/>
+      <path d="M58 52 L76 98 H40 Z" fill="#0b0c0e"/>
+      <path d="M58 70 L66 90 H50 Z" fill="#3ecf8e"/>
+      <text x="118" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#f2f3f4">EAI</text>
+      <text x="121" y="112" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="7.5" fill="#9aa1a8">WORLD</text>
+    </svg>
+    <div class="cap">Option C · dark</div>
+  </div>
+</section>
+
+<!-- palette proportions -->
+<section id="palette">
+  <h3>New default palette · proportions across all eight families</h3>
+  <div class="bar">
+    <div style="flex:52;background:#f4f5f6;color:#101214;border:1px solid #e3e5e7">white + grey 52%</div>
+    <div style="flex:18;background:#101214;color:#f2f3f4">black 18%</div>
+    <div style="flex:14;background:#12704f;color:#eafaf3">deep green 14%</div>
+    <div style="flex:7;background:#b3261e;color:#fdecea">dark red 7%</div>
+    <div style="flex:5;background:#1f5fa8;color:#e9f1fb">blue 5%</div>
+    <div style="flex:3;background:#a9754a;color:#fdf5ee">brown 3%</div>
+    <div style="flex:1;background:#f2b705;color:#241a00">1%</div>
+  </div>
+  <div class="legend">
+    <div><b><span class="sw" style="background:#f4f5f6"></span>white / grey 50–200</b><span>page, cards, lines, quiet surfaces</span></div>
+    <div><b><span class="sw" style="background:#101214"></span>black 900</b><span>text, headers, dark bands</span></div>
+    <div><b><span class="sw" style="background:#12704f"></span>deep green 800</b><span>primary actions, active nav, brand</span></div>
+    <div><b><span class="sw" style="background:#b3261e"></span>dark red 800</b><span>secondary emphasis, destructive, alerts</span></div>
+    <div><b><span class="sw" style="background:#1f5fa8"></span>blue 700</b><span>links, info, counts</span></div>
+    <div><b><span class="sw" style="background:#a9754a"></span>brown 300–500</b><span>warm section washes, category tags</span></div>
+    <div><b><span class="sw" style="background:#f2b705"></span>yellow 500</b><span>accent only: badges, focus rings, one marker</span></div>
+    <div><b>grey 600</b><span>muted text, secondary labels</span></div>
+  </div>
+</section>
+
+</body>
+</html>
