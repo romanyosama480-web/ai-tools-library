@@ -1,0 +1,100 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from '../../ui/instinct';
+import { type Tool } from '../data/tools';
+import { A, P, guideById, toolPath } from '../lib/lookup';
+import { platformsOf } from './parts';
+import { useStore, useTx } from '../state/store';
+
+// The catalogue: a toolbar (count, sort, price filter, view) and a responsive grid
+// of tool cards. This is the main area of the home page and of every category page.
+const PAGE = 36;
+
+const oneLine = (s: string, max = 120) => {
+  const first = (s || '').split(/(?<=\.)\s/)[0] || '';
+  const cut = first.length > max ? first.slice(0, max).replace(/[\s،,.-]+$/, '') + '…' : first;
+  return cut;
+};
+
+export function Catalogue({ list, heading, sub, initialQuery }: { list: Tool[]; heading?: React.ReactNode; sub?: React.ReactNode; initialQuery?: string }) {
+  const store = useStore();
+  const tx = useTx();
+  const [q, setQ] = useState(initialQuery || '');
+  const [price, setPrice] = useState('All');
+  const [sort, setSort] = useState('id');
+  const [view, setView] = useState<'grid' | 'list'>(store.prefs.view === 'compact' ? 'list' : 'grid');
+  const [shown, setShown] = useState(PAGE);
+
+  const out = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    let r = list.filter((t) => (price === 'All' || t.p === price)
+      && (!s || (t.n + ' ' + t.d + ' ' + t.pro + ' ' + t.con + ' ' + t.who).toLowerCase().includes(s)));
+    if (sort === 'name') r = [...r].sort((x, y) => x.n.localeCompare(y.n));
+    if (sort === 'price') r = [...r].sort((x, y) => String(x.p).localeCompare(String(y.p)));
+    return r;
+  }, [list, q, price, sort]);
+
+  return (
+    <section className="cat" data-testid="catalogue">
+      {heading && <h2 className="cat-heading">{heading}</h2>}
+      {sub && <div className="cat-sub">{sub}</div>}
+
+      <div className="cat-toolbar">
+        <span className="cat-count" data-testid="cat-count">{tx(`${out.length} أداة`, `${out.length} tools`)}</span>
+        <label className="cat-field">
+          <span className="cat-sr">{tx('فلتر بالاسم', 'Filter by name')}</span>
+          <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }}
+            placeholder={tx('فلتر بالاسم أو الاستخدام', 'Filter by name or use')} />
+        </label>
+        <label className="cat-field">
+          <span className="cat-sr">{tx('السعر', 'Price')}</span>
+          <select value={price} onChange={(e) => { setPrice(e.target.value); setShown(PAGE); }}>
+            {['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => (
+              <option key={p} value={p}>{p === 'All' ? tx('أي سعر', 'Any price') : (P[p] || p)}</option>
+            ))}
+          </select>
+        </label>
+        <label className="cat-field">
+          <span className="cat-sr">{tx('الترتيب', 'Sort')}</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="id">{tx('الترتيب: افتراضي', 'Sort: default')}</option>
+            <option value="name">{tx('الترتيب: الاسم', 'Sort: name')}</option>
+            <option value="price">{tx('الترتيب: السعر', 'Sort: price')}</option>
+          </select>
+        </label>
+        <div className="cat-view" role="group" aria-label={tx('طريقة العرض', 'View')}>
+          <button type="button" className={view === 'grid' ? 'is-on' : ''} onClick={() => setView('grid')} aria-pressed={view === 'grid'}>{tx('شبكة', 'Grid')}</button>
+          <button type="button" className={view === 'list' ? 'is-on' : ''} onClick={() => setView('list')} aria-pressed={view === 'list'}>{tx('قائمة', 'List')}</button>
+        </div>
+      </div>
+
+      {out.length === 0 && <p className="cat-empty">{tx('مفيش أداة مطابقة. شيل فلتر أو غيّر كلمة البحث.', 'No matching tool. Remove a filter or change the search word.')}</p>}
+
+      <ul className={view === 'grid' ? 'tgrid' : 'tgrid is-list'} data-testid="tool-grid">
+        {out.slice(0, shown).map((t) => {
+          const g = guideById[t.id];
+          const plats = platformsOf(g, tx('كمبيوتر', 'Desktop')).slice(0, 3);
+          return (
+            <li className="tcard" key={t.id}>
+              <div className="tcard-top">
+                <Link className="tcard-name" to={toolPath(t.id)}><bdi>{t.n}</bdi></Link>
+                <span className="tcard-price" data-price={t.p}>{P[t.p] || t.p}</span>
+              </div>
+              <p className="tcard-desc">{oneLine(t.d)}</p>
+              <div className="tcard-foot">
+                {t.a === 'Yes' && <span className="tcard-tag is-ar">{tx('عربي', 'Arabic')}</span>}
+                {plats.map((p) => <span className="tcard-tag" key={p}>{p}</span>)}
+                {g && <span className="tcard-tag is-guide">{tx('دليل كامل', 'Full guide')}</span>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {shown < out.length && (
+        <button type="button" className="cat-more" onClick={() => setShown(shown + 60)}>
+          {tx(`عرض المزيد (فاضل ${out.length - shown})`, `Show more (${out.length - shown} left)`)}
+        </button>
+      )}
+    </section>
+  );
+}

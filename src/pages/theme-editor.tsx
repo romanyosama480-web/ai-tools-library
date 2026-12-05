@@ -135,8 +135,6 @@ export function ThemeEditor() {
             </div>
           ))}
           </div>
-        </div>
-      </div>
 
       <div className="theme-shape">
         <label className="field">
@@ -162,6 +160,9 @@ export function ThemeEditor() {
           {ar ? 'رجّع الافتراضي' : 'Reset to default'}
         </Btn>
       </div>
+        </div>
+      </div>
+
     </div>
   );
 }

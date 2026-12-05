@@ -7,11 +7,14 @@ const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
 const server=createServer(async(req,res)=>{try{const u=(req.url||'/').split('?')[0];const p=normalize(join(ROOT,u==='/'?'index.html':decodeURIComponent(u)));const i=await stat(p);if(!i.isFile())throw 0;res.writeHead(200,{'content-type':MIME[extname(p)]||'application/octet-stream'});res.end(await readFile(p));}catch{res.writeHead(404);res.end('x');}});
 await new Promise(r=>server.listen(PORT,r));
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
-const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+const p=await b.newPage(); await p.setViewport({width:320,height:844});
 await p.evaluateOnNewDocument(()=>localStorage.setItem('ailib.prefs.v1',JSON.stringify({lang:'ar',view:'cards',big:false})));
 await p.goto(`http://127.0.0.1:${PORT}/#/`,{waitUntil:'networkidle2'});
 await new Promise(r=>setTimeout(r,1500));
 const info = await p.evaluate(()=>{
+  const pick=(sel)=>{const e=document.querySelector(sel); if(!e) return null; const r=e.getBoundingClientRect(); return [sel, Math.round(r.width), Math.round(r.left), Math.round(r.right)];};
+  const boxes=['.file-card','.app-shell','.app-main','.cat','.cat-toolbar','.cat-field','.tgrid','.tcard','.appbar','.appbar-inner'].map(pick);
+  return {boxes, vw: window.innerWidth};
   const el=document.querySelector('.eai-logo'); if(!el) return 'no .eai-logo';
   const cs=getComputedStyle(el); const r=el.getBoundingClientRect();
   const m=document.querySelector('.eai-logo-mark');

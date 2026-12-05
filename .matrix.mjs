@@ -47,19 +47,29 @@ const signIn = async (p) => {
   await p.type('input[type=email]', 'boss@example.com');
   await p.type('input[type=password]', PASSWORD);
   await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
-  await p.waitForSelector('.file-nav', { timeout: 30000 });
+  await p.waitForSelector('.appbar', { timeout: 30000 });
   await new Promise((r) => setTimeout(r, 1200));
 };
 const audit = (p) => p.evaluate(() => {
   const vw = window.innerWidth;
   const bad = [];
+  const scrollable = (el) => {
+    for (let n = el.parentElement; n; n = n.parentElement) {
+      const o = getComputedStyle(n).overflowX;
+      if (o === 'auto' || o === 'scroll') return true;
+    }
+    return false;
+  };
   document.querySelectorAll('body *').forEach((el) => {
     const r = el.getBoundingClientRect();
-    if (r.width > 0 && (r.right > vw + 1 || r.left < -1)) {
+    if (r.width > 0 && (r.right > vw + 1 || r.left < -1) && !scrollable(el)) {
       bad.push({ tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 40), right: Math.round(r.right), left: Math.round(r.left) });
     }
   });
-  return { vw, scrollWidth: document.documentElement.scrollWidth, bodyScroll: document.body.scrollWidth, offenders: bad.slice(0, 6) };
+  const box = (sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.left), Math.round(r.right)]; };
+  let chain = [];
+  { let e = document.querySelector('.app-main'); while (e && chain.length < 8) { const cs = getComputedStyle(e); chain.push([e.className.toString().slice(0,30), Math.round(e.getBoundingClientRect().width), cs.maxWidth, cs.display, cs.gridTemplateColumns.slice(0,60)]); e = e.parentElement; } }
+  return { vw, scrollWidth: document.documentElement.scrollWidth, bodyScroll: document.body.scrollWidth, chain, boxes: { card: box('.file-card'), shell: box('.app-shell'), main: box('.app-main'), rail: box('.app-rail'), cat: box('.cat'), grid: box('.tgrid') }, offenders: bad.slice(0, 6) };
 });
 
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
@@ -72,12 +82,11 @@ for (const lang of ['ar', 'en']) {
     await go(p, '/');
     const home = await audit(p);
     await p.screenshot({ path: `/tmp/mx-home-${w}-${lang}.png`, fullPage: false });
-    await p.evaluate(() => { const a = document.querySelector('.lib-cat'); if (a) a.click(); });
-    await new Promise((r) => setTimeout(r, 1300));
+    await go(p, '/c/assistants');
     const cat = await audit(p);
     await p.screenshot({ path: `/tmp/mx-cat-${w}-${lang}.png`, fullPage: false });
     report.push({ lang, width: w, home, cat });
-    console.log(lang, w, 'home', home.scrollWidth, 'cat', cat.scrollWidth, home.offenders.length + cat.offenders.length, 'offenders');
+    console.log(lang, w, 'home', home.scrollWidth, 'cat', cat.scrollWidth, home.offenders.length + cat.offenders.length, 'offenders', JSON.stringify(home.offenders.concat(cat.offenders)));
   }
   await p.close();
 }

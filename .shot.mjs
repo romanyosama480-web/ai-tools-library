@@ -53,7 +53,7 @@ const signIn = async (p) => {
   await p.type('input[type=email]', 'boss@example.com');
   await p.type('input[type=password]', PASSWORD);
   await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
-  await p.waitForSelector('.file-nav', { timeout: 25000 });
+  await p.waitForSelector('.appbar', { timeout: 25000 });
   await new Promise((r) => setTimeout(r, 1200));
 };
 
@@ -71,11 +71,8 @@ const d = await newPage(1280, 900, 'ar');
 await signIn(d);
 await shot(d, 'home-1280-ar');
 await go(d, '/explore'); await shot(d, 'explore-1280-ar');
-await go(d, '/'); await p1(d); await shot(d, 'category-1280-ar');
-async function p1(p) {
-  await p.evaluate(() => { const a = document.querySelector('.lib-cat'); if (a) a.click(); });
-  await new Promise((r) => setTimeout(r, 1200));
-}
+await go(d, '/c/assistants'); await shot(d, 'category-1280-ar');
+
 await go(d, '/settings'); await shot(d, 'settings-1280-ar');
 await go(d, '/account'); await shot(d, 'account-1280-ar');
 await go(d, '/admin'); await shot(d, 'admin-1280-ar');

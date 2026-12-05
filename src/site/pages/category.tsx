@@ -5,7 +5,7 @@ import { deepByCat, v3ByCat } from '../lib/deep';
 import { slugOf } from '../lib/lookup';
 import { T } from '../lib/T';
 import { useStore, useTx, type CCat } from '../state/store';
-import { ToolBrowser } from '../components/browse';
+import { Catalogue } from '../components/catalogue';
 import { DeepCard, V3Card } from '../components/deepcards';
 
 // ---------- Category pages (built-in + custom)
@@ -19,8 +19,8 @@ export function CategoryPage({ c, i }: { c: CatMeta; i: number }) {
   const next = catMeta[i + 1];
   return (
     <>
-      <Group label={tx(`${list.length} أداة في القسم`, `${list.length} tools in this category`)} heading={c.ar}>
-        <Paragraph><T s={c.intro} /></Paragraph>
+      <Catalogue list={list} heading={c.ar} sub={<T s={c.intro} />} />
+      <Group label={tx('رأيي', 'My take')} heading={tx('رأيي في القسم', 'My take on this category')}>
         <Callout title={tx('رأيي في القسم', 'My take on this category')} tone="note"><T s={c.pick} /></Callout>
       </Group>
       {dd.length > 0 && (
@@ -49,9 +49,6 @@ export function CategoryPage({ c, i }: { c: CatMeta; i: number }) {
           ))}
         </Group>
       )}
-      <Group label={tx('كل الأدوات', 'All tools')} heading={tx(`الكتالوج الكامل للقسم (${list.length})`, `Full category catalog (${list.length})`)}>
-        <ToolBrowser list={list} label={tx(`بحث في ${c.ar}`, `Search in ${c.ar}`)} />
-      </Group>
       <div className="lib-prevnext">
         {prev ? <Link className="file-button is-compact" data-variant="secondary" to={`/c/${slugOf(prev.key)}`}>{tx('السابق:', 'Previous:')} {prev.ar}</Link> : <span />}
         {next ? <Link className="file-button is-compact" data-variant="secondary" to={`/c/${slugOf(next.key)}`}>{tx('التالي:', 'Next:')} {next.ar}</Link> : <span />}
@@ -67,10 +64,7 @@ export function CustomCatPage({ c }: { c: CCat }) {
   const tx = useTx();
   const list = store.merged.filter((t) => t.c === c.key && !store.hidden.includes(t.id));
   return (
-    <Group label={`${list.length} أداة في القسم`} heading={c.ar}>
-      <Paragraph>{tx('قسم مخصص أضفته بنفسك من الإعدادات. تقدر تضيف وتعدل أدواته من صفحة الإعدادات.', 'A custom category you added yourself in Settings. You can add and edit its tools from the Settings page.')}</Paragraph>
-      <ToolBrowser list={list} label={`بحث في ${c.ar}`} />
-    </Group>
+    <Catalogue list={list} heading={c.ar} sub={tx('قسم مخصص أضفته بنفسك من الإعدادات. تقدر تضيف وتعدل أدواته من صفحة الإعدادات.', 'A custom category you added yourself in Settings. You can add and edit its tools from the Settings page.')} />
   );
 }
 

@@ -724,3 +724,140 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 
 .logo-lockup { direction: ltr; }
+
+/* ================= application shell ================= */
+.file-card {
+  max-width: min(1720px, 100%) !important;
+  padding: 0 clamp(12px, 2.6vw, 32px) 48px !important;
+  gap: 18px !important;
+}
+
+/* sticky top bar: lockup, search, language */
+.appbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--t-surface);
+  border-bottom: 1px solid var(--t-line);
+  margin-inline: calc(-1 * clamp(12px, 2.6vw, 32px));
+  padding: 8px clamp(12px, 2.6vw, 32px);
+}
+.appbar-inner { display: flex; align-items: center; gap: clamp(8px, 1.4vw, 18px); max-width: 1720px; margin-inline: auto; }
+.appbar-brand { display: inline-flex; text-decoration: none; color: var(--t-logo-ink); flex: none; }
+.appbar-search { display: flex; flex: 1 1 auto; min-width: 0; gap: 6px; }
+.appbar-search input {
+  flex: 1 1 auto; min-width: 0; height: 40px; padding-inline: 14px;
+  border-radius: var(--t-radius-pill); border: 1px solid var(--t-line);
+  background: var(--t-surface2); color: var(--t-text); font: inherit; font-size: 14px;
+}
+.appbar-search input:focus { outline: 2px solid var(--t-accent); outline-offset: 1px; }
+.appbar-search button {
+  flex: none; height: 40px; padding-inline: 16px; border-radius: var(--t-radius-pill);
+  border: 0; background: var(--t-brand); color: var(--t-brand-ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.appbar-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.appbar-actions .lang {
+  height: 36px; padding-inline: 12px; border-radius: var(--t-radius-pill);
+  border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text); cursor: pointer; font: inherit;
+}
+
+/* the shell: sticky category rail + main area */
+.app-shell { display: block; padding-top: 16px; }
+.app-rail a { padding: 8px 11px; border-radius: 10px; color: var(--t-text2); text-decoration: none; font-size: 14px; display: block; }
+.app-rail a:hover { background: var(--t-warm); color: var(--t-text); }
+.app-rail a[aria-current='page'] { background: var(--t-warm); color: var(--t-brand); font-weight: 600; box-shadow: inset 3px 0 0 var(--t-accent); }
+@media (min-width: 1100px) {
+  .app-shell { display: grid; grid-template-columns: clamp(190px, 14vw, 240px) minmax(0, 1fr); gap: clamp(18px, 2vw, 32px); align-items: start; }
+  .app-rail {
+    position: sticky; top: 72px; display: flex; flex-direction: column; gap: 2px;
+    padding: 10px; background: var(--t-surface); border: 1px solid var(--t-line);
+    border-radius: var(--t-radius-lg); box-shadow: var(--eai-shadow-sm);
+    max-height: calc(100vh - 88px); overflow: auto;
+  }
+}
+@media (max-width: 1099px) { .app-rail { display: none; } }
+
+/* phones and tablets: the rail becomes a sheet, never a scrolling chip row */
+.rail-sheet { display: none; }
+@media (max-width: 1099px) {
+  .rail-sheet {
+    display: block; margin: 12px 0 0; border: 1px solid var(--t-line);
+    border-radius: var(--t-radius); background: var(--t-surface); box-shadow: var(--eai-shadow-sm);
+  }
+  .rail-sheet summary { cursor: pointer; padding: 12px 14px; font-weight: 600; color: var(--t-text); list-style: none; }
+  .rail-sheet summary::-webkit-details-marker { display: none; }
+  .rail-sheet summary::after { content: '▾'; float: inline-end; opacity: .6; }
+  .rail-sheet[open] .rail-sheet-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 2px; padding: 4px 8px 12px; }
+  .rail-sheet-nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--t-text2); }
+  .rail-sheet-nav a[aria-current='page'] { background: var(--t-warm); color: var(--t-brand); font-weight: 600; }
+}
+
+/* ================= catalogue ================= */
+.cat { display: grid; gap: 12px; }
+.cat-heading { margin: 0; font-family: var(--t-font-head); font-size: clamp(21px, 2.4vw, 30px); color: var(--t-text); }
+.cat-sub { color: var(--t-text2); font-size: 14px; line-height: 1.6; }
+.cat-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px;
+  background: var(--t-surface); border: 1px solid var(--t-line);
+  border-radius: var(--t-radius); box-shadow: var(--eai-shadow-sm);
+  position: sticky; top: 58px; z-index: 20;
+}
+.cat-count { font-weight: 700; color: var(--t-brand); margin-inline-end: auto; font-size: 14px; }
+.cat-field input, .cat-field select {
+  height: 36px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line);
+  background: var(--t-surface2); color: var(--t-text); font: inherit; font-size: 13.5px; padding-inline: 12px;
+}
+.cat-field input { min-width: 170px; }
+.cat-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cat-view { display: inline-flex; border: 1px solid var(--t-line); border-radius: var(--t-radius-pill); overflow: hidden; }
+.cat-view button { height: 34px; padding-inline: 12px; border: 0; background: transparent; color: var(--t-text2); font: inherit; font-size: 13px; cursor: pointer; }
+.cat-view button.is-on { background: var(--t-brand); color: var(--t-brand-ink); }
+.tgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.tgrid.is-list { grid-template-columns: 1fr; }
+.tcard {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px;
+  background: var(--t-surface); border: 1px solid var(--t-line);
+  border-radius: var(--t-radius); box-shadow: var(--eai-shadow-sm);
+}
+.tcard:hover { border-color: var(--t-accent); }
+.tcard-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tcard-name { font-weight: 700; font-size: 15.5px; color: var(--t-brand); text-decoration: none; }
+.tcard-name:hover { text-decoration: underline; }
+.tcard-price { flex: none; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--t-warm); color: var(--t-text); }
+.tcard-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--t-text2); }
+.tcard-foot { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.tcard-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--t-line); color: var(--t-text2); }
+.tcard-tag.is-ar { border-color: var(--t-ok); color: var(--t-ok); }
+.tcard-tag.is-guide { border-color: var(--t-accent); color: var(--t-text); background: var(--t-warm); }
+.cat-more {
+  justify-self: start; margin-top: 6px; height: 40px; padding-inline: 18px;
+  border-radius: var(--t-radius-pill); border: 1px solid var(--t-line);
+  background: var(--t-surface); color: var(--t-text); font: inherit; cursor: pointer;
+}
+.cat-empty { color: var(--t-text2); }
+@media (max-width: 520px) {
+  .appbar-search button { display: none; }
+  .cat-toolbar { position: static; }
+  .cat-field input { min-width: 0; flex: 1 1 auto; }
+}
+
+/* sliders and save row sit under the matrix, inside the same column */
+.theme-palette .theme-shape { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 14px; }
+.theme-palette .theme-actions { margin-top: 12px; }
+.theme-grid { align-items: start; }
+
+/* ---------- phones: the toolbar becomes a grid, nothing can force a width ---------- */
+.app-shell, .app-main, .cat, .tgrid, .tcard { min-width: 0; }
+/* the app shell owns its own width; the old document rule capped <main> at 1080 */
+main.app-main { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+/* wide tables scroll inside their own box, they never bleed past the column */
+.file-table-scroll { margin-inline: 0 !important; padding-inline: 0 !important; max-width: 100% !important; }
+@media (max-width: 520px) {
+  .cat-toolbar {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 6px; align-items: center;
+  }
+  .cat-count { grid-column: 1 / -1; margin: 0; }
+  .cat-field { min-width: 0; }
+  .cat-field input, .cat-field select { width: 100%; min-width: 0; }
+  .cat-view { grid-column: 1 / -1; justify-self: start; }
+  .cat-toolbar > * { max-width: 100%; }
+}
