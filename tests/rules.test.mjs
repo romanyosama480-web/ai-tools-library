@@ -36,7 +36,7 @@ const reset = () =>
     for (const mail of ['friend@outlook.com', 'other@x.com', 'x@y.com']) await deleteDoc(doc(d, 'invites', mail)).catch(() => undefined);
     for (const k of ['s1', 'schema_ready']) await deleteDoc(doc(d, 'settingsSchema', k)).catch(() => undefined);
     for (const k of ['r1', 'r2']) await deleteDoc(doc(d, 'requests', k)).catch(() => undefined);
-    for (const uid of ['ownerUid', 'strangerUid', 'userUid', 'plainUid', 'partialUid', 'otherUid', 'friendUid']) {
+    for (const uid of ['ownerUid', 'strangerUid', 'userUid', 'plainUid', 'partialUid', 'otherUid', 'friendUid', 'unverifiedUid']) {
       await deleteDoc(doc(d, 'members', uid)).catch(() => undefined);
     }
   });
@@ -50,6 +50,9 @@ const stranger = () => db('strangerUid', { email: 'someone@example.com', email_v
 const plainUser = () => db('plainUid', { email: 'user@example.com', email_verified: true });
 const partialUser = () => db('partialUid', { email: 'partial@example.com', email_verified: true });
 const anon = () => env.unauthenticatedContext().firestore();
+// Signed in, but the address was never confirmed: exactly what a stranger typing any address at
+// the sign-up form gets before they open the link.
+const unconfirmed = (mail = 'anyone@gmail.com') => db('unverifiedUid', { email: mail, email_verified: false });
 
 // ---------------------------------------------------------------------------
 // 1. the owner claim (meta/owners)
@@ -285,6 +288,53 @@ await check('requests: visibility is full owners plus the requester only', async
 await check('requests: the requester can cancel a pending one, not a decided one', async () => { await setupRoles(); await seed(async (x) => { await setDoc(doc(x, 'requests/r1'), preq()); await setDoc(doc(x, 'requests/r2'), preq({ status: 'approved' })); }); await assertSucceeds(deleteDoc(doc(partialUser(), 'requests/r1'))); await assertFails(deleteDoc(doc(partialUser(), 'requests/r2'))); });
 await check('last owner: still cannot be emptied even by approving requests', async () => { await setupRoles(); await assertFails(updateDoc(doc(ownerVerified(), 'meta/owners'), { owners: [] })); await assertFails(deleteDoc(doc(ownerVerified(), 'meta/owners'))); });
 await check('admin data: invites are invisible to partial owners and users', async () => { await setupRoles(); await seed((x) => setDoc(doc(x, 'invites/x@y.com'), { role: 'user', invitedBy: 'ownerUid' })); await assertFails(getDoc(doc(partialUser(), 'invites/x@y.com'))); await assertFails(getDoc(doc(plainUser(), 'invites/x@y.com'))); await assertSucceeds(getDoc(doc(ownerVerified(), 'invites/x@y.com'))); });
+
+// ---------------------------------------------------------------------------
+// 6. the confirmation wall (2026-12-05): an unconfirmed address is a stranger
+//    Firebase creates the account before anyone proves they own the address, so the UI hides the
+//    site and these rules refuse the same token's reads. Both halves are tested.
+// ---------------------------------------------------------------------------
+await check('wall: an unconfirmed account cannot read the library', () => assertFails(getDoc(doc(unconfirmed(), 'tools/1'))));
+
+await check('wall: an unconfirmed Microsoft-provider token is refused the same way', () =>
+  assertFails(getDoc(doc(db('unverifiedUid', { email: 'anyone@outlook.com', email_verified: false, firebase: { sign_in_provider: 'microsoft.com' } }), 'tools/1'))),
+);
+
+await check('wall: an unconfirmed account cannot read the owners register', () => assertFails(getDoc(doc(unconfirmed(), 'meta/owners'))));
+
+await check('wall: an unconfirmed account cannot create its own member record', () =>
+  assertFails(setDoc(doc(unconfirmed(), 'members/unverifiedUid'), { role: 'user', email: 'anyone@gmail.com' })),
+);
+
+await check('wall: an unconfirmed account cannot read or write its own preferences', async () => {
+  await assertFails(setDoc(doc(unconfirmed(), 'users/unverifiedUid'), { lang: 'en' }));
+  await assertFails(getDoc(doc(unconfirmed(), 'users/unverifiedUid')));
+});
+
+await check('wall: an unconfirmed account cannot read the settings schema', async () => {
+  await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def));
+  await assertFails(getDoc(doc(unconfirmed(), 'settingsSchema/s1')));
+});
+
+await check('wall: an unconfirmed account cannot read another person\'s member record or list the roster', async () => {
+  await seed(async (x) => {
+    await setDoc(doc(x, 'meta/owners'), { owners: ['ownerUid'] });
+    await setDoc(doc(x, 'members', 'plainUid'), { role: 'user', email: 'user@example.com' });
+  });
+  await assertFails(getDoc(doc(unconfirmed(), 'members/plainUid')));
+  await assertFails(getDocs(collection(unconfirmed(), 'members')));
+});
+
+await check('wall: the confirmed address keeps full access (control)', async () => {
+  await assertSucceeds(getDoc(doc(plainUser(), 'tools/1')));
+  await assertSucceeds(setDoc(doc(plainUser(), 'members/plainUid'), { role: 'user', email: 'user@example.com' }));
+});
+
+await check('wall: a full owner with an unconfirmed address is never locked out of his own site', async () => {
+  await seed((x) => setDoc(doc(x, 'meta/owners'), { owners: ['ownerUid'] }));
+  await assertSucceeds(getDoc(doc(ownerUnverified(), 'tools/1')));
+  await assertSucceeds(getDocs(collection(ownerUnverified(), 'members')));
+});
 
 await env.cleanup();
 

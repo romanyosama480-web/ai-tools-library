@@ -199,3 +199,19 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
 .counts .count-grid strong { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .counts .count-grid span { color: var(--ash); font-size: 13px; line-height: 1.3; }
 @media (max-width: 720px) { .counts .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .counts .count-grid > div:first-child { grid-column: 1 / -1; } }
+
+/* The email-confirmation wall: same width and rhythm as the sign-in card. */
+.verify-wall { width: min(440px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.verify-mail {
+  margin: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--mist);
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.verify-wall .row { margin: 2px 0; }
+.verify-wall .btn { flex: 1 1 160px; }

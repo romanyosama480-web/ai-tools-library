@@ -10,6 +10,8 @@ import {
   signInWithPopup,
   signOut as fbSignOut,
   updateProfile,
+  type ActionCodeSettings,
+  type User,
 } from 'firebase/auth';
 import { firebaseReady } from '../firebase';
 import { appConfig } from '../config/appConfig';
@@ -52,6 +54,27 @@ const providerOf = (u: FbUserLike): Session['provider'] => {
   const id = u.providerData?.[0]?.providerId;
   return id === 'google.com' ? 'google' : id === 'microsoft.com' ? 'microsoft' : 'password';
 };
+// The confirmation link comes back to the site once it is used, so the person lands where they
+// started. If the deploy domain is not in the project's authorised domains Firebase refuses the
+// continue URL, so the send falls back to the plain link instead of failing outright.
+const verifySettings = (): ActionCodeSettings | undefined => {
+  try {
+    const url = `${window.location.origin}/`;
+    return /^https?:\/\//.test(url) ? { url, handleCodeInApp: false } : undefined;
+  } catch {
+    return undefined;
+  }
+};
+const sendVerify = async (user: User): Promise<void> => {
+  const settings = verifySettings();
+  try {
+    await sendEmailVerification(user, settings);
+  } catch (e) {
+    if (!settings) throw e;
+    await sendEmailVerification(user);
+  }
+};
+
 const toSession = (u: FbUserLike | null): Session | null =>
   u
     ? { uid: u.uid, email: u.email, name: u.displayName, emailVerified: Boolean(u.emailVerified), provider: providerOf(u), photo: u.photoURL || null }
@@ -79,7 +102,7 @@ function firebaseAuth(): AuthAdapter {
       if (name) await updateProfile(cred.user, { displayName: name });
       // Best effort: the account exists either way, and the account page always offers the
       // "send verification email" button again if this one never arrives.
-      await sendEmailVerification(cred.user).catch(() => undefined);
+      await sendVerify(cred.user).catch(() => undefined);
     },
     signInEmail: async (email, password) => {
       await signInWithEmailAndPassword(auth, email, password);
@@ -104,7 +127,7 @@ function firebaseAuth(): AuthAdapter {
     },
     sendVerificationEmail: async () => {
       if (!auth.currentUser) throw new Error('no-session');
-      await sendEmailVerification(auth.currentUser);
+      await sendVerify(auth.currentUser);
     },
     reload: async () => {
       const u = auth.currentUser;

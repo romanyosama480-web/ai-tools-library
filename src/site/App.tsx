@@ -21,7 +21,7 @@ import { GuidePage } from './pages/guide';
 import { NewsPage } from './pages/news';
 import { SourcesPage } from './pages/sources';
 import { AboutPage } from './pages/about';
-import { AccountPage, SignInPage } from '../pages/account';
+import { AccountPage, SignInPage, VerifyEmailWall } from '../pages/account';
 import { AdminPage } from '../pages/admin';
 import { useStore as useSession } from '../app/store';
 import { PrefsProvider } from '../pages/personalize';
@@ -60,13 +60,15 @@ function Shell() {
   if (gated && !session.authReady) {
     return <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>{hero}<p className="file-fact">{tx('بيحمّل…', 'Loading…')}</p></FileCard>;
   }
-  if (gated && !session.session) {
+  // Signed in but the address is not confirmed yet: nothing else in the app renders until it is.
+  // The rules refuse the same account's reads, so hiding the UI is not the only defence.
+  if (gated && (!session.session || session.needsVerification)) {
     return (
       <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         {hero}
         <div className="gate" data-testid="login-gate">
           <p className="file-fact"><button className="lang" type="button" onClick={() => store.setPrefs({ ...store.prefs, lang: lang === 'ar' ? 'en' : 'ar' })}>{lang === 'ar' ? 'EN' : 'عربي'}</button></p>
-          <SignInPage />
+          {session.session ? <VerifyEmailWall /> : <SignInPage />}
         </div>
       </FileCard>
     );
