@@ -37,7 +37,10 @@ export type TokenKey =
   | 'bg' | 'surface' | 'surface2' | 'text' | 'text2' | 'line'
   | 'brand' | 'brand2' | 'brandInk' | 'accent' | 'accentInk'
   | 'warm' | 'warmLine' | 'ok' | 'warn' | 'danger'
-  | 'logoInk' | 'logoMark';
+  | 'logoInk' | 'logoMark'
+  // Control-level tokens: every picker, dropdown, menu and dialog reads these, so the owner can
+  // style the things people actually click with the same depth as the page itself.
+  | 'ctlSurface' | 'ctlLine' | 'ctlText' | 'ctlHover' | 'ctlSelected' | 'ctlMark' | 'ctlBackdrop';
 
 export type TokenSpec = { labelAr: string; labelEn: string; family: Family; shade: Shade };
 
@@ -63,12 +66,19 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   danger: { family: 'red', shade: '800', labelAr: 'خطأ', labelEn: 'Danger' },
   logoInk: { family: 'black', shade: '900', labelAr: 'لون الشعار', labelEn: 'Logo ink' },
   logoMark: { family: 'red', shade: '800', labelAr: 'علامة الشعار', labelEn: 'Logo mark' },
+  ctlSurface: { family: 'white', shade: '50', labelAr: 'خلفية القوايم', labelEn: 'Menu surface' },
+  ctlLine: { family: 'grey', shade: '300', labelAr: 'حدود القوايم', labelEn: 'Menu border' },
+  ctlText: { family: 'black', shade: '900', labelAr: 'نص القوايم', labelEn: 'Menu text' },
+  ctlHover: { family: 'grey', shade: '100', labelAr: 'خلفية الاختيار', labelEn: 'Item hover' },
+  ctlSelected: { family: 'yellow', shade: '100', labelAr: 'العنصر المختار', labelEn: 'Selected item' },
+  ctlMark: { family: 'green', shade: '800', labelAr: 'السهم والعلامة', labelEn: 'Arrow and check' },
+  ctlBackdrop: { family: 'black', shade: '900', labelAr: 'خلفية المودال', labelEn: 'Dialog backdrop' },
 };
 
-export type Shape = { radius: number; scale: number; density: number };
+export type Shape = { radius: number; scale: number; density: number; controlRadius: number };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90 };
+export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10 };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 export const colorOf = (spec: TokenSpec): string =>
@@ -80,6 +90,9 @@ const VAR: Record<TokenKey, string> = {
   accent: '--t-accent', accentInk: '--t-accent-ink', warm: '--t-warm', warmLine: '--t-warm-line',
   ok: '--t-ok', warn: '--t-warn', danger: '--t-danger',
   logoInk: '--t-logo-ink', logoMark: '--t-logo-mark',
+  ctlSurface: '--t-ctl-surface', ctlLine: '--t-ctl-line', ctlText: '--t-ctl-text',
+  ctlHover: '--t-ctl-hover', ctlSelected: '--t-ctl-selected', ctlMark: '--t-ctl-mark',
+  ctlBackdrop: '--t-ctl-backdrop',
 };
 
 // Paint the document. Called on load, and again the moment the owner changes a
@@ -90,6 +103,8 @@ export function applyTheme(theme: Theme): void {
     root.style.setProperty(VAR[key], colorOf(theme.tokens[key]));
   });
   const { radius, scale, density } = theme.shape;
+  const controlRadius = typeof theme.shape.controlRadius === 'number' ? theme.shape.controlRadius : DEFAULT_SHAPE.controlRadius;
+  root.style.setProperty('--t-ctl-radius', `${controlRadius}px`);
   root.style.setProperty('--t-radius', `${radius}px`);
   root.style.setProperty('--t-radius-lg', `${Math.round(radius * 1.35)}px`);
   root.style.setProperty('--t-radius-xl', `${Math.round(radius * 1.7)}px`);

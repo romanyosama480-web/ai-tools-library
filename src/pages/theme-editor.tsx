@@ -23,6 +23,11 @@ const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
   { ar: 'الهوية والشعار', en: 'Brand and logo', keys: ['brand', 'brand2', 'brandInk', 'logoInk', 'logoMark'] },
   { ar: 'التمييز', en: 'Accent', keys: ['accent', 'accentInk'] },
   { ar: 'الحالة', en: 'Status', keys: ['ok', 'warn', 'danger'] },
+  {
+    ar: 'عناصر التحكم',
+    en: 'Controls',
+    keys: ['ctlSurface', 'ctlLine', 'ctlText', 'ctlHover', 'ctlSelected', 'ctlMark', 'ctlBackdrop'],
+  },
 ];
 
 // Admin → theme. The owner picks, for any single thing on the site, any shade of
@@ -146,6 +151,11 @@ export function ThemeEditor() {
           <span>{ar ? 'حجم الخط' : 'Text size'} — {theme.shape.scale}%</span>
           <input type="range" min={85} max={120} step={1} value={theme.shape.scale}
             onChange={(e) => setShape({ scale: Number(e.target.value) })} />
+        </label>
+        <label className="field">
+          <span>{ar ? 'استدارة القوايم والاختيارات' : 'Control corners'} — {theme.shape.controlRadius}px</span>
+          <input type="range" min={0} max={28} step={1} value={theme.shape.controlRadius}
+            onChange={(e) => setShape({ controlRadius: Number(e.target.value) })} />
         </label>
         <label className="field">
           <span>{ar ? 'الكثافة (المسافات)' : 'Density'} — {theme.shape.density}%</span>
