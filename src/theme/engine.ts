@@ -36,7 +36,8 @@ export const FAMILIES: Family[] = ['black', 'white', 'grey', 'brown', 'red', 'bl
 export type TokenKey =
   | 'bg' | 'surface' | 'surface2' | 'text' | 'text2' | 'line'
   | 'brand' | 'brand2' | 'brandInk' | 'accent' | 'accentInk'
-  | 'warm' | 'warmLine' | 'ok' | 'warn' | 'danger';
+  | 'warm' | 'warmLine' | 'ok' | 'warn' | 'danger'
+  | 'logoInk' | 'logoMark';
 
 export type TokenSpec = { labelAr: string; labelEn: string; family: Family; shade: Shade };
 
@@ -60,6 +61,8 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   ok: { family: 'green', shade: '700', labelAr: 'نجاح', labelEn: 'Success' },
   warn: { family: 'yellow', shade: '700', labelAr: 'تحذير', labelEn: 'Warning' },
   danger: { family: 'red', shade: '800', labelAr: 'خطأ', labelEn: 'Danger' },
+  logoInk: { family: 'black', shade: '900', labelAr: 'لون الشعار', labelEn: 'Logo ink' },
+  logoMark: { family: 'red', shade: '800', labelAr: 'علامة الشعار', labelEn: 'Logo mark' },
 };
 
 export type Shape = { radius: number; scale: number; density: number };
@@ -76,6 +79,7 @@ const VAR: Record<TokenKey, string> = {
   line: '--t-line', brand: '--t-brand', brand2: '--t-brand2', brandInk: '--t-brand-ink',
   accent: '--t-accent', accentInk: '--t-accent-ink', warm: '--t-warm', warmLine: '--t-warm-line',
   ok: '--t-ok', warn: '--t-warn', danger: '--t-danger',
+  logoInk: '--t-logo-ink', logoMark: '--t-logo-mark',
 };
 
 // Paint the document. Called on load, and again the moment the owner changes a

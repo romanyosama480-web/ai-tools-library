@@ -79,6 +79,8 @@ async function p1(p) {
 await go(d, '/settings'); await shot(d, 'settings-1280-ar');
 await go(d, '/account'); await shot(d, 'account-1280-ar');
 await go(d, '/admin'); await shot(d, 'admin-1280-ar');
+await d.evaluate(() => document.querySelector('[data-testid=theme-editor]')?.scrollIntoView({ block: 'start' }));
+await shot(d, 'theme-1280-ar');
 
 // owner, desktop, English
 const e = await newPage(1280, 900, 'en');

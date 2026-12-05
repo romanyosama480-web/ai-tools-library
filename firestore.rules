@@ -83,6 +83,13 @@ service cloud.firestore {
       allow write: if isFullOwner();
     }
 
+    // ---- the saved theme (colours, radius, density). Public read so a signed-out visitor
+    // gets the owner's colours without an account; only a full owner may change it.
+    match /meta/theme {
+      allow read: if true;
+      allow write: if isFullOwner();
+    }
+
     // ---- member roles
     match /members/{uid} {
       // Own record, or owners (full and partial) who see the roster and the live counts.

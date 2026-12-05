@@ -33,6 +33,7 @@ const reset = () =>
     const d = ctx.firestore();
     await deleteDoc(doc(d, 'meta/owners')).catch(() => undefined);
     await deleteDoc(doc(d, 'meta/settings')).catch(() => undefined);
+    await deleteDoc(doc(d, 'meta/theme')).catch(() => undefined);
     for (const mail of ['friend@outlook.com', 'other@x.com', 'x@y.com']) await deleteDoc(doc(d, 'invites', mail)).catch(() => undefined);
     for (const k of ['s1', 'schema_ready']) await deleteDoc(doc(d, 'settingsSchema', k)).catch(() => undefined);
     for (const k of ['r1', 'r2']) await deleteDoc(doc(d, 'requests', k)).catch(() => undefined);
@@ -335,6 +336,29 @@ await check('wall: a full owner with an unconfirmed address is never locked out 
   await assertSucceeds(getDoc(doc(ownerUnverified(), 'tools/1')));
   await assertSucceeds(getDocs(collection(ownerUnverified(), 'members')));
 });
+
+// ---------------------------------------------------------------------------
+// 8. the saved theme (meta/theme): everyone reads, only a full owner writes
+// ---------------------------------------------------------------------------
+await check('theme: a signed-out visitor reads the theme', async () => {
+  await seed((d) => setDoc(doc(d, 'meta/theme'), { tokens: { brand: { family: 'green', shade: '800' } }, shape: { radius: 14, scale: 97, density: 90 } }));
+  await assertSucceeds(getDoc(doc(anon(), 'meta/theme')));
+});
+
+await check('theme: a normal user cannot change the theme', () =>
+  assertFails(setDoc(doc(plainUser(), 'meta/theme'), { tokens: {}, shape: { radius: 2, scale: 100, density: 100 } })),
+);
+
+await check('theme: a partial owner cannot change the theme', () =>
+  assertFails(setDoc(doc(partialUser(), 'meta/theme'), { tokens: {}, shape: { radius: 2, scale: 100, density: 100 } })),
+);
+
+await check('theme: a full owner saves the theme', async () => {
+  await seed((d) => setDoc(doc(d, 'meta/owners'), { owners: ['ownerUid'] }));
+  await assertSucceeds(setDoc(doc(ownerVerified(), 'meta/theme'), { tokens: { brand: { family: 'red', shade: '800' } }, shape: { radius: 6, scale: 105, density: 80 } }));
+});
+
+
 
 await env.cleanup();
 

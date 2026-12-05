@@ -1,7 +1,7 @@
 import React from 'react';
 import { Closing, FileCard, Header, NavLink, Route, Routes } from '../ui/instinct';
 import { tools } from './data/tools';
-import lockupRevUrl from './assets/eai-logo-lockup-reversed.svg';
+import { LogoB } from './assets/LogoB';
 import { catMeta } from './data/meta';
 import { cos, guides } from './data/platform';
 import { slugOf } from './lib/lookup';
@@ -53,7 +53,7 @@ function Shell() {
   const gated = appConfig.features.accounts && appConfig.features.requireLogin;
   const hero = (
     <div className="eai-hero">
-      <img className="eai-lockup" src={lockupRevUrl} alt="EAI World" />
+      <LogoB className="eai-logo" />
       <p className="eai-tag"><bdi dir="ltr">Every AI. One world.</bdi></p>
     </div>
   );
@@ -76,7 +76,7 @@ function Shell() {
   return (
     <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="eai-hero">
-        <img className="eai-lockup" src={lockupRevUrl} alt="EAI World" />
+        <LogoB className="eai-logo" />
         <p className="eai-tag"><bdi dir="ltr">Every AI. One world.</bdi></p>
       </div>
       <Header

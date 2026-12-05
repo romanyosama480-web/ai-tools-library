@@ -1,0 +1,89 @@
+// Width matrix + horizontal-overflow audit (temporary harness).
+import { createServer } from 'node:http';
+import { readFile, stat, writeFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+import admin from 'firebase-admin';
+
+const PASSWORD = 'Passw0rd!123';
+process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9399';
+process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8383';
+admin.initializeApp({ projectId: 'eai-app' });
+const ROOT = '/tmp/mirror/dist-emu/';
+const PORT = 4177;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const server = createServer(async (req, res) => {
+  try {
+    const url = (req.url || '/').split('?')[0];
+    const path = normalize(join(ROOT, url === '/' ? 'index.html' : decodeURIComponent(url)));
+    if (!path.startsWith(ROOT)) throw new Error('outside');
+    const info = await stat(path);
+    if (!info.isFile()) throw new Error('dir');
+    res.writeHead(200, { 'content-type': MIME[extname(path)] || 'application/octet-stream' });
+    res.end(await readFile(path));
+  } catch { res.writeHead(404); res.end('nope'); }
+});
+await new Promise((r) => server.listen(PORT, r));
+const base = `http://127.0.0.1:${PORT}/`;
+
+const fs = admin.firestore();
+const mk = async (email) => { try { return (await admin.auth().createUser({ email, password: PASSWORD, emailVerified: true })).uid; } catch { return (await admin.auth().getUserByEmail(email)).uid; } };
+const ownerUid = await mk('boss@example.com');
+await fs.doc('meta/owners').set({ owners: [ownerUid] });
+await fs.doc('members/' + ownerUid).set({ email: 'boss@example.com', role: 'full_owner' });
+
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const newPage = async (w, h, lang) => {
+  const ctx = await browser.createBrowserContext();
+  const p = await ctx.newPage();
+  await p.setViewport({ width: w, height: h });
+  await p.evaluateOnNewDocument((l) => { localStorage.setItem('ailib.prefs.v1', JSON.stringify({ lang: l, view: 'cards', big: false })); }, lang);
+  return p;
+};
+const go = async (p, hash) => { await p.goto(base + '#' + hash, { waitUntil: 'networkidle2' }); await new Promise((r) => setTimeout(r, 900)); };
+const signIn = async (p) => {
+  await go(p, '/');
+  await p.waitForSelector('input[type=email]', { timeout: 25000 });
+  await p.type('input[type=email]', 'boss@example.com');
+  await p.type('input[type=password]', PASSWORD);
+  await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+  await p.waitForSelector('.file-nav', { timeout: 30000 });
+  await new Promise((r) => setTimeout(r, 1200));
+};
+const audit = (p) => p.evaluate(() => {
+  const vw = window.innerWidth;
+  const bad = [];
+  document.querySelectorAll('body *').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && (r.right > vw + 1 || r.left < -1)) {
+      bad.push({ tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 40), right: Math.round(r.right), left: Math.round(r.left) });
+    }
+  });
+  return { vw, scrollWidth: document.documentElement.scrollWidth, bodyScroll: document.body.scrollWidth, offenders: bad.slice(0, 6) };
+});
+
+const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
+const report = [];
+for (const lang of ['ar', 'en']) {
+  const p = await newPage(1440, 900, lang);
+  await signIn(p);
+  for (const w of WIDTHS) {
+    await p.setViewport({ width: w, height: w < 500 ? 844 : 900 });
+    await go(p, '/');
+    const home = await audit(p);
+    await p.screenshot({ path: `/tmp/mx-home-${w}-${lang}.png`, fullPage: false });
+    await p.evaluate(() => { const a = document.querySelector('.lib-cat'); if (a) a.click(); });
+    await new Promise((r) => setTimeout(r, 1300));
+    const cat = await audit(p);
+    await p.screenshot({ path: `/tmp/mx-cat-${w}-${lang}.png`, fullPage: false });
+    report.push({ lang, width: w, home, cat });
+    console.log(lang, w, 'home', home.scrollWidth, 'cat', cat.scrollWidth, home.offenders.length + cat.offenders.length, 'offenders');
+  }
+  await p.close();
+}
+await writeFile('/tmp/overflow.json', JSON.stringify(report, null, 1));
+const fails = report.filter((r) => r.home.scrollWidth > r.width || r.cat.scrollWidth > r.width);
+console.log(fails.length === 0 ? 'NO HORIZONTAL OVERFLOW AT ANY WIDTH' : 'OVERFLOW: ' + JSON.stringify(fails.map((f) => ({ lang: f.lang, w: f.width, home: f.home.scrollWidth, cat: f.cat.scrollWidth, off: f.home.offenders.concat(f.cat.offenders).slice(0, 4) }))));
+await browser.close();
+server.close();
+process.exit(0);

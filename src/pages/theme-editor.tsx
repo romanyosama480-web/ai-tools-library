@@ -20,7 +20,7 @@ const FAMILY_EN: Record<Family, string> = {
 const ORDER: TokenKey[] = [
   'bg', 'surface', 'surface2', 'line', 'text', 'text2',
   'brand', 'brand2', 'brandInk', 'accent', 'accentInk', 'warm', 'warmLine',
-  'ok', 'warn', 'danger',
+  'ok', 'warn', 'danger', 'logoInk', 'logoMark',
 ];
 
 // Admin → theme. The owner picks, for any single thing on the site, any shade of

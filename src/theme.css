@@ -612,3 +612,39 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .file-nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .file-nav::-webkit-scrollbar { display: none; }
 }
+
+/* ---------- fluid shell: fill the window at every size ---------- */
+.eai-logo { color: var(--t-brand-ink); width: clamp(140px, 15vw, 210px); height: auto; display: block; }
+.eai-hero { padding: clamp(16px, 2.2vw, 30px) clamp(16px, 3vw, 40px); gap: 6px; }
+
+/* the card itself may grow with the window instead of sitting in a fixed column */
+@media (min-width: 1100px) {
+  .lib-shell { grid-template-columns: clamp(190px, 14vw, 240px) minmax(0, 1fr) !important; gap: clamp(18px, 2vw, 34px) !important; }
+}
+@media (min-width: 1500px) {
+  .lib-shell { grid-template-columns: clamp(210px, 12vw, 260px) minmax(0, 1fr) !important; }
+}
+
+/* card grids flow with the space available, never a fixed column count */
+.lib-cats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)) !important; }
+@media (min-width: 1100px) { .lib-cats { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important; } }
+.dash-stats { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
+.dash-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)) !important; }
+
+/* fluid type */
+.file-title { font-size: clamp(26px, 3.2vw, 42px) !important; }
+.file-intro { font-size: clamp(13.5px, 1.05vw, 16px) !important; max-width: 78ch; }
+.lib-cat-name { font-size: clamp(15px, 1.15vw, 17px); }
+.dash-stats b { font-size: clamp(20px, 1.9vw, 30px); }
+
+/* logo lockup: readable at every width, tight crop */
+.eai-logo { width: clamp(180px, 18vw, 260px) !important; }
+@media (max-width: 480px) { .eai-logo { width: 168px !important; } }
+
+/* phone nav: a scrolling chip row that never cuts a word in half, with a fade
+   so the row reads as scrollable instead of broken */
+@media (max-width: 1099px) {
+  .file-nav { position: relative; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22px); mask-image: linear-gradient(to left, transparent 0, #000 22px); }
+  html[dir='ltr'] .file-nav { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px); mask-image: linear-gradient(to right, transparent 0, #000 22px); }
+  .file-nav a { padding-inline: 14px; }
+}

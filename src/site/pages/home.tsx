@@ -50,21 +50,6 @@ export function Home() {
         </div>
       </div>
 
-      <Group label={tx('الأقدم', 'The classics')} heading={tx('تحب تبدأ منين؟', 'Where would you like to start?')}>
-        <Rows>
-          <Row number={1} name={tx('تايه ومش عارف تبدأ بإيه', 'Lost and not sure where to start')} detail={tx('اقرا الدليل: الفرق بين الموديل والمنتج والوكيل، وخطة بسيطة من 3 أدوات.', 'Read the guide: the difference between model, product and agent, plus a simple 3-tool plan.')} />
-          <Row number={2} name={tx('عندي مهمة محددة', 'I have a specific task')} detail={tx("جدول 'لو عايز X ابدأ بـ Y' تحت، وكل صف بيودي على قسمه.", "The 'If you want X, start with Y' table below; each row leads to its category.")} />
-          <Row number={3} name={tx('عايز أدور على أداة بالاسم أو الاستخدام', 'I want to find a tool by name or use')} detail={tx('صفحة البحث بتدور في كل الـ786 أداة بفلاتر السعر والعربي.', 'The search page covers every tool with price and Arabic filters.')} />
-          <Row number={4} name={tx('مهتم بالموديلات نفسها', 'I care about the models themselves')} detail={tx('صفحة الموديلات: كل شركة وآخر إصداراتها وتراخيص الموديلات المفتوحة.', 'The models page: every company, its latest releases, and open-model licenses.')} />
-        </Rows>
-        <div className="lib-cta">
-          <Link className="file-button is-compact" data-variant="secondary" to="/guide">{tx('الدليل', 'Guide')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/search">{tx('البحث', 'Search')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/models">{tx('الموديلات', 'Models')}</Link>
-          <Link className="file-button is-compact" data-variant="secondary" to="/news">{tx('جديد نوفمبر 2026', 'New in November 2026')}</Link>
-        </div>
-      </Group>
-
       <Callout title={tx('قد إيه الموسوعة دي شاملة؟', 'How complete is this library?')} tone="warning">
         {tx(`فيها ${tools.length} أداة في ${catMeta.length} قسم، وتحليل معمّق (مميزات وعيوب وبدائل وترشيح) لـ${deepTotal} مدخل. مش كل أداة في العالم: بتظهر أدوات جديدة كل يوم، ومفيش مصدر واحد بيحصرها. ${tools.filter((t) => t.fresh).length} أداة اتضافت في ديسمبر 2026 من مقالات مقارنة وفهارس، ووصفها مختصر ومعلّم بعلامة "إضافة ديسمبر 2026". الأسعار أمريكية من مصادر خارجية وبتتغير، فراجع الموقع الرسمي قبل الدفع.`, `It holds ${tools.length} tools in ${catMeta.length} categories, with deep dives (pros, cons, alternatives and a verdict) for ${deepTotal} entries. Not every tool in the world: new tools appear daily and no single source counts them all. ${tools.filter((t) => t.fresh).length} tools were added in December 2026 from comparison articles and indexes, with short descriptions flagged "Added December 2026". Prices are US prices from external sources and change, so check the official site before paying.`)}
       </Callout>
