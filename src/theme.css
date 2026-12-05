@@ -983,3 +983,58 @@ input[type='number']:focus, input[type='tel']:focus, input[type='url']:focus, te
 }
 input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--ctl-text) 45%, var(--ctl-surface)); }
 input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: var(--ctl-mark); }
+
+/* ---------- Admin: requests, in two visibly separate groups ----------
+   A partial owner asks, a full owner decides. The two kinds of ask (promotion to
+   full owner, appointing another partial owner) each get their own surface and
+   heading so they never read as one flat list. Tokens only. */
+.req-group {
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  background: var(--t-surface2);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.req-group + .req-group { margin-top: 18px; }
+.req-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--t-line);
+  margin-bottom: 8px;
+}
+.req-head h3 { margin: 0; font-size: 1rem; color: var(--t-text); }
+.req-group > .hint { margin: 0 0 10px; }
+.req-group .list { margin: 10px 0 0; }
+.panel .list li.req-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  background: var(--t-surface);
+  border: 1px solid var(--t-line);
+  border-radius: var(--ctl-radius);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+.panel .list li.req-row bdi { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.req-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; min-width: 0; }
+.req-line { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.req-k { color: var(--t-text2); font-size: 0.78rem; }
+.req-v { color: var(--t-text); font-weight: 600; }
+.req-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Invite row: at phone width the role picker and the submit button were sitting
+   flush against each other. Give the row a real gap and let the fields shrink. */
+.invite-box .row { gap: 12px; }
+.invite-box .row .field { min-width: 0; flex: 1 1 12rem; }
+.invite-box .row .pick { flex: 0 0 auto; }
+.invite-box .row .btn { flex: 0 0 auto; }
+
+/* Pending invite rows: keep the revoke button on the email's line at phone width
+   instead of dropping it to a line of its own. */
+.invite-box .list li bdi { flex: 1 1 auto; min-width: 0; }

@@ -255,7 +255,26 @@ export function SchemaBuilder() {
   );
 }
 
-// ---- Admin: requests. A partial owner asks; a full owner decides.
+// ---- Admin: requests, in two visibly separate groups. A partial owner asks;
+// a full owner decides. Two kinds of ask: be promoted to full owner, or appoint
+// another partial owner. Nothing changes until a full owner approves.
+const REQUEST_GROUPS = [
+  {
+    type: 'promote_self' as const,
+    ar: 'طلب ترقية لمالك كامل',
+    en: 'Asking to become a full owner',
+    arHint: 'مالك جزئي بيطلب إنه يبقى مالك كامل. المالك الكامل بس هو اللي يقبل أو يرفض.',
+    enHint: 'A partial owner asking to be promoted to full owner. Only a full owner approves or rejects.',
+  },
+  {
+    type: 'add_partial' as const,
+    ar: 'طلب إضافة مالك جزئي',
+    en: 'Asking to add a partial owner',
+    arHint: 'مالك جزئي بيطلب إضافة مالك جزئي جديد. المالك الكامل بس هو اللي يقبل أو يرفض.',
+    enHint: 'A partial owner asking to appoint another partial owner. Only a full owner approves or rejects.',
+  },
+];
+
 export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
   const { lang, session, isFullOwner } = useSession();
   const tx = (a: string, e: string) => (lang === 'ar' ? a : e);
@@ -272,12 +291,12 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
     setErr(''); setOk('');
     try { await fn(); setOk(msg); await load(); onChanged(); } catch (e: any) { setErr(String(e?.message || e).split('\n')[0]); }
   };
-  const label = (r: RoleRequest) =>
-    r.type === 'promote_self'
-      ? tx(`${r.requesterEmail} عايز يبقى مالك كامل`, `${r.requesterEmail} asks to become a full owner`)
-      : tx(`${r.requesterEmail} عايز يضيف ${r.targetEmail} كمالك جزئي`, `${r.requesterEmail} asks to add ${r.targetEmail} as a partial owner`);
   const statusLabel = (s: string) => (s === 'pending' ? tx('منتظر', 'Pending') : s === 'approved' ? tx('اتقبل', 'Approved') : tx('اترفض', 'Rejected'));
   const hasPending = (type: string, t?: string) => reqs.some((r) => r.status === 'pending' && r.requesterUid === uid && r.type === type && (!t || r.targetEmail === t));
+  const askOf = (r: RoleRequest) =>
+    r.type === 'promote_self'
+      ? tx('ترقية لمالك كامل', 'Promotion to full owner')
+      : tx('إضافة مالك جزئي', 'Add a partial owner');
 
   const approve = (r: RoleRequest) =>
     run(async () => {
@@ -286,50 +305,78 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
       await roles.decideRequest(r.id, 'approved', uid);
     }, tx('اتقبل الطلب.', 'Request approved.'));
 
+  const sendAdd = () => {
+    const t = target.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t)) return setErr(tx('اكتب إيميل صحيح.', 'Enter a valid email.'));
+    if (hasPending('add_partial', t)) return setErr(tx('فيه طلب منتظر لنفس الإيميل.', 'A request for this email is already pending.'));
+    void run(async () => { await roles.createRequest('add_partial', uid, mail, t); setTarget(''); }, tx('اتبعت الطلب.', 'Request sent.'));
+  };
+
   return (
     <div className="panel" data-testid="requests-panel">
       <h2>{tx('الطلبات', 'Requests')}</h2>
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
-      {!isFullOwner && (
-        <>
-          <p className="hint">{tx('المالك الجزئي مش بيضيف ملاك بنفسه. تقدر تطلب، والمالك الكامل بيوافق أو يرفض.', 'A partial owner cannot add owners directly. You can ask, and a full owner approves or rejects.')}</p>
-          <div className="row">
-            <Btn disabled={hasPending('promote_self')} onClick={() => run(() => roles.createRequest('promote_self', uid, mail, mail), tx('اتبعت الطلب.', 'Request sent.'))}>{tx('اطلب تبقى مالك كامل', 'Ask to become a full owner')}</Btn>
-          </div>
-          <form
-            className="row"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const t = target.trim().toLowerCase();
-              if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t)) return setErr(tx('اكتب إيميل صحيح.', 'Enter a valid email.'));
-              if (hasPending('add_partial', t)) return setErr(tx('فيه طلب منتظر لنفس الإيميل.', 'A request for this email is already pending.'));
-              void run(async () => { await roles.createRequest('add_partial', uid, mail, t); setTarget(''); }, tx('اتبعت الطلب.', 'Request sent.'));
-            }}
-          >
-            <label className="field"><span>{tx('إيميل مالك جزئي جديد', 'New partial owner email')}</span><input type="email" dir="ltr" value={target} onChange={(e) => setTarget(e.target.value)} /></label>
-            <Btn type="submit">{tx('اطلب إضافته', 'Ask to add')}</Btn>
-          </form>
-        </>
-      )}
-      {reqs.length === 0 ? <p className="hint">{tx('مفيش طلبات.', 'No requests.')}</p> : (
-        <ul className="list">
-          {reqs.map((r) => (
-            <li key={r.id} data-request={r.type}>
-              <bdi>{label(r)}</bdi> <Badge tone={r.status === 'pending' ? 'warn' : 'plain'}>{statusLabel(r.status)}</Badge>
-              {isFullOwner && r.status === 'pending' && (
-                <>
-                  <Btn onClick={() => approve(r)}>{tx('قبول', 'Approve')}</Btn>
-                  <Btn kind="danger" onClick={() => run(() => roles.decideRequest(r.id, 'rejected', uid), tx('اترفض الطلب.', 'Request rejected.'))}>{tx('رفض', 'Reject')}</Btn>
-                </>
-              )}
-              {(isFullOwner ? r.status !== 'pending' : r.status === 'pending') && (
-                <Btn kind="ghost" onClick={() => run(() => roles.cancelRequest(r.id), '')}>{isFullOwner ? tx('مسح', 'Clear') : tx('إلغاء', 'Cancel')}</Btn>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      {REQUEST_GROUPS.map((g) => {
+        const rows = reqs.filter((r) => r.type === g.type);
+        const waiting = rows.filter((r) => r.status === 'pending').length;
+        return (
+          <section className="req-group" data-group={g.type} key={g.type}>
+            <header className="req-head">
+              <h3>{tx(g.ar, g.en)}</h3>
+              <Badge tone={waiting ? 'warn' : 'plain'}>
+                {waiting ? tx(`${waiting} منتظر`, `${waiting} pending`) : tx('مفيش منتظر', 'None pending')}
+              </Badge>
+            </header>
+            <p className="hint">{tx(g.arHint, g.enHint)}</p>
+            {!isFullOwner && g.type === 'promote_self' && (
+              <div className="row">
+                <Btn disabled={hasPending('promote_self')} onClick={() => run(() => roles.createRequest('promote_self', uid, mail, mail), tx('اتبعت الطلب.', 'Request sent.'))}>
+                  {tx('اطلب تبقى مالك كامل', 'Ask to become a full owner')}
+                </Btn>
+              </div>
+            )}
+            {!isFullOwner && g.type === 'add_partial' && (
+              <form className="row" onSubmit={(e) => { e.preventDefault(); sendAdd(); }}>
+                <label className="field">
+                  <span>{tx('إيميل مالك جزئي جديد', 'New partial owner email')}</span>
+                  <input type="email" dir="ltr" value={target} onChange={(e) => setTarget(e.target.value)} />
+                </label>
+                <Btn type="submit">{tx('اطلب إضافته', 'Ask to add')}</Btn>
+              </form>
+            )}
+            {rows.length === 0 ? (
+              <p className="hint">{tx('مفيش طلبات في القسم ده.', 'No requests in this group.')}</p>
+            ) : (
+              <ul className="list">
+                {rows.map((r) => (
+                  <li key={r.id} className="req-row" data-request={r.type}>
+                    <div className="req-meta">
+                      <span className="req-line"><span className="req-k">{tx('الطالب', 'Asked by')}</span><bdi>{r.requesterEmail}</bdi></span>
+                      {r.type === 'add_partial' && (
+                        <span className="req-line"><span className="req-k">{tx('المطلوب إضافته', 'To add')}</span><bdi>{r.targetEmail}</bdi></span>
+                      )}
+                      <span className="req-line"><span className="req-k">{tx('الطلب', 'Asking for')}</span><span className="req-v">{askOf(r)}</span></span>
+                    </div>
+                    <div className="req-actions">
+                      <Badge tone={r.status === 'pending' ? 'warn' : 'plain'}>{statusLabel(r.status)}</Badge>
+                      {isFullOwner && r.status === 'pending' && (
+                        <>
+                          <Btn onClick={() => approve(r)}>{tx('قبول', 'Approve')}</Btn>
+                          <Btn kind="danger" onClick={() => run(() => roles.decideRequest(r.id, 'rejected', uid), tx('اترفض الطلب.', 'Request rejected.'))}>{tx('رفض', 'Reject')}</Btn>
+                        </>
+                      )}
+                      {(isFullOwner ? r.status !== 'pending' : r.status === 'pending') && (
+                        <Btn kind="ghost" onClick={() => run(() => roles.cancelRequest(r.id), '')}>{isFullOwner ? tx('مسح', 'Clear') : tx('إلغاء', 'Cancel')}</Btn>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }

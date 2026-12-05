@@ -167,19 +167,6 @@ export function AdminPage() {
           </li>
         ))}
       </ul>
-      {isFullOwner && (
-        <div className="row">
-          <Select
-            label={t('addFullOwner')}
-            value=""
-            onChange={(uid) => uid && act(() => roles.addFullOwner(uid), '')}
-            options={[
-              { value: '', label: '—' },
-              ...members.filter((m) => !owners.includes(m.uid)).map((m) => ({ value: m.uid, label: m.email || m.uid })),
-            ]}
-          />
-        </div>
-      )}
 
       <h2>{lang === 'ar' ? 'إضافة أداة للمكتبة' : 'Add a tool to the library'}</h2>
       <CustomTools />
