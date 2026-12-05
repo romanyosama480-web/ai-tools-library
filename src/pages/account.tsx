@@ -164,7 +164,7 @@ export function SignInPage() {
         </label>
         <label className="af"><span>{t('password')}</span>
           <span className="pw">
-            <input type={show ? 'text' : 'password'} required minLength={6} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input type={show ? 'text' : 'password'} required minLength={mode === 'up' ? 8 : undefined} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
             <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
           </span>
           {mode === 'up' && <small>{t('passwordHint')}</small>}
@@ -295,5 +295,84 @@ export function AccountPage() {
       <h1>{t('accountTitle')}</h1>
       <AccountPanel />
     </section>
+  );
+}
+
+// The wall an email/password account meets until it confirms the address.
+// Firebase creates the account before anyone proves they own the address, so this screen is what
+// turns "any email works" into "the address has to be yours": no library, no account page, no
+// admin, and the Firestore rules refuse the same account's reads until email_verified is true.
+// The owner address is let through by the shell, so the owner can never lock himself out.
+export function VerifyEmailWall() {
+  const { t, session, sendVerification, refreshAccount, signOut } = useStore();
+  const [busy, setBusy] = useState<'send' | 'refresh' | 'out' | null>(null);
+  const [sent, setSent] = useState('');
+  const [still, setStill] = useState(false);
+  const [err, setErr] = useState('');
+  const [left, setLeft] = useState(0);
+
+  // A short wait between sends: the mail provider rate-limits hard, and a person who taps twice
+  // should get a clear countdown instead of a "too many requests" error.
+  useEffect(() => {
+    if (left <= 0) return;
+    const id = window.setInterval(() => setLeft((n) => (n > 0 ? n - 1 : 0)), 1000);
+    return () => window.clearInterval(id);
+  }, [left > 0]);
+
+  const doSend = async () => {
+    setBusy('send');
+    setErr('');
+    setSent('');
+    setStill(false);
+    try {
+      await sendVerification();
+      setSent(t('verificationSent'));
+      setLeft(60);
+    } catch (e: any) {
+      setErr(`${t('verificationFailed')} ${String(e?.code || e?.message || e)}`);
+    } finally {
+      setBusy(null);
+    }
+  };
+  const doRefresh = async () => {
+    setBusy('refresh');
+    setErr('');
+    setSent('');
+    setStill(false);
+    try {
+      await refreshAccount();
+      const now = auth.current();
+      if (now && !now.emailVerified) setStill(true);
+    } finally {
+      setBusy(null);
+    }
+  };
+  const doOut = async () => {
+    setBusy('out');
+    try {
+      await signOut();
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <div className="verify-wall" data-testid="verify-wall">
+      <h2 className="auth-title">{t('verifyTitle')}</h2>
+      <p className="auth-sub">{t('verifyLead')}</p>
+      <p className="verify-mail"><bdi>{session?.email}</bdi></p>
+      <p className="auth-sub">{t('verifySteps')}</p>
+      <div className="row">
+        <Btn disabled={busy !== null || left > 0} onClick={doSend}>
+          {t('verifyResend')}{left > 0 ? ` · ${left}s` : ''}
+        </Btn>
+        <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>{t('iVerified')}</Btn>
+      </div>
+      {sent && <Notice tone="plain">{sent}</Notice>}
+      {still && <Notice tone="warn">{t('verifyStill')}</Notice>}
+      {err && <Notice tone="error">{err}</Notice>}
+      <p className="hint">{t('verifyWhy')}</p>
+      <button type="button" className="linkish" disabled={busy !== null} onClick={doOut}>{t('verifyWrongEmail')}</button>
+    </div>
   );
 }
