@@ -1,0 +1,22 @@
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+const ROOT='/tmp/mirror/dist-emu/', PORT=4188;
+const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=createServer(async(req,res)=>{try{const u=(req.url||'/').split('?')[0];const p=normalize(join(ROOT,u==='/'?'index.html':decodeURIComponent(u)));const i=await stat(p);const f=i.isDirectory()?join(p,'index.html'):p;res.writeHead(200,{'content-type':MIME[extname(f)]||'application/octet-stream'});res.end(await readFile(f));}catch{res.writeHead(404).end('x');}});
+await new Promise(r=>server.listen(PORT,'127.0.0.1',r));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844});
+await p.evaluateOnNewDocument(()=>localStorage.setItem('ailib.prefs.v1',JSON.stringify({lang:'ar',view:'cards',big:false})));
+await p.goto(`http://127.0.0.1:${PORT}/#/`,{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,1200));
+console.log(JSON.stringify(await p.evaluate(()=>{
+  const btn=document.querySelector('.gate-list > .oauth-btn');
+  const cs=getComputedStyle(btn);
+  const svg=btn.querySelector('svg').getBoundingClientRect();
+  const span=btn.querySelector('span').getBoundingClientRect();
+  const bb=btn.getBoundingClientRect();
+  return {justify:cs.justifyContent, display:cs.display, btn:[Math.round(bb.x),Math.round(bb.width)], svg:[Math.round(svg.x),Math.round(svg.width)], span:[Math.round(span.x),Math.round(span.width)], spanFlex:getComputedStyle(btn.querySelector('span')).flex, dir:cs.direction};
+}),null,1));
+await b.close(); server.close(); process.exit(0);

@@ -90,6 +90,7 @@ export function SignInPage() {
   const [tgErr, setTgErr] = useState('');
   const [tgBusy, setTgBusy] = useState(false);
   const [tgNoKey, setTgNoKey] = useState(false);
+  const [msNote, setMsNote] = useState(false);
 
   const resetTg = () => {
     setTgMode(null);
@@ -385,47 +386,46 @@ export function SignInPage() {
         </div>
       )}
 
-      <div className="gate-group">
-        <p className="gate-group-title">{t('gateGroupTap')}</p>
-        <div className="oauth">
-          {appConfig.features.googleSignIn && (
-            <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())}>
-              <GoogleIcon /> <span>{t('continueWithGoogle')}</span>
-            </button>
-          )}
-          {appConfig.features.microsoftSignIn && (
-            <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInMicrosoft())}>
-              <MicrosoftIcon /> <span>{t('continueWithMicrosoft')}</span>
-            </button>
-          )}
-          {appConfig.features.phoneSignIn && (tgMode === null || tgMode === 'identity') && (
-            tgMode === 'identity' && tgStage !== 'off' ? tgPanel : (
-              <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('identity')} data-testid="tg-option">
-                <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
-              </button>
-            )
-          )}
-        </div>
+      <div className="gate-list">
+        {/* 1 and 2: an email account. Password now; the code step sits behind one switch. */}
+        <button
+          type="button"
+          className={`oauth-btn gate-opt${emailKind === 'google' ? ' on' : ''}`}
+          onClick={() => { setEmailKind('google'); setStage('form'); setCode(''); }}
+          data-testid="opt-google-email"
+        >
+          <GoogleIcon /> <span>{t('optGoogleEmail')}</span>
+        </button>
+        <button
+          type="button"
+          className={`oauth-btn gate-opt${emailKind === 'microsoft' ? ' on' : ''}`}
+          onClick={() => { setEmailKind('microsoft'); setStage('form'); setCode(''); }}
+          data-testid="opt-microsoft-email"
+        >
+          <MicrosoftIcon /> <span>{t('optMicrosoftEmail')}</span>
+        </button>
+        {/* 3: Google, no password. */}
+        <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
+          <GoogleIcon /> <span>{t('optLinkGoogle')}</span>
+        </button>
+        {/* 4: Microsoft, no password. Stays visible and says what it waits on. */}
+        <button type="button" className="oauth-btn" onClick={() => setMsNote((v) => !v)} data-testid="opt-microsoft-link">
+          <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
+        </button>
+        {msNote && <p className="gate-wait" data-testid="ms-note">{t('msPending')}</p>}
+        {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
+        {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : (
+          <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')} data-testid="phone-option">
+            <PhoneIcon /> <span>{t('optPhoneTelegram')}</span>
+          </button>
+        )}
+        {tgMode === 'identity' && tgStage !== 'off' ? tgPanel : (
+          <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('identity')} data-testid="tg-option">
+            <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
+          </button>
+        )}
       </div>
 
-      <div className="gate-group">
-        <p className="gate-group-title"><MailIcon /> {t('gateGroupEmail')}</p>
-        <div className="email-kinds" role="group" aria-label={t('gateGroupEmail')}>
-        <button
-          type="button"
-          className={`kind${emailKind === 'google' ? ' on' : ''}`}
-          onClick={() => { setEmailKind('google'); setMode('up'); setStage('form'); }}
-        >
-          <GoogleIcon /> <span>{t('emailGoogleOpt')}</span>
-        </button>
-        <button
-          type="button"
-          className={`kind${emailKind === 'microsoft' ? ' on' : ''}`}
-          onClick={() => { setEmailKind('microsoft'); setMode('up'); setStage('form'); }}
-        >
-          <MicrosoftIcon /> <span>{t('emailMicrosoftOpt')}</span>
-        </button>
-      </div>
 
       <form className="auth-form" onSubmit={submit}>
         {mode === 'up' && stage === 'code' ? (
@@ -487,21 +487,6 @@ export function SignInPage() {
           </>
         )}
       </form>
-      </div>
-
-      {appConfig.features.phoneSignIn && (
-        <div className="gate-group">
-          <p className="gate-group-title"><PhoneIcon /> {t('gateGroupPhone')}</p>
-          <div className="phone-opt" data-testid="phone-option">
-            {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : tgMode === null || tgMode === 'phone' ? (
-              <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')}>
-                <PhoneIcon /> <span>{t('phoneOption')}</span>
-              </button>
-            ) : null}
-          </div>
-        </div>
-      )}
-
 
       {msg && <Notice tone="plain">{msg}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}

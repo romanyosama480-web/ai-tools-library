@@ -88,7 +88,16 @@ const dict = {
   gateGroupTap: { ar: 'ادخل بضغطة واحدة', en: 'One tap' },
   gateGroupEmail: { ar: 'أو بحساب إيميل', en: 'Or with an email account' },
   gateGroupPhone: { ar: 'أو برقم هاتف', en: 'Or with a phone number' },
-  tgIdentityOption: { ar: 'الربط بتيليجرام', en: 'Continue with Telegram' },
+  optGoogleEmail: { ar: 'إنشاء حساب أو تسجيل الدخول بإيميل جوجل', en: 'Sign up or sign in with a Google email' },
+  optMicrosoftEmail: { ar: 'إنشاء حساب أو تسجيل الدخول بإيميل مايكروسوفت', en: 'Sign up or sign in with a Microsoft email' },
+  optLinkGoogle: { ar: 'الربط بجوجل', en: 'Link with Google' },
+  optLinkMicrosoft: { ar: 'الربط بمايكروسوفت', en: 'Link with Microsoft' },
+  optPhoneTelegram: { ar: 'الربط بالرقم من خلال تيليجرام', en: 'Link a number through Telegram' },
+  msPending: {
+    ar: 'الربط بمايكروسوفت لسه مش شغال: مستني حساب مايكروسوفت يتفعّل.',
+    en: 'Linking with Microsoft does not work yet: it is waiting on the Microsoft account to be enabled.',
+  },
+  tgIdentityOption: { ar: 'الربط بتيليجرام', en: 'Link with Telegram' },
   tgIdentityWaitLead: { ar: 'افتح البوت على تيليجرام واضغط Start.', en: 'Open the bot in Telegram and press Start.' },
   tgIdentityWaitHint: {
     ar: 'من غير كود ومن غير باسورد: تيليجرام نفسه بيقولنا إن الحساب بتاعك. الصفحة بتتحدّث لوحدها.',
