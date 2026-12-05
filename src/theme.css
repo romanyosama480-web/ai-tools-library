@@ -854,6 +854,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* sliders and save row sit under the matrix, inside the same column */
 .theme-palette .theme-shape { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px; margin-top: 14px; }
+/* Four size controls: an even two by two, so nothing wraps alone onto a second row. */
+@media (min-width: 760px) { .theme-palette .theme-shape { grid-template-columns: 1fr 1fr; } }
 .theme-palette .theme-actions { margin-top: 12px; }
 .theme-grid { align-items: start; }
 
