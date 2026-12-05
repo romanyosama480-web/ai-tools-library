@@ -26,7 +26,7 @@ export type RoleRequest = { id: string; type: ReqType; requesterUid: string; req
 
 export type InviteRole = 'full_owner' | 'partial_owner' | 'user';
 export type Invite = { email: string; role: InviteRole };
-export type Member = { uid: string; email: string | null; role: Role };
+export type Member = { uid: string; email: string | null; role: Role; phone?: string | null; telegramId?: string | null };
 
 export type Counts = { total: number; users: number; owners: number; fullOwners: number; partialOwners: number };
 // Registered accounts = everybody with a members record (made on first sign-in) plus every full owner.
@@ -44,7 +44,7 @@ export interface RolesRepo {
   getOwners(): Promise<string[]>;
   claimFirstFullOwner(uid: string): Promise<void>;
   getMember(uid: string): Promise<Role | null>;
-  ensureMember(uid: string, email: string | null): Promise<void>;
+  ensureMember(uid: string, email: string | null, ids?: { phone?: string | null; telegramId?: string | null }): Promise<void>;
   listMembers(): Promise<Member[]>;
   setRole(uid: string, role: Role): Promise<void>;
   removeMember(uid: string): Promise<void>;
@@ -106,15 +106,29 @@ function firestoreRoles(): RolesRepo {
       const snap = await getDoc(doc(db, 'members', uid));
       return snap.exists() ? ((snap.data().role as Role) || null) : null;
     },
-    ensureMember: async (uid, email) => {
+    ensureMember: async (uid, email, ids) => {
       const ref = doc(db, 'members', uid);
       const snap = await getDoc(ref);
-      if (!snap.exists()) await setDoc(ref, { role: 'user', email });
-      else if (email && snap.data().email !== email) await updateDoc(ref, { email });
+      if (!snap.exists()) {
+        // The rules let a Telegram-confirmed account create its own record only when the identity
+        // in the document is the one the server put in the token, so write exactly that and never
+        // an email the account does not have.
+        const data: Record<string, unknown> = { role: 'user' };
+        if (email) data.email = email;
+        if (ids?.phone) data.phone = ids.phone;
+        if (ids?.telegramId) data.telegram_id = ids.telegramId;
+        await setDoc(ref, data);
+      } else if (email && snap.data().email !== email) await updateDoc(ref, { email });
     },
     listMembers: async () => {
       const snap = await getDocs(collection(db, 'members'));
-      return snap.docs.map((d) => ({ uid: d.id, email: (d.data().email as string) || null, role: (d.data().role as Role) || 'user' }));
+      return snap.docs.map((d) => ({
+        uid: d.id,
+        email: (d.data().email as string) || null,
+        role: (d.data().role as Role) || 'user',
+        phone: (d.data().phone as string) || null,
+        telegramId: d.data().telegram_id != null ? String(d.data().telegram_id) : null,
+      }));
     },
     setRole: async (uid, role) => {
       await updateDoc(doc(db, 'members', uid), { role });
@@ -211,9 +225,10 @@ function localRoles(): RolesRepo {
       write(v);
     },
     getMember: async (uid) => read().members.find((m) => m.uid === uid)?.role ?? null,
-    ensureMember: async (uid, email) => {
+    ensureMember: async (uid, email, ids) => {
       const v = read();
-      if (!v.members.some((m) => m.uid === uid)) v.members.push({ uid, email, role: 'user' });
+      if (!v.members.some((m) => m.uid === uid))
+        v.members.push({ uid, email, role: 'user', phone: ids?.phone ?? null, telegramId: ids?.telegramId ?? null });
       write(v);
     },
     listMembers: async () => read().members,

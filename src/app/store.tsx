@@ -16,6 +16,17 @@ export type ClaimState =
 
 export type InviteState = { state: 'none' } | { state: 'accepted'; role: string } | { state: 'failed'; code: string };
 
+// One definition of a confirmed identity, used by the gate and by the account page: a verified
+// address, or a number / Telegram account our own server confirmed and signed into the token.
+// The provider check covers the first paint, before the claims are read, because only our server
+// mints a uid that starts with phone_ or tg_.
+export const isConfirmedIdentity = (s: Session): boolean =>
+  s.emailVerified ||
+  s.phoneVerified === true ||
+  s.telegramVerified === true ||
+  s.provider === 'phone' ||
+  s.provider === 'telegram';
+
 const errorCode = (e: unknown): string => {
   const anyE = e as { code?: string; name?: string } | null;
   return String((anyE && (anyE.code || anyE.name)) || 'unknown');
@@ -93,14 +104,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const isOwnerEmail = !!s.email && s.email.toLowerCase() === appConfig.ownerEmail.toLowerCase();
-    // An address that is not confirmed yet gets no role, no member record and no claim attempt:
-    // the gate keeps it out of the app and the rules refuse its reads. The owner address is the
-    // one exception, so the owner can never be locked out of his own site.
-    if (!s.emailVerified && !isOwnerEmail) {
+    // A confirmed identity is either a verified address, or a number / Telegram account our own
+    // server confirmed and signed into the token. Anything else gets no role, no member record
+    // and no claim attempt: the gate keeps it out of the app and the rules refuse its reads. The
+    // owner address is the remaining exception, so the owner can never be locked out of his site.
+    const identityConfirmed = isConfirmedIdentity(s);
+    if (!identityConfirmed && !isOwnerEmail) {
       setRole(null);
       return;
     }
-    await roles.ensureMember(s.uid, s.email).catch(() => undefined);
+    await roles.ensureMember(s.uid, s.email, { phone: s.phone ?? null, telegramId: s.telegramId ?? null }).catch(() => undefined);
 
     let owners: string[];
     try {
@@ -201,7 +214,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       invite,
       emailVerified: Boolean(session?.emailVerified),
       needsVerification:
-        !!session && !session.emailVerified && !(!!session.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase()),
+        !!session &&
+        !isConfirmedIdentity(session) &&
+        !(!!session.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase()),
       ownerEmailMatches: !!session?.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase(),
       sendVerification: async () => {
         await auth.sendVerificationEmail();

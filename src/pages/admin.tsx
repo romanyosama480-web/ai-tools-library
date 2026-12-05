@@ -180,14 +180,16 @@ export function AdminPage() {
         {members.map((m) => {
           // A full owner is shown by that role, not by their member row (which stays 'user').
           const isOwner = owners.includes(m.uid);
+          // A member without an address is shown by what the server confirmed instead of a raw uid.
+          const who = m.email || m.phone || (m.telegramId ? `Telegram ${m.telegramId}` : m.uid);
           return (
             <li key={m.uid}>
-              <bdi>{m.email || m.uid}</bdi>
+              <bdi>{who}</bdi>
               <Badge tone={isOwner ? 'accent' : 'plain'}>{roleLabels[isOwner ? 'full_owner' : m.role][lang]}</Badge>
               {isFullOwner && !isOwner && (
                 <Pick
                   compact
-                  ariaLabel={m.email || m.uid}
+                  ariaLabel={m.email || m.phone || m.uid}
                   value={m.role}
                   onChange={(v) => {
                     act(() => (v === 'full_owner' ? roles.addFullOwner(m.uid) : roles.setRole(m.uid, v as Role)), '');

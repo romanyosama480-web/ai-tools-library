@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { auth, type Session } from '../auth';
-import { useStore } from '../app/store';
+import { isConfirmedIdentity, useStore } from '../app/store';
 import { appConfig } from '../config/appConfig';
 import { roleLabels } from '../roles';
 import { Badge, Btn, Notice } from '../ui/kit';
@@ -52,7 +52,14 @@ export const rememberAccount = (s: Session) => {
   localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4)));
 };
 
-const initials = (s: Session) => (s.name || s.email || '?').trim().slice(0, 1).toUpperCase();
+const initials = (s: Session) => {
+  if (s.name || s.email) return (s.name || s.email || '?').trim().slice(0, 1).toUpperCase();
+  // A Telegram account has no address: show the last two digits of the confirmed number rather
+  // than a question mark on the person's own account.
+  const digits = (s.phone || '').replace(/\D/g, '');
+  if (digits) return digits.slice(-2);
+  return s.provider === 'telegram' ? 'TG' : '?';
+};
 
 function Avatar({ s, big }: { s: Session; big?: boolean }) {
   return s.photo ? (
@@ -527,7 +534,21 @@ export function AccountPanel() {
       setBusy(null);
     }
   };
-  const via = session.provider === 'google' ? t('viaGoogle') : session.provider === 'microsoft' ? t('viaMicrosoft') : t('viaPassword');
+  const via =
+    session.provider === 'google'
+      ? t('viaGoogle')
+      : session.provider === 'microsoft'
+        ? t('viaMicrosoft')
+        : session.provider === 'phone'
+          ? t('viaPhone')
+          : session.provider === 'telegram'
+            ? t('viaTelegram')
+            : t('viaPassword');
+  // A confirmed number or Telegram account counts exactly like a verified address here.
+  const confirmed = isConfirmedIdentity(session);
+  // The identity line never prints an address this account does not have.
+  const identity =
+    session.name || session.email || session.phone || (session.provider === 'telegram' ? t('confirmedTelegram') : t('identityConfirmed'));
   const roleHelp = role === 'full_owner' ? t('roleHelpFull') : role === 'partial_owner' ? t('roleHelpPartial') : t('roleHelpUser');
 
   return (
@@ -535,12 +556,12 @@ export function AccountPanel() {
       <div className="acc-head">
         <Avatar s={session} big />
         <div className="acc-id">
-          <strong>{session.name || <bdi>{session.email}</bdi>}</strong>
-          {session.name && <bdi className="acc-mail">{session.email}</bdi>}
+          <strong>{session.name ? session.name : <bdi>{identity}</bdi>}</strong>
+          {session.name && (session.email || session.phone) ? <bdi className="acc-mail">{session.email || session.phone}</bdi> : null}
           <div className="acc-badges">
             <Badge tone="accent">{role ? roleLabels[role][lang] : '—'}</Badge>
             {claim.state === 'refused' && <Badge tone="warn">{t('claimBadge')}</Badge>}
-            {emailVerified ? <Badge tone="accent">{t('verified')}</Badge> : <Badge tone="warn">{t('notVerified')}</Badge>}
+            {confirmed ? <Badge tone="accent">{t('verified')}</Badge> : <Badge tone="warn">{t('notVerified')}</Badge>}
           </div>
         </div>
       </div>
@@ -549,10 +570,17 @@ export function AccountPanel() {
       <dl className="acc-rows">
         <div><dt>{t('role')}</dt><dd>{role ? roleLabels[role][lang] : '—'}</dd></div>
         <div><dt>{t('signedInWith')}</dt><dd>{via}</dd></div>
-        <div><dt>{t('emailStatus')}</dt><dd><bdi>{session.email}</bdi></dd></div>
+        {session.email ? (
+          <div><dt>{t('emailStatus')}</dt><dd><bdi>{session.email}</bdi></dd></div>
+        ) : (
+          <div>
+            <dt>{session.provider === 'phone' ? t('confirmedNumber') : t('confirmedTelegram')}</dt>
+            <dd><bdi>{session.phone || session.telegramId || '—'}</bdi></dd>
+          </div>
+        )}
       </dl>
 
-      {!emailVerified && (
+      {!confirmed && (
         <div className="notice notice-warn claim">
           <p>{t('unverifiedNotice')}</p>
           <div className="row">
@@ -589,7 +617,7 @@ export function AccountPanel() {
       {ownerEmailMatches && claim.state === 'idle' && <p className="hint">{t('ownerBootstrap')}</p>}
 
       <div className="acc-actions">
-        <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>{t('iVerified')}</Btn>
+        {session.email ? <Btn kind="ghost" disabled={busy !== null} onClick={doRefresh}>{t('iVerified')}</Btn> : null}
         <Btn kind="ghost" onClick={() => signOut()}>{t('switchAccount')}</Btn>
         <Btn kind="danger" onClick={() => signOut()}>{t('signOutAll')}</Btn>
       </div>
@@ -671,7 +699,7 @@ export function VerifyEmailWall() {
     <div className="verify-wall" data-testid="verify-wall">
       <h2 className="auth-title">{t('verifyTitle')}</h2>
       <p className="auth-sub">{t('verifyLead')}</p>
-      <p className="verify-mail"><bdi>{session?.email}</bdi></p>
+      {session?.email ? <p className="verify-mail"><bdi>{session.email}</bdi></p> : null}
       <p className="auth-sub">{t('verifySteps')}</p>
       <div className="row">
         <Btn disabled={busy !== null || left > 0} onClick={doSend}>

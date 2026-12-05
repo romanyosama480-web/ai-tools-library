@@ -26,6 +26,14 @@ export type Session = {
   emailVerified: boolean;
   provider: 'google' | 'microsoft' | 'password' | 'phone' | 'telegram' | 'local';
   photo: string | null;
+  // Claims our own server signed into the custom token after Telegram confirmed the person.
+  // firestore.rules already trusts them (phone_verified / telegram_verified), so the UI has to
+  // read them too: a confirmed number or Telegram account is a confirmed identity, not an
+  // address waiting for a link it will never receive.
+  phoneVerified?: boolean;
+  telegramVerified?: boolean;
+  phone?: string | null;
+  telegramId?: string | null;
 };
 
 export interface AuthAdapter {
@@ -91,7 +99,30 @@ function firebaseAuth(): AuthAdapter {
   const { auth } = firebaseReady();
   const subs = new Set<(s: Session | null) => void>();
   const emit = (s: Session | null) => subs.forEach((cb) => cb(s));
-  onAuthStateChanged(auth, (u) => emit(toSession(u)));
+  // Claims arrive with the token, not with the User object, so they are read once per auth change.
+  const withClaims = async (u: User | null): Promise<Session | null> => {
+    const base = toSession(u);
+    if (!base || !u) return base;
+    try {
+      const { claims } = await u.getIdTokenResult();
+      return {
+        ...base,
+        phoneVerified: claims.phone_verified === true,
+        telegramVerified: claims.telegram_verified === true,
+        phone: typeof claims.phone === 'string' ? claims.phone : null,
+        telegramId: claims.telegram_id != null ? String(claims.telegram_id) : null,
+      };
+    } catch {
+      return base;
+    }
+  };
+  onAuthStateChanged(auth, (u) => {
+    emit(toSession(u));
+    const uid = u?.uid;
+    void withClaims(u).then((s) => {
+      if (s && s.uid === uid) emit(s);
+    });
+  });
 
   return {
     name: 'firebase',
@@ -145,7 +176,7 @@ function firebaseAuth(): AuthAdapter {
       // The Firestore rules read the token's email_verified claim, and the cached token keeps the
       // old value for up to an hour. Force a refresh so "I verified it, refresh" works at once.
       await u.getIdToken(true).catch(() => undefined);
-      emit(toSession(auth.currentUser));
+      emit(await withClaims(auth.currentUser));
     },
     signOut: async () => {
       await fbSignOut(auth);

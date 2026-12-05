@@ -226,6 +226,11 @@ const dict = {
   technicalDetails: { ar: 'تفاصيل تقنية', en: 'Technical details' },
   retryClaim: { ar: 'جرّب المطالبة تاني', en: 'Retry the claim' },
   savedOnDevice: { ar: 'محفوظ على جهازك', en: 'Saved on this device' },
+  viaPhone: { ar: 'رقم مؤكَّد عبر تيليجرام', en: 'Confirmed number via Telegram' },
+  viaTelegram: { ar: 'حساب تيليجرام', en: 'Telegram account' },
+  confirmedNumber: { ar: 'الرقم المؤكَّد', en: 'Confirmed number' },
+  confirmedTelegram: { ar: 'حساب تيليجرام مؤكَّد', en: 'Confirmed Telegram account' },
+  identityConfirmed: { ar: 'الهوية مؤكَّدة', en: 'Identity confirmed' },
 };
 
 export type TKey = keyof typeof dict;
