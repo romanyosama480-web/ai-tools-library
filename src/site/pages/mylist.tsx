@@ -119,7 +119,7 @@ export function MyListPage() {
       )}
       {mine.length > 0 && (
         <Callout title={tx('عايزني أسجّلك في أداة؟', 'Want me to sign you up for a tool?')} tone="note">
-          {tx('قولي في الشات اسم الأداة. هبعتلك رابط آمن تدخل منه الإيميل والباسورد بنفسك وبعد موافقتك على الأداة بس. ممنوع تكتب بياناتك في الصفحة دي.', 'Tell me the tool name in chat. I will send you a secure link where you enter the email and password yourself, and only after your approval for that tool. Never type your credentials on this page.')}
+          {tx('قولي في المحادثة اسم الأداة. هبعتلك رابط آمن تدخل منه البريد الإلكتروني وكلمة المرور بنفسك وبعد موافقتك على الأداة بس. ممنوع تكتب بياناتك في الصفحة دي.', 'Tell me the tool name in chat. I will send you a secure link where you enter the email and password yourself, and only after your approval for that tool. Never type your credentials on this page.')}
         </Callout>
       )}
     </>

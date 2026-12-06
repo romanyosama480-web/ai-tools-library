@@ -16,7 +16,7 @@ export function GuidePage() {
           <Row number={1} name={tx('الموديل (Model)', 'The model')} detail={tx('العقل نفسه. بيتغير كل شهور.', 'The brain itself. It changes every few months.')} />
           <Row number={2} name={tx('المنتج (App)', 'The product (app)')} detail={tx('الواجهة اللي بتتكلم بيها. بيفضل ويغير الموديل جواه.', 'The interface you talk to. It stays while it swaps the model inside.')} />
           <Row number={3} name={tx('الوكيل (Agent)', 'The agent')} detail={tx('منتج بيتصرف: يفتح مواقع ويكتب ملفات ويكمل مهمة.', 'A product that acts: opens sites, writes files, finishes a task.')} />
-          <Row number={4} name={tx('الأداة المتخصصة', 'The specialized tool')} detail={tx('صورة أو فيديو أو صوت أو كود. لكل مجال سوقه.', 'Image, video, audio or code. Each field has its own market.')} />
+          <Row number={4} name={tx('الأداة المتخصصة', 'The specialized tool')} detail={tx('صورة أو فيديو أو صوت أو أكواد برمجية. لكل مجال سوقه.', 'Image, video, audio or code. Each field has its own market.')} />
         </Rows>
         <KeySentence>{tx('المنتج بيفضل، والموديل بيتغير. تعلم المهارات والمنتجات أنفع من حفظ أسماء الموديلات.', 'Products stay, models change. Learning skills and products pays off more than memorizing model names.')}</KeySentence>
       </Group>
@@ -35,7 +35,7 @@ export function GuidePage() {
       <Group label={tx('الجزء الثالث', 'Part three')} heading={tx('قواعد أمان وجودة تنفع مع أي أداة', 'Safety and quality rules that work with any tool')}>
         <Bullets items={[
           tx('الإجابة المكتوبة بثقة مش دليل. اطلب المصادر وافتحها، خصوصًا في الأرقام والطب والقانون والمال.', 'A confidently written answer is not proof. Ask for sources and open them, especially for numbers, medicine, law and money.'),
-          tx('ما تحطش في أي أداة بيانات حساسة (باسوردات، أرقام بطاقات، مستندات هوية) إلا لو فهمت سياسة الخصوصية.', 'Never put sensitive data (passwords, card numbers, ID documents) into any tool unless you understand its privacy policy.'),
+          tx('ما تحطش في أي أداة بيانات حساسة (كلمات مرور، أرقام بطاقات، مستندات هوية) إلا لو فهمت سياسة الخصوصية.', 'Never put sensitive data (passwords, card numbers, ID documents) into any tool unless you understand its privacy policy.'),
           tx('الوكلاء اللي بيتصرفوا بدالك (يدفعوا أو يبعتوا رسايل) خلي ليهم موافقة منك قبل أي خطوة.', 'Agents that act on your behalf (pay or send messages) should need your approval before any step.'),
           tx('الاشتراكات: أغلب الأدوات بتبدأ مجانية بحدود وبتغلي. اقرا الأسعار الحقيقية بالجنيه وطرق الدفع المتاحة في مصر.', 'Subscriptions: most tools start free with limits and get expensive. Read the real prices in Egyptian pounds and the payment methods available in Egypt.'),
           tx('استنساخ صوت أو وش حد بدون موافقته غير أخلاقي وغالبًا غير قانوني.', 'Cloning someone\'s voice or face without their consent is unethical and usually illegal.'),

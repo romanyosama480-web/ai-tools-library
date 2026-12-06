@@ -307,8 +307,8 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
 
   const sendAdd = () => {
     const t = target.trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t)) return setErr(tx('اكتب إيميل صحيح.', 'Enter a valid email.'));
-    if (hasPending('add_partial', t)) return setErr(tx('فيه طلب منتظر لنفس الإيميل.', 'A request for this email is already pending.'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t)) return setErr(tx('اكتب بريد إلكتروني صحيح.', 'Enter a valid email.'));
+    if (hasPending('add_partial', t)) return setErr(tx('فيه طلب منتظر لنفس البريد الإلكتروني.', 'A request for this email is already pending.'));
     void run(async () => { await roles.createRequest('add_partial', uid, mail, t); setTarget(''); }, tx('اتبعت الطلب.', 'Request sent.'));
   };
 
@@ -341,7 +341,7 @@ export function RequestsPanel({ onChanged }: { onChanged: () => void }) {
             {!isFullOwner && g.type === 'add_partial' && (
               <form className="row" onSubmit={(e) => { e.preventDefault(); sendAdd(); }}>
                 <label className="field">
-                  <span>{tx('إيميل مالك جزئي جديد', 'New partial owner email')}</span>
+                  <span>{tx('بريد مالك جزئي جديد', 'New partial owner email')}</span>
                   <input type="email" dir="ltr" value={target} onChange={(e) => setTarget(e.target.value)} />
                 </label>
                 <Btn type="submit">{tx('اطلب إضافته', 'Ask to add')}</Btn>
