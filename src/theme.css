@@ -1169,3 +1169,16 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   .gate-list .auth-form { padding: 10px 10px 12px; }
   .gate-list .oauth-btn { padding-inline: 12px; }
 }
+
+/* One primary button colour inside the email panel, whichever option opened it. The button
+   must not change shade when the visitor switches from the Google option to the Microsoft
+   one; that reads as a state change on the gate. */
+.gate-list .auth-form .btn,
+.gate-list .auth-form .btn:hover,
+.gate-list .auth-form .btn:focus,
+.gate-list .auth-form .btn:focus-visible,
+.gate-list .auth-form .btn:active {
+  background: var(--t-brand) !important;
+  border-color: var(--t-brand) !important;
+  color: var(--t-brand-ink, #fff) !important;
+}
