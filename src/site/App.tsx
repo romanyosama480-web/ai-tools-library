@@ -25,6 +25,10 @@ import { AdminPage } from '../pages/admin';
 import { useStore as useSession } from '../app/store';
 import { PrefsProvider } from '../pages/personalize';
 import { appConfig } from '../config/appConfig';
+import { NetBanner, useNet } from '../app/net';
+import { GlobalErrorToast } from '../app/errors';
+import { BootScreen } from '../app/boot';
+import { readSession } from '../auth/cache';
 
 // App shell + routes only. Pages/components/state live in their own modules.
 export function App() {
@@ -74,6 +78,7 @@ function Shell() {
   const tx = useTx();
   const lang = (store.prefs.lang || 'ar') as 'ar' | 'en';
   const session = useSession();
+  const { online } = useNet();
   const [query, setQuery] = React.useState('');
   const toggleLang = () => store.setPrefs({ ...store.prefs, lang: lang === 'ar' ? 'en' : 'ar' });
   const search = (v: string) => {
@@ -90,7 +95,21 @@ function Shell() {
   const gated = appConfig.features.accounts && appConfig.features.requireLogin;
   const bar = <TopBar lang={lang} onLang={toggleLang} query={query} setQuery={setQuery} onSearch={search} />;
   if (gated && !session.authReady) {
-    return <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>{bar}<p className="file-fact">{tx('بيحمّل…', 'Loading…')}</p></FileCard>;
+    // Never an endless spinner: the boot screen explains a slow or missing connection at six
+    // seconds and offers the saved copy, then a way out at sixteen.
+    return (
+      <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        {bar}
+        <NetBanner lang={lang} />
+        <BootScreen
+          lang={lang}
+          offline={!online}
+          hasCached={Boolean(readSession())}
+          onRetry={session.retryAuth}
+          onUseCache={session.useSavedCopy}
+        />
+      </FileCard>
+    );
   }
   // Signed in but the address is not confirmed yet: nothing else in the app renders until it is.
   // The rules refuse the same account's reads, so hiding the UI is not the only defence.
@@ -98,7 +117,17 @@ function Shell() {
     return (
       <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         {bar}
+        <NetBanner lang={lang} />
+        <GlobalErrorToast lang={lang} />
         <div className="gate" data-testid="login-gate">
+          {session.authPhase === 'degraded' ? (
+            <p className="gate-offline" data-testid="gate-offline">
+              {tx(
+                'مش قادرين نتأكد من حسابك دلوقتي: خدمة الحساب ماردّتش. جرّب تاني بعد شوية، أو افتح النسخة المحفوظة من الزرار اللي فوق.',
+                'We cannot confirm your account right now: the account service did not answer. Try again shortly, or open the saved copy from the button above.',
+              )}
+            </p>
+          ) : null}
           {session.session ? <VerifyEmailWall /> : <SignInPage />}
         </div>
       </FileCard>
@@ -127,6 +156,8 @@ function Shell() {
   return (
     <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {bar}
+      <NetBanner lang={lang} />
+      <GlobalErrorToast lang={lang} />
       <details className="rail-sheet">
         <summary>{tx('الأقسام', 'Sections')}</summary>
         <nav className="rail-sheet-nav" aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>

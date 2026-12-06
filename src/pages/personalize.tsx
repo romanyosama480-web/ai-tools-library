@@ -5,6 +5,8 @@ import { useStore as useLib } from '../site/state/store';
 import { ChoiceRow, Group } from '../ui/instinct';
 import { Badge, Btn, Notice, Pick } from '../ui/kit';
 import { BUILTIN, GROUPS, coerce, sortDefs, validKey, type Opt, type SettingDef } from '../data/settingsSchema';
+import { guarded } from '../app/net';
+import { queuePref } from '../app/queue';
 
 const SENTINEL = 'schema_ready';
 type Values = Record<string, string | number | boolean>;
@@ -25,7 +27,10 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
   const reload = useCallback(async () => {
     if (!uid) return;
-    const [schema, prefs] = await Promise.all([roles.listSchema().catch(() => []), roles.getPrefs(uid).catch(() => ({}))]);
+    const [schema, prefs] = await Promise.all([
+      guarded(roles.listSchema(), 9000).catch(() => [] as SettingDef[]),
+      guarded(roles.getPrefs(uid), 9000).catch(() => ({} as Record<string, unknown>)),
+    ]);
     setSeeded(schema.length > 0);
     setRaw(schema.length > 0 ? schema.filter((d) => d.key !== SENTINEL) : BUILTIN);
     setSaved(prefs);
@@ -66,7 +71,9 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       const val = coerce(d, v);
       if (d.lib) lib.setPrefs({ ...lib.prefs, [d.lib]: val } as typeof lib.prefs);
       setSaved((p) => ({ ...p, [d.key]: val }));
-      if (uid) await roles.setPref(uid, d.key, val).catch(() => undefined);
+      // The value is already applied on this device; if the account copy cannot be written
+      // now, it waits in the queue and is replayed when the connection returns.
+      if (uid) await guarded(roles.setPref(uid, d.key, val), 9000).catch(() => queuePref(uid, d.key, val));
     },
     [uid, lib],
   );

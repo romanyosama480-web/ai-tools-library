@@ -5,6 +5,7 @@ import { appConfig } from '../config/appConfig';
 import { roleLabels } from '../roles';
 import { Badge, Btn, Notice } from '../ui/kit';
 import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '../ui/authicons';
+import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net';
 
 // Accounts used before on this device: email + method only, never a password or token.
 const RECENT_KEY = 'eai.recent.accounts';
@@ -16,6 +17,18 @@ const readRecent = (): Recent[] => {
     return [];
   }
 };
+// The address and the step the person reached, kept on the device: if the connection drops
+// and the page reloads, they land back on the same step with the same address typed.
+const DRAFT_KEY = 'eai.signin.draft.v1';
+type Draft = { email: string; mode: 'in' | 'up'; stage: 'form' | 'code'; codeOnly: boolean };
+const readDraft = (): Partial<Draft> => {
+  try {
+    return (JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}') || {}) as Partial<Draft>;
+  } catch {
+    return {};
+  }
+};
+
 // One place that turns Firebase auth errors into a clear message. Same email on a different
 // method (Google / Microsoft / password) never makes a second account: Firebase refuses with
 // account-exists-with-different-credential and we say which method to use.
@@ -70,9 +83,10 @@ function Avatar({ s, big }: { s: Session; big?: boolean }) {
 }
 
 export function SignInPage() {
-  const { t, session } = useStore();
-  const [mode, setMode] = useState<'in' | 'up'>('in');
-  const [email, setEmail] = useState('');
+  const { t, session, lang } = useStore();
+  const draft = readDraft();
+  const [mode, setMode] = useState<'in' | 'up'>(draft.mode === 'up' ? 'up' : 'in');
+  const [email, setEmail] = useState(typeof draft.email === 'string' ? draft.email : '');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -81,12 +95,20 @@ export function SignInPage() {
   const [recent, setRecent] = useState<Recent[]>(readRecent());
   // Email sign-up is two steps: ask for a code, then create the account only once the code is
   // right. Nothing is created for an address nobody has proved they can read.
-  const [stage, setStage] = useState<'form' | 'code'>('form');
+  const [stage, setStage] = useState<'form' | 'code'>(draft.stage === 'code' ? 'code' : 'form');
   const [code, setCode] = useState('');
   const [emailKind, setEmailKind] = useState<'any' | 'google' | 'microsoft'>('any');
   // Set when the visitor took the code door instead of typing a password. Sign-up then makes
   // the account from the code alone, so there is no password to ask for.
-  const [codeOnly, setCodeOnly] = useState(false);
+  const [codeOnly, setCodeOnly] = useState(Boolean(draft.codeOnly));
+  // Whatever step the person reached is written down, so a reload does not start them over.
+  useEffect(() => {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ email, mode, stage, codeOnly } satisfies Draft));
+    } catch {
+      /* storage blocked: the form still works for this visit */
+    }
+  }, [email, mode, stage, codeOnly]);
 
   // Two Telegram doors share one state machine: a confirmed number (the fifth option) and a
   // confirmed Telegram account (the sixth option). Both end at the same server-minted session.
@@ -122,7 +144,7 @@ export function SignInPage() {
       // account in front of us instead of opening a second one for it.
       if (appConfig.features.tgLink && auth.current()) {
         const idToken = await auth.idToken();
-        const lr = await fetch('/api/tg/link', {
+        const lr = await netFetch('/api/tg/link', {
           method: 'POST',
           headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
           body: JSON.stringify({ token }),
@@ -145,7 +167,7 @@ export function SignInPage() {
         setTgStage('done');
         return;
       }
-      const r = await fetch('/api/tg/session', {
+      const r = await netFetch('/api/tg/session', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ token }),
@@ -162,9 +184,10 @@ export function SignInPage() {
         return;
       }
       await auth.signInCustom(j.customToken);
-    } catch {
-      setTgErr(t('phoneUnavailable'));
-      setTgStage('expired');
+    } catch (e) {
+      setTgErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
+      // A dropped connection is not an expired link: keep the token so the retry works.
+      setTgStage(isNetError(e) ? 'off' : 'expired');
     }
   };
 
@@ -176,7 +199,7 @@ export function SignInPage() {
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
       try {
-        const r = await fetch(`/api/tg/status?token=${tgToken}`);
+        const r = await netFetch(`/api/tg/status?token=${tgToken}`, {}, { timeout: 8000 });
         const j = (await r.json().catch(() => ({}))) as { status?: string; phone?: string };
         if (stop) return;
         if (j.status === 'identity_confirmed') {
@@ -218,10 +241,16 @@ export function SignInPage() {
     setErr('');
     setMsg('');
     try {
-      await fn();
+      // Firebase's own calls retry quietly for a long time; bounded here so the button never
+      // spins for ever when the account service is unreachable.
+      await guarded(fn(), 20000);
       setMsg(okMsg);
     } catch (e: any) {
       const raw = String(e?.message || '');
+      if (isNetError(e)) {
+        setErr(netMessage(e.kind, lang));
+        return;
+      }
       if (raw.startsWith('otp')) {
         setErr(t(raw as any));
         return;
@@ -253,23 +282,25 @@ export function SignInPage() {
     }
   };
   const postOtp = async (path: 'send' | 'verify') => {
-    const r = await fetch(`/api/otp/${path}`, {
+    const r = await netFetch(`/api/otp/${path}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(path === 'send' ? { email } : { email, code: code.trim() }),
     });
     const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (j.error === 'offline') throw new NetError('offline');
     if (!r.ok || !j.ok) throw new Error(otpErrorKey(String(j.error || 'send_failed')));
   };
   // The code door, on the sign-in tab: the same six digits that prove the address also open
   // the account that address belongs to. The server decides whose account that is.
   const signInWithCode = async (create: boolean) => {
-    const r = await fetch('/api/otp/signin', {
+    const r = await netFetch('/api/otp/signin', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ email, code: code.trim(), create }),
     });
     const j = (await r.json().catch(() => ({}))) as { ok?: boolean; customToken?: string; error?: string };
+    if (j.error === 'offline') throw new NetError('offline');
     if (!r.ok || !j.ok || !j.customToken) throw new Error(`otp_${String(j.error || 'send_failed')}`);
     await auth.signInCustom(j.customToken);
     setStage('form');
@@ -378,7 +409,7 @@ export function SignInPage() {
     setTgNoKey(false);
     setTgBusy(true);
     try {
-      const r = await fetch('/api/tg/start', {
+      const r = await netFetch('/api/tg/start', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ mode }),
@@ -390,8 +421,8 @@ export function SignInPage() {
       setTgCode('');
       setTgShown('');
       setTgStage('waiting');
-    } catch {
-      setTgErr(t('phoneUnavailable'));
+    } catch (e) {
+      setTgErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
       setTgStage('off');
     } finally {
       setTgBusy(false);
@@ -402,7 +433,7 @@ export function SignInPage() {
     setTgErr('');
     setTgBusy(true);
     try {
-      const r = await fetch('/api/tg/verify', {
+      const r = await netFetch('/api/tg/verify', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ token: tgToken, code: tgCode.trim() }),
@@ -417,8 +448,8 @@ export function SignInPage() {
       }
       setTgShown(j.phone || '');
       await finishTg(tgToken);
-    } catch {
-      setTgErr(t('phoneUnavailable'));
+    } catch (e) {
+      setTgErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
     } finally {
       setTgBusy(false);
     }
@@ -575,7 +606,7 @@ export
 // account in front of them. It reuses the same server session the sign-in door uses, then
 // hands the session to /api/tg/link with this account's own ID token.
 function LinkTelegramCard() {
-  const { t } = useStore();
+  const { t, lang } = useStore();
   const [stage, setStage] = useState<'idle' | 'waiting' | 'done' | 'expired'>('idle');
   const [link, setLink] = useState('');
   const [token, setToken] = useState('');
@@ -587,7 +618,7 @@ function LinkTelegramCard() {
     setBusy(true);
     setErr('');
     try {
-      const r = await fetch('/api/tg/start', {
+      const r = await netFetch('/api/tg/start', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ mode: 'identity' }),
@@ -597,8 +628,8 @@ function LinkTelegramCard() {
       setToken(j.token);
       setLink(j.link);
       setStage('waiting');
-    } catch {
-      setErr(t('phoneUnavailable'));
+    } catch (e) {
+      setErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
     } finally {
       setBusy(false);
     }
@@ -610,7 +641,7 @@ function LinkTelegramCard() {
       try {
         const idToken = await auth.idToken();
         if (!idToken) return;
-        const r = await fetch('/api/tg/linked', {
+        const r = await netFetch('/api/tg/linked', {
           method: 'POST',
           headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
         });
@@ -631,7 +662,7 @@ function LinkTelegramCard() {
     setErr('');
     try {
       const idToken = await auth.idToken();
-      const r = await fetch('/api/tg/link', {
+      const r = await netFetch('/api/tg/link', {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
         body: JSON.stringify({ token: tok }),
@@ -656,7 +687,7 @@ function LinkTelegramCard() {
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
       try {
-        const r = await fetch(`/api/tg/status?token=${token}`);
+        const r = await netFetch(`/api/tg/status?token=${token}`);
         const j = (await r.json().catch(() => ({}))) as { status?: string };
         if (stop) return;
         if (j.status === 'identity_confirmed') {
@@ -737,10 +768,10 @@ function AccountPanel() {
     setVerifyErr('');
     setSent('');
     try {
-      await sendVerification();
+      await guarded(sendVerification(), 20000);
       setSent(t('verificationSent'));
     } catch (e: any) {
-      setVerifyErr(`${t('verificationFailed')} ${String(e?.code || e?.message || e)}`);
+      setVerifyErr(isNetError(e) ? netMessage(e.kind, lang) : `${t('verificationFailed')} ${String(e?.code || e?.message || e)}`);
     } finally {
       setBusy(null);
     }
@@ -748,7 +779,7 @@ function AccountPanel() {
   const doRefresh = async () => {
     setBusy('refresh');
     try {
-      await refreshAccount();
+      await guarded(refreshAccount(), 20000);
     } finally {
       setBusy(null);
     }
@@ -865,7 +896,7 @@ export function AccountPage() {
 // admin, and the Firestore rules refuse the same account's reads until email_verified is true.
 // The owner address is let through by the shell, so the owner can never lock himself out.
 export function VerifyEmailWall() {
-  const { t, session, sendVerification, refreshAccount, signOut } = useStore();
+  const { t, session, lang, sendVerification, refreshAccount, signOut } = useStore();
   const [busy, setBusy] = useState<'send' | 'refresh' | 'out' | null>(null);
   const [sent, setSent] = useState('');
   const [still, setStill] = useState(false);
@@ -886,11 +917,11 @@ export function VerifyEmailWall() {
     setSent('');
     setStill(false);
     try {
-      await sendVerification();
+      await guarded(sendVerification(), 20000);
       setSent(t('verificationSent'));
       setLeft(60);
     } catch (e: any) {
-      setErr(`${t('verificationFailed')} ${String(e?.code || e?.message || e)}`);
+      setErr(isNetError(e) ? netMessage(e.kind, lang) : `${t('verificationFailed')} ${String(e?.code || e?.message || e)}`);
     } finally {
       setBusy(null);
     }
@@ -901,7 +932,7 @@ export function VerifyEmailWall() {
     setSent('');
     setStill(false);
     try {
-      await refreshAccount();
+      await guarded(refreshAccount(), 20000);
       const now = auth.current();
       if (now && !now.emailVerified) setStill(true);
     } finally {

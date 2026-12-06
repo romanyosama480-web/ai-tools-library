@@ -4,6 +4,8 @@ import { FileRouter } from './ui/instinct';
 import { StoreProvider } from './app/store';
 import { App } from './site/App';
 import { applyTheme, DEFAULT_THEME, loadTheme } from './theme/engine';
+import { NetProvider } from './app/net';
+import { ErrorBoundary } from './app/errors';
 import './site/platform.css';
 import './site/style.css';
 import './styles.css';
@@ -14,9 +16,22 @@ applyTheme(DEFAULT_THEME);
 loadTheme().then(applyTheme).catch(() => undefined);
 
 createRoot(document.getElementById('root')!).render(
-  <FileRouter>
-    <StoreProvider>
-      <App />
-    </StoreProvider>
-  </FileRouter>,
+  <ErrorBoundary>
+    <NetProvider>
+      <FileRouter>
+        <StoreProvider>
+          <App />
+        </StoreProvider>
+      </FileRouter>
+    </NetProvider>
+  </ErrorBoundary>,
 );
+
+// The service worker is what makes the site open with no network at all. It is registered
+// after the first paint so it never delays the app, and it is optional: without it the site
+// still works online, it just cannot open offline.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL || './'}sw.js`).catch(() => undefined);
+  });
+}

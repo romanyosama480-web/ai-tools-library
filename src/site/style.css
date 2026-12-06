@@ -477,3 +477,41 @@ html[data-theme=light] .pf-wrap.pf-tone-slate { --pf-brown-900: #33302d; --pf-br
 .pf-undo button { font: inherit; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--eai-obsidian); color: #fff; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
 .pf-views { display: grid; gap: 8px; margin: 8px 0; }
 .pf-view-go { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+
+/* ---------- resilience: the connection strip, the boot screen, the error toast ---------- */
+.net-banner {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0; padding: 10px 14px;
+  font: inherit; font-size: 14px; line-height: 1.7;
+  border-radius: 12px; border: 1px solid transparent;
+  background: var(--pf-gray-200, #efe7dd); color: var(--pf-ink, #2b211a);
+}
+.net-banner .net-dot { width: 9px; height: 9px; border-radius: 50%; background: #b07a4a; flex: none; }
+.net-banner.is-off { background: #f7e6df; border-color: #e2c3b5; color: #5a2a1c; }
+.net-banner.is-off .net-dot { background: #b0432a; }
+.net-banner.is-slow { background: #f8f0dc; border-color: #e6d6a8; color: #5c4715; }
+.net-banner.is-slow .net-dot { background: #c79a2e; }
+.net-banner.is-ok { background: #e6f1e7; border-color: #bcd8bf; color: #24472a; }
+.net-banner.is-ok .net-dot { background: #3d7a48; }
+.net-banner.is-queue { background: #e9eef6; border-color: #c6d3e6; color: #24374f; }
+.net-banner.is-queue .net-dot { background: #41628c; }
+
+.boot-screen { display: flex; justify-content: center; padding: 40px 16px; }
+.boot-card { max-width: 520px; text-align: center; }
+.boot-mark { font-weight: 800; letter-spacing: .14em; font-size: 13px; color: var(--pf-brown-700, #8a6f58); }
+.boot-title { font-size: 19px; font-weight: 800; margin: 14px 0 8px; }
+.boot-note { line-height: 1.9; color: var(--pf-brown-900, #4a3c31); margin: 0 0 16px; }
+.boot-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.gate-offline { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #f8f0dc; border: 1px solid #e6d6a8; color: #5c4715; line-height: 1.8; font-size: 14px; }
+.net-toast {
+  position: fixed; inset-inline: 12px; bottom: 14px; z-index: 60;
+  margin: 0 auto; max-width: 560px; padding: 12px 16px; border-radius: 12px;
+  background: #2b211a; color: #fff; line-height: 1.8; font-size: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+}
+html[data-theme=dark] .net-banner { background: #241f1b; color: #ece5de; border-color: #3d352e; }
+html[data-theme=dark] .net-banner.is-off { background: #3a211c; color: #f0d9d1; border-color: #5a3128; }
+html[data-theme=dark] .net-banner.is-slow { background: #2a2410; color: #f0e3bd; border-color: #4a3f1a; }
+html[data-theme=dark] .net-banner.is-ok { background: #1c2f24; color: #d5ead9; border-color: #2c4634; }
+html[data-theme=dark] .net-banner.is-queue { background: #1d2a3a; color: #d8e3f0; border-color: #2b3d52; }
+html[data-theme=dark] .gate-offline { background: #2a2410; color: #f0e3bd; border-color: #4a3f1a; }

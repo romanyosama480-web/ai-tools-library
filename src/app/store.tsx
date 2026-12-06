@@ -1,5 +1,8 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { auth, type Session } from '../auth';
+import { readRole, readSession, saveRole, saveSession } from '../auth/cache';
+import { guarded, withTimeout } from './net';
+import { queueLang } from './queue';
 import { roles } from '../data/roles';
 import { appConfig, type Lang } from '../config/appConfig';
 import { makeT, type TKey } from '../i18n';
@@ -52,6 +55,15 @@ type Ctx = {
   canEdit: boolean;
   ready: boolean;
   authReady: boolean;
+  // 'pending' while the session is being checked, 'degraded' when the account service did not
+  // answer in time and the app is running on what this device remembers.
+  authPhase: 'pending' | 'ready' | 'degraded';
+  retryAuth: () => void;
+  // Stop waiting for the account service and carry on with what this device remembers.
+  useSavedCopy: () => void;
+  // True when the role on screen came from this device, not from a live read.
+  roleStale: boolean;
+  sessionFromCache: boolean;
   // owner claim / verification surface
   claim: ClaimState;
   invite: InviteState;
@@ -70,14 +82,24 @@ const StoreCtx = createContext<Ctx | null>(null);
 const LANG_KEY = 'eai.lang';
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [session, setSession] = useState<Session | null>(auth.current());
+  const firstSession = auth.current();
+  const cachedSession = readSession();
+  const [session, setSession] = useState<Session | null>(firstSession || cachedSession?.value || null);
+  const [sessionFromCache, setSessionFromCache] = useState<boolean>(!firstSession && !!cachedSession);
+  const [roleStale, setRoleStale] = useState(false);
   const [role, setRole] = useState<Role | null>(null);
   const [claim, setClaim] = useState<ClaimState>({ state: 'idle' });
   const [invite, setInvite] = useState<InviteState>({ state: 'none' });
   const [defaultLang, setDefaultLangState] = useState<Lang>(appConfig.defaultLang);
   const [lang, setLangState] = useState<Lang>((localStorage.getItem(LANG_KEY) as Lang) || appConfig.defaultLang);
   const [ready, setReady] = useState(false);
-  const [authReady, setAuthReady] = useState(false);
+  const [authPhase, setAuthPhase] = useState<'pending' | 'ready' | 'degraded'>('pending');
+  const [authNonce, setAuthNonce] = useState(0);
+  const phaseRef = useRef<'pending' | 'ready' | 'degraded'>('pending');
+  const movePhase = useCallback((p: 'pending' | 'ready' | 'degraded') => {
+    phaseRef.current = p;
+    setAuthPhase(p);
+  }, []);
 
   // One read of the owner-set default, so a visitor gets it on first paint.
   useEffect(() => {
@@ -91,10 +113,51 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
+  // The session check is bounded twice: at seven seconds the screen stops saying "loading" and
+  // explains what is happening, at fifteen it gives up and runs on the saved copy.
   useEffect(() => {
-    auth.ready().catch(() => undefined).finally(() => setAuthReady(true));
-    return auth.onChange(setSession);
-  }, []);
+    let alive = true;
+    movePhase('pending');
+    const slow = setTimeout(() => {
+      if (alive && phaseRef.current === 'pending') movePhase('degraded');
+    }, 7000);
+    withTimeout(auth.ready(), 15000)
+      .then(() => {
+        if (!alive) return;
+        movePhase('ready');
+        // With no line, Firebase has nothing to restore from: that is not a sign-out, and the
+        // saved copy on this device is the only thing that can keep the library open.
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (offline && readSession()) {
+          movePhase('degraded');
+        } else {
+          setSessionFromCache(false);
+          if (!auth.current()) setSession(null);
+        }
+      })
+      .catch(() => {
+        if (alive) movePhase('degraded');
+      })
+      .finally(() => clearTimeout(slow));
+    const unsub = auth.onChange((s) => {
+      if (s) {
+        setSession(s);
+        setSessionFromCache(false);
+        saveSession(s);
+        return;
+      }
+      // A null while the session is still being checked is not a sign-out: Firebase reports
+      // "no user yet" before it restores the saved one. Only a settled check, with a working
+      // connection, can clear it.
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      if (phaseRef.current === 'ready' && !offline) setSession(null);
+    });
+    return () => {
+      alive = false;
+      clearTimeout(slow);
+      unsub();
+    };
+  }, [authNonce, movePhase]);
 
   const resolveRole = useCallback(async (s: Session | null) => {
     setClaim({ state: 'idle' });
@@ -103,7 +166,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setRole(null);
       return;
     }
+    const cachedRole = readRole(s.uid);
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
     const isOwnerEmail = !!s.email && s.email.toLowerCase() === appConfig.ownerEmail.toLowerCase();
+    if (offline && cachedRole) {
+      // Nothing can be read right now; the last role this device saw is better than a blank
+      // account page, as long as the screen says it is a saved copy.
+      setRole(cachedRole.value);
+      setRoleStale(true);
+      return;
+    }
     // A confirmed identity is either a verified address, or a number / Telegram account our own
     // server confirmed and signed into the token. Anything else gets no role, no member record
     // and no claim attempt: the gate keeps it out of the app and the rules refuse its reads. The
@@ -113,12 +185,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setRole(null);
       return;
     }
-    await roles.ensureMember(s.uid, s.email, { phone: s.phone ?? null, telegramId: s.telegramId ?? null }).catch(() => undefined);
+    await guarded(roles.ensureMember(s.uid, s.email, { phone: s.phone ?? null, telegramId: s.telegramId ?? null }), 9000).catch(() => undefined);
 
     let owners: string[];
     try {
-      owners = await roles.getOwners();
+      owners = await guarded(roles.getOwners(), 9000);
     } catch (e) {
+      if (cachedRole) {
+        setRole(cachedRole.value);
+        setRoleStale(true);
+        return;
+      }
       // Cannot even read the register (usually rules or network). Do not pretend: keep the
       // member role and report the real error.
       const memberRole = await roles.getMember(s.uid).catch(() => null);
@@ -170,10 +247,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     if (owners.includes(s.uid)) {
       setRole('full_owner');
+      saveRole(s.uid, 'full_owner');
       return;
     }
-    const memberRole = await roles.getMember(s.uid).catch(() => null);
+    const memberRole = await guarded(roles.getMember(s.uid), 9000).catch(() => cachedRole ? cachedRole.value : null);
     setRole(memberRole ?? 'user');
+    saveRole(s.uid, memberRole ?? 'user');
   }, []);
 
   useEffect(() => {
@@ -187,9 +266,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
-    localStorage.setItem(LANG_KEY, l);
+    try {
+      localStorage.setItem(LANG_KEY, l);
+    } catch {
+      /* storage blocked: the switch still works for this visit */
+    }
     const s = auth.current();
-    if (s) roles.setMyLang(s.uid, l).catch(() => undefined);
+    if (!s) return;
+    // The choice is already on this device; the account copy can wait for the network.
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) queueLang(s.uid, l);
+    else void guarded(roles.setMyLang(s.uid, l), 9000).catch(() => queueLang(s.uid, l));
   }, []);
 
   const setDefaultLang = useCallback(async (l: Lang) => {
@@ -209,7 +295,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       isFullOwner: permissions.manageOwners(role),
       canEdit: permissions.editLibrary(role),
       ready,
-      authReady,
+      authReady: authPhase !== 'pending',
+      authPhase,
+      retryAuth: () => setAuthNonce((n) => n + 1),
+      useSavedCopy: () => {
+        const saved = readSession();
+        if (saved) {
+          setSession(saved.value);
+          setSessionFromCache(true);
+        }
+        movePhase('degraded');
+      },
+      roleStale,
+      sessionFromCache,
       claim,
       invite,
       emailVerified: Boolean(session?.emailVerified),
@@ -227,13 +325,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       refreshRole: () => resolveRole(auth.current()),
       signOut: async () => {
-        await auth.signOut();
+        await auth.signOut().catch(() => undefined);
+        saveSession(null);
+        setSessionFromCache(false);
         setRole(null);
         setClaim({ state: 'idle' });
         setInvite({ state: 'none' });
       },
     }),
-    [lang, setLang, defaultLang, setDefaultLang, session, role, ready, authReady, claim, invite, resolveRole],
+    [lang, setLang, defaultLang, setDefaultLang, session, role, ready, authPhase, claim, invite, resolveRole, roleStale, sessionFromCache, movePhase],
   );
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;

@@ -8,9 +8,59 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet" />
     <title>EAI World — Every AI. One world.</title>
     <meta name="description" content="مكتبة مرتبة لأدوات الذكاء الاصطناعي: كل أداة في قسمها، بأسماء إنجليزية وشرح بالمصري." />
+    <style>
+      /* Boot screen: styled inline so it still looks right if the stylesheet or the script
+         never arrives. It is replaced the moment the app mounts. */
+      #boot { max-width: 520px; margin: 0 auto; padding: 16vh 24px; text-align: center; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; color: #2b211a; }
+      #boot .mark { font-weight: 800; letter-spacing: .14em; font-size: 13px; color: #8a6f58; }
+      #boot h1 { font-size: 22px; margin: 16px 0 10px; font-weight: 800; }
+      #boot p { line-height: 1.9; color: #4a3c31; margin: 0 0 18px; }
+      #boot .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      #boot button { font: inherit; padding: 11px 20px; border-radius: 999px; border: 0; background: #2b211a; color: #fff; cursor: pointer; }
+      #boot .slow, #boot .stuck { display: none; }
+      #boot.is-slow .slow { display: block; }
+      #boot.is-slow .waiting { display: none; }
+      #boot.is-stuck .stuck { display: block; }
+      #boot.is-stuck .slow, #boot.is-stuck .waiting { display: none; }
+      html[data-theme=dark] #boot { color: #ece5de; }
+      html[data-theme=dark] #boot p { color: #d8cec4; }
+      html[data-theme=dark] #boot button { background: #f0e9e2; color: #1a1512; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot">
+        <div class="mark">EAI WORLD</div>
+        <div class="waiting">
+          <h1>بنفتح الموقع…</h1>
+          <p>لو النت بطيء، استنى شوية.</p>
+        </div>
+        <div class="slow">
+          <h1>الموقع واخد وقت أطول من المتوقع</h1>
+          <p>الشبكة شكلها بطيئة أو مقطوعة. لو فتحت الموقع قبل كده على الجهاز ده، الصفحة هتفتح من النسخة المحفوظة لوحدها.</p>
+          <div class="row"><button type="button" onclick="location.reload()">حاول تاني</button></div>
+        </div>
+        <div class="stuck">
+          <h1>الموقع مش قادر يفتح دلوقتي</h1>
+          <p>ملف الموقع نفسه ما وصلش. اتأكد من الاتصال وجرّب تاني، ولو النت شغال جرّب تحدّث الصفحة.</p>
+          <div class="row"><button type="button" onclick="location.reload()">إعادة تحميل</button></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // If the app has not taken over #root by ten seconds, say why instead of showing a
+      // screen that looks frozen; at twenty-five, offer the honest failure.
+      (function () {
+        var boot = document.getElementById('boot');
+        if (!boot) return;
+        setTimeout(function () {
+          if (document.getElementById('boot')) boot.className = 'is-slow';
+        }, 10000);
+        setTimeout(function () {
+          if (document.getElementById('boot')) boot.className = 'is-stuck';
+        }, 25000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
