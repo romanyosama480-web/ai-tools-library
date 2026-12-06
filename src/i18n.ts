@@ -141,6 +141,7 @@ const dict = {
   viaGoogle: { ar: 'جوجل', en: 'Google' },
   viaMicrosoft: { ar: 'مايكروسوفت', en: 'Microsoft' },
   viaPassword: { ar: 'إيميل وباسورد', en: 'Email & password' },
+  viaCode: { ar: 'إيميل وكود', en: 'Email & code' },
   signedInWith: { ar: 'طريقة الدخول', en: 'Signed in with' },
   accountTitle: { ar: 'حسابي', en: 'My account' },
   switchAccount: { ar: 'بدّل الحساب', en: 'Switch account' },

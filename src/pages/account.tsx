@@ -762,7 +762,9 @@ function AccountPanel() {
           ? t('viaPhone')
           : session.provider === 'telegram'
             ? t('viaTelegram')
-            : t('viaPassword');
+            : session.codeOnly
+              ? t('viaCode')
+              : t('viaPassword');
   // A confirmed number or Telegram account counts exactly like a verified address here.
   const confirmed = isConfirmedIdentity(session);
   // The identity line never prints an address this account does not have.

@@ -32,6 +32,8 @@ export type Session = {
   // address waiting for a link it will never receive.
   phoneVerified?: boolean;
   telegramVerified?: boolean;
+  // Set by our server when the account was opened with a mailed code and has no password.
+  codeOnly?: boolean;
   phone?: string | null;
   telegramId?: string | null;
 };
@@ -111,6 +113,7 @@ function firebaseAuth(): AuthAdapter {
         ...base,
         phoneVerified: claims.phone_verified === true,
         telegramVerified: claims.telegram_verified === true,
+        codeOnly: claims.code_only === true,
         phone: typeof claims.phone === 'string' ? claims.phone : null,
         telegramId: claims.telegram_id != null ? String(claims.telegram_id) : null,
       };

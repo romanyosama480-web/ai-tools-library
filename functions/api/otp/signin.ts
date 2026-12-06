@@ -116,19 +116,28 @@ const createUser = async (project: string, email: string, clientEmail: string, p
   return '';
 };
 
-const uidForEmail = async (project: string, email: string, clientEmail: string, privateKey: string) => {
+type Found = { uid: string; hasPassword: boolean };
+
+const lookupUser = async (project: string, email: string, clientEmail: string, privateKey: string): Promise<Found> => {
   const bearer = await accessToken(clientEmail, privateKey);
-  if (!bearer) return '';
+  if (!bearer) return { uid: '', hasPassword: false };
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${project}/accounts:lookup`, {
     method: 'POST',
     headers: { authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
     body: JSON.stringify({ email: [email] }),
   });
-  if (!r.ok) return '';
-  const j = (await r.json().catch(() => ({}))) as { users?: { localId?: string; email?: string }[] };
+  if (!r.ok) return { uid: '', hasPassword: false };
+  const j = (await r.json().catch(() => ({}))) as {
+    users?: { localId?: string; email?: string; passwordHash?: string }[];
+  };
   const hit = (j.users || []).find((u) => String(u.email || '').toLowerCase() === email);
-  return hit?.localId || '';
+  // No password hash means this address has never had a password: it was opened by a code.
+  return { uid: hit?.localId || '', hasPassword: Boolean(hit?.passwordHash) };
 };
+
+const uidForEmail = async (project: string, email: string, clientEmail: string, privateKey: string) =>
+  (await lookupUser(project, email, clientEmail, privateKey)).uid;
+
 
 export const onRequestPost = async (context: any) => {
   const { request, env } = context;
@@ -182,11 +191,23 @@ export const onRequestPost = async (context: any) => {
     return json({ ok: false, error: 'not_configured' }, 503);
   }
 
-  let uid = await uidForEmail(sa.project_id, email, sa.client_email, sa.private_key);
-  if (!uid && create) uid = await createUser(sa.project_id, email, sa.client_email, sa.private_key);
+  const found = await lookupUser(sa.project_id, email, sa.client_email, sa.private_key);
+  let uid = found.uid;
+  let hasPassword = found.hasPassword;
+  if (!uid && create) {
+    const made = await createUser(sa.project_id, email, sa.client_email, sa.private_key);
+    if (made) {
+      uid = made;
+      hasPassword = false;
+    }
+  }
   if (!uid) return json({ ok: false, error: 'no_account' }, 404);
 
-  const customToken = await signJwt(sa.client_email, sa.private_key, uid, { email, email_verified: true });
+  // The session says whether this address has a password, so the account page can name the way
+  // in truthfully instead of claiming a password the account does not have.
+  const claims: Record<string, unknown> = { email, email_verified: true };
+  if (!hasPassword) claims.code_only = true;
+  const customToken = await signJwt(sa.client_email, sa.private_key, uid, claims);
 
   // Every code sign-in leaves a trace: who, when, from where.
   const at = new Date().toISOString();
