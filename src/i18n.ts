@@ -96,13 +96,10 @@ const dict = {
   optLinkGoogle: { ar: 'الربط بجوجل', en: 'Link with Google' },
   optLinkMicrosoft: { ar: 'الربط بمايكروسوفت', en: 'Link with Microsoft' },
   optPhoneTelegram: { ar: 'الربط بالرقم من خلال تيليجرام', en: 'Link a number through Telegram' },
-  msPending: {
-    ar: 'لسه مش شغال: مستني حساب مايكروسوفت من شغل أو جامعة، أو كارت.',
-    en: 'Not live yet: waiting on a work or school Microsoft account, or a card.',
-  },
+  msSoon: { ar: 'سيتوفر قريباً', en: 'Coming soon' },
   msPendingDetail: {
-    ar: 'الدخول بمايكروسوفت محتاج حساب شغل أو جامعة فيه تنظيم Entra، أو كارت بنكي عادي (مش مسبق الدفع) لفتح حساب Azure المجاني. باقي الطرق فوق شغالة عادي.',
-    en: 'Microsoft sign-in needs a work or school account with an Entra tenant, or an ordinary bank card (not prepaid) to open a free Azure account. The other options above work normally.',
+    ar: 'الربط بمايكروسوفت محتاج حساب شغل أو جامعة فيه تنظيم Entra، أو كارت بنكي عادي (مش مسبق الدفع) لفتح حساب Azure المجاني. باقي الطرق فوق شغالة عادي.',
+    en: 'Linking a Microsoft account needs a work or school account with an Entra tenant, or an ordinary bank card (not prepaid) to open a free Azure account. The other options above work normally.',
   },
   tgIdentityOption: { ar: 'الربط بتيليجرام', en: 'Link with Telegram' },
   tgIdentityWaitLead: { ar: 'افتح البوت على تيليجرام واضغط Start.', en: 'Open the bot in Telegram and press Start.' },

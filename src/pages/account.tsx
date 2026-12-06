@@ -525,14 +525,11 @@ export function SignInPage() {
         <button
           type="button"
           className={`oauth-btn gate-opt${emailKind === 'microsoft' ? ' on' : ''}`}
-          aria-describedby="ms-note"
           onClick={() => { setEmailKind('microsoft'); setStage('form'); setCode(''); }}
           data-testid="opt-microsoft-email"
         >
           <MicrosoftIcon /> <span>{t(mode === 'in' ? 'optMicrosoftEmailIn' : 'optMicrosoftEmailUp')}</span>
         </button>
-        {/* The state line belongs to this option, so it sits right under it, on both tabs. */}
-        <p className="gate-wait" id="ms-note" data-testid="ms-note">{t('msPending')}</p>
         {emailKind === 'microsoft' && emailForm}
         {/* 3: Google, no password. */}
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
@@ -548,6 +545,7 @@ export function SignInPage() {
           data-testid="opt-microsoft-link"
         >
           <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
+          <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
         </button>
         {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
         {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
