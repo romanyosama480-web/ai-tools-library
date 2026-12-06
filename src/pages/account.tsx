@@ -249,6 +249,9 @@ export function SignInPage() {
       const raw = String(e?.message || '');
       if (isNetError(e)) {
         setErr(netMessage(e.kind, lang));
+        // The message sits under the options; bring it into view so a failure is never
+        // something the person has to go looking for.
+        requestAnimationFrame(() => document.querySelector('.gate [role="alert"], .gate .notice')?.scrollIntoView({ block: 'center' }));
         return;
       }
       if (raw.startsWith('otp')) {
@@ -257,6 +260,7 @@ export function SignInPage() {
       }
       const key = authErrorKey(String(e?.code || ''));
       setErr(key === 'errOther' ? `${t(key)} ${String(e?.code || e?.message || e)}` : t(key));
+      requestAnimationFrame(() => document.querySelector('.gate [role="alert"], .gate .notice')?.scrollIntoView({ block: 'center' }));
     } finally {
       setBusy(false);
     }

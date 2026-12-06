@@ -94,6 +94,16 @@ function Shell() {
   }, [store.prefs.lang]);
   const gated = appConfig.features.accounts && appConfig.features.requireLogin;
   const bar = <TopBar lang={lang} onLang={toggleLang} query={query} setQuery={setQuery} onSearch={search} />;
+  // The visitor's first language comes from the owner's setting on the server. Waiting for that
+  // one bounded read avoids painting Arabic and then switching under an English visitor.
+  if (!session.ready) {
+    return (
+      <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        {bar}
+        <BootScreen lang={lang} offline={!online} hasCached={false} onRetry={() => undefined} onUseCache={() => undefined} />
+      </FileCard>
+    );
+  }
   if (gated && !session.authReady) {
     // Never an endless spinner: the boot screen explains a slow or missing connection at six
     // seconds and offers the saved copy, then a way out at sixteen.

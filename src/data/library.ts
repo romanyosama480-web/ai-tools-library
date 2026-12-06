@@ -47,7 +47,7 @@ export async function loadLibrary(): Promise<Library> {
       cached = { ...saved, fromCache: true };
       return cached;
     }
-    if (e instanceof NetError) throw new Error(netMessage(e.kind, 'ar'));
+    if (e instanceof NetError) throw new Error(netMessage(e.kind, document.documentElement.lang === 'en' ? 'en' : 'ar'));
     throw new Error('Library files missing. Run scripts/gen_data.py.');
   }
 }

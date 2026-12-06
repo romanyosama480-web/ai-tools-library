@@ -44,11 +44,31 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-const offlinePage = () =>
-  new Response(
-    `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+const offlinePage = (request) => {
+  // The one page a visitor sees when nothing is cached: it follows the language the browser
+  // asked for, because the app itself cannot run here.
+  const wantsArabic = !/^en/i.test(String((request && request.headers.get('accept-language')) || 'ar'));
+  const t = wantsArabic
+    ? {
+        lang: 'ar',
+        dir: 'rtl',
+        title: 'الصفحة دي مش محفوظة على الجهاز',
+        body: 'مفيش اتصال بالإنترنت، والصفحة دي ما اتفتحتش قبل كده عشان تتخزن. لو فتحتها قبل كده هتلاقيها شغالة من غير نت، وإلا محتاج اتصال.',
+        again: 'حاول تاني',
+        doc: 'EAI World — مفيش اتصال',
+      }
+    : {
+        lang: 'en',
+        dir: 'ltr',
+        title: 'This page is not saved on this device',
+        body: 'There is no internet connection, and this page has not been opened here before, so there is no saved copy. Pages you have opened before still work offline; anything else needs a connection.',
+        again: 'Try again',
+        doc: 'EAI World — offline',
+      };
+  return new Response(
+    `<!doctype html><html lang="${t.lang}" dir="${t.dir}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EAI World — مفيش اتصال</title>
+<title>${t.doc}</title>
 <style>
   html,body{margin:0;height:100%;background:#f6f1ea;color:#2b211a;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
   .w{max-width:520px;margin:0 auto;padding:14vh 24px;text-align:center}
@@ -58,12 +78,13 @@ const offlinePage = () =>
   button{font:inherit;padding:12px 22px;border-radius:999px;border:0;background:#2b211a;color:#fff;cursor:pointer}
 </style></head><body><div class="w">
 <div class="m">EAI WORLD</div>
-<h1>الصفحة دي مش محفوظة على الجهاز</h1>
-<p>مفيش اتصال بالإنترنت، والصفحة دي ما اتفتحتش قبل كده عشان تتخزن. لو فتحتها قبل كده هتلاقيها شغالة من غير نت، وإلا محتاج اتصال.</p>
-<button onclick="location.reload()">حاول تاني</button>
+<h1>${t.title}</h1>
+<p>${t.body}</p>
+<button onclick="location.reload()">${t.again}</button>
 </div></body></html>`,
     { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
   );
+};
 
 const offlineApi = () =>
   new Response(JSON.stringify({ ok: false, error: 'offline' }), {
@@ -148,7 +169,7 @@ self.addEventListener('fetch', (event) => {
         } catch {
           const cache = await caches.open(SHELL);
           const saved = (await cache.match('/index.html')) || (await caches.match('/index.html')) || (await caches.match('/'));
-          return saved || offlinePage();
+          return saved || offlinePage(request);
         }
       })(),
     );

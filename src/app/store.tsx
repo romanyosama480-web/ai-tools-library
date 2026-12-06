@@ -101,10 +101,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setAuthPhase(p);
   }, []);
 
-  // One read of the owner-set default, so a visitor gets it on first paint.
+  // One read of the owner-set default, bounded: a visitor must not wait on Firestore, and must
+  // not see Arabic flip to English after the page has painted either.
   useEffect(() => {
-    roles
-      .getDefaultLang()
+    guarded(roles.getDefaultLang(), 2500)
       .then((l) => {
         setDefaultLangState(l);
         if (!localStorage.getItem(LANG_KEY)) setLangState(l);

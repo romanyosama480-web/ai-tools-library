@@ -46,15 +46,15 @@ const MESSAGES: Record<NetErrorKind, { ar: string; en: string }> = {
     en: 'No internet connection. Check your network and try again.',
   },
   timeout: {
-    ar: 'السيرفر ماردّش في الوقت المتوقع. الشبكة شكلها بطيئة أو الخدمة واقفة — جرّب تاني.',
+    ar: 'الخادم ماردّش في الوقت المتوقع. الشبكة شكلها بطيئة أو الخدمة واقفة — جرّب تاني.',
     en: 'The server did not answer in time. The network looks slow or the service is down — try again.',
   },
   network: {
-    ar: 'الطلب ما وصلش للسيرفر. الشبكة قطعت في النص — جرّب تاني.',
+    ar: 'الطلب ما وصلش للخادم. الشبكة قطعت في النص — جرّب تاني.',
     en: 'The request did not reach the server. The connection dropped mid-way — try again.',
   },
   server: {
-    ar: 'فيه مشكلة في السيرفر دلوقتي. جرّب تاني بعد شوية.',
+    ar: 'فيه مشكلة في الخادم دلوقتي. جرّب تاني بعد شوية.',
     en: 'The server has a problem right now. Try again in a moment.',
   },
   ratelimit: {

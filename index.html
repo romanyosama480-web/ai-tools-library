@@ -22,6 +22,8 @@
       #boot.is-slow .waiting { display: none; }
       #boot.is-stuck .stuck { display: block; }
       #boot.is-stuck .slow, #boot.is-stuck .waiting { display: none; }
+      #boot [data-lang] { display: none; }
+      #boot[data-pick="ar"] [data-lang="ar"], #boot[data-pick="en"] [data-lang="en"] { display: block; }
       html[data-theme=dark] #boot { color: #ece5de; }
       html[data-theme=dark] #boot p { color: #d8cec4; }
       html[data-theme=dark] #boot button { background: #f0e9e2; color: #1a1512; }
@@ -32,27 +34,60 @@
       <div id="boot">
         <div class="mark">EAI WORLD</div>
         <div class="waiting">
-          <h1>بنفتح الموقع…</h1>
-          <p>لو النت بطيء، استنى شوية.</p>
+          <div data-lang="ar">
+            <h1>بنفتح الموقع…</h1>
+            <p>لو النت بطيء، استنى شوية.</p>
+          </div>
+          <div data-lang="en">
+            <h1>Opening the site…</h1>
+            <p>If the connection is slow, give it a moment.</p>
+          </div>
         </div>
         <div class="slow">
-          <h1>الموقع واخد وقت أطول من المتوقع</h1>
-          <p>الشبكة شكلها بطيئة أو مقطوعة. لو فتحت الموقع قبل كده على الجهاز ده، الصفحة هتفتح من النسخة المحفوظة لوحدها.</p>
-          <div class="row"><button type="button" onclick="location.reload()">حاول تاني</button></div>
+          <div data-lang="ar">
+            <h1>الموقع واخد وقت أطول من المتوقع</h1>
+            <p>الشبكة شكلها بطيئة أو مقطوعة. لو فتحت الموقع قبل كده على الجهاز ده، الصفحة هتفتح من النسخة المحفوظة لوحدها.</p>
+            <div class="row"><button type="button" onclick="location.reload()">حاول تاني</button></div>
+          </div>
+          <div data-lang="en">
+            <h1>This is taking longer than expected</h1>
+            <p>The connection looks slow or down. If you have opened this site on this device before, the page will open from the saved copy on its own.</p>
+            <div class="row"><button type="button" onclick="location.reload()">Try again</button></div>
+          </div>
         </div>
         <div class="stuck">
-          <h1>الموقع مش قادر يفتح دلوقتي</h1>
-          <p>ملف الموقع نفسه ما وصلش. اتأكد من الاتصال وجرّب تاني، ولو النت شغال جرّب تحدّث الصفحة.</p>
-          <div class="row"><button type="button" onclick="location.reload()">إعادة تحميل</button></div>
+          <div data-lang="ar">
+            <h1>الموقع مش قادر يفتح دلوقتي</h1>
+            <p>ملف الموقع نفسه ما وصلش. اتأكد من الاتصال وجرّب تاني، ولو النت شغال جرّب تحدّث الصفحة.</p>
+            <div class="row"><button type="button" onclick="location.reload()">إعادة تحميل</button></div>
+          </div>
+          <div data-lang="en">
+            <h1>The site cannot open right now</h1>
+            <p>The site's own file did not arrive. Check the connection and try again; if the network is fine, try reloading the page.</p>
+            <div class="row"><button type="button" onclick="location.reload()">Reload</button></div>
+          </div>
         </div>
       </div>
     </div>
     <script>
-      // If the app has not taken over #root by ten seconds, say why instead of showing a
-      // screen that looks frozen; at twenty-five, offer the honest failure.
+      // Language before the app exists: the visitor's own choice if they made one, otherwise the
+      // browser's preference. The app replaces this with the owner's server-side default.
       (function () {
         var boot = document.getElementById('boot');
         if (!boot) return;
+        var pick = 'ar';
+        try {
+          var saved = localStorage.getItem('eai.lang');
+          if (saved === 'en' || saved === 'ar') pick = saved;
+          else if (String(navigator.language || '').toLowerCase().indexOf('ar') !== 0) pick = 'en';
+        } catch (e) {
+          /* storage blocked: keep Arabic, the app will set the right one */
+        }
+        boot.setAttribute('data-pick', pick);
+        document.documentElement.lang = pick;
+        document.documentElement.dir = pick === 'ar' ? 'rtl' : 'ltr';
+        // If the app has not taken over #root by ten seconds, say why instead of showing a
+        // screen that looks frozen; at twenty-five, offer the honest failure.
         setTimeout(function () {
           if (document.getElementById('boot')) boot.className = 'is-slow';
         }, 10000);
