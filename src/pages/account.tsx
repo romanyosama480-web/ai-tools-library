@@ -443,11 +443,18 @@ export function SignInPage() {
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('optLinkGoogle')}</span>
         </button>
-        {/* 4: Microsoft, no password. Stays visible and says what it waits on. */}
-        <button type="button" className="oauth-btn" onClick={() => setMsNote((v) => !v)} data-testid="opt-microsoft-link">
+        {/* 4: Microsoft, no password. Always visible, with its state written beside it. */}
+        <button
+          type="button"
+          className="oauth-btn"
+          aria-describedby="ms-note"
+          onClick={() => setMsNote((v) => !v)}
+          data-testid="opt-microsoft-link"
+        >
           <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
         </button>
-        {msNote && <p className="gate-wait" data-testid="ms-note">{t('msPending')}</p>}
+        <p className="gate-wait" id="ms-note" data-testid="ms-note">{t('msPending')}</p>
+        {msNote && <p className="gate-wait" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
         {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
         {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : (
           <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')} data-testid="phone-option">
