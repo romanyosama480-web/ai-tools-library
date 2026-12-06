@@ -44,6 +44,20 @@ try {
   const gate = await text(page);
   log('english-gate', /Sign in|Create account|An account is required/i.test(gate), gate.slice(0, 140));
 
+  // the toggle both ways, and the choice survives a reload
+  await page.click('.appbar-actions .lang').catch(() => undefined);
+  await wait(1200);
+  const toAr = await text(page);
+  log('toggle-to-arabic', /تسجيل الدخول|الرئيسية|أهلاً/.test(toAr), toAr.slice(0, 90));
+  await page.click('.appbar-actions .lang').catch(() => undefined);
+  await wait(1200);
+  const toEn = await text(page);
+  log('toggle-to-english', /Sign in|Home|Welcome/.test(toEn), toEn.slice(0, 90));
+  await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined);
+  await wait(3000);
+  const afterReload = await text(page);
+  log('toggle-survives-reload', /Sign in|Home|Welcome/.test(afterReload) && !hasArabic(afterReload.replace(/عربي/g, '').slice(0, 120)), afterReload.slice(0, 90));
+
   await page.evaluate(() => {
     localStorage.setItem(
       'eai.session.v1',
@@ -61,7 +75,8 @@ try {
   await shot(page, '02-english-offline');
   const off = await text(page);
   log('english-offline-strip', off.includes('You are offline'), off.slice(0, 170));
-  log('english-offline-no-arabic', !hasArabic(off.slice(0, 200)), off.slice(0, 200));
+  const arabicOutsideToggle = off.replace(/عربي/g, '');
+  log('english-offline-no-arabic', !hasArabic(arabicOutsideToggle.slice(0, 400)), off.slice(0, 160));
 
   await page.evaluate(() => {
     window.location.hash = '#/t/1';
@@ -95,7 +110,7 @@ try {
   for (let i = 0; i < 15; i += 1) {
     await wait(800);
     const notice = await p2.evaluate(() => Array.from(document.querySelectorAll('.notice, [class*="notice"], [role="alert"]')).map((e) => (e.textContent || '').trim()).filter(Boolean).join(' | '));
-    if (/did not reach|did not answer|too many|No internet|Network/i.test(notice)) {
+    if (/did not reach|did not answer|too many|No internet|Network|server has a problem|not valid/i.test(notice)) {
       msg = notice;
       break;
     }

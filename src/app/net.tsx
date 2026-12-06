@@ -194,6 +194,17 @@ export async function netFetch(input: string, init: RequestInit = {}, opts: Fetc
     try {
       const res = await fetch(input, { ...init, signal: ctrl.signal });
       clearTimeout(timer);
+      // The worker answers 503 with this header when it could not reach the network at all.
+      // That is a connection failure, not a server verdict.
+      if (res.status === 503 && res.headers.get('x-eai-offline')) {
+        if (attempt < retries) {
+          attempt += 1;
+          await sleep(400 * attempt);
+          continue;
+        }
+        reportRequest(false, Date.now() - started, 'network');
+        throw new NetError('network', 'offline');
+      }
       if (res.status === 429) {
         reportRequest(false, Date.now() - started, 'ratelimit');
         throw new NetError('ratelimit', 'ratelimit', 429);
@@ -244,9 +255,23 @@ export async function guarded<T>(p: Promise<T>, ms = 8000): Promise<T> {
   try {
     return await withTimeout(p, ms);
   } catch (e) {
-    const ne = toNetError(e);
-    reportRequest(false, ms, ne.kind);
-    throw ne;
+    if (e instanceof NetError) {
+      reportRequest(false, ms, e.kind);
+      throw e;
+    }
+    // Only a transport-shaped SDK error is ours to reclassify. A real verdict from the service
+    // (wrong password, account exists, permission denied) keeps its own code and its own message.
+    const code = String((e as { code?: string } | null)?.code || '');
+    if (code) {
+      const ne = toNetError(e);
+      if (ne.kind !== 'bad') {
+        reportRequest(false, ms, ne.kind);
+        throw ne;
+      }
+      throw e;
+    }
+    // Anything else already says what happened (otp_send_failed, start_failed, …): keep it.
+    throw e;
   }
 }
 

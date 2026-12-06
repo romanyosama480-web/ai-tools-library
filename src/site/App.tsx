@@ -29,6 +29,7 @@ import { NetBanner, useNet } from '../app/net';
 import { GlobalErrorToast } from '../app/errors';
 import { BootScreen } from '../app/boot';
 import { readSession } from '../auth/cache';
+import { setAppLang } from './state/lang';
 
 // App shell + routes only. Pages/components/state live in their own modules.
 export function App() {
@@ -76,8 +77,12 @@ function TopBar({ lang, onLang, query, setQuery, onSearch }: {
 function Shell() {
   const store = useStore();
   const tx = useTx();
-  const lang = (store.prefs.lang || 'ar') as 'ar' | 'en';
   const session = useSession();
+  const lang = (store.prefs.lang || session.lang || 'ar') as 'ar' | 'en';
+  // Publish the settled language to the library layer (nav, chrome, every tx() string).
+  React.useEffect(() => {
+    setAppLang(lang);
+  }, [lang]);
   const { online } = useNet();
   const [query, setQuery] = React.useState('');
   const toggleLang = () => store.setPrefs({ ...store.prefs, lang: lang === 'ar' ? 'en' : 'ar' });
@@ -85,10 +90,8 @@ function Shell() {
     try { sessionStorage.setItem('eai.q', v); } catch { /* ignore */ }
     window.location.hash = '#/search';
   };
-  // One language for the whole app: the library preference drives the account layer too.
-  React.useEffect(() => {
-    if (!store.prefs.lang && session.lang) store.setPrefs({ ...store.prefs, lang: session.lang });
-  }, []);
+  // One language for the whole app: a choice made here is written to the device and the account.
+  // Nothing is written until the visitor actually chooses, so the owner's default can still apply.
   React.useEffect(() => {
     if (store.prefs.lang && store.prefs.lang !== session.lang) session.setLang(store.prefs.lang);
   }, [store.prefs.lang]);

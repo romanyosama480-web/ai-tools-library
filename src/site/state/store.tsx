@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useRef, useState 
 import { useLocalState } from '../../ui/instinct';
 import { tools, type Tool } from '../data/tools';
 import { toolById } from '../lib/lookup';
+import { useAppLang } from './lang';
 
 // ---------- shared device-local state
 export type Lang = 'ar' | 'en';
@@ -107,13 +108,17 @@ export function Provider({ children }: { children: React.ReactNode }) {
   useEffect(() => { document.documentElement.dataset.theme = prefs.theme || 'auto'; }, [prefs.theme]);
   const fontCls = prefs.font === 'xl' ? ' pf-xl' : (prefs.font === 'b' || (!prefs.font && prefs.big)) ? ' pf-big' : '';
   const toneCls = prefs.tone && prefs.tone !== 'umber' ? ' pf-tone-' + prefs.tone : '';
-  const lang = prefs.lang || 'ar';
+  // The visitor's own choice wins; until they make one, the account layer's language decides,
+  // so an English visitor never gets an Arabic shell around an English page.
+  const appLang = useAppLang();
+  const lang = prefs.lang || appLang || 'ar';
   return <Ctx.Provider value={store}><div className={'pf-wrap' + fontCls + toneCls} data-lang={lang}>{children}{undoCount > 0 && <div className="pf-undo"><button type="button" onClick={undo}>{lang === 'en' ? `Undo last change (${undoCount})` : `تراجع عن آخر تغيير (${undoCount})`}</button></div>}</div></Ctx.Provider>;
 }
 export const useStore = () => useContext(Ctx)!;
 // Bilingual helper: tx('العربية', 'English'). Falls back to Arabic when no English text is given yet.
 export const useTx = () => {
   const s = useStore();
-  const lang = s.prefs.lang || 'ar';
+  const appLang = useAppLang();
+  const lang = s.prefs.lang || appLang || 'ar';
   return (ar: string, en?: string): string => (lang === 'en' && en !== undefined ? en : ar);
 };
