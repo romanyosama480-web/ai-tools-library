@@ -525,11 +525,14 @@ export function SignInPage() {
         <button
           type="button"
           className={`oauth-btn gate-opt${emailKind === 'microsoft' ? ' on' : ''}`}
+          aria-describedby="ms-note"
           onClick={() => { setEmailKind('microsoft'); setStage('form'); setCode(''); }}
           data-testid="opt-microsoft-email"
         >
           <MicrosoftIcon /> <span>{t(mode === 'in' ? 'optMicrosoftEmailIn' : 'optMicrosoftEmailUp')}</span>
         </button>
+        {/* The state line belongs to this option, so it sits right under it, on both tabs. */}
+        <p className="gate-wait" id="ms-note" data-testid="ms-note">{t('msPending')}</p>
         {emailKind === 'microsoft' && emailForm}
         {/* 3: Google, no password. */}
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
@@ -539,14 +542,14 @@ export function SignInPage() {
         <button
           type="button"
           className="oauth-btn"
-          aria-describedby="ms-note"
+          aria-describedby="ms-link-note"
+          aria-expanded={msNote}
           onClick={() => setMsNote((v) => !v)}
           data-testid="opt-microsoft-link"
         >
           <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
         </button>
-        <p className="gate-wait" id="ms-note" data-testid="ms-note">{t('msPending')}</p>
-        {msNote && <p className="gate-wait" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
+        {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
         {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
         {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : (
           <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')} data-testid="phone-option">

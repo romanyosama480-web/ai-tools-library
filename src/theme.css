@@ -1138,7 +1138,17 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   cursor: pointer;
 }
 .gate-list .auth-form small { color: var(--eai-muted); font-size: 12px; }
-.gate-list .auth-form .linkish { text-align: start; }
+/* Secondary links inside the panel read at the same weight as the other links on the page. */
+.gate-list .auth-form .linkish {
+  text-align: start;
+  color: var(--eai-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-inline: 2px;
+}
+.gate-list .auth-form .linkish:disabled { opacity: .45; }
 @media (max-width: 430px) {
   .gate-list .auth-form { padding: 10px 10px 12px; }
   .gate-list .oauth-btn { padding-inline: 12px; }
