@@ -68,7 +68,7 @@ export function ToolPage({ id }: { id: number }) {
           {g.android && <LinkBtn href={g.android} ok="200">Google Play</LinkBtn>}
           {g.ios && <LinkBtn href={g.ios} ok="200">App Store</LinkBtn>}
           {g.desktop && <LinkBtn href={g.desktop} ok={g.desktop_v}>{tx('تحميل للكمبيوتر', 'Desktop download')}</LinkBtn>}
-          {g.docs && <LinkBtn href={g.docs} ok={g.docs_v}>{tx('الدوكيومنتشن', 'Documentation')}</LinkBtn>}
+          {g.docs && <LinkBtn href={g.docs} ok={g.docs_v}>{tx('التوثيق', 'Documentation')}</LinkBtn>}
           {g.pricing && <LinkBtn href={g.pricing} ok={g.pricing_v}>{tx('الأسعار', 'Pricing')}</LinkBtn>}
           {g.library && <LinkBtn href={g.library} ok="200">{tx('مكتبة الموديلات', 'Model library')}</LinkBtn>}
         </div>
