@@ -72,7 +72,6 @@ function Avatar({ s, big }: { s: Session; big?: boolean }) {
 export function SignInPage() {
   const { t, session } = useStore();
   const [mode, setMode] = useState<'in' | 'up'>('in');
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -85,6 +84,9 @@ export function SignInPage() {
   const [stage, setStage] = useState<'form' | 'code'>('form');
   const [code, setCode] = useState('');
   const [emailKind, setEmailKind] = useState<'any' | 'google' | 'microsoft'>('any');
+  // Set when the visitor took the code door instead of typing a password. Sign-up then makes
+  // the account from the code alone, so there is no password to ask for.
+  const [codeOnly, setCodeOnly] = useState(false);
 
   // Two Telegram doors share one state machine: a confirmed number (the fifth option) and a
   // confirmed Telegram account (the sixth option). Both end at the same server-minted session.
@@ -244,6 +246,8 @@ export function SignInPage() {
         return 'otpNotConfigured';
       case 'bad_email':
         return 'otpBadEmail';
+      case 'no_account':
+        return 'otpNoAccount';
       default:
         return 'otpSendFailed';
     }
@@ -257,31 +261,117 @@ export function SignInPage() {
     const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
     if (!r.ok || !j.ok) throw new Error(otpErrorKey(String(j.error || 'send_failed')));
   };
+  // The code door, on the sign-in tab: the same six digits that prove the address also open
+  // the account that address belongs to. The server decides whose account that is.
+  const signInWithCode = async (create: boolean) => {
+    const r = await fetch('/api/otp/signin', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email, code: code.trim(), create }),
+    });
+    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; customToken?: string; error?: string };
+    if (!r.ok || !j.ok || !j.customToken) throw new Error(`otp_${String(j.error || 'send_failed')}`);
+    await auth.signInCustom(j.customToken);
+    setStage('form');
+    setCode('');
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (mode === 'in') {
+      if (stage === 'code') {
+        run(() => signInWithCode(false));
+        return;
+      }
       run(() => auth.signInEmail(email, password));
       return;
     }
     if (!appConfig.features.otpCodes) {
       // No code sender configured: the address is proven with Firebase's own verification email.
-      run(() => auth.signUpEmail(email, password, name || undefined));
+      run(() => auth.signUpEmail(email, password));
       return;
     }
     if (stage === 'form') {
       run(async () => {
+        setCodeOnly(false);
         await postOtp('send');
         setStage('code');
       }, t('otpSent'));
       return;
     }
+    if (codeOnly) {
+      run(async () => {
+        await signInWithCode(true);
+        setCodeOnly(false);
+      });
+      return;
+    }
     run(async () => {
       await postOtp('verify');
-      await auth.signUpEmail(email, password, name || undefined);
+      await auth.signUpEmail(email, password);
       setStage('form');
       setCode('');
     });
   };
+  const emailForm = (
+      <form className="auth-form" onSubmit={submit} data-testid="email-form">
+        {stage === 'code' ? (
+          <>
+            <p className="otp-lead">
+              {t('otpLead')} <bdi>{email}</bdi>
+            </p>
+            <label className="af"><span>{t('otpLabel')}</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                dir="ltr"
+                maxLength={6}
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              />
+            </label>
+            <Btn type="submit" disabled={busy || code.length !== 6}>{t('otpVerifyBtn')}</Btn>
+            <button type="button" className="linkish" disabled={busy} onClick={() => run(async () => { await postOtp('send'); }, t('otpSent'))}>
+              {t('otpResend')}
+            </button>
+            <button type="button" className="linkish" disabled={busy} onClick={() => { setStage('form'); setCodeOnly(false); setCode(''); setMsg(''); setErr(''); }}>
+              {t('otpBack')}
+            </button>
+          </>
+        ) : (
+          <>
+            <label className="af"><span>{t('email')}</span>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                inputMode="email"
+                dir="ltr"
+                placeholder={emailKind === 'google' ? 'name@gmail.com' : emailKind === 'microsoft' ? 'name@outlook.com' : ''}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </label>
+            <label className="af"><span>{t('password')}</span>
+              <span className="pw">
+                <input type={show ? 'text' : 'password'} required minLength={mode === 'up' ? 8 : undefined} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
+              </span>
+              {mode === 'up' && <small>{t('passwordHint')}</small>}
+            </label>
+            <button type="button" className="linkish" data-testid="code-instead" disabled={busy || !email} onClick={() => run(async () => { setCodeOnly(true); await postOtp('send'); setStage('code'); }, t('otpSent'))}>
+              {t('codeInstead')}
+            </button>
+            <Btn type="submit" disabled={busy}>{mode === 'in' ? t('signIn') : t('createAccount')}</Btn>
+            {mode === 'in' && (
+              <button type="button" className="linkish" disabled={busy || !email} onClick={() => run(() => auth.resetPassword(email), t('resetSent'))}>
+                {t('resetPassword')}
+              </button>
+            )}
+          </>
+        )}
+      </form>
+  );
   const startTg = async (mode: 'phone' | 'identity') => {
     setTgMode(mode);
     setTgErr('');
@@ -429,16 +519,18 @@ export function SignInPage() {
           onClick={() => { setEmailKind('google'); setStage('form'); setCode(''); }}
           data-testid="opt-google-email"
         >
-          <GoogleIcon /> <span>{t('optGoogleEmail')}</span>
+          <GoogleIcon /> <span>{t(mode === 'in' ? 'optGoogleEmailIn' : 'optGoogleEmailUp')}</span>
         </button>
+        {emailKind === 'google' && emailForm}
         <button
           type="button"
           className={`oauth-btn gate-opt${emailKind === 'microsoft' ? ' on' : ''}`}
           onClick={() => { setEmailKind('microsoft'); setStage('form'); setCode(''); }}
           data-testid="opt-microsoft-email"
         >
-          <MicrosoftIcon /> <span>{t('optMicrosoftEmail')}</span>
+          <MicrosoftIcon /> <span>{t(mode === 'in' ? 'optMicrosoftEmailIn' : 'optMicrosoftEmailUp')}</span>
         </button>
+        {emailKind === 'microsoft' && emailForm}
         {/* 3: Google, no password. */}
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('optLinkGoogle')}</span>
@@ -469,66 +561,7 @@ export function SignInPage() {
       </div>
 
 
-      <form className="auth-form" onSubmit={submit}>
-        {mode === 'up' && stage === 'code' ? (
-          <>
-            <p className="otp-lead">
-              {t('otpLead')} <bdi>{email}</bdi>
-            </p>
-            <label className="af"><span>{t('otpLabel')}</span>
-              <input
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                dir="ltr"
-                maxLength={6}
-                value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              />
-            </label>
-            <Btn type="submit" disabled={busy || code.length !== 6}>{t('otpVerifyBtn')}</Btn>
-            <button type="button" className="linkish" disabled={busy} onClick={() => run(async () => { await postOtp('send'); }, t('otpSent'))}>
-              {t('otpResend')}
-            </button>
-            <button type="button" className="linkish" disabled={busy} onClick={() => { setStage('form'); setCode(''); setMsg(''); setErr(''); }}>
-              {t('otpBack')}
-            </button>
-          </>
-        ) : (
-          <>
-            {mode === 'up' && (
-              <label className="af"><span>{t('fullName')}</span>
-                <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-              </label>
-            )}
-            <label className="af"><span>{t('email')}</span>
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                inputMode="email"
-                dir="ltr"
-                placeholder={emailKind === 'google' ? 'name@gmail.com' : emailKind === 'microsoft' ? 'name@outlook.com' : ''}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </label>
-            <label className="af"><span>{t('password')}</span>
-              <span className="pw">
-                <input type={show ? 'text' : 'password'} required minLength={mode === 'up' ? 8 : undefined} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
-                <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
-              </span>
-              {mode === 'up' && <small>{t('passwordHint')}</small>}
-            </label>
-            <Btn type="submit" disabled={busy}>{mode === 'in' ? t('signIn') : t('createAccount')}</Btn>
-            {mode === 'in' && (
-              <button type="button" className="linkish" disabled={busy || !email} onClick={() => run(() => auth.resetPassword(email), t('resetSent'))}>
-                {t('resetPassword')}
-              </button>
-            )}
-          </>
-        )}
-      </form>
+
 
       {msg && <Notice tone="plain">{msg}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}

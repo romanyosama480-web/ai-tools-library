@@ -1112,3 +1112,34 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   line-height: 1.65;
   color: var(--t-muted);
 }
+
+/* The email and password fields sit under the option they belong to, inside one panel. */
+.gate-list .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 4px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--eai-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--t-accent) 5%, var(--eai-paper));
+}
+.gate-list .auth-form .af { display: flex; flex-direction: column; gap: 6px; }
+.gate-list .auth-form .pw { display: flex; gap: 8px; align-items: center; }
+.gate-list .auth-form .pw input { flex: 1 1 auto; min-width: 0; }
+.gate-list .auth-form .pw-toggle {
+  flex: none;
+  border: 1px solid var(--eai-line);
+  border-radius: 10px;
+  background: var(--eai-paper);
+  color: var(--eai-muted);
+  font-size: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.gate-list .auth-form small { color: var(--eai-muted); font-size: 12px; }
+.gate-list .auth-form .linkish { text-align: start; }
+@media (max-width: 430px) {
+  .gate-list .auth-form { padding: 10px 10px 12px; }
+  .gate-list .oauth-btn { padding-inline: 12px; }
+}
