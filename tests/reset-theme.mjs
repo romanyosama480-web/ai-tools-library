@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', userDataDir: '/tmp/chrome-qa', args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1280, height: 1000 });
+await p.goto('https://eai-world.pages.dev/', { waitUntil: 'domcontentloaded' }).catch(() => undefined);
+await wait(2500);
+await p.evaluate(() => { location.hash = '#/settings'; });
+await wait(1500);
+const ok = await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => ['Follow device', 'حسب الجهاز'].includes((y.textContent || '').trim())); if (!x) return false; x.click(); return true; });
+await wait(1200);
+const st = await p.evaluate(() => ({ theme: document.documentElement.dataset.theme, head: getComputedStyle(document.querySelector('.file-group-heading') || document.body).color, bg: getComputedStyle(document.body).backgroundColor }));
+console.log(JSON.stringify({ ok, st }));
+await b.close();

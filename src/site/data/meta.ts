@@ -1,6 +1,8 @@
+import { liveCats, liveGroups, lazyMap, dataLang, enumArabic } from '../lib/l10n';
+
 export type CatMeta={key:string;ar:string;g:string;intro:string;pick:string};
 // category metadata: key, ar title, group, intro, pick
-export const groups = [
+const groupsAr = [
   { id: 'core', ar: 'الأساسيات', note: 'اللي أغلب الناس بتبدأ بيه' },
   { id: 'create', ar: 'إبداع ووسائط', note: 'صور وفيديو وصوت وتصميم' },
   { id: 'work', ar: 'شغل وإنتاجية', note: 'كتابة واجتماعات وبريد وبيانات' },
@@ -8,8 +10,9 @@ export const groups = [
   { id: 'dev', ar: 'للمطورين والمتخصصين', note: 'شيفرة ووكلاء وموديلات وأمان وعتاد' },
   { id: 'open', ar: 'مفتوح وعربي', note: 'تشغيل محلي وأدوات عربية' },
 ];
+export const groups = liveGroups(groupsAr) as typeof groupsAr;
 
-export const catMeta: CatMeta[] = [
+const catMetaAr: CatMeta[] = [
   { key: 'Assistants', ar: 'المساعدين والمحادثة', g: 'core', intro: 'المساعد العام هو أول أداة بيشتغل بيها الناس: بتكتب له وبيرد، ويحلل ويترجم ويولّد صور. الفرق بين المساعدين بقى في التكاملات وفهم العربي وحدود الاستخدام أكتر من الذكاء الخام. اللي بيتغير كل شهور هو الموديل جوه المنتج، أما المنتج نفسه فبيفضل.', pick: 'ابدأ بالنسخ المجانية من ChatGPT وClaude وGemini على نفس الأسئلة لمدة أسبوع، واختار اللي أسلوبه يريحك. ده رأيي مش ترتيب علمي.' },
   { key: 'Search', ar: 'البحث والبحث العلمي', g: 'core', intro: 'محركات الإجابة بتدمج بحث الويب مع التلخيص وبترجع بمصادر. المهم دايمًا تفتح المصدر بنفسك، لأن الإجابة المكتوبة ممكن تكون ملخصة غلط. ومعاها أدوات الأبحاث الأكاديمية اللي بتدور في أوراق محكمة.', pick: 'للأسئلة اليومية Perplexity أو Google AI Mode، وللمذاكرة من مصادرك NotebookLM، وللأبحاث الأكاديمية Elicit أو Consensus.' },
   { key: 'Education', ar: 'التعليم والمذاكرة', g: 'core', intro: 'أدوات التعليم بتنفع الطالب اللي بيسأل ويراجع، ومش بتنفع اللي بيسلم واجب جاهز. أحسنها اللي بيشرح خطوات الحل ويطلب منك تجاوب، مش اللي بيدّيك الإجابة النهائية.', pick: 'للمذاكرة: NotebookLM مع Anki أو Knowt. للغات: Duolingo مع Speak. وخلي المحادثة في وضع الشرح مش الحل.' },
@@ -46,9 +49,12 @@ export const catMeta: CatMeta[] = [
   { key: 'Vibe coding', ar: 'بناء التطبيقات بالوصف (Vibe coding)', g: 'dev', intro: 'تكتب وصف المنتج والأداة تبني الشيفرة وتشغله على رابط. الفرق الحقيقي بين الأدوات: هل بتبني ويب بس ولا موبايل native، وهل التسعير بالكريدت ولا بالـToken، وهل تقدر تصدّر الشيفرة. الناتج محتاج مراجعة أمان قبل ما يستعمله ناس حقيقيين.', pick: 'ابدأ بخطة مجانية لتجربة فكرة. للويب: Lovable أو v0. للموبايل native: Rork. لو عايز تتحكم في الشيفرة: Replit.' },
   { key: 'Personal AI assistants', ar: 'مساعدين شخصيين (منافسو Instinct)', g: 'work', intro: 'مساعدين بتكلمهم من رسايلك (iMessage وواتساب وتيليجرام وSMS) وبينفذوا مهام بدل ما يردوا بس. معظمهم أمريكي وفي beta، والأسعار والدول المدعومة بتتغير بسرعة. المصدر الأساسي لقايمة المنافسين: تقرير TechCrunch بتاريخ 21 نوفمبر 2026، وكل أداة اتراجعت صفحتها الرسمية.', pick: 'قبل ما تسجل: اتأكد إن الخدمة متاحة في بلدك، وابدأ بصلاحية قراية بس، ولا تفعّل الدفع التلقائي.' },
 ];
+export const catMeta: CatMeta[] = liveCats(catMetaAr) as CatMeta[];
 
-export const priceAr = { Free: 'مجاني', Freemium: 'مجاني بحدود', Paid: 'مدفوع', 'Usage-based': 'بالاستخدام', 'Open source': 'مفتوح المصدر', Enterprise: 'للمؤسسات', Unknown: 'مش معروف' };
-export const arabicAr = { Yes: 'مدعوم', Works: 'بيشتغل', Partial: 'جزئي', No: 'لأ', Unknown: 'مش معروف' };
+const priceArAr: Record<string, string> = { Free: 'مجاني', Freemium: 'مجاني بحدود', Paid: 'مدفوع', 'Usage-based': 'بالاستخدام', 'Open source': 'مفتوح المصدر', Enterprise: 'للمؤسسات', Unknown: 'مش معروف' };
+const arabicArAr: Record<string, string> = { Yes: 'مدعوم', Works: 'بيشتغل', Partial: 'جزئي', No: 'لأ', Unknown: 'مش معروف' };
+export const priceAr: Record<string, string> = lazyMap(() => (dataLang() === 'ar' ? priceArAr : Object.fromEntries(Object.keys(priceArAr).map((k) => [k, k]))));
+export const arabicAr: Record<string, string> = lazyMap(() => (dataLang() === 'ar' ? arabicArAr : Object.fromEntries(Object.keys(arabicArAr).map((k) => [k, enumArabic(k)]))));
 
 // category remap for existing v1 items by name
 const _remap = {

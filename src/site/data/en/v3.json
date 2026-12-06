@@ -1,0 +1,516 @@
+{
+"assistants": {
+"title": "General assistants (Chatbots)",
+"label": "Category one",
+"intro": "These are the first thing people know: you write to them and they reply. Each one has more than one model and operating mode. What matters is telling the product name (ChatGPT) from the name of the model inside it (GPT-6.2). The product stays, and the model changes every few months.",
+"pick": "If you will start with only one: try the free versions of the big three (ChatGPT, Claude and Gemini) for a week on the same questions, and choose the one whose style suits you. This is my opinion, not a scientific ranking.",
+"tools": {
+"ChatGPT": {
+"what": "The widest assistant in features: chat, voice, image generation, file analysis and web search. It has two modes: Chat for ordinary conversation, and Work, an agent that continues a task for hours and produces documents, spreadsheets and presentations. Its latest models according to the sources: GPT-6.2 Astra and GPT-6.2 Sol (17 November 2026).",
+"good": "The widest in features, with voice and images in one place.",
+"bad": "Model availability differs between Chat, Work and Codex, and that confuses. There are ads in the free and Go plans in the US.",
+"price": "Free, Go: $8, Plus: $20, and Pro: $100, $200 or $500 a month",
+"alt": "Claude, Gemini"
+},
+"Claude": {
+"what": "The strongest choice for long writing, long documents and careful thinking according to reviews. Its latest models: Claude Fable 5.2 (9 November 2026), Claude Opus 5.5 and Sonnet 5.5. In November it added Meetings (for teams), Sheets, Whiteboards and computer control (Computer use).",
+"good": "Careful writing and analysis of long documents, with Claude Code for programming.",
+"bad": "The free version has limited use and does not include Claude Code. Its strongest model (Fable 5.2) is the most expensive in cost according to the aitoolsreview comparison.",
+"price": "Free, Pro: $20 ($17 if annual), Max: $100, Ultra: $200",
+"alt": "ChatGPT, Gemini"
+},
+"Gemini": {
+"what": "Google's assistant, linked to its apps (Gmail, Drive and Chrome). The models: Gemini 4 Neon (for AI Pro and Ultra subscribers), Gemini 4 Carbon (Ultra only), and Gemini 4 Hydrogen for all plans. There is also NotebookLM, which was renamed Gemini Notebook in July 2026.",
+"good": "If your life is on Google, and for multiple inputs (images, audio and video).",
+"bad": "The product, model and plan names change a lot, so old comparisons go wrong quickly.",
+"price": "Free, AI Plus: $4.99, AI Pro: $19.99, and Ultra is higher",
+"alt": "ChatGPT, Claude"
+},
+"Grok": {
+"what": "An assistant known for live web search and X posts. The latest confirmed model: Grok 4.7 (September 2026). Grok 5 has not been released yet according to xAI notes. It has Grok Bot for work inside Slack, Teams and phone calls.",
+"good": "Current news and what is said on X.",
+"bad": "The sources themselves differ on the dates of some of its releases, and in the Tow Center test (2025) Grok 3 was wrong in 94% of citations.",
+"price": "X Plus: $8 and Premium: $30 a month",
+"alt": "Perplexity for live search",
+"maker": "xAI (some sources show it as SpaceXSI)"
+},
+"Meta AI (Muse)": {
+"what": "The Muse family of models. Latest release: Muse Ember (9 November 2026) through the Meta Model API. There is an open-weight version called Muse Spark Open.",
+"good": "An open-weight version that can be downloaded (with Meta's agreement).",
+"bad": "I did not find a strong source in my search about the consumer product details, so I will not rate it.",
+"price": "Not verified",
+"alt": "ChatGPT, Gemini"
+},
+"Mistral": {
+"what": "The latest language model: Mistral Large 4 (5 October 2026), available in public preview through the API. And the Multimodal Embed model (30 November 2026), open-weight under Apache 2.0.",
+"good": "The best European model in the open models list.",
+"bad": "Less influential than the big ones in daily use. I did not review its app itself.",
+"price": "Not verified",
+"alt": "DeepSeek, Qwen",
+"maker": "Mistral AI (France)"
+}
+}
+},
+"models": {
+"title": "Models by company (Models)",
+"label": "Category two",
+"intro": "The model is the brain itself, and the app is the interface you talk to it through. The same model can appear in more than one app. This table is for the latest the sources recorded about each company (up to 22 November unless stated otherwise).",
+"pick": "Do not chase every new model. Follow only 3 companies, and review the comparisons once a month.",
+"tools": {
+"GPT-6.2 Astra وSol": {
+"what": "OpenAI's latest language models, released 17 November 2026 through the API. There is also GPT-Live-1.1 (19 November) for live voice.",
+"good": "Astra is at the top of the ranking in most comparisons. Sol is much cheaper: $1.01 a task against $26.54 for Claude Fable 5.2 according to aitoolsreview.",
+"bad": "The comparison numbers differ from site to site.",
+"price": "Usage by token",
+"alt": "Claude Fable 5.2, Gemini 4 Neon",
+"name": "GPT-6.2 Astra and Sol"
+},
+"Claude Fable 5.2 وMythos 5.2": {
+"what": "Released 9 November 2026. Fable 5.2 is available through the Claude API, Amazon Bedrock, Google Cloud and Microsoft Foundry. Mythos 5.2 is limited to verified organisations. API pricing: $8 for input and $40 for output per million tokens.",
+"good": "At the top of the Artificial Analysis index by a small margin.",
+"bad": "The highest cost per task.",
+"price": "$8 and $40 per million tokens",
+"alt": "GPT-6.2 Astra",
+"name": "Claude Fable 5.2 and Mythos 5.2"
+},
+"Gemini 4 Neon وCarbon": {
+"what": "Neon was released 18 November 2026 at an API price of $3 input and $15 output. And Genie 4 (19 November) is an interactive worlds model through the Interactions API.",
+"good": "According to some sources the best on real-world tasks and about 62.5% cheaper than Fable 5.2.",
+"bad": "The price of Carbon doubled on 1 December 2026 according to builtthisweek.",
+"price": "$3 and $15 per million tokens (Neon)",
+"alt": "GPT-6.2, Claude",
+"name": "Gemini 4 Neon and Carbon"
+},
+"Qwen4-Max": {
+"what": "Released 16 November 2026 through Alibaba Cloud Model Studio.",
+"good": "The Qwen family has small and large open versions.",
+"bad": "Qwen4-Max itself is through the API only.",
+"price": "Not verified",
+"alt": "DeepSeek, Kimi"
+},
+"DeepSeek V4.1": {
+"what": "DeepSeek-V4.1-Flash-1017 (17 October 2026) through the API and the web app.",
+"good": "Open under the MIT licence and with a low price: $0.30 and $1.20 per million tokens.",
+"bad": "Its price is higher at peak time, and half price outside it.",
+"price": "A cheap API, and the app is free",
+"alt": "Qwen, GLM"
+},
+"Kimi K3.1 Pro": {
+"what": "Released 24 October 2026 (2.8 trillion parameters, 104 billion active, a context of one million tokens). Open-weight.",
+"good": "The best among the open ones, with a score of 47 on the Artificial Analysis index.",
+"bad": "Its licence has restrictions on some large companies.",
+"price": "$2 and $10 per million tokens",
+"alt": "DeepSeek V4.1 Flash"
+},
+"GLM-5.4": {
+"what": "Released 23 November 2026 inside the GLM Coding Plan, ZCode and Z.ai Chat. The API is listed as coming soon.",
+"good": "Designed mainly for programming.",
+"bad": "Still very new and not available on an API.",
+"price": "Not verified",
+"alt": "Kimi, Qwen"
+},
+"Aion 1.0 وAmazon Ergo وInkling 2": {
+"what": "Aion 1.0 (19 November) is open under the MIT licence and built into Edge. Amazon Ergo (1 December) is open and available through Bedrock. Inkling 2 Mini (20 November) is under Apache 2.0.",
+"good": "Big companies have entered the open field.",
+"bad": "Too new to judge.",
+"price": "Open-weight",
+"alt": "Gemma 4 from Google, gpt-oss from OpenAI",
+"maker": "Microsoft, Amazon and Thinking Machines",
+"name": "Aion 1.0, Amazon Ergo and Inkling 2"
+}
+}
+},
+"open": {
+"title": "Open models and running on your machine",
+"label": "Category three",
+"intro": "Open-weight means the model files can be downloaded and run on your machine or your server. It is not always \"open source\" in the full sense, and the licence matters. The advantage: privacy and cost. The drawback: the strongest are still closed according to LeadWave (1 December 2026).",
+"pick": "If you will try: LM Studio if you do not like commands, and Ollama if you are comfortable with the terminal. And make sure your machine's memory is enough.",
+"tools": {
+"Ollama": {
+"what": "A tool to run models locally from the terminal with one command, and it provides an API on your machine.",
+"good": "The default choice for developers and automation.",
+"bad": "Less comfortable for non-programmers.",
+"price": "Free",
+"alt": "LM Studio, Docker Model Runner",
+"maker": "Open source"
+},
+"LM Studio": {
+"what": "A desktop app with a graphical interface to browse models from Hugging Face, download them and chat with them locally.",
+"good": "The easiest for trying with no programming.",
+"bad": "Needs a machine with enough memory.",
+"price": "Free",
+"alt": "Ollama"
+},
+"أفضل النماذج المفتوحة الآن": {
+"what": "Ranking according to LeadWave: Kimi K3.1 Pro (47), Hy4 from Tencent (35), DeepSeek V4.1 Flash (32, MIT), GLM-5.3 (32), ERNIE 5.5 Flash (31, Apache 2.0), Inkling 2 Small (31, Apache 2.0), and Mistral Large 4 (26). To run on a Mac: Inkling 2 Mini, which needs 32GB of memory.",
+"good": "China leads: 9 of the top 10.",
+"bad": "The strongest in practice are still closed.",
+"price": "Free download, and the API under licences",
+"alt": "Gemma 4, gpt-oss-120b",
+"maker": "Group",
+"name": "The best open models now"
+}
+}
+},
+"search": {
+"title": "Search and research (Search & Research)",
+"label": "Category four",
+"intro": "Here the need is an answer with sources you can check. An important warning: the Tow Center test (2025) found that AI search tools got the source of a news item wrong more than 60% of the time, and paying for a subscription does not solve the problem. Click the source before you rely on any important information.",
+"pick": "For daily questions: free Perplexity or Google AI Mode. For academic research: Elicit and Consensus. For studying your own books: NotebookLM.",
+"tools": {
+"Perplexity": {
+"what": "An answer engine: you ask and it replies with source numbers inside the text. It has Pro Search for deeper search and Research for reports.",
+"good": "The clearest display of sources, and the lowest error rate in the Tow Center test (37%).",
+"bad": "Free: 3 Pro Search operations a day and one Research a month. And 37% error is still a lot.",
+"price": "Free, and Pro about $20",
+"alt": "ChatGPT Search, Google AI Mode"
+},
+"Google AI Mode": {
+"what": "A mode inside Google Search that splits your question into sub-questions, searches them together, then merges the answer.",
+"good": "Free and in the search box you already use.",
+"bad": "Google itself says it may be wrong.",
+"price": "Free",
+"alt": "Perplexity"
+},
+"ChatGPT Search": {
+"what": "Web search inside ChatGPT, suitable when the answer has to be turned into writing or files.",
+"good": "Linked to the strongest general assistant.",
+"bad": "Usage limits are not published with numbers.",
+"price": "Part of the ChatGPT plans",
+"alt": "Perplexity"
+},
+"Elicit": {
+"what": "For systematic reviews of scientific literature and extracting data from papers.",
+"good": "Designed for academic research.",
+"bad": "I did not test it myself; the information is from the opentoolhq comparison.",
+"price": "Check the site",
+"alt": "Consensus"
+},
+"Consensus": {
+"what": "Checking academic evidence, with a free side according to the source.",
+"good": "Helps with the difference between opinion and evidence.",
+"bad": "The same caveat: information from a comparison.",
+"price": "Check the site",
+"alt": "Elicit"
+}
+}
+},
+"study": {
+"title": "Learning and studying",
+"label": "Category five",
+"intro": "This is the category closest to your goal (education and research). The idea: give the tool your own sources instead of letting it answer from memory.",
+"pick": "Start with NotebookLM: put one book or video in it and ask it. That solves half of the getting-lost problem because you go deep into a specific source.",
+"tools": {
+"NotebookLM (Gemini Notebook)": {
+"what": "It answers only from the sources you add and cites them. It makes flashcards and quizzes, and Audio Overviews: an audio summary in the form of a discussion. It was renamed Gemini Notebook in July 2026 according to chat2l.",
+"good": "Free and close to your material, and it reduces invention.",
+"bad": "Limited to your sources: if the source is weak, the answer is weak.",
+"price": "Free, and AI Pro free for a year for eligible US students",
+"alt": "ChatGPT with files, Claude with documents"
+},
+"Quizlet": {
+"what": "Flashcards and quizzes for revision.",
+"good": "Fixes information by repetition.",
+"bad": "Less in deep understanding.",
+"price": "Check the site",
+"alt": "NotebookLM"
+}
+}
+},
+"image": {
+"title": "Image generation",
+"label": "Category six",
+"intro": "The ranking here is from blind human voting (Arena and Artificial Analysis) as of 21 November 2026, and it changes quickly.",
+"pick": "For ordinary use: ChatGPT or Gemini images. For art: Midjourney. For a client who asks about training sources: Firefly.",
+"tools": {
+"ChatGPT Images 2.6": {
+"what": "Released 4 November 2026 and can make an animated GIF. Its models GPT-Image-2.6 and GPT-Image-2.5 are at the top of both boards.",
+"good": "The best for most people, and included in all ChatGPT plans.",
+"bad": "The free limits are not published.",
+"price": "Limited free, Plus: $20",
+"alt": "Gemini, Midjourney"
+},
+"Gemini (Nano Banana)": {
+"what": "Nano Banana 2 in the app and Nano Banana 2.1 in the API.",
+"good": "The best free alternative and a cheap API (from $0.034 an image).",
+"bad": "Its ranking is 8 and 9 on the two boards.",
+"price": "Free, AI Plus: $4.99",
+"alt": "ChatGPT Images"
+},
+"Midjourney V8.2": {
+"what": "For artistic direction and style.",
+"good": "The best in artistic direction.",
+"bad": "Not listed on either voting board, so its ranking relies on reviews.",
+"price": "From $10 a month",
+"alt": "Ideogram, Firefly"
+},
+"Adobe Firefly": {
+"what": "Firefly Image 5 with partner models.",
+"good": "The most commercially safe, with legal indemnity for eligible organisations.",
+"bad": "Not listed on the voting boards.",
+"price": "Limited free, Standard: $9.99",
+"alt": "Canva"
+},
+"FLUX 3 وIdeogram 4.6 وRecraft V4.1": {
+"what": "FLUX for developers (API from $0.009 an image). Ideogram for text inside images. Recraft for vectors and brand identities.",
+"good": "Each one is specialised.",
+"bad": "Their ranking in the voting is lower (21, 40 and 39).",
+"price": "FLUX from $0.009, Ideogram Plus: 20, Recraft Basic: 12",
+"alt": "ChatGPT Images",
+"maker": "Black Forest Labs, Ideogram and Recraft",
+"name": "FLUX 3, Ideogram 4.6 and Recraft V4.1"
+},
+"Stable Diffusion 3.5": {
+"what": "Models that run on your machine.",
+"good": "Free and local.",
+"bad": "Needs a machine and experience, and the licence is free under one million dollars of annual revenue.",
+"price": "Free",
+"alt": "FLUX"
+}
+}
+},
+"video": {
+"title": "Video generation",
+"label": "Category seven",
+"intro": "There is no single best. According to reviews the difference is now in control more than quality. Audio has become nearly standard. And there is an important change: Sora has been shut down according to more than one source.",
+"pick": "To try without paying: Google Flow (50 credits a day free). And long shots: Kling 4.0.",
+"tools": {
+"Kling 4.0": {
+"what": "Released 15 October 2026, one shot up to 30 seconds with sound, 720p or 1080p.",
+"good": "Long shots, and an automatic cut between two shots.",
+"bad": "The slowest in the aitube test.",
+"price": "Standard: $6.5 for the first 3 months (10 after)",
+"alt": "Seedance 2.5"
+},
+"Seedance 2.5": {
+"what": "Up to 30 seconds (and 180 in Beta) and up to 4K.",
+"good": "Length and resolution.",
+"bad": "The cheapest subscription is $15.",
+"price": "Dreamina Basic: $15",
+"alt": "Kling"
+},
+"Veo 3.1 وGemini Omni 1.2 Flash": {
+"what": "Veo for realistic scenes and dialogue. Omni is faster with dialogue, 10 seconds free and 15 paid. Veo 3.1 Fast and Quality will leave Flow on 5 December 2026.",
+"good": "Flow: 50 credits a day free.",
+"bad": "Google is replacing Veo with Omni.",
+"price": "Free in Flow, AI Plus: $4.99",
+"alt": "Kling",
+"name": "Veo 3.1 and Gemini Omni 1.2 Flash"
+},
+"Runway Gen-4.5": {
+"what": "10 seconds, 720p, with editing tools and camera control.",
+"good": "Control for directors.",
+"bad": "Audio is not mentioned.",
+"price": "Standard: $15",
+"alt": "Luma"
+},
+"MiniMax H3 وPixVerse V6 وGrok Imagine": {
+"what": "H3 at 2K resolution and stereo sound. PixVerse multiple shots at 1080p. Grok Imagine with lip-synced speech.",
+"good": "Good value for the price.",
+"bad": "Grok's resolution is 720p.",
+"price": "$10.5, $10 and $30 a month respectively",
+"alt": "Kling",
+"maker": "MiniMax, PixVerse and xAI",
+"name": "MiniMax H3, PixVerse V6 and Grok Imagine"
+},
+"Luma Ray3.2 وPika H3 Flex": {
+"what": "Luma with HDR video for editors and no sound. Pika is open-weight with separate voices.",
+"good": "For professionals.",
+"bad": "Luma has no sound.",
+"price": "Luma Plus: 30, Pika Starter: 10",
+"alt": "Runway",
+"maker": "Luma and Pika",
+"name": "Luma Ray3.2 and Pika H3 Flex"
+}
+}
+},
+"audio": {
+"title": "Audio and music",
+"label": "Category eight",
+"intro": "Speech to text (STT), text to speech (TTS) and voice agents are three different markets. Music is a fourth market and it has an important rights question.",
+"pick": "If you want to hear texts: ElevenLabs. For transcription: Whisper. For music: Suno, but subscribe before you publish anything.",
+"tools": {
+"ElevenLabs": {
+"what": "TTS voices, and music (Eleven Music v2.5, up to 5 minutes).",
+"good": "Written commercial terms.",
+"bad": "The free plan has no download and no commercial use.",
+"price": "Free 10 thousand credits, Starter: $6",
+"alt": "Suno"
+},
+"Whisper": {
+"what": "Speech to text, about 100 languages, open-weight.",
+"good": "Free and local.",
+"bad": "Not for live streaming without extra programming.",
+"price": "Free",
+"alt": "Deepgram, AssemblyAI",
+"maker": "OpenAI (open)"
+},
+"Suno v6": {
+"what": "A full song with voice from a short description. v6 was released 9 September 2026, up to 8 minutes.",
+"good": "First in the vocal audio ranking.",
+"bad": "The free plan allows no download and no commercial use. Pro: 20 downloads a month.",
+"price": "Free 50 credits a day, Pro about $10",
+"alt": "ElevenLabs Music"
+},
+"Udio وSoundraw وMubert وAIVA": {
+"what": "Udio for editing section by section but download has been locked since October 2025. Soundraw is background music with a clear licence. Mubert for long clips. AIVA for pieces in MIDI format.",
+"good": "Each one for a use.",
+"bad": "Udio is no use if you want the file.",
+"price": "Soundraw: 9.99 euros, Mubert: $14, AIVA: 11 euros",
+"alt": "Suno",
+"maker": "Various",
+"name": "Udio, Soundraw, Mubert and AIVA"
+}
+}
+},
+"code": {
+"title": "Programming and coding agents",
+"label": "Category nine",
+"intro": "According to the bito.ai comparison (30 November 2026) the same model gives different results depending on the tool around it. So the tool (Harness) matters as much as the model.",
+"pick": "If you are not a programmer: go to the app builders category. If you are learning to program: the cheaper paid Copilot or the free plan from Antigravity.",
+"tools": {
+"Claude Code": {
+"what": "A coding agent in the terminal, VS Code, JetBrains, and a desktop and web app.",
+"good": "Fast iteration and several parallel agents.",
+"bad": "Within usage limits every 5 hours and weekly.",
+"price": "Included in Claude Pro: $20",
+"alt": "Codex, Cursor"
+},
+"Codex": {
+"what": "A desktop app, web, CLI and an IDE extension. On high reasoning it finds more mistakes.",
+"good": "Fewer mistakes but slower (5 to 10 minutes a task).",
+"bad": "Slower.",
+"price": "Free, Go: $8, Plus: $20",
+"alt": "Claude Code"
+},
+"Cursor": {
+"what": "An editor built on VS Code with a built-in browser.",
+"good": "A polished interface.",
+"bad": "Third-party models are billed separately. Plus is limited to Grok models.",
+"price": "Plus: $8, Premium: $30, Super: $100, Ultra: $200",
+"alt": "Copilot"
+},
+"GitHub Copilot": {
+"what": "An assistant inside editors.",
+"good": "The cheapest paid start.",
+"bad": "A credit system with extra pay.",
+"price": "Free, Pro: $10, Pro+: $39",
+"alt": "Cursor"
+},
+"Antigravity وGrok Build وHermes Agent": {
+"what": "Antigravity has the most generous free plan but is the least polished. Grok Build is a coding tool from xAI. Hermes Agent is an open-source agent where you choose its model yourself (v0.23.5).",
+"good": "Free or open.",
+"bad": "Less mature.",
+"price": "Varies",
+"alt": "Claude Code",
+"maker": "Google, xAI and Nous Research",
+"name": "Antigravity, Grok Build and Hermes Agent"
+}
+}
+},
+"builders": {
+"title": "App builders by description (Vibe coding)",
+"label": "Category ten",
+"intro": "You write the product description and the tool writes the code and runs it on a link. The tool prices were reviewed from their official pages on 4 December 2026 (US dollars). Each tool has a full card in the Vibe coding section.",
+"pick": "Start with a free plan to test an idea. Do not treat the output as ready for production without a security review.",
+"tools": {
+"Lovable": {
+"what": "Complete web apps from a description. There is an iOS and Android app for building from mobile.",
+"good": "It builds web fast and has a free plan (5 credits a day).",
+"bad": "It builds web, not native.",
+"price": "Free · Pro 25 · Business 50 dollars a month",
+"alt": "Bolt.new, Base44"
+},
+"Bolt.new": {
+"what": "Web and mobile apps through Expo.",
+"good": "One million tokens free a month and it covers iOS and Android.",
+"bad": "Tokens run out fast on big projects.",
+"price": "Free · Pro 25 · Teams 30 dollars per member",
+"alt": "Lovable, Rork"
+},
+"Replit": {
+"what": "A build and deploy environment with an agent, and an app on Android and iOS.",
+"good": "Everything in one place.",
+"bad": "Starter is closed to new users and Power is billed by usage.",
+"price": "Core 20 · Pro 100 dollars a month",
+"alt": "Lovable"
+},
+"v0": {
+"what": "Next.js interfaces and apps by chat, and an iPhone app.",
+"good": "Integration with Vercel.",
+"bad": "No Android app, and Premium is being discontinued.",
+"price": "Free · Plus 30 · Business 100 dollars per user",
+"alt": "Lovable"
+},
+"Base44": {
+"what": "A complete app with a database, and an Android and iOS app.",
+"good": "The cheapest entry ($16).",
+"bad": "Credits per message.",
+"price": "Free · 16 to 160 dollars a month (annual billing)",
+"alt": "Lovable"
+},
+"Rork": {
+"what": "Native iPhone and Android apps from a description.",
+"good": "Real Swift and Kotlin.",
+"bad": "Building is paid.",
+"price": "Free for design · Max from 20 dollars",
+"alt": "Vibecode"
+}
+}
+},
+"agents": {
+"title": "Agents and smart browsers (Agents)",
+"label": "Category eleven",
+"intro": "An agent is what acts, not only replies: it opens sites, clicks, types and downloads. The first choice: an isolated cloud browser or your own browser with your accounts. And every agent must hand control back to you at the password and payment. A real risk: hidden text on a page can try to steer the agent (prompt injection).",
+"pick": "Do not give an agent permission on important accounts or payment without review. Start with reading and search tasks.",
+"tools": {
+"ChatGPT Work": {
+"what": "An agent inside ChatGPT: files, apps and a browser.",
+"good": "Multi-step tasks.",
+"bad": "Available to paid plans first.",
+"price": "Plus about $20",
+"alt": "Claude Cowork"
+},
+"Claude Cowork وClaude in Chrome": {
+"what": "Agents that ask you before they carry out.",
+"good": "Cautious.",
+"bad": "Paid plans only.",
+"price": "Pro about $20",
+"alt": "ChatGPT Work",
+"name": "Claude Cowork and Claude in Chrome"
+},
+"Perplexity Comet": {
+"what": "An agentic browser on your machine.",
+"good": "Free.",
+"bad": "A new browser you have to switch to.",
+"price": "Free, Pro about $20",
+"alt": "Opera Neon"
+},
+"Manus": {
+"what": "Long independent projects: reports, sites and presentations, in the cloud or through Browser Operator.",
+"good": "Big asynchronous tasks.",
+"bad": "Credit use.",
+"price": "Pro from about $20",
+"alt": "ChatGPT Work"
+},
+"Gemini in Chrome وOpera Neon وBrowser Use": {
+"what": "Gemini in Chrome (US, AI Pro). Opera Neon is an agent inside its browser. Browser Use is a library for developers.",
+"good": "Options.",
+"bad": "Mostly paid.",
+"price": "About $20 or by use",
+"alt": "Comet",
+"maker": "Google, Opera and developers",
+"name": "Gemini in Chrome, Opera Neon and Browser Use"
+},
+"مساعدات شخصية (مثل Instinct)": {
+"what": "From the earlier list: Instinct, Cue, Manus, Poke, Pally and others. These are assistants that work through messages and carry out tasks.",
+"good": "You start from a conversation.",
+"bad": "I did not compare each one here against new sources.",
+"price": "Varies",
+"alt": "ChatGPT Work",
+"maker": "Various",
+"name": "Personal assistants (such as Instinct)"
+}
+}
+}
+}

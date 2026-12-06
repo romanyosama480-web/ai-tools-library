@@ -1,8 +1,9 @@
 import React from 'react';
 import { Btn, Notice } from '../ui/kit';
 import { useStore } from '../app/store';
+import { LogoMark } from '../site/assets/LogoB';
 import {
-  applyTheme, colorOf, DEFAULT_THEME, FAMILIES, mergeWithDefault, readLocalTheme, saveTheme,
+  applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme,
   SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey,
 } from '../theme/engine';
 
@@ -20,7 +21,11 @@ const FAMILY_EN: Record<Family, string> = {
 const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
   { ar: 'الأسطح والخلفيات', en: 'Surfaces', keys: ['bg', 'surface', 'surface2', 'warm', 'warmLine'] },
   { ar: 'النص والخطوط', en: 'Text and lines', keys: ['text', 'text2', 'line'] },
-  { ar: 'الهوية والشعار', en: 'Brand and logo', keys: ['brand', 'brand2', 'brandInk', 'logoInk', 'logoMark'] },
+  {
+    ar: 'الهوية والشعار',
+    en: 'Brand and logo',
+    keys: ['brand', 'brand2', 'brandInk', 'logoInk', 'logo1', 'logo2', 'logo3', 'logo4'],
+  },
   { ar: 'التمييز', en: 'Accent', keys: ['accent', 'accentInk'] },
   { ar: 'الحالة', en: 'Status', keys: ['ok', 'warn', 'danger'] },
   {
@@ -30,9 +35,47 @@ const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
   },
 ];
 
+// The first layer: ready-made groups. One press changes a whole area at once, for the owner
+// who wants a good result without walking every token. They write the same token values the
+// fine controls write, so the two layers can never disagree: a group is visible in the
+// sliders and swatches the moment it is applied.
+type GroupSet = { id: string; ar: string; en: string; pick: [TokenKey, Family, Shade][] };
+const AREA_GROUPS: { id: string; ar: string; en: string; sets: GroupSet[] }[] = [
+  {
+    id: 'site', ar: 'الموقع كله', en: 'Whole site',
+    sets: PRESETS.map((p) => ({ id: p.id, ar: p.labelAr, en: p.labelEn, pick: Object.entries(p.tokens).map(([k, v]) => [k as TokenKey, v.family, v.shade] as [TokenKey, Family, Shade]) })),
+  },
+  {
+    id: 'brand', ar: 'الهوية', en: 'Brand',
+    sets: [
+      { id: 'forest', ar: 'أخضر غامق', en: 'Deep green', pick: [['brand', 'green', '800'], ['brand2', 'green', '900'], ['brandInk', 'white', '50'], ['accent', 'yellow', '500'], ['accentInk', 'black', '900']] },
+      { id: 'navy', ar: 'كحلي', en: 'Navy', pick: [['brand', 'blue', '900'], ['brand2', 'blue', '950'], ['brandInk', 'white', '50'], ['accent', 'yellow', '400'], ['accentInk', 'black', '900']] },
+      { id: 'oxblood', ar: 'نبيتي', en: 'Oxblood', pick: [['brand', 'red', '800'], ['brand2', 'red', '900'], ['brandInk', 'white', '50'], ['accent', 'yellow', '500'], ['accentInk', 'black', '900']] },
+      { id: 'ink', ar: 'أسود', en: 'Ink', pick: [['brand', 'black', '900'], ['brand2', 'black', '950'], ['brandInk', 'white', '50'], ['accent', 'yellow', '500'], ['accentInk', 'black', '900']] },
+    ],
+  },
+  {
+    id: 'surfaces', ar: 'الأسطح', en: 'Surfaces',
+    sets: [
+      { id: 'ivory', ar: 'عاجي', en: 'Ivory', pick: [['bg', 'white', '50'], ['surface', 'white', '50'], ['surface2', 'grey', '50'], ['warm', 'brown', '50'], ['warmLine', 'brown', '100']] },
+      { id: 'sand', ar: 'رملي', en: 'Sand', pick: [['bg', 'brown', '50'], ['surface', 'white', '50'], ['surface2', 'brown', '100'], ['warm', 'brown', '100'], ['warmLine', 'brown', '200']] },
+      { id: 'slate', ar: 'رمادي هادي', en: 'Quiet grey', pick: [['bg', 'grey', '50'], ['surface', 'white', '50'], ['surface2', 'grey', '100'], ['warm', 'grey', '100'], ['warmLine', 'grey', '200']] },
+      { id: 'warm', ar: 'دافي', en: 'Warm', pick: [['bg', 'brown', '100'], ['surface', 'brown', '50'], ['surface2', 'brown', '100'], ['warm', 'brown', '200'], ['warmLine', 'brown', '300']] },
+    ],
+  },
+  {
+    id: 'status', ar: 'الحالة', en: 'Status',
+    sets: [
+      { id: 'standard', ar: 'قياسي', en: 'Standard', pick: [['ok', 'green', '600'], ['warn', 'yellow', '600'], ['danger', 'red', '700']] },
+      { id: 'soft', ar: 'هادي', en: 'Soft', pick: [['ok', 'green', '500'], ['warn', 'yellow', '500'], ['danger', 'red', '600']] },
+      { id: 'deep', ar: 'غامق', en: 'Deep', pick: [['ok', 'green', '800'], ['warn', 'yellow', '800'], ['danger', 'red', '900']] },
+    ],
+  },
+];
+
 // Admin → theme. The owner picks, for any single thing on the site, any shade of
-// any of the eight families; the whole app repaints live, and one save makes it
-// the theme every visitor gets.
+// any of the eight families, or any colour at all with the free picker. The whole
+// app repaints live, and one save makes it the theme every visitor gets.
 export function ThemeEditor() {
   const { lang } = useStore();
   const ar = lang === 'ar';
@@ -41,6 +84,8 @@ export function ThemeEditor() {
   const [msg, setMsg] = React.useState('');
   const [err, setErr] = React.useState('');
   const [busy, setBusy] = React.useState(false);
+  const [importText, setImportText] = React.useState('');
+  const [groupArea, setGroupArea] = React.useState<string>('site');
 
   const label = (k: TokenKey) => (ar ? DEFAULT_THEME.tokens[k].labelAr : DEFAULT_THEME.tokens[k].labelEn);
   const spec = theme.tokens[active];
@@ -52,31 +97,104 @@ export function ThemeEditor() {
   };
   const pick = (family: Family, shade: Shade) => {
     if (!SCALES[family][shade]) return;
-    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, family, shade } } });
+    // Picking a colour is the owner taking over: the tile stops following the ink.
+    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, family, shade, hex: undefined, followInk: false } } });
+    setMsg('');
+  };
+  const pickHex = (hex: string) => {
+    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, hex, followInk: false } } });
+    setMsg('');
+  };
+  const backToInk = () => {
+    const def = DEFAULT_THEME.tokens[active];
+    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, hex: undefined, followInk: def.followInk } } });
     setMsg('');
   };
   const setShape = (patch: Partial<Shape>) => update({ ...theme, shape: { ...theme.shape, ...patch } });
+
+  // A group press writes ordinary token values, exactly as picking a swatch does, so the
+  // fine controls below show the result immediately and nothing is overridden behind them.
+  const applyGroup = (set: GroupSet) => {
+    const tokens = { ...theme.tokens };
+    set.pick.forEach(([key, family, shade]) => {
+      if (!SCALES[family]?.[shade]) return;
+      tokens[key] = { ...tokens[key], family, shade, hex: undefined, followInk: false };
+    });
+    update({ ...theme, tokens });
+    setMsg(ar ? `المجموعة «${set.ar}» اتطبقت. التفاصيل تحت اتظبطت عليها.` : `Group "${set.en}" applied. The controls below now show it.`);
+  };
 
   const save = async () => {
     setBusy(true); setErr(''); setMsg('');
     try {
       await saveTheme(theme);
-      setMsg(ar ? 'اتحفظ. كل زائر هيفتح الموقع يلاقي التصميم ده.' : 'Saved. Every visitor now gets this theme.');
+      setMsg(ar ? 'اتحفظ. أي زائر هيفتح الموقع هيلاقي الشكل ده.' : 'Saved. Every visitor now gets this theme.');
     } catch (e: any) {
       setErr(String(e?.message || e));
     } finally { setBusy(false); }
   };
+
+  const exportTheme = async () => {
+    const text = JSON.stringify({ tokens: theme.tokens, shape: theme.shape }, null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      setMsg(ar ? 'التصميم اتنسخ. تقدر تحفظه، أو تلزقه في متصفح تاني.' : 'Theme copied. Keep it, or paste it into another browser.');
+    } catch {
+      setErr(ar ? 'المتصفح منع النسخ. اختار النص من الصندوق وانسخه بنفسك.' : 'The browser blocked the copy. Select the text in the box and copy it yourself.');
+    }
+    setImportText(text);
+  };
+
+  const importTheme = () => {
+    setErr(''); setMsg('');
+    try {
+      const parsed = JSON.parse(importText);
+      if (!parsed || typeof parsed !== 'object' || !parsed.tokens || !parsed.shape) throw new Error('shape');
+      update(mergeWithDefault(parsed as Theme));
+      setMsg(ar ? 'التصميم اتقرأ. بص عليه على الصفحة، ولو عاجبك احفظه.' : 'Theme read. Check it on the page, then save it.');
+    } catch {
+      setErr(ar ? 'النص ده مش تصميم صالح. الصق التصميم زي ما اتنسخ بالظبط.' : 'That text is not a valid theme. Paste it exactly as it was copied.');
+    }
+  };
+
+  const isTile = active === 'logo1' || active === 'logo2' || active === 'logo3' || active === 'logo4';
 
   return (
     <div className="panel" data-testid="theme-editor">
       <h2>{ar ? 'الألوان والمقاسات' : 'Colours and sizes'}</h2>
       <p className="hint">
         {ar
-          ? 'اختار عنصر من القايمة، وبعدين اختار له أي لون من أي عيلة وأي درجة. الصفحة كلها بتتغير فورًا قدامك. لما تحفظ، كل الزوار يشوفوا نفس الشكل.'
-          : 'Pick an element from the list, then give it any shade of any family. The whole page repaints live in front of you. Save and every visitor sees it.'}
+          ? 'اختار عنصر من القايمة، وبعدها اختار له أي درجة من أي عائلة، أو أي لون خالص من المنتقي الحر. الصفحة بتتغير قدامك على طول. ولما تحفظ، الشكل ده هو اللي كل الزوار هيشوفوه.'
+          : 'Pick an element from the list, then give it any shade of any family, or any colour at all with the free picker. The whole page repaints live in front of you. Save and every visitor sees it.'}
       </p>
       {msg && <Notice tone="plain">{msg}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
+
+      {/* The first layer: a few named groups that change several things at once. The fine
+          controls below are the second layer and always show what the group did. */}
+      <div className="theme-groups" data-testid="theme-groups">
+        <div className="theme-group-areas" role="tablist" aria-label={ar ? 'مناطق التخصيص' : 'Customisation areas'}>
+          {AREA_GROUPS.map((a) => (
+            <button key={a.id} type="button" role="tab" aria-selected={groupArea === a.id}
+              className={groupArea === a.id ? 'is-on' : ''} onClick={() => setGroupArea(a.id)}
+              data-testid={`group-area-${a.id}`}>
+              {ar ? a.ar : a.en}
+            </button>
+          ))}
+        </div>
+        <div className="theme-group-sets">
+          {(AREA_GROUPS.find((a) => a.id === groupArea)?.sets || []).map((set) => (
+            <button key={set.id} type="button" className="theme-set" onClick={() => applyGroup(set)} data-testid={`set-${groupArea}-${set.id}`}>
+              <span className="theme-set-dots" aria-hidden="true">
+                {set.pick.slice(0, 4).map(([, f, sh], i) => (
+                  <i key={i} style={{ background: SCALES[f]?.[sh] || '#ccc' }} />
+                ))}
+              </span>
+              {ar ? set.ar : set.en}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="theme-grid">
         <div className="theme-tokens">
@@ -92,7 +210,10 @@ export function ThemeEditor() {
                       onClick={() => setActive(k)}
                       data-testid={`token-${k}`}
                     >
-                      <span className="theme-dot" style={{ background: colorOf(theme.tokens[k]) }} />
+                      <span
+                        className="theme-dot"
+                        style={{ background: followsInk(theme.tokens[k]) ? 'var(--t-logo-ink)' : colorOf(theme.tokens[k]) }}
+                      />
                       <span>{label(k)}</span>
                     </button>
                   </li>
@@ -108,6 +229,83 @@ export function ThemeEditor() {
             <b>{label(active)}</b>
             <code dir="ltr">{colorOf(spec)}</code>
           </p>
+
+          {/* The mark itself, at the sizes it is actually used, so a colour choice is judged
+              where it lives and not only on a swatch. */}
+          <div className="theme-mark-preview" data-testid="theme-mark-preview">
+            <div className="theme-mark-row">
+              <LogoMark className="theme-mark-lg" />
+              <div className="theme-mark-sizes">
+                <LogoMark className="theme-mark-md" />
+                <LogoMark className="theme-mark-sm" />
+                <LogoMark className="theme-mark-xs" />
+              </div>
+            </div>
+            <p className="hint">
+              {ar
+                ? 'الشعار بأحجامه الحقيقية: الهيدر، حجم صغير، وأيقونة التاب. المربعات الأربع، لكل واحد لونه لوحده.'
+                : 'The mark at header, small and tab-icon size. Each of the four tiles has its own colour.'}
+            </p>
+          </div>
+
+          {isTile && (
+            <p className="hint theme-tile-note" data-testid="tile-note">
+              {ar
+                ? 'المربع ده دلوقتي ماشي مع لون الشعار، فبيتقلب مع الفاتح والغامق. أول ما تختار له لون، يبقى لونك أنت في الوضعين.'
+                : 'This tile follows the logo ink right now, so it flips with light and dark. The moment you pick a colour it becomes yours in both themes.'}
+            </p>
+          )}
+
+          <div className="theme-free">
+            <label className="theme-free-pick">
+              <span>{ar ? 'أي لون' : 'Any colour'}</span>
+              <input
+                type="color"
+                value={colorOf(spec)}
+                onChange={(e) => pickHex(e.target.value)}
+                data-testid="theme-free-color"
+                aria-label={ar ? 'أي لون' : 'Any colour'}
+              />
+            </label>
+            <input
+              type="text"
+              className="theme-hex"
+              dir="ltr"
+              value={colorOf(spec)}
+              onChange={(e) => { const v = e.target.value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(v)) pickHex(v); }}
+              data-testid="theme-hex"
+              aria-label={ar ? 'كود اللون' : 'Hex code'}
+            />
+            {isTile && (
+              <Btn kind="ghost" onClick={backToInk} data-testid="tile-follow-ink">
+                {ar ? 'خلّيه يتبع الشعار تاني' : 'Follow the ink again'}
+              </Btn>
+            )}
+          </div>
+
+          <div className="theme-presets" data-testid="theme-presets">
+            <span className="theme-group-label">{ar ? 'تصميمات جاهزة' : 'Ready themes'}</span>
+            <div className="theme-preset-row">
+              {PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className="theme-preset"
+                  onClick={() => { update({ ...theme, tokens: p.tokens }); setMsg(''); }}
+                  data-testid={`preset-${p.id}`}
+                >
+                  <span className="theme-preset-dots" aria-hidden="true">
+                    <i style={{ background: colorOf(p.tokens.bg) }} />
+                    <i style={{ background: colorOf(p.tokens.surface) }} />
+                    <i style={{ background: colorOf(p.tokens.brand) }} />
+                    <i style={{ background: colorOf(p.tokens.logo4) }} />
+                  </span>
+                  {ar ? p.labelAr : p.labelEn}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="theme-matrix">
             <div className="theme-row is-head">
               <span className="theme-fam" />
@@ -122,7 +320,7 @@ export function ThemeEditor() {
                 {SHADES.map((sh) => {
                   const c = SCALES[f][sh];
                   if (!c) return <span key={sh} className="theme-swatch is-empty" />;
-                  const on = spec.family === f && spec.shade === sh;
+                  const on = !spec.hex && spec.family === f && spec.shade === sh;
                   return (
                     <button
                       key={sh}
@@ -153,7 +351,7 @@ export function ThemeEditor() {
             onChange={(e) => setShape({ scale: Number(e.target.value) })} />
         </label>
         <label className="field">
-          <span>{ar ? 'استدارة القوايم والاختيارات' : 'Control corners'} — {theme.shape.controlRadius}px</span>
+          <span>{ar ? 'استدارة القوائم والاختيارات' : 'Control corners'} — {theme.shape.controlRadius}px</span>
           <input type="range" min={0} max={28} step={1} value={theme.shape.controlRadius}
             onChange={(e) => setShape({ controlRadius: Number(e.target.value) })} />
         </label>
@@ -162,6 +360,46 @@ export function ThemeEditor() {
           <input type="range" min={80} max={130} step={1} value={theme.shape.density}
             onChange={(e) => setShape({ density: Number(e.target.value) })} />
         </label>
+        <label className="field">
+          <span>{ar ? 'عرض الصفحة' : 'Page width'} — {theme.shape.container ?? 1200}px</span>
+          <input type="range" min={1100} max={1720} step={20} value={theme.shape.container ?? 1200}
+            onChange={(e) => setShape({ container: Number(e.target.value) })} data-testid="shape-container" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'عمق الظل' : 'Shadow depth'} — {theme.shape.shadow ?? 1}</span>
+          <input type="range" min={0} max={3} step={1} value={theme.shape.shadow ?? 1}
+            onChange={(e) => setShape({ shadow: Number(e.target.value) })} data-testid="shape-shadow" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'سُمك الحدود' : 'Border weight'} — {theme.shape.lineW ?? 1}px</span>
+          <input type="range" min={0} max={3} step={1} value={theme.shape.lineW ?? 1}
+            onChange={(e) => setShape({ lineW: Number(e.target.value) })} data-testid="shape-linew" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'تباعد السطور' : 'Line height'} — {(theme.shape.lineHeight ?? 1.7).toFixed(2)}</span>
+          <input type="range" min={1.3} max={2.2} step={0.05} value={theme.shape.lineHeight ?? 1.7}
+            onChange={(e) => setShape({ lineHeight: Number(e.target.value) })} data-testid="shape-lh" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'عرض القايمة الجانبية' : 'Sidebar width'} — {theme.shape.rail ?? 220}px</span>
+          <input type="range" min={160} max={300} step={5} value={theme.shape.rail ?? 220}
+            onChange={(e) => setShape({ rail: Number(e.target.value) })} data-testid="shape-rail" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'حجم الشعار في الهيدر' : 'Mark size in the header'} — {theme.shape.mark ?? 38}px</span>
+          <input type="range" min={24} max={64} step={2} value={theme.shape.mark ?? 38}
+            onChange={(e) => setShape({ mark: Number(e.target.value) })} data-testid="shape-mark" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'ارتفاع الهيدر' : 'Header height'} — {theme.shape.header ?? 56}px</span>
+          <input type="range" min={48} max={96} step={2} value={theme.shape.header ?? 56}
+            onChange={(e) => setShape({ header: Number(e.target.value) })} data-testid="shape-header" />
+        </label>
+        <label className="field theme-switch">
+          <span>{ar ? 'أيقونة التاب تتبع ألوان الشعار' : 'Tab icon follows the mark colours'}</span>
+          <input type="checkbox" checked={theme.shape.favicon !== false}
+            onChange={(e) => setShape({ favicon: e.target.checked })} data-testid="shape-favicon" />
+        </label>
       </div>
 
       <div className="row theme-actions">
@@ -169,7 +407,32 @@ export function ThemeEditor() {
         <Btn kind="ghost" onClick={() => { update(DEFAULT_THEME); setMsg(''); }}>
           {ar ? 'رجّع الافتراضي' : 'Reset to default'}
         </Btn>
+        <Btn kind="ghost" onClick={exportTheme} data-testid="theme-export">
+          {ar ? 'انسخ التصميم' : 'Copy theme'}
+        </Btn>
       </div>
+
+      <details className="theme-io" data-testid="theme-io">
+        <summary>{ar ? 'نقل التصميم بين المتصفحات' : 'Move a theme between browsers'}</summary>
+        <p className="hint">
+          {ar
+            ? 'انسخ التصميم من هنا، والصقه في المتصفح التاني، واضغط استورد. مفيد لو ظبطت شكل على جهاز وعايز نفس الشكل على جهاز تاني.'
+            : 'Copy a theme here, paste it in another browser, and press import. Useful when you set a look on one device and want it on another.'}
+        </p>
+        <textarea
+          className="theme-io-box"
+          dir="ltr"
+          value={importText}
+          onChange={(e) => setImportText(e.target.value)}
+          placeholder={ar ? 'الصق التصميم هنا' : 'Paste a theme here'}
+          data-testid="theme-io-box"
+        />
+        <div className="row">
+          <Btn kind="ghost" onClick={importTheme} data-testid="theme-import">
+            {ar ? 'استورد' : 'Import'}
+          </Btn>
+        </div>
+      </details>
         </div>
       </div>
 

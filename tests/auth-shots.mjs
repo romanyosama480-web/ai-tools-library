@@ -1,0 +1,43 @@
+import puppeteer from 'puppeteer-core';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const out = {};
+// --- signed out
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', userDataDir: '/tmp/chrome-anon', args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1280, height: 1000 });
+await p.goto('https://eai-world.pages.dev/', { waitUntil: 'domcontentloaded' }).catch(() => undefined);
+await wait(2500);
+await p.evaluate(async () => { try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); } catch (e) {} try { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } catch (e) {} }).catch(() => undefined);
+await p.reload({ waitUntil: 'networkidle2' }).catch(() => undefined);
+await wait(3000);
+const isAr = () => p.evaluate(() => document.documentElement.dir === 'rtl');
+const flip = async () => { await p.evaluate(() => { const x = [...document.querySelectorAll('.appbar button')].find((y) => ['EN', 'Arabic', 'عربي'].includes((y.textContent || '').trim())); if (x) x.click(); }); await wait(7600); };
+const noToast = () => p.evaluate(() => !document.querySelector('.pf-undo'));
+if (await isAr()) await flip();
+out.en = { dir: await p.evaluate(() => document.documentElement.dir), toast: !(await noToast()) };
+await p.screenshot({ path: '/downloads/auth-final-en-signin.png' }).catch(() => undefined);
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => /Create account|حساب جديد/.test(y.textContent || '')); if (x) x.click(); });
+await wait(1200);
+await p.screenshot({ path: '/downloads/auth-final-en-create.png' }).catch(() => undefined);
+await flip();
+out.ar = { dir: await p.evaluate(() => document.documentElement.dir), toast: !(await noToast()) };
+await p.screenshot({ path: '/downloads/auth-final-ar-create.png' }).catch(() => undefined);
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => /تسجيل الدخول|Sign in/.test(y.textContent || '')); if (x) x.click(); });
+await wait(1200);
+await p.screenshot({ path: '/downloads/auth-final-ar-signin.png' }).catch(() => undefined);
+out.signedOutHeader = await p.evaluate(() => ({ cls: document.querySelector('.appbar').className, search: Boolean(document.querySelector('.appbar-search')), inputs: document.querySelectorAll('.appbar input').length }));
+await b.close();
+// --- signed in, another page keeps its search bar
+const b2 = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', userDataDir: '/tmp/chrome-qa', args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
+const p2 = await b2.newPage();
+await p2.setViewport({ width: 1280, height: 1000 });
+await p2.goto('https://eai-world.pages.dev/', { waitUntil: 'domcontentloaded' }).catch(() => undefined);
+await wait(3000);
+await p2.evaluate(async () => { try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); } catch (e) {} try { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } catch (e) {} }).catch(() => undefined);
+await p2.reload({ waitUntil: 'networkidle2' }).catch(() => undefined);
+await wait(3000);
+if (await p2.evaluate(() => document.documentElement.dir === 'rtl')) { await p2.evaluate(() => { const x = [...document.querySelectorAll('.appbar button')].find((y) => ['EN', 'Arabic', 'عربي'].includes((y.textContent || '').trim())); if (x) x.click(); }); await wait(7600); }
+out.signedInHome = await p2.evaluate(() => ({ cls: document.querySelector('.appbar').className, search: Boolean(document.querySelector('.appbar-search')), searchBtn: Boolean([...document.querySelectorAll('.appbar button')].find((x) => /^(Search|بحث)$/.test((x.textContent || '').trim()))) }));
+await p2.screenshot({ path: '/downloads/auth-final-signedin-home.png' }).catch(() => undefined);
+await b2.close();
+console.log(JSON.stringify(out, null, 1));

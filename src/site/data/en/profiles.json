@@ -1,0 +1,1016 @@
+{
+"797": {
+"checked": "4 December 2026",
+"surfaces": {},
+"levels": {
+"b": [
+"Tomo: you send a message to its number."
+],
+"m": [
+"It joins iMessage groups according to TechCrunch.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"The price from TechCrunch: from $19.99.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"798": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "iMessage with a dedicated number",
+"tg": "Telegram bot",
+"wa": "WhatsApp is opening gradually by region"
+},
+"levels": {
+"b": [
+"You talk to Folk in iMessage or Telegram.",
+"Free with a daily message limit."
+],
+"m": [
+"It messages you first about habits, workouts and studying.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Their pages conflict about the Pro plan: check yourself.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"799": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "iMessage for iPhone and RCS for Android",
+"ios": "An app on the App Store"
+},
+"levels": {
+"b": [
+"Caddy works inside your messages."
+],
+"m": [
+"It turns email and messages into appointments and reminders.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Beta: review everything it adds.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"800": {
+"checked": "4 December 2026",
+"surfaces": {
+"tg": "Telegram",
+"desktop": "Mac app"
+},
+"levels": {
+"b": [
+"Comma is open source and always running.",
+"Free with no chat limit."
+],
+"m": [
+"You can host it yourself (AGPL-3.0).",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Self-hosting means security is your responsibility.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"801": {
+"checked": "4 December 2026",
+"surfaces": {},
+"levels": {
+"b": [
+"Wajo is an agent named Fo."
+],
+"m": [
+"It has its own email, number and card.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Check the daily limits and Pro.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"802": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "SMS to a US number"
+},
+"levels": {
+"b": [
+"No app. Send start."
+],
+"m": [
+"The first 30 messages are free.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Aimed at the US market.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"803": {
+"checked": "4 December 2026",
+"surfaces": {
+"wa": "WhatsApp",
+"tg": "Telegram",
+"ios": "An app on the App Store"
+},
+"levels": {
+"b": [
+"Rene on iPhone, WhatsApp or Telegram. On Android: WhatsApp or Telegram."
+],
+"m": [
+"It has a browser, writes code and buys.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Check the price because it is not documented.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"804": {
+"checked": "4 December 2026",
+"surfaces": {},
+"levels": {
+"b": [
+"Iris on iMessage."
+],
+"m": [
+"Google linking is optional.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"It runs on Hermes Agent.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"805": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "The Miso Intelligence app"
+},
+"levels": {
+"b": [
+"Miso is for travel."
+],
+"m": [
+"A human team.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Premium.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"806": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "iMessage, private beta",
+"wa": "WhatsApp, private beta"
+},
+"levels": {
+"b": [
+"Tab has a waiting list."
+],
+"m": [
+"It asks before buying.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"The prices were not verified.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"807": {
+"checked": "4 December 2026",
+"surfaces": {
+"tg": "Telegram"
+},
+"levels": {
+"b": [
+"Town is for work."
+],
+"m": [
+"Slack, email and calendar.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Check the Slack permissions.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"808": {
+"checked": "4 December 2026",
+"surfaces": {
+"web": "Web"
+},
+"levels": {
+"b": [
+"Fambot is for the family."
+],
+"m": [
+"A summary every night.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"A free beta, then paid.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"809": {
+"checked": "4 December 2026",
+"surfaces": {},
+"levels": {
+"b": [
+"Ohai is for the family."
+],
+"m": [
+"Emails and messages into schedules.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Prices depend on size.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"810": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "Text messages (TechCrunch)"
+},
+"levels": {
+"b": [
+"Orbits is for the home."
+],
+"m": [
+"Lists, chats and tasks.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"The price is not documented.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"811": {
+"checked": "4 December 2026",
+"surfaces": {
+"web": "Web"
+},
+"levels": {
+"b": [
+"Haven is free in beta."
+],
+"m": [
+"It builds a memory of your preferences.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"The idea is new.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"812": {
+"checked": "4 December 2026",
+"surfaces": {
+"tg": "Telegram",
+"web": "Web"
+},
+"levels": {
+"b": [
+"Stanley is for content creators."
+],
+"m": [
+"Scheduling and content.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Not a general assistant.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"813": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "Messages, voice and images (details on their site)"
+},
+"levels": {
+"b": [
+"Szn in one conversation."
+],
+"m": [
+"It calls and sends emails.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Their numbers come from their own site.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"814": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "An app on the App Store. TechCrunch mentioned a private beta"
+},
+"levels": {
+"b": [
+"Skye is an agentic home screen."
+],
+"m": [
+"Cards and summaries.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"iPhone only.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"815": {
+"checked": "4 December 2026",
+"surfaces": {
+"desktop": "Mac and Windows by invitation"
+},
+"levels": {
+"b": [
+"Underdog runs on your device."
+],
+"m": [
+"No ads.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Linux, iPhone and Android are planned.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"35": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "Lovable app (iOS 15 and above)",
+"android": "Lovable app (Android 9 and above)",
+"desktop": "No desktop app in what was reviewed",
+"api": "It links GitHub and databases, and the details are in the documentation"
+},
+"levels": {
+"b": [
+"Lovable builds a web app from a spoken-style description and runs it on a link.",
+"Open lovable.dev and sign up, and write a simple description such as: a website for booking clinic appointments.",
+"The free plan gives you 5 build credits a day (a maximum of 30 a month)."
+],
+"m": [
+"Credits are spent on building, hosting (Cloud) and AI features inside your app, and the monthly balance renews and rolls over for a month.",
+"Pro at $25 has custom domains and unlimited publishing to lovable.app domains.",
+"The mobile app lets you build and review from your phone, but what gets built is a web app, not native, according to the FAQ."
+],
+"p": [
+"Do not treat the output as production-ready: review security and the database before people use it.",
+"Use a spending limit per team member (Business) and watch the credits.",
+"If you really need a native app, compare with Rork or Bolt with Expo."
+]
+}
+},
+"36": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "It builds iOS apps through Expo and publishes them to the App Store, but there is no official Bolt app in what was reviewed",
+"android": "It builds Android apps through Expo and publishes them to the Play Store",
+"api": "Not documented in what was reviewed"
+},
+"levels": {
+"b": [
+"Bolt builds an app from a description: open bolt.new and type your idea.",
+"The free plan has one million tokens a month and a daily limit of 300 thousand.",
+"The token is Bolt's unit of work: every reading and writing of code uses some."
+],
+"m": [
+"Pro at $25: 10 million tokens a month, and unused ones roll over for two months.",
+"For mobile: ask for an Expo app and try it on your device before publishing.",
+"Teams at $30 per member has a shared space and single billing."
+],
+"p": [
+"Watch token use: big projects burn it fast, so split the tasks.",
+"To publish to the stores you need your own Apple and Google accounts.",
+"Compare with Replit and Lovable according to the type of project."
+]
+}
+},
+"34": {
+"checked": "4 December 2026",
+"surfaces": {
+"android": "Replit: Vibe Code with AI Fast on Google Play",
+"ios": "Replit on the App Store",
+"api": "Not documented in what was reviewed"
+},
+"levels": {
+"b": [
+"Replit is a place where you build apps by description and publish them from the same place.",
+"Starter has been closed to new users since November 2026. Eligible new users get a 3-day trial of Core.",
+"Start with Free Mode for ordinary work."
+],
+"m": [
+"Core at $20 a month ($18 yearly) has $20 credit and unlimited published apps.",
+"Pro at $100 ($90 yearly): 10 parallel tasks and 15 members.",
+"Set a spending limit and a budget before Power mode."
+],
+"p": [
+"Power and Max modes are billed by complexity and Replit asks for confirmation before paid work.",
+"Planning (Plan) is billed like any request in Power and Max.",
+"Unused credit on Pro rolls over for two months."
+]
+}
+},
+"68": {
+"checked": "4 December 2026",
+"surfaces": {
+"web": "Inside replit.com",
+"ios": "The same Replit app",
+"android": "The same Replit app"
+},
+"levels": {
+"b": [
+"Replit Agent is the agent inside Replit. It works from the same account."
+],
+"m": [
+"Plans and prices are as Replit (see the Replit card)."
+],
+"p": [
+"If you are comparing, compare Replit as a product, not Agent alone."
+]
+}
+},
+"37": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "The v0 app on the App Store (from Vercel)",
+"android": "No Android app in what was reviewed",
+"api": "There are v0 model prices per token (Mini, Pro, Max and Max Fast)"
+},
+"levels": {
+"b": [
+"v0 from Vercel builds interfaces and web apps from a chat.",
+"Free: 7 messages a day.",
+"An iPhone app exists, free with in-app purchase."
+],
+"m": [
+"Plus at $30 per user has $30 credit a month and team features.",
+"Business at $100 per user, with an option to stop training on your data.",
+"Premium at $20 is being discontinued and is not available to new users."
+],
+"p": [
+"Prices are on usage: the models are billed per million tokens.",
+"Publish on Vercel or link GitHub.",
+"Suitable if your project is Next.js."
+]
+}
+},
+"69": {
+"checked": "4 December 2026",
+"surfaces": {
+"android": "Base44 app on Google Play",
+"ios": "Base44 app on the App Store",
+"api": "Not documented in what was reviewed"
+},
+"levels": {
+"b": [
+"Base44 builds a complete app with a database from a description.",
+"Free: 25 message credits a month.",
+"You can open your app on your phone like an ordinary app from the home screen."
+],
+"m": [
+"Plans are set by credits: 100, 250, 500 and 1,200 messages a month.",
+"The advertised prices are $16, $40, $80 and $160 with annual billing.",
+"The documentation has a path to upload the app to the App Store and Google Play."
+],
+"p": [
+"Credits go on AI messages and integration actions, and use changes with the model.",
+"Check code export and app ownership in the official FAQ.",
+"Compare with Lovable and Emergent."
+]
+}
+},
+"70": {
+"checked": "4 December 2026",
+"surfaces": {
+"android": "It builds Android apps (React Native and Expo) and publishes them on Google Play",
+"ios": "It builds iOS apps and publishes them on the App Store"
+},
+"levels": {
+"b": [
+"Emergent builds web and mobile apps from a description.",
+"Free: 10 credits a month.",
+"Start with a simple description."
+],
+"m": [
+"Standard at $20 ($17 yearly) has 100 credits. There is a higher plan at $200 ($167 yearly).",
+"Publishing to the stores uses a managed build pipeline: you do not need an Expo account.",
+"Mobile Agent works on a fixed stack, which is Expo."
+],
+"p": [
+"Read the credit limits before a big project.",
+"Check code ownership and export on their pages.",
+"Compare with Rork and Bolt for mobile."
+]
+}
+},
+"71": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "Bubble builds native mobile apps according to their home page, with details in the documentation",
+"android": "The same: native Android apps from Bubble"
+},
+"levels": {
+"b": [
+"Bubble is a visual (no-code) build platform, and it has an AI agent that builds from your description.",
+"Start by describing the app to the Agent.",
+"Check their prices on the official page because I could not verify them."
+],
+"m": [
+"Agent 2 and Bubble MCP were announced on 6 October 2026.",
+"The difference from Lovable: Bubble gives you a visual editor to edit with."
+],
+"p": [
+"The learning curve is higher but the control is greater."
+]
+}
+},
+"72": {
+"checked": "4 December 2026",
+"surfaces": {},
+"levels": {
+"b": [
+"GlideOS builds internal work apps from a spreadsheet, a description or a file.",
+"The free plan has limited credit."
+],
+"m": [
+"The plans are $25, $50 and $125 a month. Annual billing is \"coming soon\"."
+],
+"p": [
+"Suitable for internal tools, not a public product."
+]
+}
+},
+"787": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "It builds native iPhone apps (SwiftUI)",
+"android": "It builds native Android apps (Kotlin and Jetpack Compose)",
+"api": "There is Rork AI Cloud for AI, search and images inside your apps"
+},
+"levels": {
+"b": [
+"Rork builds a mobile app from a description. Pick iPhone, Android or Web before the first message.",
+"The free plan works in Design mode only.",
+"Building and publishing need Rork Max from $20."
+],
+"m": [
+"Free: 5 design credits a day, and each month 35 in the main countries and 5 elsewhere. Egypt is not named explicitly, so check your account.",
+"Credits also pay for Rork AI Cloud services.",
+"There is a Rork Start plan in India."
+],
+"p": [
+"Use goes up with big edits: a big message takes more than one credit.",
+"To publish on the App Store you need an Apple Developer account.",
+"The old Rork Pro still works for existing subscribers."
+]
+}
+},
+"788": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "It builds iOS apps and uploads them to the App Store. The documentation says support is still developing",
+"android": "The same for Android"
+},
+"levels": {
+"b": [
+"Anything is an agent that builds a complete app: design, database, sign-in, payments and hosting.",
+"Say clearly mobile or web in the first message.",
+"Use Plan mode before it starts."
+],
+"m": [
+"Prices: $19 (20 thousand credits) and $199 (220 thousand credits) a month.",
+"They prefer Chrome.",
+"One step per message."
+],
+"p": [
+"Check the free plan and its limits on the official page.",
+"Mobile support is developing, so try early before you rely on it."
+]
+}
+},
+"789": {
+"checked": "4 December 2026",
+"surfaces": {
+"ios": "The Vibecode app on the App Store",
+"web": "A site and documentation, but the building is from the iPhone app",
+"android": "No Android app in what was reviewed"
+},
+"levels": {
+"b": [
+"Vibecode builds native iPhone apps from your description, with a preview in a cloud iOS Simulator.",
+"The first build is free.",
+"You install the app with a QR code and tap Install."
+],
+"m": [
+"Plus $20, Pro $50 and Max $200 a month according to the page (October 2026).",
+"Plus has no code download.",
+"The higher plans give you MCP and Claude Code and Cursor linking."
+],
+"p": [
+"To publish you need an Apple Developer account at $99 a year.",
+"Apps are published under your own account name."
+]
+}
+},
+"790": {
+"checked": "4 December 2026",
+"surfaces": {
+"web": "New sign-up closed on 22 June 2026 and the service will stop on 22 March 2027"
+},
+"levels": {
+"b": [
+"Firebase Studio will stop. If you have a project, move it."
+],
+"m": [
+"Google directs you to move to Google AI Studio or Antigravity."
+],
+"p": [
+"Check the official migration page."
+]
+}
+},
+"791": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "Private beta. Details from TechCrunch only"
+},
+"levels": {
+"b": [
+"Instinct is an agent you talk to by text or voice, and it carries out tasks. The source here is TechCrunch, not an official site."
+],
+"m": [
+"It connects apps such as email, calendar and Google Workspace (TechCrunch)."
+],
+"p": [
+"It was not verified from an official source here: check with the company itself."
+]
+}
+},
+"792": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "Apple Messages and RCS",
+"wa": "WhatsApp",
+"tg": "Telegram"
+},
+"levels": {
+"b": [
+"Poke is an assistant you talk to from Apple Messages, WhatsApp or Telegram.",
+"Free forever, and Pro at $19.",
+"The priorities: email, calendar and reminders."
+],
+"m": [
+"Pro adds stronger models and background automation. Ultra is higher.",
+"Cognition acquired the developing company in July 2026.",
+"Poke itself warns that it may make mistakes.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Stick to read permissions before sending.",
+"An assistant that sends email in your name needs review.",
+"Compare with Pally and Folk.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"793": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "iMessage, RCS and Telegram according to TechCrunch"
+},
+"levels": {
+"b": [
+"Pally is free according to its site: no card and no waiting list.",
+"You talk to it like a friend and it links messages and email."
+],
+"m": [
+"It manages reading messages and appointments and writes replies.",
+"It builds a memory about your people and plans.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"It gets into your private messages: understand the permissions before you agree.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"794": {
+"checked": "4 December 2026",
+"surfaces": {
+"wa": "WhatsApp",
+"web": "A web app",
+"phone": "Calls in supported countries, and no emergency calling"
+},
+"levels": {
+"b": [
+"Dana is an assistant in WhatsApp or iMessage.",
+"Entry is by invitation and a code on your mobile number.",
+"It asks your approval before any email, calendar or purchase."
+],
+"m": [
+"Approval of a purchase is tied to the specific operation.",
+"You can review and delete the saved preferences.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Review your links in Connections and disconnect what you do not want.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"795": {
+"checked": "4 December 2026",
+"surfaces": {
+"phone": "A call",
+"wa": "WhatsApp",
+"ios": "iOS app"
+},
+"levels": {
+"b": [
+"You reach Martin by a call, a message, WhatsApp, email or Slack."
+],
+"m": [
+"It reads and sends and replies on Slack in your name.",
+"It sends you reminders on more than one channel.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Set Slack and email permissions precisely.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"796": {
+"checked": "4 December 2026",
+"surfaces": {
+"sms": "iMessage, one-to-one or a group"
+},
+"levels": {
+"b": [
+"You talk to Maverick in iMessage and add it to a group."
+],
+"m": [
+"It reads, books, updates and reminds you, and it messages you first when something changes.",
+"General advice (not from the company): ask for a draft before anything is sent in your name or any payment."
+],
+"p": [
+"Pro according to TechCrunch: 27 euros, 500 tasks, 20 apps. Not confirmed from the official page.",
+"General advice (not from the company): start with read permission and leave it like that for a week before you give permission to send or buy. Agents that read messages and emails can be affected by malicious text inside them (prompt injection).",
+"Before you pay: check that the service is available in your country and that payment is in a currency you can use, because most are built for the US."
+]
+}
+},
+"1": {
+"checked": "3 December 2026",
+"surfaces": {
+"android": "ChatGPT app",
+"ios": "ChatGPT app",
+"desktop": "A desktop app from the official download page",
+"wa": "Currently available only for numbers in the European Economic Area and Switzerland, according to OpenAI's page. The 1-800-ChatGPT service on WhatsApp stopped outside Brazil and Italy from 15 January 2026. So an Egyptian number will not find it.",
+"phone": "A call to 1-800-CHATGPT from US or Canadian numbers, with no account (experimental). Call charges depend on your carrier.",
+"api": "OpenAI API, with a separate sign-up"
+},
+"levels": {
+"b": [
+"ChatGPT chat: you type your question the way you talk to a friend, and it replies.",
+"Start from the website chatgpt.com or the mobile app. Sign up with your email, or with a Google or Apple account.",
+"Try: \"Explain inflation as if I were 12\", then \"Summarise it for me in 3 points\".",
+"Do not type passwords, card numbers or sensitive data into the chat.",
+"If a reply is odd or a fact is not right, ask for the source or ask again. It sometimes gets things wrong."
+],
+"m": [
+"Set Custom Instructions in settings: your language, style and level, so you do not repeat the explanation every time.",
+"Upload files and images and ask for analysis, a summary or a table extracted.",
+"Use Deep Research for long research and Images for pictures (the names may change with the plan).",
+"Split a big task into steps: a plan first, then a draft, then a review.",
+"Compare the answer with another source before any important decision (money, health, law)."
+],
+"p": [
+"Know the difference between the product and the model: ChatGPT is the product, and the model inside it is GPT-6.2 Astra and Sol (according to the models page).",
+"For automation and apps, use the OpenAI API with a private key, and check the per-token prices on the developer page.",
+"Agents such as Codex and ChatGPT Agent work on whole tasks: review the permissions before you link any account.",
+"Check the data policies and training settings in Data Controls if you work on customer data.",
+"For organisations: the Business and Enterprise plans have different admin and privacy controls, so read their official terms."
+]
+}
+},
+"3": {
+"checked": "3 December 2026",
+"surfaces": {
+"desktop": "Claude Desktop for Mac and Windows",
+"ios": "Claude by Anthropic app",
+"android": "Claude by Anthropic app",
+"browser": "Claude in Chrome: an extension that lets Claude read, click and move around websites. Available on all paid plans.",
+"wa": "There is no official Anthropic bot on WhatsApp in our sources. Any number or bot that says it is Claude on WhatsApp or Telegram is probably third-party: do not enter your data in it without checking.",
+"api": "Anthropic API and Claude Code for developers"
+},
+"levels": {
+"b": [
+"Claude is a chat assistant from Anthropic, strong at reading long texts and writing.",
+"Open claude.ai or download the app and sign up. You must be in a supported country, and 18 or older according to the official terms.",
+"Try uploading a PDF and saying \"Summarise the 5 most important points, and at the end give me questions to revise with\".",
+"The free version has a usage limit that renews every 5 hours, according to the help page."
+],
+"m": [
+"Use Projects to gather the files and information of one project in one place.",
+"Pick the model and the effort level from the model picker under the typing box.",
+"Ask it to ask you questions before it writes if the instructions are not clear.",
+"Import memory from another assistant if you are moving over: a memory import feature is available according to the help page."
+],
+"p": [
+"Claude in Chrome works as an agent in the browser: start with reading tasks before editing tasks, and review every step that changes something.",
+"Connectors come in two kinds: remote web ones, or desktop extensions, and most are web according to the help page.",
+"For code: Claude Code from the terminal, and the API with a private key.",
+"Check the privacy settings before you upload sensitive data."
+]
+}
+},
+"2": {
+"checked": "3 December 2026",
+"surfaces": {
+"android": "The Gemini app, and on most Android 14 and above devices it can be the voice assistant instead of Google Assistant if you turn it on",
+"ios": "Google Gemini app",
+"office": "A side panel in Gmail, Docs, Sheets, Slides, Drive, Meet and Calendar, depending on the plan",
+"sms": "Text with Gemini through Google Messages and iMessage, and Email with Gemini at gemini@google.com. It started in the US first, and needs a verified number. It is not end-to-end encrypted and your carrier may be able to see it.",
+"wa": "There is no official Gemini bot on WhatsApp. What exists: you ask the Gemini app on Android to send a message or call through WhatsApp in your name.",
+"api": "Gemini API and Google AI Studio"
+},
+"levels": {
+"b": [
+"Gemini is Google's assistant. If you have a Google account you can start right away from gemini.google.com.",
+"On Android open the Gemini app, or long-press the home button if it is turned on.",
+"Try: \"Summarise my emails\", after you link it to Gmail from settings and agree yourself.",
+"Do not agree to link sensitive accounts unless you understand what it will see."
+],
+"m": [
+"Use the side panel inside Docs and Gmail so it works on the content in front of you.",
+"Try Gems (custom assistants) and Deep Research.",
+"Compare Neon, Hydrogen and Carbon according to your plan (the models page).",
+"Ask it to add appointments to the calendar from an image or an email and review before confirming."
+],
+"p": [
+"The Text and Email with Gemini channels for tasks: open gemini.google.com/channels (available first in the US according to coverage).",
+"For developers: the Gemini API and AI Studio, and Gemini CLI and Code Assist for code.",
+"Check the activity and privacy settings, especially if you are on a company Workspace."
+]
+}
+},
+"6": {
+"checked": "3 December 2026",
+"surfaces": {
+"wa": "The Meta AI icon or a tab in the chat, search in the search bar, and @Meta AI inside any chat or group. Its launch in Egypt was announced in February 2025, but whether it shows for you varies by account and version.",
+"msgr": "Built into Messenger",
+"ig": "Built into Instagram",
+"android": "The standalone Meta AI app",
+"ios": "The standalone Meta AI app",
+"wear": "Meta AI glasses, according to Internet Matters",
+"api": "Meta Model API for Muse models, according to the models page"
+},
+"levels": {
+"b": [
+"Meta AI is ready inside WhatsApp: there is no app to download and no new account.",
+"Open WhatsApp and look for the circle icon at the bottom right of the screen, or the Meta AI tab.",
+"Write in plain Egyptian Arabic: \"Write me a polite reply saying I will be 10 minutes late\".",
+"In any group write @Meta AI and your question and it replies in the same chat.",
+"Do not send it card numbers, passwords or secrets."
+],
+"m": [
+"Ask for images from the same chat, or a profile picture and Status.",
+"Use the meta.ai site or the standalone app if you want a clearer chat history and the Instant and Thinking modes.",
+"If the icon does not show for you: the feature rolls out gradually by country and version, so update the app."
+],
+"p": [
+"Meta AI is the only general assistant still inside WhatsApp in most countries after the 15 January 2026 policy. This is from TechCrunch's coverage of Copilot leaving and secondary analyses.",
+"For developers: Muse models through the Meta Model API and cloud platforms according to the page, and the Muse Spark Open weights under a Muse licence with percentage conditions.",
+"Check Meta AI's privacy settings before you use it in sensitive chats."
+]
+}
+},
+"4": {
+"checked": "3 December 2026",
+"surfaces": {
+"android": "Microsoft Copilot app",
+"ios": "Microsoft Copilot app",
+"desktop": "Windows and macOS app",
+"browser": "Inside the Edge browser on computer and mobile",
+"wa": "Copilot on WhatsApp ended on 15 January 2026. Your old chats were not moved.",
+"tg": "Microsoft announced it was stopped on WhatsApp and the other messaging platforms on the same date, according to Wikipedia about the November 2025 announcement. Check Microsoft's official page."
+},
+"levels": {
+"b": [
+"Copilot is Microsoft's assistant. The easiest way is to open copilot.microsoft.com with a Microsoft account.",
+"Do not look for it on WhatsApp: it has stopped there since 15 January 2026.",
+"On Windows it appears as an app, and in Edge as a side button."
+],
+"m": [
+"Use it inside Edge to summarise the page in front of you.",
+"Link it to Microsoft 365 apps if you have a subscription (a separate product page)."
+],
+"p": [
+"Tell apart Microsoft Copilot (the general assistant), Microsoft 365 Copilot (inside Office under an organisation licence) and Copilot Studio for building agents.",
+"The lack of sign-in is the reason WhatsApp chats were not moved: a verified account is better for keeping history."
+]
+}
+},
+"5": {
+"checked": "3 December 2026",
+"surfaces": {
+"android": "Grok app",
+"ios": "Grok app",
+"x": "Built into the X platform",
+"office": "Add-ins for Word, Excel, PowerPoint and Outlook",
+"tg": "The @GrokAI bot on Telegram for Telegram Premium subscribers according to its page. The bot's page mentions Grok 3, so it may be older than the current version.",
+"wa": "xAI does not offer Grok on WhatsApp or iMessage according to the SPIRITT guide (a secondary source, 24 November 2026).",
+"api": "xAI API"
+},
+"levels": {
+"b": [
+"Grok is xAI's assistant. The easiest way: grok.com or the Grok app.",
+"If you use X, Grok is inside it.",
+"There is no Grok on WhatsApp."
+],
+"m": [
+"Try Grok in Word and Excel through the official add-ins if you have Microsoft 365.",
+"Grok Voice for voice conversation."
+],
+"p": [
+"The Telegram bot for Premium subscribers may be an older version: check the model before you rely on it.",
+"Any \"Grok\" bot on WhatsApp is unofficial."
+]
+}
+},
+"9": {
+"checked": "3 December 2026",
+"surfaces": {
+"android": "Perplexity app",
+"ios": "Perplexity app",
+"browser": "The Comet browser from Perplexity",
+"wa": "The WhatsApp bot started in 2025 and stopped in most countries from 15 January 2026, according to secondary sources. The official page social.perplexity.ai still shows a \"Try on WhatsApp\" button, which conflicts: try the button and do not rely on it.",
+"api": "Perplexity API"
+},
+"levels": {
+"b": [
+"Perplexity answers you and gives numbered sources that you open yourself.",
+"Open the site or the app and ask a question about anything that needs recent information.",
+"Open the source before you believe the information."
+],
+"m": [
+"Use Deep Research for longer research, and Comet if you want a browser with built-in search."
+],
+"p": [
+"The WhatsApp bot's status conflicts between the official page and secondary sources: do not build a workflow on it, and use the app or the API."
+]
+}
+}
+}

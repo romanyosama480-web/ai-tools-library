@@ -9,7 +9,7 @@ export function SettingsPage() {
   const [err, setErr] = useState('');
 
   const langOptions = [
-    { value: 'ar', label: 'العربية (مصري)' },
+    { value: 'ar', label: lang === 'ar' ? 'العربية (مصري)' : 'Arabic (Egyptian)' },
     { value: 'en', label: 'English' },
   ];
 

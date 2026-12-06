@@ -3,6 +3,7 @@ import { useLocalState } from '../../ui/instinct';
 import { tools, type Tool } from '../data/tools';
 import { toolById } from '../lib/lookup';
 import { useAppLang } from './lang';
+import { setDataLang } from '../lib/l10n';
 
 // ---------- shared device-local state
 export type Lang = 'ar' | 'en';
@@ -27,9 +28,23 @@ export function Provider({ children }: { children: React.ReactNode }) {
   const [views, setViews, s12] = useLocalState<SavedView[]>('ailib.views.v1', []);
   const [sel, setSelR] = useState<number[]>([]);
   const ready = s1.ready && s2.ready && s3.ready && s4.ready && s5.ready && s6.ready && s7.ready && s8.ready && s9.ready && s10.ready && s11.ready && s12.ready;
-  const merged = useMemo(() => [...tools, ...custom], [custom]);
+  // The visitor's own choice wins; until they make one, the account layer's language decides,
+  // so an English visitor never gets an Arabic shell around an English page.
+  const appLang = useAppLang();
+  const lang = prefs.lang || appLang || 'ar';
+  setDataLang(lang);
+  const merged = useMemo(() => [...tools, ...custom], [custom, lang]);
   const customById = useMemo(() => Object.fromEntries(custom.map((t) => [t.id, t])) as Record<number, Tool>, [custom]);
   const [undoCount, setUndoCount] = useState(0);
+  // The undo bar is a toast: it shows up when a change lands and clears itself after a few
+  // seconds, instead of sitting at the bottom of every page until the stack empties.
+  const [undoShown, setUndoShown] = useState(false);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flashUndo = () => {
+    setUndoShown(true);
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setUndoShown(false), 6000);
+  };
   const hist = useRef<string[]>([]);
   const hyd = useRef(false);
   const stateStr = JSON.stringify({ favs, inst, cmp, prefs, ord, custom, hidden, ccats, hcats, tags, notes, views });
@@ -42,6 +57,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
       if (hist.current.length > 30) hist.current.shift();
       prevRef.current = stateStr;
       setUndoCount(hist.current.length);
+      flashUndo();
     }
   }, [stateStr, ready]);
   const undo = () => {
@@ -52,6 +68,8 @@ export function Provider({ children }: { children: React.ReactNode }) {
       setFavs(d.favs); setInstR(d.inst); setCmp(d.cmp); setPrefs(d.prefs); setOrd(d.ord); setCustom(d.custom); setHidden(d.hidden); setCcats(d.ccats); setHcats(d.hcats); setTags(d.tags); setNotes(d.notes); setViews(d.views);
       prevRef.current = snap;
       setUndoCount(hist.current.length);
+      if (undoTimer.current) clearTimeout(undoTimer.current);
+      setUndoShown(false);
     } catch { /* ignore corrupt snapshot */ }
   };
   const store: Store = {
@@ -108,11 +126,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
   useEffect(() => { document.documentElement.dataset.theme = prefs.theme || 'auto'; }, [prefs.theme]);
   const fontCls = prefs.font === 'xl' ? ' pf-xl' : (prefs.font === 'b' || (!prefs.font && prefs.big)) ? ' pf-big' : '';
   const toneCls = prefs.tone && prefs.tone !== 'umber' ? ' pf-tone-' + prefs.tone : '';
-  // The visitor's own choice wins; until they make one, the account layer's language decides,
-  // so an English visitor never gets an Arabic shell around an English page.
-  const appLang = useAppLang();
-  const lang = prefs.lang || appLang || 'ar';
-  return <Ctx.Provider value={store}><div className={'pf-wrap' + fontCls + toneCls} data-lang={lang}>{children}{undoCount > 0 && <div className="pf-undo"><button type="button" onClick={undo}>{lang === 'en' ? `Undo last change (${undoCount})` : `تراجع عن آخر تغيير (${undoCount})`}</button></div>}</div></Ctx.Provider>;
+  return <Ctx.Provider value={store}><div className={'pf-wrap' + fontCls + toneCls + (undoShown && undoCount > 0 ? ' has-undo' : '')} data-lang={lang}>{children}{undoShown && undoCount > 0 && <div className="pf-undo"><button type="button" onClick={undo}>{lang === 'en' ? `Undo last change (${undoCount})` : `تراجع عن آخر تغيير (${undoCount})`}</button></div>}</div></Ctx.Provider>;
 }
 export const useStore = () => useContext(Ctx)!;
 // Bilingual helper: tx('العربية', 'English'). Falls back to Arabic when no English text is given yet.

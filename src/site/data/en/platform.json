@@ -1,0 +1,974 @@
+{
+"cos": {
+"openai": {
+"note": "An American company, maker of ChatGPT and the GPT series."
+},
+"anthropic": {
+"note": "An American company, maker of Claude."
+},
+"google": {
+"note": "Google and DeepMind: Gemini and AI products around search and the office."
+},
+"microsoft": {
+"note": "Microsoft: Copilot, Office products and Azure."
+},
+"meta": {
+"note": "Meta: Meta AI and the Llama and Muse series."
+},
+"xai": {
+"note": "Elon Musk's company: Grok."
+},
+"mistral": {
+"note": "A French company: Le Chat and Mistral models."
+},
+"deepseek": {
+"note": "A Chinese company: strong open models and a chat app."
+},
+"alibaba": {
+"note": "Alibaba: Qwen and Wan."
+},
+"moonshot": {
+"note": "A Chinese company: Kimi."
+},
+"zai": {
+"note": "A Chinese company: GLM."
+},
+"perplexity": {
+"note": "An answer engine with sources."
+},
+"adobe": {
+"note": "Design, video and PDF tools with Firefly."
+},
+"bytedance": {
+"note": "Maker of TikTok, CapCut and Seedance."
+},
+"kuaishou": {
+"note": "Maker of Kling."
+},
+"minimax": {
+"note": "A Chinese company: video, audio and text."
+},
+"runway": {
+"note": "AI video."
+},
+"elevenlabs": {
+"note": "Audio: text to speech, voice cloning and music."
+},
+"suno": {
+"note": "Song generation."
+},
+"midjourney": {
+"note": "Artistic image generation."
+},
+"notion": {
+"note": "A workspace and notes with AI."
+},
+"canva": {
+"note": "Simple design with AI tools."
+},
+"figma": {
+"note": "Interface design."
+},
+"cursor": {
+"note": "A code editor with AI."
+},
+"github": {
+"note": "The code platform."
+},
+"replit": {
+"note": "Building apps from the browser."
+},
+"vercel": {
+"note": "A website deployment platform."
+},
+"lovable": {
+"note": "Building apps from a description."
+},
+"heygen": {
+"note": "Avatars and video from slides."
+},
+"synthesia": {
+"note": "Avatar video for companies."
+},
+"grammarly": {
+"note": "Proofreading and writing."
+},
+"deepl": {
+"note": "Translation."
+},
+"zapier": {
+"note": "Automation between apps."
+},
+"hf": {
+"note": "The open models platform."
+},
+"local": {
+"note": "Programs that run models on your device.",
+"n": "Local running"
+},
+"nvidia": {
+"note": "Graphics cards and Nemotron models."
+},
+"amazon": {
+"note": "Bedrock and Nova."
+},
+"tencent": {
+"note": "Hunyuan."
+},
+"khan": {
+"note": "Free education."
+},
+"duolingo": {
+"note": "Languages."
+},
+"windsurf": {
+"note": "A code editor with AI."
+}
+},
+"guides": {
+"1": {
+"kind": "Chat assistant",
+"needs": "An account with an email, or with a Google, Microsoft or Apple account. A mobile number may be required for verification.",
+"use": [
+"Type your question, or upload a file or an image in the message box.",
+"Try Deep Research for long research, and Images for pictures.",
+"Set Custom Instructions in settings so it knows your style and language."
+],
+"models": [
+"GPT-6.2 Astra and Sol",
+"GPT-Live-1.1 (voice)",
+"GPT-Image-2.6 (images)"
+]
+},
+"3": {
+"kind": "Chat assistant",
+"needs": "An account with an email. Some countries and plans have limits.",
+"use": [
+"Upload the document or code and ask about it.",
+"Use Projects to gather the files of one project.",
+"For code, try Claude Code from the terminal."
+]
+},
+"2": {
+"kind": "Chat assistant",
+"needs": "A Google account.",
+"use": [
+"Open the app and type, or talk to Gemini Live.",
+"Link it to Gmail and Drive from settings if you want it to read your data.",
+"Try Deep Research and Gems (custom assistants)."
+]
+},
+"4": {
+"kind": "Chat assistant",
+"needs": "A Microsoft account.",
+"use": [
+"Open copilot.microsoft.com or the app.",
+"Ask, or upload an image.",
+"In Edge and Windows it appears as a side button."
+]
+},
+"5": {
+"kind": "Chat assistant",
+"needs": "An X account or an email.",
+"use": [
+"Open grok.com or the app.",
+"Type a question, and try voice mode.",
+"Imagine generates images and short video."
+]
+},
+"7": {
+"kind": "Chat assistant",
+"needs": "An email or a mobile number.",
+"use": [
+"Open chat.deepseek.com.",
+"Turn on DeepThink for hard problems.",
+"The models are open and can be downloaded from Hugging Face if you want to run them locally."
+]
+},
+"8": {
+"kind": "Chat assistant",
+"needs": "An account with an email.",
+"use": [
+"Open chat.mistral.ai.",
+"Type a question or upload a file.",
+"The smaller models are open if you want to run them locally."
+]
+},
+"6": {
+"kind": "Chat assistant",
+"needs": "A Meta account or WhatsApp/Instagram (depending on your country).",
+"use": [
+"Open meta.ai, or talk to it inside WhatsApp where available.",
+"Ask for an image or ask a question."
+]
+},
+"9": {
+"kind": "Answer engine",
+"needs": "An email or a Google account. The site blocks scanning robots but works in the browser.",
+"use": [
+"Type a question and you get the answer with numbered sources.",
+"Open the source before relying on the information.",
+"Comet is a Perplexity browser if you want built-in search."
+]
+},
+"10": {
+"kind": "Chat assistant",
+"needs": "An email.",
+"use": [
+"Open chat.qwen.ai.",
+"Pick the model from the top of the page."
+]
+},
+"11": {
+"kind": "Chat assistant",
+"needs": "An email or a mobile number.",
+"use": [
+"Open kimi.com.",
+"Upload a long file and ask about it."
+]
+},
+"13": {
+"kind": "Conversation companion",
+"needs": "An account.",
+"use": [
+"Open pi.ai and talk by voice or typing."
+]
+},
+"14": {
+"kind": "Model collection",
+"needs": "An email.",
+"use": [
+"Open poe.com and pick a model from the list.",
+"Compare two answers at the same time."
+]
+},
+"16": {
+"kind": "Conversational characters",
+"needs": "An email. There are age limits on some content.",
+"use": [
+"Pick a character and start a conversation.",
+"For entertainment only, not a source of information."
+]
+},
+"204": {
+"kind": "Studying from your sources",
+"needs": "A Google account.",
+"use": [
+"Create a new Notebook and upload a PDF or links.",
+"Ask, and read the answer with citations from your sources.",
+"Ask for an Audio Overview as a discussion episode."
+]
+},
+"221": {
+"kind": "Workspace",
+"needs": "An account with an email or Google.",
+"use": [
+"Create a new Page.",
+"Type / for the command list.",
+"Turn on AI from the bar if it is in your plan."
+]
+},
+"251": {
+"kind": "Design",
+"needs": "An email or Google. The site blocks scanning robots but works in the browser.",
+"use": [
+"Pick a template from the home page.",
+"Edit the text and images.",
+"Try Magic Media to generate images and video."
+]
+},
+"119": {
+"kind": "Video editing",
+"needs": "A TikTok account or an email.",
+"use": [
+"Import clips.",
+"Use the templates and automatic captions.",
+"Export at a suitable quality."
+]
+},
+"167": {
+"kind": "Writing proofreading",
+"needs": "An email or Google.",
+"use": [
+"Download the extension or keyboard.",
+"Type and suggestions appear.",
+"Review every suggestion before accepting."
+]
+},
+"383": {
+"kind": "Translation",
+"needs": "An email.",
+"use": [
+"Paste text or upload a document.",
+"Pick the language.",
+"Try the Glossary if you translate the same terms."
+]
+},
+"384": {
+"kind": "Translation",
+"needs": "No account needed.",
+"use": [
+"Type, or photograph text with the camera.",
+"Download a language to work offline."
+]
+},
+"351": {
+"kind": "Language learning",
+"needs": "An email or Google.",
+"use": [
+"Pick the language and level.",
+"Study every day in a short session."
+]
+},
+"354": {
+"kind": "Study cards",
+"needs": "An email. The site refuses automated scanning, so open it from your browser.",
+"use": [
+"Create a Set or import your notes.",
+"Revise in Learn or Test mode."
+]
+},
+"352": {
+"kind": "Teaching assistant",
+"needs": "A Khan Academy account, and some features need a subscription.",
+"use": [
+"Open Khan Academy.",
+"Ask Khanmigo while solving the exercise. It guides you and does not give the answer ready-made."
+]
+},
+"356": {
+"kind": "Solving maths problems",
+"needs": "No account needed.",
+"use": [
+"Photograph the problem.",
+"Read the steps and understand them before copying."
+]
+},
+"357": {
+"kind": "Computational knowledge engine",
+"needs": "No account needed for simple use.",
+"use": [
+"Type the maths problem or the science question."
+]
+},
+"135": {
+"kind": "Audio",
+"needs": "An email. Cloned voices need the voice owner's consent.",
+"use": [
+"Type text and pick a voice.",
+"Try Dubbing for voice translation.",
+"Use ElevenReader to read books."
+]
+},
+"136": {
+"kind": "Music generation",
+"needs": "A Google account, Discord or an email.",
+"use": [
+"Type the song description or its lyrics.",
+"Pick the style and download the result.",
+"Read the licence terms before commercial publishing."
+]
+},
+"151": {
+"kind": "Meeting transcription",
+"needs": "An email or Google.",
+"use": [
+"Link it to the calendar.",
+"Let it join the meeting, or record from your phone.",
+"Review the summary and the tasks."
+]
+},
+"210": {
+"kind": "Meeting transcription",
+"needs": "An email or Google.",
+"use": [
+"Link the calendar.",
+"It attends the meetings and writes a summary and action items."
+]
+},
+"77": {
+"kind": "Image generation",
+"needs": "Usually a paid subscription. The site refuses automated scanning, so open it from your browser.",
+"use": [
+"Open the site.",
+"Type the image description.",
+"Use Variations and Upscale."
+]
+},
+"81": {
+"kind": "Image generation",
+"needs": "An email or Google.",
+"use": [
+"Pick a model.",
+"Type the description and set the dimensions."
+]
+},
+"82": {
+"kind": "Image generation",
+"needs": "An email or Google.",
+"use": [
+"Type a description. It is strong at text inside the image."
+]
+},
+"80": {
+"kind": "Image and video generation",
+"needs": "An Adobe account.",
+"use": [
+"Open firefly.adobe.com.",
+"Type the description.",
+"The images work in Adobe projects."
+]
+},
+"94": {
+"kind": "Product photo editing",
+"needs": "An email.",
+"use": [
+"Upload an image.",
+"Remove the background and change it."
+]
+},
+"106": {
+"kind": "Video generation",
+"needs": "An email.",
+"use": [
+"Type a description or upload an image.",
+"Pick the duration and generate."
+]
+},
+"109": {
+"kind": "Video generation",
+"needs": "An email or Google.",
+"use": [
+"Type a description or upload an image.",
+"Generate a short clip."
+]
+},
+"104": {
+"kind": "Video generation",
+"needs": "An OpenAI account. The site refuses automated scanning, so open it from your browser.",
+"use": [
+"Type the scene description.",
+"Download or try again."
+]
+},
+"105": {
+"kind": "Video generation",
+"needs": "A Google account (Gemini or Flow).",
+"use": [
+"Open Flow or Gemini.",
+"Type the description."
+]
+},
+"115": {
+"kind": "Avatar and video",
+"needs": "An email.",
+"use": [
+"Pick an avatar.",
+"Write the script and generate."
+]
+},
+"116": {
+"kind": "Avatar and video",
+"needs": "An email.",
+"use": [
+"Pick an avatar and write the text."
+]
+},
+"120": {
+"kind": "Text-based editing",
+"needs": "A download and an account.",
+"use": [
+"Import audio or video.",
+"Edit the text and the video changes."
+]
+},
+"245": {
+"kind": "Presentations",
+"needs": "An email or Google. The site refuses automated scanning, so open it from your browser.",
+"use": [
+"Type the idea.",
+"It generates a full presentation and you edit it."
+]
+},
+"252": {
+"kind": "Interface design",
+"needs": "An email or Google.",
+"use": [
+"Create a new file.",
+"Try Figma Make to generate a prototype."
+]
+},
+"29": {
+"kind": "Code editor",
+"needs": "A download and an account.",
+"use": [
+"Download the editor and open a project folder.",
+"Use Chat and Agent to edit.",
+"Review the changes before accepting."
+]
+},
+"33": {
+"kind": "Code editor",
+"needs": "A download and an account.",
+"use": [
+"Download the editor and open a project."
+]
+},
+"30": {
+"kind": "Code assistant",
+"needs": "A GitHub account.",
+"use": [
+"Install the extension in VS Code.",
+"Write a comment and it suggests code."
+]
+},
+"31": {
+"kind": "Terminal coding agent",
+"needs": "A Claude account or an API key.",
+"use": [
+"Follow the official setup page.",
+"Run it inside the project folder.",
+"Review any command before it runs."
+]
+},
+"32": {
+"kind": "Coding agent",
+"needs": "A ChatGPT account.",
+"use": [
+"Open Codex and link the repository.",
+"Ask for a task and receive the changes."
+]
+},
+"38": {
+"kind": "Trying Gemini models",
+"needs": "A Google account.",
+"use": [
+"Open the page.",
+"Try a prompt and get an API key if you need one."
+]
+},
+"39": {
+"kind": "Terminal coding agent",
+"needs": "A Google account or an API key.",
+"use": [
+"Follow the installation instructions on GitHub."
+]
+},
+"289": {
+"kind": "Automation",
+"needs": "An email.",
+"use": [
+"Create a Zap: pick a Trigger and an Action.",
+"Test and turn it on."
+]
+},
+"290": {
+"kind": "Automation",
+"needs": "An email.",
+"use": [
+"Create a Scenario and connect apps."
+]
+},
+"291": {
+"kind": "Automation",
+"needs": "An email or self-installation.",
+"use": [
+"Try the cloud version or install it on your machine.",
+"Create a Workflow."
+]
+},
+"424": {
+"kind": "Running models locally",
+"needs": "A machine with enough memory. No account.",
+"use": [
+"Download Ollama.",
+"Run ollama run and a model name from the library.",
+"Large models need strong RAM or a graphics card."
+]
+},
+"425": {
+"kind": "Running models locally",
+"needs": "A machine with enough memory.",
+"use": [
+"Download the program.",
+"Search for a model and download it.",
+"Talk to it from the chat interface."
+]
+},
+"435": {
+"kind": "Local image generation",
+"needs": "A strong graphics card is preferable.",
+"use": [
+"Download from the official site.",
+"Load a Checkpoint from a trusted source."
+]
+},
+"452": {
+"kind": "API",
+"needs": "An account, a key and an invoice.",
+"use": [
+"Create an API key.",
+"Look at the Docs and try a first request."
+]
+},
+"453": {
+"kind": "API",
+"needs": "A Console account and a key.",
+"use": [
+"Create an API key and try a request from the Docs."
+]
+},
+"466": {
+"kind": "A gateway to many models",
+"needs": "An account and credit.",
+"use": [
+"Create a key.",
+"Pick a model by name."
+]
+},
+"64": {
+"kind": "Models platform",
+"needs": "An account. The page refuses automated scanning, so open it from your browser.",
+"use": [
+"Search for a model.",
+"Read the licence before use."
+]
+},
+"150": {
+"kind": "Speech transcription",
+"needs": "Python and a capable machine.",
+"use": [
+"Follow the installation on GitHub."
+]
+},
+"197": {
+"kind": "Scientific research",
+"needs": "An email.",
+"use": [
+"Type a research question and review the papers."
+]
+},
+"144": {
+"kind": "Reading text aloud",
+"needs": "An email.",
+"use": [
+"Paste text or upload a PDF."
+]
+},
+"17": {
+"kind": "Conversation companion",
+"needs": "An email.",
+"use": [
+"Create a character.",
+"For entertainment only."
+]
+},
+"296": {
+"kind": "General agent",
+"needs": "An account.",
+"use": [
+"Type the task and review the steps."
+]
+},
+"205": {
+"kind": "General agent",
+"needs": "An account.",
+"use": [
+"Type the task."
+]
+},
+"295": {
+"kind": "Automation agent",
+"needs": "An account.",
+"use": [
+"Create an Agent with steps."
+]
+},
+"35": {
+"kind": "Building web apps from a description",
+"needs": "An email or a Google account. The free plan has a daily limit.",
+"use": [
+"Type the app description on the home page.",
+"Edit by chat and watch the preview.",
+"Publish on a lovable.app domain or your own domain (paid plans)."
+]
+},
+"36": {
+"kind": "Building apps from a description (web and mobile)",
+"needs": "An email, Google or GitHub (depending on the page).",
+"use": [
+"Type a description in bolt.new.",
+"For mobile, ask for an Expo app and try it on your device.",
+"Publish the web, or upload the mobile app to the stores."
+]
+},
+"37": {
+"kind": "Interfaces and web apps from a description",
+"needs": "A Vercel account or an email.",
+"use": [
+"Type the interface description.",
+"Edit by chat or Design Mode.",
+"Publish on Vercel or link GitHub."
+]
+},
+"34": {
+"kind": "An agent build environment (Replit)",
+"needs": "An email or Google. The free plan has ended for new users (Starter has been closed since November 2026).",
+"use": [
+"Describe the app to the Agent.",
+"Try it in the preview, then Publish.",
+"Set a spending limit before you use Power mode."
+]
+},
+"68": {
+"kind": "Replit agent",
+"needs": "The same Replit account.",
+"use": [
+"Open a project in Replit and type the task."
+]
+},
+"69": {
+"kind": "Building apps with a database",
+"needs": "An email or Google.",
+"use": [
+"Describe the app.",
+"Edit with messages, and message credits go down.",
+"A free domain for a year is linked on paid plans."
+]
+},
+"70": {
+"kind": "Building web and mobile apps",
+"needs": "An email.",
+"use": [
+"Describe the app.",
+"Pick web or Mobile Agent.",
+"Publish to the stores through the managed publishing pipeline."
+]
+},
+"71": {
+"kind": "Visual building with AI",
+"needs": "An email.",
+"use": [
+"Open Bubble and try the Bubble AI Agent.",
+"Edit visually if you need to."
+]
+},
+"72": {
+"kind": "Internal work apps",
+"needs": "An email.",
+"use": [
+"Start from a spreadsheet or a description."
+]
+},
+"787": {
+"kind": "Building native mobile apps",
+"needs": "An email.",
+"use": [
+"Pick iPhone, Android or Web before the first message.",
+"Start in Design mode (free).",
+"Building and publishing need Rork Max."
+]
+},
+"788": {
+"kind": "Building web and mobile apps",
+"needs": "An email.",
+"use": [
+"Choose mobile or web in the first message.",
+"Use Plan mode before building."
+]
+},
+"789": {
+"kind": "Building iPhone apps from an iPhone",
+"needs": "An account. Publishing needs an Apple Developer account.",
+"use": [
+"Download the app from the App Store.",
+"Describe the app and try it with the QR code."
+]
+},
+"790": {
+"kind": "Google's environment (discontinued)",
+"needs": "New sign-up is closed.",
+"use": [
+"If you have a project: move it to Google AI Studio or Antigravity before 22 March 2027."
+]
+},
+"791": {
+"kind": "The comparison reference",
+"needs": "A private beta.",
+"use": [
+"Not available for public sign-up according to the source."
+]
+},
+"792": {
+"kind": "Messaging assistant",
+"needs": "A mobile number.",
+"use": [
+"Open poke.com and pick the channel.",
+"Link email and calendar."
+]
+},
+"793": {
+"kind": "Messaging assistant",
+"needs": "A mobile number.",
+"use": [
+"Start from the site.",
+"Link messages and email."
+]
+},
+"794": {
+"kind": "An assistant with approval",
+"needs": "An invitation on your mobile number.",
+"use": [
+"Sign up with an invited mobile number.",
+"Link WhatsApp or iMessage."
+]
+},
+"795": {
+"kind": "Multi-channel assistant",
+"needs": "An account.",
+"use": [
+"Follow the documentation to link."
+]
+},
+"796": {
+"kind": "iMessage assistant",
+"needs": "An iPhone.",
+"use": [
+"Add it to an iMessage group."
+]
+},
+"797": {
+"kind": "Group iMessage assistant",
+"needs": "A number.",
+"use": [
+"Start from the site."
+]
+},
+"798": {
+"kind": "A friend and assistant",
+"needs": "A number or Telegram.",
+"use": [
+"Start from folk.com."
+]
+},
+"799": {
+"kind": "Beta assistant",
+"needs": "An iPhone or Android.",
+"use": [
+"Download it or open the site."
+]
+},
+"800": {
+"kind": "Open agent",
+"needs": "An account or hosting.",
+"use": [
+"Start from comma.surf or GitHub."
+]
+},
+"801": {
+"kind": "An agent with its own identity",
+"needs": "An account.",
+"use": [
+"Start from wajo.ai."
+]
+},
+"802": {
+"kind": "SMS assistant",
+"needs": "A US mobile.",
+"use": [
+"Save the number and send start."
+]
+},
+"803": {
+"kind": "Messaging assistant",
+"needs": "A mobile.",
+"use": [
+"Pick WhatsApp or Telegram."
+]
+},
+"804": {
+"kind": "iMessage assistant",
+"needs": "An iPhone.",
+"use": [
+"Start from the link."
+]
+},
+"805": {
+"kind": "Travel",
+"needs": "An iPhone.",
+"use": [
+"Start from the site."
+]
+},
+"806": {
+"kind": "Shopping agent",
+"needs": "A waiting list.",
+"use": [
+"Sign up at tab.bot."
+]
+},
+"807": {
+"kind": "Work assistant",
+"needs": "An account.",
+"use": [
+"Start from the site."
+]
+},
+"808": {
+"kind": "Family",
+"needs": "An email.",
+"use": [
+"Download it or open the site."
+]
+},
+"809": {
+"kind": "Family",
+"needs": "An email.",
+"use": [
+"Download the app."
+]
+},
+"810": {
+"kind": "Home",
+"needs": "An email.",
+"use": [
+"Download the app."
+]
+},
+"811": {
+"kind": "Digital twin",
+"needs": "A beta.",
+"use": [
+"Start from the site."
+]
+},
+"812": {
+"kind": "Content",
+"needs": "An account.",
+"use": [
+"Start from the site."
+]
+},
+"813": {
+"kind": "Tasks",
+"needs": "An account.",
+"use": [
+"Start from the site."
+]
+},
+"814": {
+"kind": "An agentic home screen",
+"needs": "An iPhone.",
+"use": [
+"Open the App Store page."
+]
+},
+"815": {
+"kind": "Local assistant",
+"needs": "An invitation.",
+"use": [
+"Ask for an invitation."
+]
+}
+}
+}

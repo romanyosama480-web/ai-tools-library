@@ -1,0 +1,300 @@
+[
+ {
+  "co": "OpenAI",
+  "items": [
+   {
+    "n": "GPT-6.2 Astra and GPT-6.2 Sol",
+    "src": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "d": "November 17, 2026",
+    "note": "In the API, ChatGPT Work, Codex and GitHub Copilot. Started rolling out in the Chat tab for Plus, Pro, Business and Enterprise subscribers on November 23. Astra costs 20% less in the API than GPT-6 Astra."
+   },
+   {
+    "n": "GPT-Live-1.1",
+    "d": "November 19, 2026",
+    "note": "A live audio model through the Live API."
+   },
+   {
+    "n": "GPT-Image-2.6 (Sunburst and Flare)",
+    "d": "November 4, 2026",
+    "note": "Behind ChatGPT Images 2.6, which makes GIFs and annotations on images."
+   },
+   {
+    "n": "gpt-oss-120b and gpt-oss-20b",
+    "d": "Open",
+    "note": "Apache 2.0 licence; the 120b runs on an 80 GB card."
+   }
+  ]
+ },
+ {
+  "co": "Anthropic",
+  "items": [
+   {
+    "n": "Claude Fable 5.2 and Mythos 5.2",
+    "src": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "d": "November 9, 2026",
+    "note": "The same model according to Anthropic: Fable is available to everyone with safety guardrails, and Mythos is for verified programmes in security and biotech. Fable 5.2 API price: 8 dollars in and 40 out per million tokens."
+   },
+   {
+    "n": "Claude Opus 5.5",
+    "d": "Current",
+    "note": "Anthropic still recommends it as the starting point for most coding and knowledge work, according to ToolChase."
+   }
+  ]
+ },
+ {
+  "co": "Google",
+  "items": [
+   {
+    "n": "Gemini 4 Carbon",
+    "d": "November 10, 2026",
+    "note": "The strongest at Google, for AI Ultra subscribers."
+   },
+   {
+    "n": "Gemini 4 Hydrogen",
+    "d": "November 12, 2026",
+    "note": "For every plan. API price 1.50 in and 7.50 out per million tokens, with a 1 million token context."
+   },
+   {
+    "n": "Gemini 4 Neon",
+    "src": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "d": "November 18, 2026",
+    "note": "For AI Pro and Ultra subscribers. API price 3 dollars in and 15 out per million tokens, according to Google."
+   },
+   {
+    "n": "Gemini Omni 1.2 Flash",
+    "d": "November 5, 2026",
+    "note": "Video from 3 to 15 seconds, editable by chatting. 7 cents per second in the API at 720p."
+   },
+   {
+    "n": "Genie 4",
+    "d": "November 19, 2026",
+    "note": "An interactive world model through the Interactions API, on the paid plan."
+   },
+   {
+    "n": "Gemma 4",
+    "d": "Open",
+    "note": "Apache 2.0 licence; the 31B size runs on a workstation card."
+   }
+  ]
+ },
+ {
+  "co": "Meta",
+  "items": [
+   {
+    "n": "Muse Ember",
+    "d": "November 9, 2026",
+    "note": "Through the Meta Model API, Muse Code, Google Cloud and Oracle Cloud."
+   },
+   {
+    "n": "Muse Spark Open",
+    "d": "Open",
+    "note": "Under the Muse licence, which asks for a 'Built with' credit and attribution."
+   },
+   {
+    "n": "Llama 4 Maverick",
+    "d": "Older",
+    "note": "Llama 4 Community licence, with a limit of 700 million monthly users."
+   }
+  ]
+ },
+ {
+  "co": "xAI",
+  "items": [
+   {
+    "n": "Grok 4.7",
+    "d": "September or October 2026 (date unconfirmed)",
+    "note": "Through the xAI API."
+   },
+   {
+    "n": "Grok Voice 3.0",
+    "d": "October 14, 2026",
+    "note": "An audio model. One source calls it the fastest to respond."
+   }
+  ]
+ },
+ {
+  "co": "Mistral AI",
+  "items": [
+   {
+    "n": "Mistral Large 4",
+    "d": "October 5, 2026",
+    "note": "Public preview through the API; open weights are said to be coming soon, according to the log."
+   },
+   {
+    "n": "Mistral Multimodal Embed (Clipstral)",
+    "d": "November 30, 2026",
+    "note": "Open weights under Apache 2.0 for search by meaning."
+   }
+  ]
+ },
+ {
+  "co": "DeepSeek",
+  "items": [
+   {
+    "n": "DeepSeek V4-Pro",
+    "d": "Current",
+    "note": "MIT licence and a 1 million token context."
+   },
+   {
+    "n": "DeepSeek V4.1 Flash (1017)",
+    "d": "October 17, 2026",
+    "note": "An update to the version released September 10, 2026. On November 13 DeepSeek opened search, file reading and link reading to developers."
+   }
+  ]
+ },
+ {
+  "co": "Alibaba (Qwen)",
+  "items": [
+   {
+    "n": "Qwen4-Max",
+    "d": "November 16, 2026",
+    "note": "Through Alibaba Cloud Model Studio."
+   },
+   {
+    "n": "Qwen3.8 (up to 2.4T)",
+    "d": "Open",
+    "note": "Open versions include a 27B, under a custom licence that asks for attribution at large scale."
+   }
+  ]
+ },
+ {
+  "co": "Moonshot AI (Kimi)",
+  "items": [
+   {
+    "n": "Kimi K3.1 Pro and Highspeed",
+    "d": "October 24, 2026",
+    "note": "Fully open weights, 2.8 trillion parameters according to one source, API from 2 dollars in per million."
+   }
+  ]
+ },
+ {
+  "co": "Zhipu / Z.ai",
+  "items": [
+   {
+    "n": "GLM-5.4",
+    "d": "November 23, 2026",
+    "note": "In the GLM Coding plan, ZCode and Z.ai Chat; the API is listed as coming soon."
+   },
+   {
+    "n": "GLM-5.3",
+    "d": "Open",
+    "note": "Custom licence."
+   }
+  ]
+ },
+ {
+  "co": "Microsoft",
+  "items": [
+   {
+    "n": "Aion 1.0 Instruct",
+    "d": "November 19, 2026",
+    "note": "Open weights under MIT, built into Edge."
+   },
+   {
+    "n": "MAI Image 2.7",
+    "d": "November 17, 2026",
+    "note": "An image model."
+   },
+   {
+    "n": "Phi-4-reasoning-vision",
+    "d": "Open",
+    "note": "MIT licence."
+   }
+  ]
+ },
+ {
+  "co": "Amazon",
+  "items": [
+   {
+    "n": "Amazon Ergo",
+    "d": "December 1, 2026",
+    "note": "Open weights under the Amazon licence and on Bedrock at 1 dollar in and 3 out per million."
+   },
+   {
+    "n": "Strands Decider v2",
+    "d": "November 23, 2026",
+    "note": "A model for decision making in agents."
+   }
+  ]
+ },
+ {
+  "co": "Thinking Machines Lab",
+  "items": [
+   {
+    "n": "Inkling 2 Mini",
+    "d": "November 20, 2026",
+    "note": "Open weights under Apache 2.0 and through the Tinker API."
+   }
+  ]
+ },
+ {
+  "co": "Tencent",
+  "items": [
+   {
+    "n": "Hy4 flash",
+    "d": "November 16, 2026",
+    "note": "Open weights, and through Tencent Cloud."
+   }
+  ]
+ },
+ {
+  "co": "NVIDIA",
+  "items": [
+   {
+    "n": "Nemotron 3.5 Lightning",
+    "d": "August 11, 2026",
+    "note": "Open weights under the OpenMDW-1.1 licence."
+   },
+   {
+    "n": "Nemotron 3 Ultra",
+    "d": "Open",
+    "note": "The same licence."
+   }
+  ]
+ },
+ {
+  "co": "ByteDance",
+  "items": [
+   {
+    "n": "Seedance 2.5",
+    "d": "Current",
+    "note": "Top of a text-to-video test according to Runway Dev."
+   },
+   {
+    "n": "Seedream 5 Flash",
+    "d": "Current",
+    "note": "Cheap images (about 1.8 cents an image in a KitCut test)."
+   }
+  ]
+ },
+ {
+  "co": "MiniMax",
+  "items": [
+   {
+    "n": "MiniMax H3",
+    "d": "Current",
+    "note": "Video with stereo audio."
+   },
+   {
+    "n": "MiniMax M3.1 Flash",
+    "d": "Open",
+    "note": "A community licence that asks for attribution and forbids some uses, military ones among them."
+   }
+  ]
+ },
+ {
+  "co": "IBM, Ai2 and others",
+  "items": [
+   {
+    "n": "Granite 4.2",
+    "d": "Open",
+    "note": "Apache 2.0."
+   },
+   {
+    "n": "Olmo 3.1 32B",
+    "d": "Open",
+    "note": "Apache 2.0, with the data, the code and the checkpoints published."
+   }
+  ]
+ }
+]

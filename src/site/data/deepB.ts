@@ -1,6 +1,8 @@
 import type { Deep } from './deepA';
 
-export const deepB: Deep[] = [
+import { liveDeep } from '../lib/l10n';
+
+const deepBAr: Deep[] = [
     {
         id: 167, n: 'Grammarly', cat: 'Writing',
         tag: 'مصحح إنجليزي بيشتغل في كل مكان، بيصلّح القواعد والأسلوب والنبرة.',
@@ -236,3 +238,5 @@ export const deepB: Deep[] = [
         verdict: 'أنصح بيه لو الكمية والتكلفة أهم من الجودة النهائية.',
     },
 ];
+
+export const deepB: Deep[] = liveDeep(deepBAr) as Deep[];

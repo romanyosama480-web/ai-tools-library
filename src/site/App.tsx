@@ -43,18 +43,22 @@ export function App() {
 }
 
 // Sticky top bar: the lockup, a real search field, the language switch.
-function TopBar({ lang, onLang, query, setQuery, onSearch }: {
+function TopBar({ lang, onLang, query, setQuery, onSearch, minimal }: {
   lang: 'ar' | 'en';
   onLang: () => void;
   query: string;
   setQuery: (v: string) => void;
   onSearch: (v: string) => void;
+  // Sign-in and create-account carry no search: the header is the logo and the language
+  // toggle, centred.
+  minimal?: boolean;
 }) {
   const tx = useTx();
   return (
-    <header className="appbar" data-testid="appbar">
+    <header className={minimal ? 'appbar is-auth' : 'appbar'} data-testid="appbar">
       <div className="appbar-inner">
         <Link className="appbar-brand" to="/" aria-label="EAI World"><LogoB /></Link>
+        {minimal ? null : (
         <form className="appbar-search" role="search" onSubmit={(e) => { e.preventDefault(); onSearch(query); }}>
           <input
             type="search"
@@ -66,8 +70,9 @@ function TopBar({ lang, onLang, query, setQuery, onSearch }: {
           />
           <button type="submit">{tx('بحث', 'Search')}</button>
         </form>
+        )}
         <div className="appbar-actions">
-          <button type="button" className="lang" onClick={onLang}>{lang === 'ar' ? 'EN' : 'عربي'}</button>
+          <button type="button" className="lang" onClick={onLang}>{lang === 'ar' ? 'EN' : 'Arabic'}</button>
         </div>
       </div>
     </header>
@@ -83,6 +88,25 @@ function Shell() {
   React.useEffect(() => {
     setAppLang(lang);
   }, [lang]);
+  // The rail scrolls on short screens, and the page you are on can sit below its fold.
+  // Bring it into view inside the rail itself, never by moving the page.
+  const railRef = React.useRef<HTMLElement | null>(null);
+  const [route, setRoute] = React.useState(typeof window !== 'undefined' ? window.location.hash : '');
+  React.useEffect(() => {
+    const on = () => setRoute(window.location.hash);
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  React.useEffect(() => {
+    if (!route) return;
+    const rail = railRef.current;
+    const active = rail?.querySelector('a[aria-current="page"]') as HTMLElement | null;
+    if (!rail || !active) return;
+    const r = rail.getBoundingClientRect();
+    const b = active.getBoundingClientRect();
+    if (b.bottom > r.bottom || b.top < r.top) active.scrollIntoView({ block: 'nearest' });
+  }, [route]);
+
   const { online } = useNet();
   const [query, setQuery] = React.useState('');
   const toggleLang = () => store.setPrefs({ ...store.prefs, lang: lang === 'ar' ? 'en' : 'ar' });
@@ -97,12 +121,14 @@ function Shell() {
   }, [store.prefs.lang]);
   const gated = appConfig.features.accounts && appConfig.features.requireLogin;
   const bar = <TopBar lang={lang} onLang={toggleLang} query={query} setQuery={setQuery} onSearch={search} />;
+  // The same bar without the search, for the sign-in and create-account screens.
+  const authBar = <TopBar lang={lang} onLang={toggleLang} query={query} setQuery={setQuery} onSearch={search} minimal />;
   // The visitor's first language comes from the owner's setting on the server. Waiting for that
   // one bounded read avoids painting Arabic and then switching under an English visitor.
   if (!session.ready) {
     return (
       <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-        {bar}
+        {authBar}
         <BootScreen lang={lang} offline={!online} hasCached={false} onRetry={() => undefined} onUseCache={() => undefined} />
       </FileCard>
     );
@@ -112,7 +138,7 @@ function Shell() {
     // seconds and offers the saved copy, then a way out at sixteen.
     return (
       <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-        {bar}
+        {authBar}
         <NetBanner lang={lang} />
         <BootScreen
           lang={lang}
@@ -129,7 +155,7 @@ function Shell() {
   if (gated && (!session.session || session.needsVerification)) {
     return (
       <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-        {bar}
+        {authBar}
         <NetBanner lang={lang} />
         <GlobalErrorToast lang={lang} />
         <div className="gate" data-testid="login-gate">
@@ -176,7 +202,7 @@ function Shell() {
         <nav className="rail-sheet-nav" aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
       </details>
       <div className="app-shell">
-        <nav className="app-rail" aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
+        <nav className="app-rail" ref={railRef} aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
         <main className="app-main">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -203,7 +229,8 @@ function Shell() {
           </Routes>
         </main>
       </div>
-      <Closing>{tx('آخر تحديث 4 ديسمبر 2026. آخر فحص روابط 4 ديسمبر 2026: 717 سليم من 804 (81 محمي من البوتات، 6 غير واضح). اتأكد من الميتين: LegalOn اتحدث رابطه، وSkye شغال. راجع الموقع الرسمي قبل أي دفع، والأسعار الأمريكية مش بالضرورة هي أسعار مصر.', 'Last updated December 4, 2026. Last link check December 4, 2026: 717 OK out of 804 (81 bot-protected, 6 unclear). Both dead candidates resolved: LegalOn URL updated, Skye is live. Check the official site before paying; US prices are not necessarily Egypt prices.')}</Closing>
+      {/* The public footer belongs to the library, not to the admin desk. */}
+      {!route.startsWith('#/admin') && <Closing>{tx('آخر تحديث 4 ديسمبر 2026. آخر فحص للروابط 4 ديسمبر 2026: 717 سليم من 804 (81 محمي من البوتات، 6 غير واضح). الرابطان اللي كانوا واقفين اتظبطوا: رابط LegalOn اتحدّث، وSkye شغال. راجع الموقع الرسمي قبل أي دفع، والأسعار الأمريكية مش بالضرورة هي أسعار مصر.', 'Last updated December 4, 2026. Last link check December 4, 2026: 717 OK out of 804 (81 bot-protected, 6 unclear). Both dead candidates resolved: LegalOn URL updated, Skye is live. Check the official site before paying; US prices are not necessarily Egypt prices.')}</Closing>}
     </FileCard>
   );
 }

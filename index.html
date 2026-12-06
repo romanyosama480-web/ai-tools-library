@@ -6,8 +6,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>EAI World — Every AI. One world.</title>
-    <meta name="description" content="مكتبة مرتبة لأدوات الذكاء الاصطناعي: كل أداة في قسمها، بأسماء إنجليزية وشرح بالمصري." />
+    <meta name="description" content="An organised library of AI tools: every tool in its own section, with English names and plain explanations." />
     <style>
       /* Boot screen: styled inline so it still looks right if the stylesheet or the script
          never arrives. It is replaced the moment the app mounts. */
@@ -84,6 +87,7 @@
           /* storage blocked: keep Arabic, the app will set the right one */
         }
         boot.setAttribute('data-pick', pick);
+        if (pick === 'en') { var ar = boot.querySelectorAll('[data-lang="ar"]'); for (var i = 0; i < ar.length; i++) ar[i].parentNode.removeChild(ar[i]); }
         document.documentElement.lang = pick;
         document.documentElement.dir = pick === 'ar' ? 'rtl' : 'ltr';
         // If the app has not taken over #root by ten seconds, say why instead of showing a

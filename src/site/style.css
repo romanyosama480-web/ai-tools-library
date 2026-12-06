@@ -473,8 +473,16 @@ html[data-theme=light] .pf-wrap.pf-tone-sand { --pf-brown-900: #5a4636; --pf-bro
 @media (prefers-color-scheme: light) { html[data-theme=auto] .pf-wrap.pf-tone-slate { --pf-brown-900: #33302d; --pf-brown-700: #5b5651; --pf-brown-300: #d4d0cc; --pf-brown-100: #f1efed; } }
 html[data-theme=light] .pf-wrap.pf-tone-slate { --pf-brown-900: #33302d; --pf-brown-700: #5b5651; --pf-brown-300: #d4d0cc; --pf-brown-100: #f1efed; }
 
-.pf-undo { position: sticky; bottom: 12px; display: flex; justify-content: center; padding: 8px; z-index: 5; }
-.pf-undo button { font: inherit; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--eai-obsidian); color: #fff; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+/* Undo is a slim bar at the foot of the window, and while it is up the page reserves its
+   height, so it can never sit on top of a swatch, a slider or a label. */
+.pf-undo {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  padding: 6px 12px; background: color-mix(in srgb, var(--t-surface, #fff) 94%, transparent);
+  border-top: 1px solid var(--t-line, #e3ddd4); backdrop-filter: blur(6px);
+}
+.pf-undo button { font: inherit; font-size: 13px; padding: 6px 16px; border-radius: 999px; border: 0; background: var(--eai-obsidian); color: #fff; cursor: pointer; }
+.pf-wrap.has-undo { padding-bottom: 50px; }
 .pf-views { display: grid; gap: 8px; margin: 8px 0; }
 .pf-view-go { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
 
@@ -504,14 +512,132 @@ html[data-theme=light] .pf-wrap.pf-tone-slate { --pf-brown-900: #33302d; --pf-br
 .boot-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .gate-offline { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #f8f0dc; border: 1px solid #e6d6a8; color: #5c4715; line-height: 1.8; font-size: 14px; }
 .net-toast {
-  position: fixed; inset-inline: 12px; bottom: 14px; z-index: 60;
-  margin: 0 auto; max-width: 560px; padding: 12px 16px; border-radius: 12px;
-  background: #2b211a; color: #fff; line-height: 1.8; font-size: 14px;
-  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  position: fixed; inset-inline: 12px; bottom: 10px; z-index: 60;
+  margin: 0 auto; max-width: 620px; padding: 7px 14px; border-radius: 10px;
+  background: #2b211a; color: #fff; line-height: 1.6; font-size: 13px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.24);
 }
+/* The bar is fixed so a message is never scrolled out of sight, and while it is up the
+   page reserves its height at the bottom, so it can never sit on a control or a label. */
+html.has-toast .app-shell, html.has-toast .gate { padding-bottom: 58px; }
 html[data-theme=dark] .net-banner { background: #241f1b; color: #ece5de; border-color: #3d352e; }
 html[data-theme=dark] .net-banner.is-off { background: #3a211c; color: #f0d9d1; border-color: #5a3128; }
 html[data-theme=dark] .net-banner.is-slow { background: #2a2410; color: #f0e3bd; border-color: #4a3f1a; }
 html[data-theme=dark] .net-banner.is-ok { background: #1c2f24; color: #d5ead9; border-color: #2c4634; }
 html[data-theme=dark] .net-banner.is-queue { background: #1d2a3a; color: #d8e3f0; border-color: #2b3d52; }
 html[data-theme=dark] .gate-offline { background: #2a2410; color: #f0e3bd; border-color: #4a3f1a; }
+
+/* Dark surfaces: an explicit Dark choice has to repaint the page, not only the type.
+   The theme engine writes the palette as inline custom properties on <html>, so these
+   overrides carry !important to win over the inline values. Brand, accent and the logo
+   keep the owner's own choices; only the surfaces, the ink and the control colours flip,
+   and they flip the same way for the system-dark case so both routes look identical. */
+html[data-theme=dark] {
+  --t-bg: #171310 !important;
+  --t-surface: #1d1815 !important;
+  --t-surface2: #241f1b !important;
+  --t-text: #ece5de !important;
+  --t-text2: #a89c91 !important;
+  --t-line: #3d352e !important;
+  --t-warm: #2b2420 !important;
+  --t-warm-line: #4a3c31 !important;
+  --t-logo-ink: #ece5de !important;
+  --t-brand: #7fb08a !important;
+  --t-brand2: #a8cfb2 !important;
+  --t-brand-ink: #10201a !important;
+  --t-ctl-surface: #1d1815 !important;
+  --t-ctl-line: #4a3c31 !important;
+  --t-ctl-text: #ece5de !important;
+  --t-ctl-hover: #2b2420 !important;
+  --t-ctl-selected: #332a12 !important;
+  --t-ctl-mark: #5cb385 !important;
+  --t-ctl-backdrop: rgba(0, 0, 0, .6) !important;
+  --ds-background-1: #1d1815 !important;
+  --ds-background-2: #171310 !important;
+  --ds-background-3: #3d352e !important;
+  --ds-foreground-1: #ece5de !important;
+  --ds-foreground-2: rgba(236, 229, 222, .72) !important;
+  --ds-foreground-3: rgba(236, 229, 222, .5) !important;
+  --ds-foreground-4: rgba(236, 229, 222, .22) !important;
+  --ds-foreground-5: rgba(236, 229, 222, .06) !important;
+  --ds-muted: #241f1b !important;
+  --ds-hairline: rgba(236, 229, 222, .12) !important;
+  --ds-on-primary: #171310 !important;
+  --ds-scrim: rgba(0, 0, 0, .55) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme=auto] {
+  --t-bg: #171310 !important;
+    --t-surface: #1d1815 !important;
+    --t-surface2: #241f1b !important;
+    --t-text: #ece5de !important;
+    --t-text2: #a89c91 !important;
+    --t-line: #3d352e !important;
+    --t-warm: #2b2420 !important;
+    --t-warm-line: #4a3c31 !important;
+    --t-logo-ink: #ece5de !important;
+    --t-brand: #7fb08a !important;
+    --t-brand2: #a8cfb2 !important;
+    --t-brand-ink: #10201a !important;
+    --t-ctl-surface: #1d1815 !important;
+    --t-ctl-line: #4a3c31 !important;
+    --t-ctl-text: #ece5de !important;
+    --t-ctl-hover: #2b2420 !important;
+    --t-ctl-selected: #332a12 !important;
+    --t-ctl-mark: #5cb385 !important;
+    --t-ctl-backdrop: rgba(0, 0, 0, .6) !important;
+    --ds-background-1: #1d1815 !important;
+    --ds-background-2: #171310 !important;
+    --ds-background-3: #3d352e !important;
+    --ds-foreground-1: #ece5de !important;
+    --ds-foreground-2: rgba(236, 229, 222, .72) !important;
+    --ds-foreground-3: rgba(236, 229, 222, .5) !important;
+    --ds-foreground-4: rgba(236, 229, 222, .22) !important;
+    --ds-foreground-5: rgba(236, 229, 222, .06) !important;
+    --ds-muted: #241f1b !important;
+    --ds-hairline: rgba(236, 229, 222, .12) !important;
+    --ds-on-primary: #171310 !important;
+    --ds-scrim: rgba(0, 0, 0, .55) !important;
+  }
+}
+
+/* Dark: the brand colour stays deep for buttons, but wherever it is used as type it has to read
+   on a dark page, and the language-support tag keeps a green that is legible instead of the
+   light-theme green. */
+html[data-theme=dark] :is(h1, h2, h3, .lib-name, .card-name, .lib-cat-name, .acc-id strong, .dash-stats b, .dash-action b, code, .code, bdi.code) {
+  color: #e8d5c4 !important;
+}
+html[data-theme=dark] .tcard-tag.is-ar { color: #9ad3a9 !important; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme=auto] :is(h1, h2, h3, .lib-name, .card-name, .lib-cat-name, .acc-id strong, .dash-stats b, .dash-action b, code, .code, bdi.code) {
+    color: #e8d5c4 !important;
+  }
+  html[data-theme=auto] .tcard-tag.is-ar { color: #9ad3a9 !important; }
+}
+
+/* Dark: the brand wash is light, so anything printed on it takes the dark ink. */
+html[data-theme=dark] .pf-mine-n { color: #10201a !important; }
+html[data-theme=dark] .pf-mine-h, html[data-theme=dark] .pf-mine-h * { color: #10201a !important; }
+html[data-theme=dark] .pf-table thead th :is(bdi, b, strong, a, span) { color: inherit !important; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme=auto] .pf-mine-n { color: #10201a !important; }
+  html[data-theme=auto] .pf-mine-h, html[data-theme=auto] .pf-mine-h * { color: #10201a !important; }
+  html[data-theme=auto] .pf-table thead th :is(bdi, b, strong, a, span) { color: inherit !important; }
+}
+
+/* Dark: the group headers in My list and the small row buttons keep readable type on their own
+   surfaces. Written with the .pf-wrap prefix so they beat the later sheet that styles the same
+   classes. */
+html[data-theme=dark] .pf-wrap .pf-mine-h { background: #173A28 !important; color: #f0e9e2 !important; }
+html[data-theme=dark] .pf-wrap .pf-mine-h * { color: #f0e9e2 !important; }
+html[data-theme=dark] .pf-wrap .pf-mine-h .pf-mine-n { color: #e0b64a !important; }
+html[data-theme=dark] .pf-wrap .pf-bb { color: #ece5de !important; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme=auto] .pf-wrap .pf-mine-h { background: #173A28 !important; color: #f0e9e2 !important; }
+  html[data-theme=auto] .pf-wrap .pf-mine-h * { color: #f0e9e2 !important; }
+  html[data-theme=auto] .pf-wrap .pf-mine-h .pf-mine-n { color: #e0b64a !important; }
+  html[data-theme=auto] .pf-wrap .pf-bb { color: #ece5de !important; }
+}
+
+/* Sign-in and create-account: no search in the header, logo and language toggle centred. */
+.appbar.is-auth .appbar-inner { justify-content: center; gap: clamp(14px, 2vw, 24px); }

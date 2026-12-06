@@ -1,7 +1,9 @@
 export type Tool = { name: string; maker: string; what: string; good: string; bad: string; price: string; alt: string };
 export type Cat = { id: string; title: string; label: string; intro: string; tools: Tool[]; pick: string };
 
-export const cats: Cat[] = [
+import { liveV3 } from '../lib/l10n';
+
+const catsAr: Cat[] = [
 { id: 'assistants', label: 'الفئة الأولى', title: 'المساعدات العامة (Chatbots)', intro: 'دي أول حاجة الناس بتعرفها: بتكتب لها وبترد. كل واحدة فيها أكتر من نموذج (Model) ونمط تشغيل. المهم تفرق بين اسم المنتج (ChatGPT) واسم النموذج اللي جواه (GPT-6.2). المنتج بيفضل، والنموذج بيتغير كل كام شهر.', pick: 'لو هتبدأ بواحدة بس: جرّب النسخ المجانية من التلاتة الكبار (ChatGPT وClaude وGemini) أسبوع على نفس الأسئلة، واختار اللي أسلوبه يريحك. ده رأيي، مش ترتيب علمي.',
   tools: [
   { name: 'ChatGPT', maker: 'OpenAI', what: 'أوسع مساعد من ناحية المزايا: محادثة، صوت، توليد صور، تحليل ملفات، وبحث على الإنترنت. عنده وضعين: Chat للمحادثة العادية، وWork وهو وكيل (Agent) بيكمل مهمة لساعات ويطلع مستندات وجداول وعروض. أحدث نماذجه حسب المصادر: GPT-6.2 Astra وGPT-6.2 Sol (17 نوفمبر 2026).', good: 'الأوسع في المزايا، وصوت وصور في نفس المكان.', bad: 'توفر النماذج بيختلف بين Chat وWork وCodex وده بيلخبط. فيه إعلانات في الخطتين المجانية وGo في أمريكا.', price: 'مجاني، Go: 8 دولار، Plus: 20 دولار، وPro: 100 أو 200 أو 500 دولار شهرياً', alt: 'Claude، Gemini' },
@@ -93,3 +95,5 @@ export const cats: Cat[] = [
   { name: 'مساعدات شخصية (مثل Instinct)', maker: 'متنوعة', what: 'من القايمة السابقة: Instinct وCue وManus وPoke وPally وغيرهم. دي مساعدات بتشتغل عبر رسائل وتنفذ مهام.', good: 'تبدأ من محادثة.', bad: 'ما قارنتش كل واحدة هنا بمصادر جديدة.', price: 'متنوع', alt: 'ChatGPT Work' },
   ] },
 ];
+
+export const cats: Cat[] = liveV3(catsAr) as Cat[];

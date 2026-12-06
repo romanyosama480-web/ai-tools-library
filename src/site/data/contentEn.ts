@@ -268,11 +268,12 @@ export const sourcesEn: [string, string, string][] = [
 
 // ---------- Language-aware accessor: pages call this instead of importing content.ts directly.
 import { useStore } from '../state/store';
+import { getAppLang } from '../state/lang';
 import { glossary, hwPicks, licences, models, news, picks, sources, sunsets } from './content';
 
 export function useContent() {
   const s = useStore();
-  const en = (s.prefs.lang || 'ar') === 'en';
+  const en = (s.prefs.lang || getAppLang() || 'ar') === 'en';
   return {
     picks: en ? picksEn : picks,
     glossary: en ? glossaryEn : glossary,

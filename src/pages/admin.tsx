@@ -7,6 +7,15 @@ import { RequestsPanel, SchemaBuilder } from './personalize';
 import { ThemeEditor } from './theme-editor';
 import { CustomCats, CustomTools, HiddenTools } from '../site/pages/settings';
 
+type AdminTab = 'overview' | 'look' | 'content' | 'team';
+
+const TABS: { id: AdminTab; ar: string; en: string }[] = [
+  { id: 'overview', ar: 'نظرة عامة', en: 'Overview' },
+  { id: 'look', ar: 'الشكل والألوان', en: 'Look and colours' },
+  { id: 'content', ar: 'المحتوى', en: 'Content' },
+  { id: 'team', ar: 'الفريق', en: 'Team' },
+];
+
 export function AdminPage() {
   const { t, lang, isFullOwner, session, role, defaultLang, setDefaultLang } = useStore();
   const [owners, setOwners] = useState<string[]>([]);
@@ -18,6 +27,15 @@ export function AdminPage() {
   const [err, setErr] = useState('');
   const [ok, setOk] = useState('');
   const [counts, setCounts] = useState<Counts | null>(null);
+
+  // Admin is four jobs, not one long scroll. The tab bar is the page's spine: overview for
+  // the state of the site, look for everything visual, content for what is in the library,
+  // team for who gets in. The last tab is remembered so returning here lands where you left.
+  const [tab, setTab] = useState<AdminTab>(() => {
+    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('eai.admin.tab') : null;
+    return saved === 'look' || saved === 'content' || saved === 'team' ? saved : 'overview';
+  });
+  useEffect(() => { try { localStorage.setItem('eai.admin.tab', tab); } catch { /* private mode */ } }, [tab]);
 
   // Live totals: recomputed whenever the members or owners records change.
   useEffect(() => {
@@ -64,12 +82,29 @@ export function AdminPage() {
   };
 
   return (
-    <section>
-      <h1>{t('admin')}</h1>
+    <section className="admin-page">
+      <div className="admin-head">
+        <h1>{t('admin')}</h1>
+        <div className="admin-tabs" role="tablist" data-testid="admin-tabs">
+          {TABS.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === x.id}
+              className={tab === x.id ? 'is-on' : ''}
+              onClick={() => setTab(x.id)}
+              data-testid={`admin-tab-${x.id}`}
+            >
+              {lang === 'ar' ? x.ar : x.en}
+            </button>
+          ))}
+        </div>
+      </div>
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
 
-      {counts && (
+      {tab === 'overview' && counts && (
         <div className="panel counts" data-testid="user-counts">
           <h2>{lang === 'ar' ? 'ملخص الحسابات' : 'Accounts summary'}</h2>
           <div className="count-grid">
@@ -82,24 +117,49 @@ export function AdminPage() {
         </div>
       )}
 
-      {isFullOwner && (
+      {tab === 'overview' && (
+        <div className="admin-quick" data-testid="admin-quick">
+          {([
+            { id: 'look' as AdminTab, ar: 'الشكل والألوان', en: 'Look and colours',
+              arNote: 'ألوان الموقع والشعار والخطوط والمقاسات، وكل حاجة الزوار بيشوفوها.',
+              enNote: 'The site palette, the mark, the type and the spacing, everything visitors see.' },
+            { id: 'content' as AdminTab, ar: 'المحتوى', en: 'Content',
+              arNote: 'ضيف أدوات جديدة، وحدد اللي يظهر واللي يتخبى، وشوف اقتراحات الزوار.',
+              enNote: 'Add tools, choose what shows and what stays hidden, and read what visitors suggested.' },
+            { id: 'team' as AdminTab, ar: 'الفريق', en: 'Team',
+              arNote: 'مين مالك، مين عضو، والدعوات اللي لسه مفتوحة.',
+              enNote: 'Who is an owner, who is a member, and which invitations are still open.' },
+          ]).map((c) => (
+            <button key={c.id} type="button" className="admin-quick-card" onClick={() => setTab(c.id)} data-testid={`admin-quick-${c.id}`}>
+              <b>{lang === 'ar' ? c.ar : c.en}</b>
+              <span>{lang === 'ar' ? c.arNote : c.enNote}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tab === 'overview' && isFullOwner && (
         <div className="panel" data-testid="site-defaults">
           <h2>{lang === 'ar' ? 'إعدادات الموقع (بتأثر على كل الزوار)' : 'Site settings (affect every visitor)'}</h2>
           <Select
             label={t('defaultLanguage')}
             value={defaultLang}
             onChange={(v) => act(() => setDefaultLang(v as 'ar' | 'en'), '')}
-            options={[{ value: 'ar', label: 'العربية (مصري)' }, { value: 'en', label: 'English' }]}
+            options={[{ value: 'ar', label: lang === 'ar' ? 'العربية (مصري)' : 'Arabic (Egyptian)' }, { value: 'en', label: 'English' }]}
           />
         </div>
       )}
 
-      {isFullOwner && <ThemeEditor />}
+      {tab === 'look' && isFullOwner && <ThemeEditor />}
 
-      <RequestsPanel onChanged={reload} />
-      <SchemaBuilder />
+      {tab === 'content' && (
+        <>
+          <RequestsPanel onChanged={reload} />
+          <SchemaBuilder />
+        </>
+      )}
 
-      {isFullOwner && (
+      {tab === 'team' && isFullOwner && (
         <div className="panel invite-box">
           <h2>{t('inviteTitle')}</h2>
           <p className="hint">{t('inviteHelp')}</p>
@@ -149,7 +209,7 @@ export function AdminPage() {
         </div>
       )}
 
-      <h2>{t('fullOwners')}</h2>
+      {tab === 'team' && (<> <h2>{t('fullOwners')}</h2>
       <p className="hint">{t('lastOwnerWarning')}</p>
       <ul className="list">
         {owners.map((uid) => (
@@ -168,14 +228,19 @@ export function AdminPage() {
         ))}
       </ul>
 
-      <h2>{lang === 'ar' ? 'إضافة أداة للمكتبة' : 'Add a tool to the library'}</h2>
-      <CustomTools />
+      </>)}
 
-      {/* These two used to sit in Settings. The owner asked for them in Admin, once, not twice. */}
-      <HiddenTools />
-      <CustomCats />
+      {tab === 'content' && (
+        <>
+          <h2>{lang === 'ar' ? 'إضافة أداة للمكتبة' : 'Add a tool to the library'}</h2>
+          <CustomTools />
+          {/* These two used to sit in Settings. The owner asked for them in Admin, once, not twice. */}
+          <HiddenTools />
+          <CustomCats />
+        </>
+      )}
 
-      <h2>{t('members')}</h2>
+      {tab === 'team' && (<> <h2>{t('members')}</h2>
       <ul className="list">
         {members.map((m) => {
           // A full owner is shown by that role, not by their member row (which stays 'user').
@@ -208,7 +273,7 @@ export function AdminPage() {
             </li>
           );
         })}
-      </ul>
+      </ul> </>)}
     </section>
   );
 }

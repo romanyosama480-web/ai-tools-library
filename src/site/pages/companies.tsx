@@ -68,7 +68,7 @@ export function TreePage() {
         const ms = models.find((m) => m.co === c.mk)?.items || [];
         return (
           <details key={c.id} className="pf-det">
-            <summary><bdi>{c.n}</bdi> · {c.tools.length} منتج{ms.length ? tx(` · ${ms.length} موديل`, ` · ${ms.length} models`) : ''}</summary>
+            <summary><bdi>{c.n}</bdi> · {c.tools.length} {tx('منتج', 'products')}{ms.length ? tx(` · ${ms.length} موديل`, ` · ${ms.length} models`) : ''}</summary>
             <ul className="pf-tree">
               {ms.length > 0 && <li>{tx('الموديلات', 'Models')}<ul>{ms.map((m) => <li key={m.n}><T s={m.n} /></li>)}</ul></li>}
               <li>{tx('التطبيقات', 'Apps')}<ul>{c.tools.map((i) => toolById[i] && <li key={i}><Link to={toolPath(i)}><bdi>{toolById[i].n}</bdi></Link></li>)}</ul></li>

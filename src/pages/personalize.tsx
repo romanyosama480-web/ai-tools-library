@@ -90,13 +90,13 @@ export function PersonalSettings() {
   useEffect(() => { void reload(); }, [reload]);
   const tx = (a: string, e: string) => (lang === 'ar' ? a : e);
   if (!session) return null;
+  // One eyebrow for the whole block: it used to repeat above every group, three times in a row.
+  const shown = GROUPS.map((g) => ({ g, items: defs.filter((d) => d.group === g.id) })).filter((x) => x.items.length > 0);
   return (
     <>
-      {GROUPS.map((g) => {
-        const items = defs.filter((d) => d.group === g.id);
-        if (items.length === 0) return null;
+      {shown.map(({ g, items }, gi) => {
         return (
-          <Group key={g.id} label={tx('إعداداتك', 'Your settings')} heading={lbl(g, lang)}>
+          <Group key={g.id} label={gi === 0 ? tx('إعداداتك', 'Your settings') : undefined} heading={lbl(g, lang)}>
             {items.map((d) => (
               <div key={d.key} data-setting={d.key}>
                 {d.type === 'number' ? (

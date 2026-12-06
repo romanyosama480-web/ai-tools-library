@@ -1,0 +1,4181 @@
+{
+"1": {
+"d": "General chat that writes, analyses, generates images, speaks and works as an agent",
+"pro": "The widest tool, with the most integrations",
+"con": "Limits run out fast on the standard plan"
+},
+"2": {
+"d": "Google's assistant, wired into Gmail and Docs, with long context",
+"pro": "Built into the Google apps",
+"con": "Weaker Arabic on complex tasks"
+},
+"3": {
+"d": "Strong chat for long-form writing, code and file analysis",
+"pro": "Most accurate on long texts",
+"con": "Message limits lower than competitors"
+},
+"4": {
+"d": "Microsoft's assistant inside Windows, Edge and Office",
+"pro": "Free and built into Windows",
+"con": "Weaker results on hard tasks"
+},
+"5": {
+"d": "Chat from xAI that reads X posts live",
+"pro": "Fastest on X news and trends",
+"con": "Unfiltered content, and a reputation to match"
+},
+"6": {
+"d": "Meta's assistant inside WhatsApp, Instagram and Messenger",
+"pro": "Free, inside WhatsApp",
+"con": "Limited ability, less depth"
+},
+"7": {
+"d": "Chinese chat, strong at reasoning and code, cheap on the API",
+"pro": "Free and strong at maths",
+"con": "Your data is stored on servers in China"
+},
+"8": {
+"d": "A fast European assistant from Mistral",
+"pro": "Quick, light and more open",
+"con": "Smaller library than competitors"
+},
+"9": {
+"d": "Search that answers with documented sources and links",
+"pro": "The best sourced search answers",
+"con": "Not a full replacement for general chat"
+},
+"10": {
+"d": "Alibaba's chat running the strong Qwen models",
+"pro": "Strong models, free, and reasonable Arabic",
+"con": "Interface and documentation less mature"
+},
+"11": {
+"d": "Chat from Moonshot with a very long context",
+"pro": "Handles huge files",
+"con": "Free limits change quickly"
+},
+"12": {
+"d": "Chat from Zhipu running the GLM model",
+"pro": "Free and fast at coding",
+"con": "Limited Arabic"
+},
+"13": {
+"d": "An emotional-support chat from Inflection, focused on encouraging talk",
+"pro": "Supportive, comfortable style",
+"con": "Weak at practical tasks"
+},
+"14": {
+"d": "A platform that gathers many models in one account",
+"pro": "Try many models on one account",
+"con": "Credits run out fast"
+},
+"15": {
+"d": "Open chat that tries Hugging Face models",
+"pro": "Free and open source",
+"con": "Less stable than commercial products"
+},
+"16": {
+"d": "Chat with characters and imaginary companions",
+"pro": "Convincing characters and a big community",
+"con": "Not a work or study tool"
+},
+"17": {
+"d": "A virtual companion for emotional conversation",
+"pro": "Emotional support at any hour",
+"con": "Can create unhealthy dependence"
+},
+"18": {
+"d": "A chat search engine that puts several models in one interface",
+"pro": "Search and chat in one place",
+"con": "Less accurate than Perplexity"
+},
+"19": {
+"d": "Anonymous chat from DuckDuckGo",
+"pro": "Private and free with no account",
+"con": "Limited models"
+},
+"20": {
+"d": "Assistant built into the Brave browser",
+"pro": "Strong privacy, inside the browser",
+"con": "Basic abilities only"
+},
+"21": {
+"d": "Built into Apple devices and runs on the device",
+"pro": "Built in, easy, strong privacy",
+"con": "Needs a recent device, and few features"
+},
+"22": {
+"d": "A browser from OpenAI with ChatGPT inside",
+"pro": "Browsing and an assistant in one place",
+"con": "New, and limited device support"
+},
+"23": {
+"d": "A browser from The Browser Company with a smart assistant",
+"pro": "Comfortable interface for text tasks",
+"con": "A niche platform"
+},
+"24": {
+"d": "Assistant inside the Opera browser",
+"pro": "Free and built in",
+"con": "Very basic abilities"
+},
+"25": {
+"d": "A search browser from Perplexity",
+"pro": "Connects search to browsing",
+"con": "New and unstable"
+},
+"26": {
+"d": "An extension that adds chat to every site",
+"pro": "Works inside any tab",
+"con": "The free plan is tight"
+},
+"27": {
+"d": "A multi-model assistant as a browser extension",
+"pro": "Brings many models into the browser",
+"con": "Serious use needs a subscription"
+},
+"28": {
+"d": "An assistant extension that reads and summarises pages",
+"pro": "Explains and summarises any page",
+"con": "Limited on long tasks"
+},
+"29": {
+"d": "A code editor that reads the whole project and edits files directly",
+"pro": "Best understanding of project context",
+"con": "Heavy use burns credits"
+},
+"30": {
+"d": "GitHub's official code assistant inside the editor",
+"pro": "Cheapest serious option, free for students",
+"con": "Weaker at editing a whole project"
+},
+"31": {
+"d": "A coding agent from Anthropic that works from the terminal",
+"pro": "Strongest on long tasks",
+"con": "No graphical interface"
+},
+"32": {
+"d": "A coding agent from OpenAI that writes, runs and reviews",
+"pro": "Integrated with ChatGPT",
+"con": "Less experienced on large projects"
+},
+"33": {
+"d": "A code editor from Codeium with a smart agent and a clean interface",
+"pro": "Fast, tidy interface",
+"con": "Fewer features than Cursor"
+},
+"34": {
+"d": "A full development environment in the browser that builds and deploys",
+"pro": "Nothing to install",
+"con": "Slower than a local setup",
+"pd": "Core $20/month ($18 yearly) · Pro $100/month ($90 yearly). Starter closed to new users since November 2026",
+"note": "Official Android and iOS app. A 3-day Core trial for eligible new users."
+},
+"35": {
+"d": "Build web apps by talking, from a description",
+"pro": "Fast at building interfaces",
+"con": "Less flexible on complex logic",
+"pd": "Free · Pro $25/month (from 100 credits) · Business $50/month",
+"note": "Has a native iOS (15+) and Android (9+) app for building from mobile. It builds web apps, not native.",
+"who": "Founders and non-programmers"
+},
+"36": {
+"d": "Generates a whole project in the browser",
+"pro": "Very fast to start",
+"con": "Hard to change afterwards",
+"pd": "Free · Pro $25/month (from 10 million tokens) · Teams $30/member",
+"note": "Builds iOS and Android apps through Expo and uploads them to the App Store and Play Store according to the official documentation.",
+"who": "Quick experiments"
+},
+"37": {
+"d": "Generates ready React interfaces from a description",
+"pro": "High-quality ready interfaces",
+"con": "Tied to the Vercel stack",
+"pd": "Free (7 messages/day) · Plus $30/user · Business $100/user. Premium is being discontinued and is not available to new users",
+"note": "Has an official iOS app from Vercel on the App Store.",
+"who": "Next.js interfaces"
+},
+"38": {
+"d": "Google's environment for trying models and building prototypes",
+"pro": "Generous free plan",
+"con": "Technical interface"
+},
+"39": {
+"d": "Google's coding tool for the command line",
+"pro": "Free, wired to Gemini",
+"con": "Less mature than competitors"
+},
+"40": {
+"d": "Google's code assistant inside the editor",
+"pro": "Free with a Google account",
+"con": "Average suggestion quality"
+},
+"41": {
+"d": "Amazon's code assistant with a security review",
+"pro": "Built into AWS",
+"con": "Most useful if you are on Amazon"
+},
+"42": {
+"d": "JetBrains' own assistant inside their editors",
+"pro": "Built into IntelliJ and PyCharm",
+"con": "Limited outside JetBrains tools"
+},
+"43": {
+"d": "Code completion focused on privacy",
+"pro": "Runs on your own server",
+"con": "Weaker suggestions"
+},
+"44": {
+"d": "A code assistant that reads the whole repository",
+"pro": "Good grasp of the codebase",
+"con": "Slowed down after the acquisition"
+},
+"45": {
+"d": "An open coding agent inside VS Code",
+"pro": "Free and flexible",
+"con": "Needs setup and API keys"
+},
+"46": {
+"d": "An open version of Cline with extra features",
+"pro": "Highly flexible",
+"con": "Technical setup"
+},
+"47": {
+"d": "An open extension that connects any model",
+"pro": "Freedom to choose the model",
+"con": "Fewer features than finished products"
+},
+"48": {
+"d": "An open-source coding tool in the terminal",
+"pro": "Light and fast",
+"con": "Plain interface"
+},
+"49": {
+"d": "An open coding agent in the terminal",
+"pro": "Open and free",
+"con": "Small community"
+},
+"50": {
+"d": "A fast code editor with built-in AI",
+"pro": "Excellent performance",
+"con": "Smaller plugin ecosystem"
+},
+"51": {
+"d": "An editor with automatic agent features",
+"pro": "Works through whole tasks",
+"con": "A new, limited product"
+},
+"52": {
+"d": "An independent coding agent that carries out whole tasks",
+"pro": "Works alone on tasks",
+"con": "Expensive, and output is not guaranteed"
+},
+"53": {
+"d": "A coding agent from Google on GitHub",
+"pro": "Works in the background",
+"con": "Limited to the platform"
+},
+"54": {
+"d": "A platform of coding agents for companies",
+"pro": "Enterprise-grade with strong integrations",
+"con": "Expensive"
+},
+"55": {
+"d": "A smart terminal with a command assistant",
+"pro": "Speeds up the command line",
+"con": "Not a replacement for an editor"
+},
+"56": {
+"d": "AI quality and testing tools",
+"pro": "Raises test coverage",
+"con": "Complex initial setup"
+},
+"57": {
+"d": "Automatic code review on pull requests",
+"pro": "Catches problems early",
+"con": "Lots of noise"
+},
+"58": {
+"d": "Code review with full understanding of the repository",
+"pro": "Deep review",
+"con": "Expensive for large teams"
+},
+"59": {
+"d": "A free code assistant from Codeium",
+"pro": "Free for personal use",
+"con": "Limited features"
+},
+"60": {
+"d": "A database with a SQL assistant and ready interfaces",
+"pro": "Speeds up building the backend",
+"con": "Tied to their platform"
+},
+"61": {
+"d": "Vercel's library for building AI apps",
+"pro": "A fast reference while building",
+"con": "A library, not a finished product"
+},
+"62": {
+"d": "A framework for building LLM applications",
+"pro": "Flexible, with many tools",
+"con": "A learning curve"
+},
+"63": {
+"d": "A framework for connecting models to your data",
+"pro": "Strong at RAG",
+"con": "Requires coding"
+},
+"64": {
+"d": "A platform of open models and datasets",
+"pro": "The largest model library",
+"con": "Mixed quality"
+},
+"65": {
+"d": "A platform of competitions and datasets for learning",
+"pro": "Data and a community",
+"con": "Not a production tool"
+},
+"66": {
+"d": "Google's cloud notebooks with a free GPU",
+"pro": "Free and easy for learning",
+"con": "Limited resources"
+},
+"67": {
+"d": "A search engine for developers with technical answers",
+"pro": "Fast code answers",
+"con": "Less accurate than the big chat tools"
+},
+"68": {
+"d": "Replit's agent that builds a whole app",
+"pro": "Builds from nothing",
+"con": "Limited on complex projects",
+"note": "Replit Agent is the agent inside Replit itself (same plans and prices)."
+},
+"69": {
+"d": "Build complete apps from a spoken description",
+"pro": "Very easy for non-programmers",
+"con": "Limited customisation",
+"pd": "Free 25 credits · Starter 16 · Builder 40 · Pro 80 · Elite 160 dollars/month (with annual billing)",
+"note": "Has an official Android and iOS app. There is also a path to upload the app to the app stores according to the documentation."
+},
+"70": {
+"d": "Build apps with agents from a description",
+"pro": "Produces a working product fast",
+"con": "Average code quality",
+"pd": "Free 10 credits · Standard $20/month ($17 yearly) with 100 credits · a higher plan $200/month ($167 yearly)",
+"note": "Builds web and iOS and Android apps with Expo (React Native)."
+},
+"71": {
+"d": "Build apps without coding through a visual interface",
+"pro": "Strong for simple products",
+"con": "Limited deep customisation",
+"pd": "See bubble.io/pricing (prices were not verified in the December check)",
+"note": "Bubble AI Agent, Agent 2 and Bubble MCP were announced on 6 October 2026."
+},
+"72": {
+"d": "Build mobile apps from spreadsheets",
+"pro": "Fast for simple ideas",
+"con": "Limited ability",
+"pd": "Free · 25 · 50 · 125 dollars/month (plan names are on the official page). Annual plans are \"coming soon\"",
+"note": "It became the GlideOS platform for internal work apps."
+},
+"73": {
+"d": "Build internal tools on top of your data",
+"pro": "Fast for internal tools",
+"con": "Tied to Retool"
+},
+"74": {
+"d": "Postman's tools with an API assistant",
+"pro": "Speeds up API testing",
+"con": "Limited AI features"
+},
+"75": {
+"d": "Scans code and libraries for vulnerabilities",
+"pro": "Catches flaws early",
+"con": "Lots of alerts"
+},
+"76": {
+"d": "Error monitoring with AI analysis",
+"pro": "Shows why things break",
+"con": "Expensive at scale"
+},
+"77": {
+"d": "Artistic images at high quality with a distinctive visual style",
+"pro": "The best-looking output on the market",
+"con": "No free plan"
+},
+"78": {
+"d": "Image generation inside ChatGPT with a good grasp of the prompt",
+"pro": "Easy and built into the conversation",
+"con": "Limited control over detail"
+},
+"79": {
+"d": "Google's strong image model for editing while keeping the subject's identity",
+"pro": "Precise edits that keep identity",
+"con": "Availability varies by country"
+},
+"80": {
+"d": "An image model from Adobe that is safe commercially",
+"pro": "Safe for commercial use",
+"con": "Lower quality than competitors"
+},
+"81": {
+"d": "An image platform with several models and free daily credits",
+"pro": "Free credits every day",
+"con": "Inconsistent quality"
+},
+"82": {
+"d": "Strong images that write clear text inside the design",
+"pro": "Most accurate with Latin text",
+"con": "Weak Arabic in images"
+},
+"83": {
+"d": "Stable Diffusion models for generation and editing",
+"pro": "Open and flexible",
+"con": "Needs experience and setup"
+},
+"84": {
+"d": "The FLUX model, high quality and partly open",
+"pro": "High quality and flexible",
+"con": "Commercial use is restricted"
+},
+"85": {
+"d": "Image generation and vector design (SVG)",
+"pro": "Produces editable vectors",
+"con": "Less known library"
+},
+"86": {
+"d": "Image generation and enhancement in real time",
+"pro": "Fast and interactive",
+"con": "Many features are paid"
+},
+"87": {
+"d": "Image generation and editing with a simple interface",
+"pro": "Easy for beginners",
+"con": "Average quality"
+},
+"88": {
+"d": "An image generation community with enhancement tools",
+"pro": "A large community",
+"con": "Dated interface"
+},
+"89": {
+"d": "Image generation inside Canva for editing afterwards",
+"pro": "Built into a design editor",
+"con": "Lower quality than specialists"
+},
+"90": {
+"d": "Free image generation from Microsoft",
+"pro": "Completely free",
+"con": "Usage restrictions"
+},
+"91": {
+"d": "A search engine for AI images and their prompts",
+"pro": "Inspiration for prompts",
+"con": "Not a generation tool"
+},
+"92": {
+"d": "A community of Stable Diffusion models",
+"pro": "Ready models in every style",
+"con": "Sometimes unfiltered content"
+},
+"93": {
+"d": "Stock assets and images with AI generation",
+"pro": "A huge library of licensed assets",
+"con": "Complicated licensing"
+},
+"94": {
+"d": "Background removal and product photo editing",
+"pro": "Fast on product photos",
+"con": "Limited features"
+},
+"95": {
+"d": "(Retired as a standalone site from 1 December 2026) used to remove backgrounds automatically with high accuracy. The web tool moved to Canva and the API to Leonardo.Ai",
+"pro": "Free at ordinary quality",
+"con": "Limits on high resolution"
+},
+"96": {
+"d": "Fast AI image editing tools",
+"pro": "Small, useful tools",
+"con": "Each tool is separate"
+},
+"97": {
+"d": "Improves the resolution of old photos",
+"pro": "Strong upscaling results",
+"con": "A one-off payment"
+},
+"98": {
+"d": "Open-source image upscaling",
+"pro": "Free and open",
+"con": "Needs a strong machine"
+},
+"99": {
+"d": "Enhances image detail at high quality",
+"pro": "Fine detail",
+"con": "Expensive"
+},
+"100": {
+"d": "Edit images inside Photoshop by description",
+"pro": "Professional edits inside the project",
+"con": "Needs an Adobe subscription"
+},
+"101": {
+"d": "An online image editor with AI tools",
+"pro": "Easy and partly free",
+"con": "Ads, and limited"
+},
+"102": {
+"d": "A full image editor with AI tools",
+"pro": "All the tools in one place",
+"con": "Average quality"
+},
+"103": {
+"d": "AI enhancement for photographs",
+"pro": "Automatic photo improvement",
+"con": "Expensive and machine-limited"
+},
+"104": {
+"d": "OpenAI's video model inside ChatGPT",
+"pro": "High realism in short scenes",
+"con": "Short clips, high cost"
+},
+"105": {
+"d": "Google's video model with cinematic quality",
+"pro": "High quality and good prompt understanding",
+"con": "Limited availability"
+},
+"106": {
+"d": "An AI video studio with generation and editing",
+"pro": "Professional control over movement",
+"con": "Expensive for serious use"
+},
+"107": {
+"d": "Short videos from simple prompts",
+"pro": "Easy and fast",
+"con": "Very short durations"
+},
+"108": {
+"d": "Video generation from Luma with cinematic quality",
+"pro": "Smooth camera movement",
+"con": "Limited use"
+},
+"109": {
+"d": "A Chinese video model with high quality at a lower price",
+"pro": "Cheapest credits on the market",
+"con": "Limited interface and support"
+},
+"110": {
+"d": "A video model from MiniMax with close quality",
+"pro": "Low price, high quality",
+"con": "Content restrictions"
+},
+"111": {
+"d": "Advanced control tools for video movement",
+"pro": "Precise control of movement",
+"con": "Complex for beginners"
+},
+"112": {
+"d": "Short video generation for social media",
+"pro": "Fast and simple",
+"con": "Average quality"
+},
+"113": {
+"d": "An open video model from Alibaba",
+"pro": "Open and free",
+"con": "Needs a strong GPU"
+},
+"114": {
+"d": "Open-source video generation",
+"pro": "Open and free",
+"con": "Slow and immature"
+},
+"115": {
+"d": "Avatars and talking video in many languages",
+"pro": "High-quality dubbing and avatars",
+"con": "Expensive, and needs checking"
+},
+"116": {
+"d": "Training avatars for companies",
+"pro": "Professional for corporate training",
+"con": "Expensive and restrictive"
+},
+"117": {
+"d": "A talking avatar from a single photo",
+"pro": "Fast and easy",
+"con": "Movement looks artificial"
+},
+"118": {
+"d": "Edit video by text, with automatic captions",
+"pro": "Easy for social media",
+"con": "Limited features"
+},
+"119": {
+"d": "A popular video editor with AI tools",
+"pro": "Free and powerful",
+"con": "Many features sit behind the paid tier"
+},
+"120": {
+"d": "Video and podcast editing through the transcript",
+"pro": "Fast editing by talking",
+"con": "Expensive at heavy use"
+},
+"121": {
+"d": "Cuts viral clips out of long videos",
+"pro": "Saves a lot of cutting time",
+"con": "Sometimes picks the wrong moment"
+},
+"122": {
+"d": "Turns long videos into short clips",
+"pro": "Fast to produce",
+"con": "Average choice of moments"
+},
+"123": {
+"d": "Animated captions in ready styles",
+"pro": "Fast and ready for social",
+"con": "A monthly subscription"
+},
+"124": {
+"d": "Turns an article into a video automatically",
+"pro": "Easy for text content",
+"con": "Poor image quality"
+},
+"125": {
+"d": "A whole video from a text description",
+"pro": "Saves the whole production",
+"con": "Limited control"
+},
+"126": {
+"d": "Turns text into voice and video in many languages",
+"pro": "Supports many languages",
+"con": "Average quality"
+},
+"127": {
+"d": "Turns articles into short videos",
+"pro": "Fast for companies",
+"con": "Repetitive templates"
+},
+"128": {
+"d": "An online video editor with AI tools",
+"pro": "Easy, with fast sharing",
+"con": "Limited for complex editing"
+},
+"129": {
+"d": "A collaborative online video editor",
+"pro": "Easy to collaborate",
+"con": "Slower than a local app"
+},
+"130": {
+"d": "A video editor with AI tools for beginners",
+"pro": "Easy, at a fair price",
+"con": "Limited professional features"
+},
+"131": {
+"d": "Professional editing with AI tools",
+"pro": "The industry standard",
+"con": "Expensive, and needs experience"
+},
+"132": {
+"d": "Professional editing and colour grading",
+"pro": "Free and very powerful",
+"con": "Needs a strong machine and experience"
+},
+"133": {
+"d": "Upscales old video",
+"pro": "Strong results",
+"con": "Slow and expensive"
+},
+"134": {
+"d": "Talking characters in video from a photo",
+"pro": "Fast for short content",
+"con": "Average movement quality"
+},
+"135": {
+"d": "Text to speech and voice cloning at high quality",
+"pro": "The best voice on the market",
+"con": "Arabic sounds less natural"
+},
+"136": {
+"d": "Generates complete songs with words and melody",
+"pro": "Produces a whole song quickly",
+"con": "Weak Arabic, and rights are unclear"
+},
+"137": {
+"d": "Generates music and songs with clean audio",
+"pro": "High audio quality",
+"con": "Smaller library"
+},
+"138": {
+"d": "Generates effects and music from a description",
+"pro": "Ready-made effects",
+"con": "Short durations"
+},
+"139": {
+"d": "Composes classical and orchestral music",
+"pro": "Orchestral quality",
+"con": "Limited on modern styles"
+},
+"140": {
+"d": "Customisable background music",
+"pro": "Licensed for use",
+"con": "No vocals"
+},
+"141": {
+"d": "Background music for video",
+"pro": "Licensed and easy",
+"con": "Repetitive style"
+},
+"142": {
+"d": "Background music for podcasts and video",
+"pro": "Licensed and cheap",
+"con": "Limited options"
+},
+"143": {
+"d": "Professional voice-over voices for presentations",
+"pro": "Easy, with a comfortable interface",
+"con": "Less varied voices"
+},
+"144": {
+"d": "Reads books and documents aloud",
+"pro": "Reads anything quickly",
+"con": "The voice sounds synthetic"
+},
+"145": {
+"d": "Professional advertising voices",
+"pro": "Advertising quality",
+"con": "Expensive"
+},
+"146": {
+"d": "Voice cloning and enterprise audio",
+"pro": "Fine control over the voice",
+"con": "Technical and expensive"
+},
+"147": {
+"d": "Instant voices with low latency",
+"pro": "Very fast for interaction",
+"con": "Limited languages"
+},
+"148": {
+"d": "Multilingual voices for video",
+"pro": "Supports many languages",
+"con": "Not the best quality"
+},
+"149": {
+"d": "A text reader with natural voices",
+"pro": "Partly free and easy",
+"con": "Paid features"
+},
+"150": {
+"d": "Open-source speech to text",
+"pro": "Free and accurate in Arabic",
+"con": "Needs technical setup"
+},
+"151": {
+"d": "Records and transcribes meetings with summaries",
+"pro": "Summaries ready to use",
+"con": "Weak Arabic"
+},
+"152": {
+"d": "Human and automatic transcription at high accuracy",
+"pro": "High accuracy",
+"con": "Expensive"
+},
+"153": {
+"d": "Transcription and review for journalists and researchers",
+"pro": "Accurate and organised",
+"con": "Paid"
+},
+"154": {
+"d": "A high-accuracy audio transcription API",
+"pro": "High accuracy, easy integration",
+"con": "Paid per use"
+},
+"155": {
+"d": "A fast transcription API for companies",
+"pro": "Fast and scalable",
+"con": "Paid"
+},
+"156": {
+"d": "Removes noise from calls",
+"pro": "Improves calls instantly",
+"con": "Does not fix complex recordings"
+},
+"157": {
+"d": "Improves the quality of recorded audio",
+"pro": "Strong enhancement results",
+"con": "Limited on long files"
+},
+"158": {
+"d": "Automatic audio processing for podcasts",
+"pro": "Saves editing time",
+"con": "Technical interface"
+},
+"159": {
+"d": "Separates vocals from music",
+"pro": "Accurate separation",
+"con": "Paid"
+},
+"160": {
+"d": "Splits a song into tracks for practice",
+"pro": "Useful for musicians",
+"con": "Limited quality"
+},
+"161": {
+"d": "Build a voice assistant through an API",
+"pro": "Fast to build a voice bot",
+"con": "Technical"
+},
+"162": {
+"d": "Voice agents for phone calls",
+"pro": "High call quality",
+"con": "Paid per minute"
+},
+"163": {
+"d": "Voices that read emotional tone",
+"pro": "Understands feeling in the voice",
+"con": "Technical and specialist"
+},
+"164": {
+"d": "An open-source audio model",
+"pro": "Free and open",
+"con": "Unstable"
+},
+"165": {
+"d": "Open-source voices",
+"pro": "Free and open",
+"con": "The project stopped"
+},
+"166": {
+"d": "A smart meeting recorder that turns audio into notes",
+"pro": "Works offline",
+"con": "Limited Arabic"
+},
+"167": {
+"d": "An English corrector that works everywhere",
+"pro": "Fixes style and tone",
+"con": "No Arabic correction"
+},
+"168": {
+"d": "A marketing writing platform with a brand voice",
+"pro": "A consistent voice for the team",
+"con": "Expensive next to ChatGPT"
+},
+"169": {
+"d": "Fast marketing copy",
+"pro": "Easy, quick to start",
+"con": "Generic output"
+},
+"170": {
+"d": "Content writing with SEO improvement",
+"pro": "Combines search with writing",
+"con": "Average quality"
+},
+"171": {
+"d": "Short-form writing at a low price",
+"pro": "Very cheap",
+"con": "Limited ability"
+},
+"172": {
+"d": "Rewriting, summarising and checking English",
+"pro": "Fast at rewriting",
+"con": "No Arabic"
+},
+"173": {
+"d": "Rewrites sentences in a better style",
+"pro": "Precise style suggestions",
+"con": "Limited on long texts"
+},
+"174": {
+"d": "AI inside Notion for search, writing and tasks",
+"pro": "Built into your workspace",
+"con": "No longer available on its own"
+},
+"175": {
+"d": "Fiction writing and help with narrative",
+"pro": "Strong at fiction",
+"con": "Not for professional writing"
+},
+"176": {
+"d": "Writes stories and characters without restrictions",
+"pro": "Complete freedom of content",
+"con": "Unfiltered content"
+},
+"177": {
+"d": "Open-source language correction",
+"pro": "Free and supports many languages",
+"con": "Less accurate on style"
+},
+"178": {
+"d": "Improves English writing style",
+"pro": "Simple and clear",
+"con": "English only"
+},
+"179": {
+"d": "Detailed writing style analysis",
+"pro": "Deep style reports",
+"con": "Heavier and slower"
+},
+"180": {
+"d": "Rewrites text to lower the chance of AI detection",
+"pro": "Gets past AI detectors",
+"con": "Not ethically sound"
+},
+"181": {
+"d": "Detects text written by AI",
+"pro": "Catches most AI text",
+"con": "Flags human writing too"
+},
+"182": {
+"d": "Detects academic plagiarism",
+"pro": "The universities' standard",
+"con": "Expensive, institutional"
+},
+"183": {
+"d": "Ad copy with automatic optimisation",
+"pro": "Combines marketing with writing",
+"con": "Narrow scope"
+},
+"184": {
+"d": "Analyses job-ad language and inclusive writing",
+"pro": "Useful for HR",
+"con": "Very specialised"
+},
+"185": {
+"d": "Fast email with a writing assistant",
+"pro": "Fast and tidy",
+"con": "Expensive"
+},
+"186": {
+"d": "Smart email with summaries and replies",
+"pro": "Saves email time",
+"con": "Limited to Google"
+},
+"187": {
+"d": "Deep research with sources and long reports",
+"pro": "Organised research reports",
+"con": "Takes time and credits"
+},
+"188": {
+"d": "Deep research inside ChatGPT with reports and sources",
+"pro": "Built into a strong chat",
+"con": "Limits run out fast"
+},
+"189": {
+"d": "Deep research from Google with full reports",
+"pro": "Free with a Google plan",
+"con": "Less depth than competitors"
+},
+"190": {
+"d": "Google search with AI and direct answers",
+"pro": "Built into the search engine",
+"con": "Less visible sourcing"
+},
+"191": {
+"d": "Search from Microsoft with Copilot answers",
+"pro": "Free and built in",
+"con": "Average quality"
+},
+"192": {
+"d": "An independent search engine with strong privacy",
+"pro": "Privacy and clean results",
+"con": "Paid for features"
+},
+"193": {
+"d": "A paid search engine with high-quality results",
+"pro": "Very clean results",
+"con": "A monthly fee"
+},
+"194": {
+"d": "Semantic search aimed at developers",
+"pro": "Accurate semantic results",
+"con": "Technical"
+},
+"195": {
+"d": "Search built for AI applications",
+"pro": "An easy search API",
+"con": "Paid per use"
+},
+"196": {
+"d": "Answers drawn from peer-reviewed research",
+"pro": "Ties every sentence to a paper",
+"con": "Limited to the scientific scope"
+},
+"197": {
+"d": "A literature review assistant with extraction tables",
+"pro": "Saves weeks of reading",
+"con": "Arabic research is almost absent"
+},
+"198": {
+"d": "Analyses citations and how reliable a paper is",
+"pro": "Shows the strength of the evidence",
+"con": "Very specialised"
+},
+"199": {
+"d": "A huge free research index",
+"pro": "Free and wide",
+"con": "No smart analysis"
+},
+"200": {
+"d": "Reads scientific papers with AI help",
+"pro": "Explains difficult papers",
+"con": "Paid for the full tools"
+},
+"201": {
+"d": "Tracks papers connected to your topic",
+"pro": "Draws a research network",
+"con": "Dated interface"
+},
+"202": {
+"d": "Maps research and citation networks",
+"pro": "Visual and useful",
+"con": "Limited functions"
+},
+"203": {
+"d": "Deep academic search using agents",
+"pro": "High depth",
+"con": "Limited and slow"
+},
+"204": {
+"d": "Reads your sources, answers from them and makes a podcast",
+"pro": "Answers only from your sources",
+"con": "Does not search the web"
+},
+"205": {
+"d": "Search and an agent that assembles reports",
+"pro": "Covers whole research tasks",
+"con": "Mixed results"
+},
+"206": {
+"d": "Multilingual search with organised answers",
+"pro": "Good language support",
+"con": "Smaller source library"
+},
+"207": {
+"d": "A search engine with no ads and no tracking",
+"pro": "Full privacy",
+"con": "Less rich results"
+},
+"208": {
+"d": "Internal search across company documents",
+"pro": "Reaches company knowledge",
+"con": "Enterprise and expensive"
+},
+"209": {
+"d": "Search and summarising across Atlassian tools",
+"pro": "Built into Jira and Confluence",
+"con": "Limited to the platform"
+},
+"210": {
+"d": "A bot that records, transcribes and summarises meetings",
+"pro": "Extracts tasks and decisions",
+"con": "Weak Arabic"
+},
+"211": {
+"d": "Free meeting notes at high quality",
+"pro": "Free and fast",
+"con": "Fewer features"
+},
+"212": {
+"d": "Local, private meeting notes",
+"pro": "No bot joins the meeting",
+"con": "Mainly English"
+},
+"213": {
+"d": "Record and share meetings",
+"pro": "More free than others",
+"con": "Less analysis"
+},
+"214": {
+"d": "Meeting analysis and engagement reports",
+"pro": "Useful engagement reports",
+"con": "Average accuracy"
+},
+"215": {
+"d": "Sales meeting analysis",
+"pro": "Useful for sales teams",
+"con": "Expensive"
+},
+"216": {
+"d": "Transcribes lectures and meetings in many languages",
+"pro": "Good language support",
+"con": "Average Arabic"
+},
+"217": {
+"d": "Meeting notes with translation",
+"pro": "Live translation",
+"con": "Average quality"
+},
+"218": {
+"d": "Meeting summaries inside Zoom",
+"pro": "Free with Zoom",
+"con": "Limited features"
+},
+"219": {
+"d": "AI inside Word, Excel and Teams",
+"pro": "Built into Office",
+"con": "Expensive per user"
+},
+"220": {
+"d": "Google's assistant built into Workspace apps",
+"pro": "Built into Google",
+"con": "Features vary by plan"
+},
+"221": {
+"d": "A workspace for notes and projects",
+"pro": "Strong, flexible organisation",
+"con": "AI costs extra"
+},
+"222": {
+"d": "Notes that organise themselves with AI",
+"pro": "Automatic organisation",
+"con": "Still a new product"
+},
+"223": {
+"d": "Encrypted notes with an AI assistant",
+"pro": "Strong privacy",
+"con": "Expensive"
+},
+"224": {
+"d": "Local notes in plain text",
+"pro": "Free, and your data stays with you",
+"con": "Needs plugins for AI"
+},
+"225": {
+"d": "An old notes app with new AI features",
+"pro": "Familiar and well known",
+"con": "Fell behind competitors"
+},
+"226": {
+"d": "Task management with AI features",
+"pro": "Simple and fast",
+"con": "Limited AI"
+},
+"227": {
+"d": "Automatic scheduling of tasks into the calendar",
+"pro": "Plans your day",
+"con": "Expensive"
+},
+"228": {
+"d": "Books time for tasks automatically",
+"pro": "Protects focus time",
+"con": "Limited to Google"
+},
+"229": {
+"d": "Optimises the calendar and cuts meetings",
+"pro": "Frees up time",
+"con": "Enterprise"
+},
+"230": {
+"d": "Books appointments and meetings",
+"pro": "Easy and partly free",
+"con": "Paid features"
+},
+"231": {
+"d": "A fast command palette with AI commands",
+"pro": "Fastest route to everything",
+"con": "Mainly Mac"
+},
+"232": {
+"d": "Project and task management for developers",
+"pro": "Fast and tidy",
+"con": "AI features still basic"
+},
+"233": {
+"d": "Task management with AI for teams",
+"pro": "End-to-end organisation",
+"con": "Complex for small teams"
+},
+"234": {
+"d": "Tasks and documents with AI",
+"pro": "Everything in one place",
+"con": "Slow with large teams"
+},
+"235": {
+"d": "Tables and databases with AI features",
+"pro": "Structured, automatic data",
+"con": "Expensive"
+},
+"236": {
+"d": "Tasks and projects with AI agents",
+"pro": "Ready-made agents",
+"con": "Interface is not easy"
+},
+"237": {
+"d": "Networked notes built on nodes",
+"pro": "Free-form thinking",
+"con": "A learning curve"
+},
+"238": {
+"d": "An assistant for PDFs inside Acrobat",
+"pro": "Answers from the document",
+"con": "Needs an Adobe subscription"
+},
+"239": {
+"d": "Simple chat over a PDF",
+"pro": "Fast and direct",
+"con": "One file at a time"
+},
+"240": {
+"d": "Document analysis at large scale",
+"pro": "Handles huge files",
+"con": "Paid"
+},
+"241": {
+"d": "Ask questions about your documents",
+"pro": "Easy and partly free",
+"con": "Limited accuracy"
+},
+"242": {
+"d": "Records work steps as an illustrated guide",
+"pro": "Saves documentation time",
+"con": "Paid features"
+},
+"243": {
+"d": "Screen video with summarising and transcripts",
+"pro": "Easy to share",
+"con": "Limited AI features"
+},
+"244": {
+"d": "Collaborative screen recording with editing",
+"pro": "Easy for teams",
+"con": "Paid"
+},
+"245": {
+"d": "A whole presentation from a description or file",
+"pro": "Fastest from idea to file",
+"con": "Arabic layout needs adjusting"
+},
+"246": {
+"d": "Slides that lay themselves out",
+"pro": "Consistent professional look",
+"con": "Little flexibility"
+},
+"247": {
+"d": "Collaborative presentations for teams",
+"pro": "Strong collaboration",
+"con": "Needs a subscription"
+},
+"248": {
+"d": "A slides add-on inside Google Slides",
+"pro": "Built into Slides",
+"con": "Limited features"
+},
+"249": {
+"d": "Turns text into a Slides deck",
+"pro": "Very fast",
+"con": "Simple design"
+},
+"250": {
+"d": "Presentations that zoom and move non-linearly",
+"pro": "A different presentation style",
+"con": "Not for every use"
+},
+"251": {
+"d": "All-round design for social, slides and video",
+"pro": "Very easy, with a huge template library",
+"con": "Design looks generic"
+},
+"252": {
+"d": "Interface design at industry standard",
+"pro": "Full control and team integration",
+"con": "A learning curve"
+},
+"253": {
+"d": "Turns a Figma design into code",
+"pro": "Connects design to code",
+"con": "Still limited"
+},
+"254": {
+"d": "Build sites and interactive design",
+"pro": "Fast, modern results",
+"con": "Expensive as you grow"
+},
+"255": {
+"d": "Turns a rough sketch into an interface",
+"pro": "Fast for prototypes",
+"con": "Average quality"
+},
+"256": {
+"d": "Generates interfaces from a description, from Google",
+"pro": "Free and fast",
+"con": "Still experimental"
+},
+"257": {
+"d": "Generates site sitemaps and sections",
+"pro": "Saves planning time",
+"con": "Limited to the web"
+},
+"258": {
+"d": "Generates a logo and a simple identity",
+"pro": "Fast and cheap",
+"con": "The logo is not unique"
+},
+"259": {
+"d": "Generates a logo with a professional style",
+"pro": "Tidy results",
+"con": "Limited editing"
+},
+"260": {
+"d": "Suggests colour palettes",
+"pro": "Inspiration for colour",
+"con": "A single tool"
+},
+"261": {
+"d": "Fast design from Adobe with AI",
+"pro": "Strong editing tools",
+"con": "Harder interface"
+},
+"262": {
+"d": "Posters and images from Microsoft",
+"pro": "Free and easy",
+"con": "Limited templates"
+},
+"263": {
+"d": "Presentations and infographics",
+"pro": "Professional templates",
+"con": "Less well known"
+},
+"264": {
+"d": "Interactive 3D objects and interfaces",
+"pro": "Three-dimensional interaction",
+"con": "Needs learning"
+},
+"265": {
+"d": "Professional websites without code",
+"pro": "Precise design control",
+"con": "A learning curve"
+},
+"266": {
+"d": "Builds a site from a description",
+"pro": "Very fast",
+"con": "Limited customisation"
+},
+"267": {
+"d": "Generates a whole site in minutes",
+"pro": "The fastest small site",
+"con": "Limited quality"
+},
+"268": {
+"d": "Turns text or an image into a 3D model",
+"pro": "Fast generation",
+"con": "Not ready to use as-is"
+},
+"269": {
+"d": "Generates 3D models quickly and cheaply",
+"pro": "Faster and cheaper",
+"con": "Less fine detail"
+},
+"270": {
+"d": "Generates 3D models at high quality",
+"pro": "Accurate results",
+"con": "Slower"
+},
+"271": {
+"d": "Turns models into 3D with human review",
+"pro": "Production quality",
+"con": "Expensive"
+},
+"272": {
+"d": "Generates game assets in a chosen style",
+"pro": "Keeps the game's style",
+"con": "Specialist"
+},
+"273": {
+"d": "Analyses your data files by talking",
+"pro": "Works without coding",
+"con": "Gets dirty data wrong"
+},
+"274": {
+"d": "AI inside Power BI for reports and questions",
+"pro": "Enterprise, built on your data",
+"con": "Every user needs a licence"
+},
+"275": {
+"d": "Data analysis and visualisation with AI",
+"pro": "Strong visuals",
+"con": "Expensive and complex"
+},
+"276": {
+"d": "Collaborative analysis notebooks with AI",
+"pro": "Collaboration and SQL",
+"con": "Needs technical knowledge"
+},
+"277": {
+"d": "Data analysis notebooks with AI",
+"pro": "Combines code and analysis",
+"con": "Paid"
+},
+"278": {
+"d": "Charts for journalism and reports",
+"pro": "Fast and tidy",
+"con": "Not for analysis"
+},
+"279": {
+"d": "Spreadsheets with AI and API access",
+"pro": "Data and automation",
+"con": "Limited size"
+},
+"280": {
+"d": "Turns a description into an Excel formula",
+"pro": "Fast with formulas",
+"con": "Average accuracy"
+},
+"281": {
+"d": "AI inside Excel for analysis and formulas",
+"pro": "Built into Office",
+"con": "Needs a licence"
+},
+"282": {
+"d": "A data platform with AI and BI features",
+"pro": "Enterprise and powerful",
+"con": "Expensive"
+},
+"283": {
+"d": "AI inside Snowflake for querying",
+"pro": "Enterprise",
+"con": "Limited to the platform"
+},
+"284": {
+"d": "A vector database for applications",
+"pro": "A standard in RAG",
+"con": "Paid at scale"
+},
+"285": {
+"d": "An open vector database",
+"pro": "Open and flexible",
+"con": "You have to run it"
+},
+"286": {
+"d": "A fast vector database",
+"pro": "Fast and light",
+"con": "Fewer features"
+},
+"287": {
+"d": "A vector database for small projects",
+"pro": "Easy and free",
+"con": "Limited size"
+},
+"288": {
+"d": "Turns images and equations into text and formulas",
+"pro": "Accurate with equations",
+"con": "Specialist"
+},
+"289": {
+"d": "The best-known automation platform, linking thousands of apps",
+"pro": "The largest integration library",
+"con": "Expensive as tasks grow"
+},
+"290": {
+"d": "Visual automation, cheaper than Zapier",
+"pro": "Cheaper per operation",
+"con": "A steeper learning curve"
+},
+"291": {
+"d": "Open-source automation with AI agents",
+"pro": "Free self-hosted, full control",
+"con": "Needs technical knowledge"
+},
+"292": {
+"d": "Simple automation between well-known apps",
+"pro": "Free and easy",
+"con": "Very limited"
+},
+"293": {
+"d": "Code-level automation for developers",
+"pro": "Highly flexible",
+"con": "Technical"
+},
+"294": {
+"d": "Build AI agents for your team",
+"pro": "Covers several tasks",
+"con": "Enterprise"
+},
+"295": {
+"d": "Build personal agents without code",
+"pro": "Easy for non-technical people",
+"con": "Limited features"
+},
+"296": {
+"d": "An independent agent that carries out tasks on the web",
+"pro": "Works alone on whole tasks",
+"con": "Expensive, results not guaranteed"
+},
+"297": {
+"d": "An agent inside ChatGPT that carries out tasks",
+"pro": "Built into a strong chat",
+"con": "Slow on long tasks"
+},
+"298": {
+"d": "An agent for research and multi-step tasks",
+"pro": "Combines research and execution",
+"con": "Mixed quality"
+},
+"299": {
+"d": "An open library for controlling the browser",
+"pro": "Full flexibility",
+"con": "Technical"
+},
+"300": {
+"d": "Browser infrastructure for agents",
+"pro": "Runs at scale",
+"con": "Enterprise and expensive"
+},
+"301": {
+"d": "A framework for building teams of agents",
+"pro": "Clear role coordination",
+"con": "Requires coding"
+},
+"302": {
+"d": "A framework from Microsoft for agents",
+"pro": "Flexible, well documented",
+"con": "Complex"
+},
+"303": {
+"d": "A framework for building multi-agent systems",
+"pro": "Organised and powerful",
+"con": "Needs experience"
+},
+"304": {
+"d": "OpenAI's tools for building agents",
+"pro": "Integrated with their models",
+"con": "Limited to their stack"
+},
+"305": {
+"d": "An open platform for building AI applications",
+"pro": "Interface and workflows",
+"con": "Needs setup"
+},
+"306": {
+"d": "Build AI applications with a node interface",
+"pro": "Visually easy",
+"con": "Limited on complex logic"
+},
+"307": {
+"d": "Open AI flow building",
+"pro": "Flexible and open",
+"con": "Needs technical skill"
+},
+"308": {
+"d": "Build voice and text chat bots",
+"pro": "Purpose-built for conversation",
+"con": "Paid"
+},
+"309": {
+"d": "Build chat bots for companies",
+"pro": "Many integrations",
+"con": "Needs setup"
+},
+"310": {
+"d": "Build enterprise AI applications",
+"pro": "Permissions and security",
+"con": "Expensive"
+},
+"311": {
+"d": "Automation with AI agents for repeated tasks",
+"pro": "Easy for non-technical people",
+"con": "Limited features"
+},
+"312": {
+"d": "Agents inside Zapier",
+"pro": "Built into Zapier's integrations",
+"con": "Limited by the plan"
+},
+"313": {
+"d": "Browser automation without code",
+"pro": "Easy for web tasks",
+"con": "Fragile when sites change"
+},
+"314": {
+"d": "A support agent that resolves tickets from your knowledge",
+"pro": "Cuts support cost",
+"con": "Expensive for small companies"
+},
+"315": {
+"d": "AI inside Zendesk for triage and replies",
+"pro": "Built into an existing ticketing system",
+"con": "Not a standalone agent"
+},
+"316": {
+"d": "A smart support agent that learns from your data",
+"pro": "Handles complex enquiries",
+"con": "Expensive"
+},
+"317": {
+"d": "Simple customer support with a bot",
+"pro": "Easy and cheap",
+"con": "Less capable"
+},
+"318": {
+"d": "Live chat with AI",
+"pro": "Cheap and simple",
+"con": "Limited"
+},
+"319": {
+"d": "A bot from your site content",
+"pro": "Quick to set up",
+"con": "Limited intelligence"
+},
+"320": {
+"d": "A custom bot from your data",
+"pro": "Flexible customisation",
+"con": "Needs setup"
+},
+"321": {
+"d": "An enterprise support agent at high quality",
+"pro": "The best reply quality",
+"con": "Very expensive"
+},
+"322": {
+"d": "A support agent for large companies",
+"pro": "High accuracy",
+"con": "Enterprise"
+},
+"323": {
+"d": "A customer service platform with AI",
+"pro": "Unified data",
+"con": "Less widespread"
+},
+"324": {
+"d": "Support for Shopify stores",
+"pro": "Built into the store",
+"con": "Limited to one platform"
+},
+"325": {
+"d": "Chat automation on Messenger and Instagram",
+"pro": "Covers Meta channels",
+"con": "Meta policy restrictions"
+},
+"326": {
+"d": "Manages conversations across channels",
+"pro": "Every channel in one place",
+"con": "Paid"
+},
+"327": {
+"d": "WhatsApp support for companies",
+"pro": "Purpose-built for WhatsApp",
+"con": "Limited to one channel"
+},
+"328": {
+"d": "AI inside HubSpot for sales and marketing",
+"pro": "Customer data in one place",
+"con": "Expensive on higher plans"
+},
+"329": {
+"d": "Sales agents from Salesforce",
+"pro": "Enterprise and powerful",
+"con": "More expensive and complex"
+},
+"330": {
+"d": "A prospect database with automated outreach",
+"pro": "The largest B2B database",
+"con": "Data sometimes out of date"
+},
+"331": {
+"d": "Enriches data and personalises sales messages",
+"pro": "Deep personalisation",
+"con": "Costlier, and needs skill"
+},
+"332": {
+"d": "Automates sales sequences",
+"pro": "Organised for large teams",
+"con": "Expensive"
+},
+"333": {
+"d": "Analyses sales calls",
+"pro": "Shows why deals are lost",
+"con": "Recording calls is sensitive"
+},
+"334": {
+"d": "Sales forecasting and deal analysis",
+"pro": "Accurate forecasts",
+"con": "Enterprise"
+},
+"335": {
+"d": "An automated sales agent that replies and follows up",
+"pro": "Covers many tasks",
+"con": "Mixed quality"
+},
+"336": {
+"d": "Sends cold email at volume",
+"pro": "Good sending price",
+"con": "Needs a protected domain"
+},
+"337": {
+"d": "Personalised outreach sequences",
+"pro": "Good personalisation",
+"con": "Paid per seat"
+},
+"338": {
+"d": "Email marketing with AI",
+"pro": "Easy for beginners",
+"con": "Basic AI features"
+},
+"339": {
+"d": "Marketing automation for e-commerce",
+"pro": "Purpose-built for stores",
+"con": "Expensive at scale"
+},
+"340": {
+"d": "SEO tools with AI",
+"pro": "Strong SEO data",
+"con": "Expensive"
+},
+"341": {
+"d": "Content optimisation for SEO",
+"pro": "Combines research with writing",
+"con": "Paid"
+},
+"342": {
+"d": "SEO and backlink analysis",
+"pro": "The largest SEO database",
+"con": "Very expensive"
+},
+"343": {
+"d": "Long-form content optimisation for SEO",
+"pro": "Saves editing time",
+"con": "Specialist"
+},
+"344": {
+"d": "Automated Meta ads",
+"pro": "Automatic budget optimisation",
+"con": "Less control over detail"
+},
+"345": {
+"d": "Automated Google ads",
+"pro": "Runs itself",
+"con": "Less transparency"
+},
+"346": {
+"d": "Generates ads and creative",
+"pro": "Fast to produce",
+"con": "Average quality"
+},
+"347": {
+"d": "Designs social posts with AI",
+"pro": "Fast for small companies",
+"con": "Repetitive templates"
+},
+"348": {
+"d": "Schedules social posts",
+"pro": "Simple and partly free",
+"con": "Limited analysis"
+},
+"349": {
+"d": "Social management and scheduling",
+"pro": "Complete for teams",
+"con": "Expensive"
+},
+"350": {
+"d": "Monitors reputation and mentions online",
+"pro": "Instant alerts",
+"con": "Paid"
+},
+"351": {
+"d": "Language learning with AI and conversation",
+"pro": "Fun and effective",
+"con": "Content is not Arabic-first"
+},
+"352": {
+"d": "An AI tutor that guides instead of answering",
+"pro": "Builds thinking",
+"con": "Content is English"
+},
+"353": {
+"d": "University courses with certificates",
+"pro": "Accredited content",
+"con": "Not purely AI"
+},
+"354": {
+"d": "Revision cards and quizzes with AI",
+"pro": "Fast revision",
+"con": "Sometimes shallow"
+},
+"355": {
+"d": "Solves problems from a photo, with explanation",
+"pro": "Free and fast",
+"con": "Gives the answer directly"
+},
+"356": {
+"d": "Solves maths from a photo",
+"pro": "Accurate at maths",
+"con": "Limited to its subjects"
+},
+"357": {
+"d": "A strong calculation and maths engine",
+"pro": "Very accurate",
+"con": "Does not teach like a tutor"
+},
+"358": {
+"d": "Homework answers from students",
+"pro": "Free",
+"con": "Quality is unreliable"
+},
+"359": {
+"d": "Solves homework from a photo",
+"pro": "Fast",
+"con": "Average accuracy"
+},
+"360": {
+"d": "Solves maths problems step by step",
+"pro": "Free and simple",
+"con": "Limited"
+},
+"361": {
+"d": "Flashcards with spaced repetition",
+"pro": "Strongest for long-term memory",
+"con": "Dated interface"
+},
+"362": {
+"d": "Learn to speak a language through conversation",
+"pro": "Improves pronunciation",
+"con": "Paid"
+},
+"363": {
+"d": "English pronunciation practice",
+"pro": "Accurate on pronunciation",
+"con": "English only"
+},
+"364": {
+"d": "Conversation with a virtual teacher",
+"pro": "Continuous practice",
+"con": "Limited"
+},
+"365": {
+"d": "Language learning through short sentences",
+"pro": "Quick to start",
+"con": "Limited content"
+},
+"366": {
+"d": "Language learning with a structured course",
+"pro": "A clear curriculum",
+"con": "Not free"
+},
+"367": {
+"d": "Language exchange with real people",
+"pro": "Real practice",
+"con": "Needs care with strangers"
+},
+"368": {
+"d": "AI courses from Andrew Ng",
+"pro": "Trusted content",
+"con": "Not interactive"
+},
+"369": {
+"d": "Practical AI courses",
+"pro": "Practical and direct",
+"con": "Needs the basics"
+},
+"370": {
+"d": "Cloud training from Google",
+"pro": "Google-accredited",
+"con": "Not entirely free"
+},
+"371": {
+"d": "Interactive classroom quizzes",
+"pro": "High engagement",
+"con": "Not purely AI"
+},
+"372": {
+"d": "Tools for teachers preparing lessons",
+"pro": "Saves teacher time",
+"con": "Needs a school subscription"
+},
+"373": {
+"d": "Simplifies texts to different levels",
+"pro": "Useful for teachers",
+"con": "Narrow scope"
+},
+"374": {
+"d": "Summaries and notes from lectures",
+"pro": "Fast summarising",
+"con": "Average accuracy"
+},
+"375": {
+"d": "Study from your files with questions",
+"pro": "Works on your material",
+"con": "Paid"
+},
+"376": {
+"d": "A free alternative to Quizlet",
+"pro": "Free, with AI tools",
+"con": "Smaller library"
+},
+"377": {
+"d": "Improves a CV for applicant tracking systems",
+"pro": "Precise feedback",
+"con": "Paid"
+},
+"378": {
+"d": "Manages a job search",
+"pro": "Organised and complete",
+"con": "Paid features"
+},
+"379": {
+"d": "A CV with AI",
+"pro": "Ready templates",
+"con": "Not distinctive"
+},
+"380": {
+"d": "A CV optimised for applicant tracking systems",
+"pro": "Real improvement",
+"con": "Paid"
+},
+"381": {
+"d": "AI interview practice",
+"pro": "Realistic practice",
+"con": "Paid"
+},
+"382": {
+"d": "Interview practice from Google",
+"pro": "Free and useful",
+"con": "Limited"
+},
+"383": {
+"d": "The most accurate machine translator in European languages",
+"pro": "High style accuracy",
+"con": "Arabic is not its strongest language"
+},
+"384": {
+"d": "A free translator covering more languages than anyone",
+"pro": "Free, with the widest coverage",
+"con": "Weak on long texts"
+},
+"385": {
+"d": "Microsoft's translator, built into Office",
+"pro": "Built into documents",
+"con": "Lower quality than DeepL"
+},
+"386": {
+"d": "Translation with context examples from real texts",
+"pro": "Shows real usage",
+"con": "Not for long translation"
+},
+"387": {
+"d": "A Korean-focused translator",
+"pro": "Best for Korean",
+"con": "Limited languages"
+},
+"388": {
+"d": "A translation platform for teams and translators",
+"pro": "A full translation workflow",
+"con": "Enterprise"
+},
+"389": {
+"d": "Manages translation for apps and sites",
+"pro": "Integrates with developers",
+"con": "Paid"
+},
+"390": {
+"d": "Open-source translation for apps",
+"pro": "Open and flexible",
+"con": "Needs setup"
+},
+"391": {
+"d": "AI video dubbing and translation",
+"pro": "Keeps the original voice",
+"con": "Paid"
+},
+"392": {
+"d": "Live translation for meetings",
+"pro": "Live translation",
+"con": "Enterprise"
+},
+"393": {
+"d": "A context dictionary with translation examples",
+"pro": "Accurate on terminology",
+"con": "Not a full translation tool"
+},
+"394": {
+"d": "Transcribes and summarises medical conversations",
+"pro": "Saves the doctor time",
+"con": "English, and institutional"
+},
+"395": {
+"d": "A medical documentation assistant from Microsoft",
+"pro": "Built into health systems",
+"con": "Enterprise and expensive"
+},
+"396": {
+"d": "An initial medical symptom assessment",
+"pro": "Easily available",
+"con": "Not a diagnosis"
+},
+"397": {
+"d": "A symptom assistant and medical triage",
+"pro": "Evidence-based",
+"con": "Limited geographically"
+},
+"398": {
+"d": "Help with differential diagnosis",
+"pro": "Organises medical thinking",
+"con": "Less documented content"
+},
+"399": {
+"d": "Medical search from peer-reviewed research, free for doctors",
+"pro": "Documented sources",
+"con": "Entirely in English"
+},
+"400": {
+"d": "An AI platform for law firms",
+"pro": "Built on legal workflows",
+"con": "Not available to individuals"
+},
+"401": {
+"d": "US legal research with AI",
+"pro": "A strong case-law database",
+"con": "Limited geographically"
+},
+"402": {
+"d": "Contract review and legal drafting",
+"pro": "Fast at review",
+"con": "Narrower scope"
+},
+"403": {
+"d": "Help with appeals and fines",
+"pro": "Cheap and fast",
+"con": "Mixed reputation and legal limits"
+},
+"404": {
+"d": "Legal services and contract templates",
+"pro": "Cheap and organised",
+"con": "Not legal advice"
+},
+"405": {
+"d": "Enterprise contract management",
+"pro": "A full workflow",
+"con": "Enterprise"
+},
+"406": {
+"d": "AI contract review for law firms",
+"pro": "Accurate analysis",
+"con": "Expensive"
+},
+"407": {
+"d": "Financial data and news analysis",
+"pro": "Institutional data",
+"con": "Expensive"
+},
+"408": {
+"d": "Search across financial reports and market research",
+"pro": "A strong institutional source",
+"con": "Very expensive"
+},
+"409": {
+"d": "An AI personal finance assistant",
+"pro": "Easy interface",
+"con": "Limited data"
+},
+"410": {
+"d": "Spending tracking and financial analysis",
+"pro": "Useful personal analysis",
+"con": "Mainly the US"
+},
+"411": {
+"d": "Extracts data from invoices and receipts",
+"pro": "Accurate for accounting",
+"con": "Paid"
+},
+"412": {
+"d": "Manages company spending with AI",
+"pro": "Saves accounting time",
+"con": "Enterprise"
+},
+"413": {
+"d": "Expenses and reports with AI",
+"pro": "Easy for teams",
+"con": "Limited"
+},
+"414": {
+"d": "An open Arabic model from G42",
+"pro": "The best Arabic understanding",
+"con": "Weaker at reasoning"
+},
+"415": {
+"d": "Open models from TII in Abu Dhabi",
+"pro": "Strong performance, open",
+"con": "Less distinctive in Arabic"
+},
+"416": {
+"d": "Saudi Arabic models",
+"pro": "Built for the Arabic market",
+"con": "Limited access"
+},
+"417": {
+"d": "An Arabic model for analysis and text understanding",
+"pro": "Specialised in processing Arabic",
+"con": "Not a chat model"
+},
+"418": {
+"d": "Open Arabic language processing tools",
+"pro": "Accurate Arabic processing",
+"con": "Technical"
+},
+"419": {
+"d": "Adds Arabic diacritics to text",
+"pro": "Accurate diacritics",
+"con": "A single tool"
+},
+"420": {
+"d": "A Quran memorisation app that listens",
+"pro": "Accurate with recitation",
+"con": "One field only"
+},
+"421": {
+"d": "Azure voices that turn Arabic text into speech",
+"pro": "Official Arabic voices",
+"con": "Technical interface"
+},
+"422": {
+"d": "Google's Arabic voices",
+"pro": "High quality",
+"con": "Paid per use"
+},
+"423": {
+"d": "Whisper models trained on Arabic",
+"pro": "High transcription accuracy",
+"con": "Needs setup"
+},
+"424": {
+"d": "The easiest way to run models on your own machine",
+"pro": "One-command install",
+"con": "Needs a strong machine"
+},
+"425": {
+"d": "A desktop app for running local models",
+"pro": "Easy for non-technical people",
+"con": "Not fully open"
+},
+"426": {
+"d": "A light, fast engine for running models",
+"pro": "Runs on weak hardware",
+"con": "Very technical"
+},
+"427": {
+"d": "An open desktop app for models",
+"pro": "Free, with a comfortable interface",
+"con": "Less mature"
+},
+"428": {
+"d": "Local chat with full privacy",
+"pro": "Works without internet",
+"con": "Limited models"
+},
+"429": {
+"d": "An open web interface for local models",
+"pro": "A ready interface and integrations",
+"con": "You have to run it"
+},
+"430": {
+"d": "An open multi-model chat interface",
+"pro": "Flexible and open",
+"con": "Technical setup"
+},
+"431": {
+"d": "Chat with your documents locally",
+"pro": "Your data stays with you",
+"con": "Limited ability"
+},
+"432": {
+"d": "An advanced interface for running models",
+"pro": "Wide options",
+"con": "Technical"
+},
+"433": {
+"d": "A high-performance inference engine for servers",
+"pro": "Very fast in production",
+"con": "Needs a GPU"
+},
+"434": {
+"d": "A web interface for Stable Diffusion",
+"pro": "The best-known local image interface",
+"con": "Fewer features than ComfyUI"
+},
+"435": {
+"d": "A node editor for image workflows",
+"pro": "Full control",
+"con": "A steep learning curve"
+},
+"436": {
+"d": "An organised local image interface",
+"pro": "Easier than ComfyUI",
+"con": "Less freedom in the workflow"
+},
+"437": {
+"d": "Simple local image generation",
+"pro": "Very easy",
+"con": "Limited features"
+},
+"438": {
+"d": "Meta's family of open models",
+"pro": "Strong and free",
+"con": "Needs resources"
+},
+"439": {
+"d": "Google's small open models",
+"pro": "Light and fast",
+"con": "Limited ability"
+},
+"440": {
+"d": "Microsoft's small models",
+"pro": "Small but relatively strong",
+"con": "Limited on complex tasks"
+},
+"441": {
+"d": "Mistral's open models",
+"pro": "High efficiency",
+"con": "Average Arabic"
+},
+"442": {
+"d": "Qwen's open models",
+"pro": "Strong and multilingual",
+"con": "Needs resources"
+},
+"443": {
+"d": "DeepSeek's open models",
+"pro": "Strong at reasoning",
+"con": "Heavy to run"
+},
+"444": {
+"d": "OpenAI's open models",
+"pro": "High quality and open",
+"con": "Limited size"
+},
+"445": {
+"d": "Private local photo management",
+"pro": "A Google Photos alternative",
+"con": "Needs a server"
+},
+"446": {
+"d": "Chat with your documents entirely locally",
+"pro": "Full privacy",
+"con": "Limited"
+},
+"447": {
+"d": "Speeds up model training",
+"pro": "Saves memory and time",
+"con": "Technical"
+},
+"448": {
+"d": "A framework for training models",
+"pro": "Flexible and strong",
+"con": "Needs experience"
+},
+"449": {
+"d": "The core deep-learning library",
+"pro": "The industry standard",
+"con": "Requires coding"
+},
+"450": {
+"d": "Google's deep-learning library",
+"pro": "Production-ready and strong",
+"con": "Less flexible than PyTorch"
+},
+"451": {
+"d": "A classical machine-learning library",
+"pro": "Easy and strong for data",
+"con": "Not for LLMs"
+},
+"452": {
+"d": "Programmatic access to the GPT models",
+"pro": "The widest tooling ecosystem",
+"con": "Cost rises with use"
+},
+"453": {
+"d": "Programmatic access to the Claude models",
+"pro": "Most accurate on long texts",
+"con": "A smaller tooling ecosystem"
+},
+"454": {
+"d": "Programmatic access to the Gemini models",
+"pro": "A generous free tier",
+"con": "Variable quality"
+},
+"455": {
+"d": "Google's cloud platform for models",
+"pro": "Enterprise and scalable",
+"con": "Complex"
+},
+"456": {
+"d": "Microsoft's platform for models",
+"pro": "Integration with Azure",
+"con": "Enterprise and expensive"
+},
+"457": {
+"d": "Several models on Amazon",
+"pro": "Wide choice and enterprise security",
+"con": "Complex setup"
+},
+"458": {
+"d": "The Mistral models API",
+"pro": "Fast and cheap",
+"con": "Average Arabic"
+},
+"459": {
+"d": "Cohere models for text and search",
+"pro": "Strong at RAG",
+"con": "Less well known"
+},
+"460": {
+"d": "The Grok models API",
+"pro": "Live X data",
+"con": "Content restrictions"
+},
+"461": {
+"d": "The DeepSeek models API",
+"pro": "Very cheap and strong",
+"con": "Data in China"
+},
+"462": {
+"d": "Alibaba models over an API",
+"pro": "Strong and multilingual",
+"con": "Less documentation"
+},
+"463": {
+"d": "Extremely fast inference",
+"pro": "The fastest responses",
+"con": "Limited models"
+},
+"464": {
+"d": "Hosting for open models",
+"pro": "Good pricing and variety",
+"con": "Variable quality"
+},
+"465": {
+"d": "Fast hosting for models",
+"pro": "High performance",
+"con": "Paid per use"
+},
+"466": {
+"d": "One gateway to hundreds of models",
+"pro": "Flexible, easy to compare",
+"con": "One more layer in the middle"
+},
+"467": {
+"d": "Run ready models over an API",
+"pro": "Easy to try",
+"con": "Slower in production"
+},
+"468": {
+"d": "Fast hosting for image and video models",
+"pro": "High media performance",
+"con": "Paid"
+},
+"469": {
+"d": "Inference on Hugging Face models",
+"pro": "Direct integration",
+"con": "Paid per use"
+},
+"470": {
+"d": "Models tuned for NVIDIA hardware",
+"pro": "High performance",
+"con": "Tied to NVIDIA cards"
+},
+"471": {
+"d": "A search API from Perplexity",
+"pro": "Brings sources with the answer",
+"con": "Paid"
+},
+"472": {
+"d": "Very fast inference",
+"pro": "Faster than anyone",
+"con": "Limited models"
+},
+"473": {
+"d": "An alternative high-speed inference provider",
+"pro": "Good performance",
+"con": "Less well known"
+},
+"474": {
+"d": "Inference at the network edge from Cloudflare",
+"pro": "Low price",
+"con": "Limited models"
+},
+"475": {
+"d": "A platform for running GPU code on demand",
+"pro": "Flexible for developers",
+"con": "Paid by the second"
+},
+"476": {
+"d": "GPU servers for running and training",
+"pro": "Flexible, with varied pricing",
+"con": "Technical setup"
+},
+"477": {
+"d": "GPU servers for production",
+"pro": "High performance",
+"con": "Expensive"
+},
+"478": {
+"d": "Tracks model training experiments",
+"pro": "A standard for researchers",
+"con": "Needs setup"
+},
+"479": {
+"d": "Tracing and monitoring for LLM applications",
+"pro": "Precise monitoring",
+"con": "Paid at scale"
+},
+"480": {
+"d": "Open monitoring for LLM applications",
+"pro": "Open source",
+"con": "You have to run it"
+},
+"481": {
+"d": "A memory layer for smart applications",
+"pro": "Improves continuity in a conversation",
+"con": "Technical"
+},
+"482": {
+"d": "Turns web pages into data for models",
+"pro": "Saves scraping time",
+"con": "Paid per use"
+},
+"483": {
+"d": "ElevenLabs voices over an API",
+"pro": "The best voice",
+"con": "Average Arabic"
+},
+"484": {
+"d": "Stability image generation over an API",
+"pro": "Flexible and cheap",
+"con": "Variable quality"
+},
+"485": {
+"d": "Runway video over an API",
+"pro": "Professional control",
+"con": "Expensive"
+},
+"486": {
+"d": "A medical assistant for doctors that answers complex cases and shows its full reasoning",
+"pro": "Shows the thinking step by step and cites papers and medical guidelines",
+"con": "The review I read came from a site they own, so treat its ranking with care"
+},
+"487": {
+"d": "Free tools for US doctors: medical questions, note writing and letters",
+"pro": "Free and aligned with US privacy rules",
+"con": "For verified US doctors only"
+},
+"488": {
+"d": "The UpToDate medical reference with a smart assistant that explains the guidelines",
+"pro": "The deepest expert-written, reviewed reference",
+"con": "An institutional subscription, and needs a licence"
+},
+"489": {
+"d": "The DynaMed reference with smart answers, clear evidence grades and drug information",
+"pro": "Tells you the strength of evidence behind each recommendation",
+"con": "A paid subscription"
+},
+"490": {
+"d": "An Elsevier assistant that answers inside the medical record from full journals",
+"pro": "Ties the answer to the source paragraph",
+"con": "For hospitals and institutions"
+},
+"491": {
+"d": "A medical scribe that listens to the consultation and writes the note in over 110 languages",
+"pro": "Free for individuals, and multilingual",
+"con": "The note needs reviewing before it is saved"
+},
+"492": {
+"d": "A medical library and question bank for students and residents, with AI search",
+"pro": "Library, review and questions in one place",
+"con": "Paid, and the AI summaries are brief"
+},
+"493": {
+"d": "A differential diagnosis tool that suggests possibilities from symptoms",
+"pro": "Long established in differential diagnosis",
+"con": "For professionals, and not a substitute for a doctor"
+},
+"494": {
+"d": "A visual reference for skin and other conditions, with images and symptom search",
+"pro": "Many images that help identify a condition",
+"con": "Paid, and for medical institutions"
+},
+"495": {
+"d": "A diagnostic decision-support system from Massachusetts General Hospital",
+"pro": "Built over years on clinical data",
+"con": "An older interface than competitors"
+},
+"496": {
+"d": "A voice assistant for doctors that writes notes and files them in the record",
+"pro": "Saves documentation time",
+"con": "Priced for institutions, not individuals"
+},
+"497": {
+"d": "An automatic medical documentation system from the conversation in the clinic",
+"pro": "Connects to the electronic record",
+"con": "Institutions, not individuals"
+},
+"498": {
+"d": "Legal research, drafting and citation checking on the licensed LexisNexis database",
+"pro": "Built on documented legal sources",
+"con": "High price, and its sources are American"
+},
+"499": {
+"d": "AI connected to your cases inside Clio for practice management",
+"pro": "Works on your own case data",
+"con": "For firms already using Clio"
+},
+"500": {
+"d": "An add-on for drafting briefs and court forms",
+"pro": "Suits litigation in small firms",
+"con": "A paid add-on to Clio"
+},
+"501": {
+"d": "AI inside the MyCase case-management system",
+"pro": "Inside the same system",
+"con": "Locked to the platform"
+},
+"502": {
+"d": "A discovery and evidence platform for litigation with AI features",
+"pro": "Strong on huge case files",
+"con": "For large firms"
+},
+"503": {
+"d": "Incoming contract review against pre-set legal positions",
+"pro": "Rules written by lawyers",
+"con": "Price not published"
+},
+"504": {
+"d": "A legal assistant for small firms at a lower entry price",
+"pro": "A lower entry price than competitors",
+"con": "Price not published, and fewer sources"
+},
+"505": {
+"d": "AI for client intake and consultation booking in small law firms",
+"pro": "Answers calls and books appointments",
+"con": "The description comes from their own site"
+},
+"506": {
+"d": "Copilot inside Word, Outlook and Teams for drafting and reviewing firm documents",
+"pro": "Inside the tools the firm already uses",
+"con": "Not legally specialised"
+},
+"507": {
+"d": "A data and analysis platform for shares and companies",
+"pro": "Clean interface and wide data",
+"con": "Best for US markets"
+},
+"508": {
+"d": "Summarises earnings calls and company filings",
+"pro": "Saves hours of reading",
+"con": "Focused on listed companies"
+},
+"509": {
+"d": "Search and fundamental analysis of companies and shares",
+"pro": "Organised data",
+"con": "New, with few reviews"
+},
+"510": {
+"d": "Financial data and valuations for global companies",
+"pro": "Global coverage",
+"con": "The free plan is limited"
+},
+"511": {
+"d": "An agent that builds financial models in Excel from a description",
+"pro": "Saves model building",
+"con": "You have to check the formulas"
+},
+"512": {
+"d": "A spreadsheet with Python, SQL and a smart assistant",
+"pro": "Combines code and the sheet",
+"con": "A learning curve for beginners"
+},
+"513": {
+"d": "A planning, budgeting and forecasting platform for companies",
+"pro": "Strong at FP&A",
+"con": "For medium and large companies"
+},
+"514": {
+"d": "Smart accounting with a general ledger run by agents",
+"pro": "Automatic transaction categorising",
+"con": "For startups"
+},
+"515": {
+"d": "Bookkeeping automation for accounting firms",
+"pro": "Categorises and reconciles transactions",
+"con": "For professional accountants"
+},
+"516": {
+"d": "Accounting software for small companies with AI features",
+"pro": "Widespread and well integrated",
+"con": "Not available in the same form in every country"
+},
+"517": {
+"d": "Cloud accounting with a smart assistant called JAX",
+"pro": "Easy for small teams",
+"con": "Compatibility problems in some countries"
+},
+"518": {
+"d": "Cloud accounting from Zoho at a competitive price",
+"pro": "Cheap, and integrated with Zoho",
+"con": "Fewer AI features"
+},
+"519": {
+"d": "Speeds up the monthly accounting close",
+"pro": "Organises the closing tasks",
+"con": "For larger companies"
+},
+"520": {
+"d": "Automates accounting reconciliations",
+"pro": "Strong at reconciliation",
+"con": "Enterprise pricing"
+},
+"521": {
+"d": "Monthly reconciliation and close with AI",
+"pro": "Quick to adopt",
+"con": "For medium companies"
+},
+"522": {
+"d": "Automates invoices and accounts payable",
+"pro": "Processes invoices automatically",
+"con": "For companies with many invoices"
+},
+"523": {
+"d": "Payments to suppliers and contractors internationally, plus AP automation",
+"pro": "Easy international payments",
+"con": ""
+},
+"524": {
+"d": "Automates collections and accounts receivable",
+"pro": "Strong at collections",
+"con": "For large companies"
+},
+"525": {
+"d": "Manages subscriptions, recurring invoices and revenue",
+"pro": "Flexible billing",
+"con": "Company pricing"
+},
+"526": {
+"d": "Cards and company expense management",
+"pro": "Tight control of spending",
+"con": "For US companies"
+},
+"527": {
+"d": "Business travel and expenses in one platform",
+"pro": "Booking and expenses together",
+"con": ""
+},
+"528": {
+"d": "Anomaly detection and audit evidence analysis",
+"pro": "Catches suspicious transactions",
+"con": "For audit firms"
+},
+"529": {
+"d": "An Excel add-on that matches audit evidence to documents",
+"pro": "Saves auditors time",
+"con": ""
+},
+"530": {
+"d": "Tax research with source-backed answers",
+"pro": "Fast tax research",
+"con": "Focused on US and Canadian tax"
+},
+"531": {
+"d": "Tax filing for the self-employed",
+"pro": "Finds deductible expenses",
+"con": "US only"
+},
+"532": {
+"d": "Company cap table and equity management",
+"pro": "The standard for startups",
+"con": "Mostly for US companies"
+},
+"533": {
+"d": "Analysis of huge document sets for due diligence and investment",
+"pro": "Reads thousands of documents",
+"con": "Financial institutions"
+},
+"534": {
+"d": "A financial research assistant for investment banks",
+"pro": "Ready for bank workflows",
+"con": "Institutions only"
+},
+"535": {
+"d": "A personal budgeting app with a smart assistant",
+"pro": "Comfortable interface",
+"con": "Tied to US bank accounts"
+},
+"536": {
+"d": "Finds your subscriptions and helps cancel them",
+"pro": "Finds forgotten subscriptions",
+"con": ""
+},
+"537": {
+"d": "Smart accounting for startups",
+"pro": "Automatic categorising and instant reports",
+"con": ""
+},
+"538": {
+"d": "Accounting with a smart assistant and human accountants",
+"pro": "AI with human oversight",
+"con": "For startups"
+},
+"539": {
+"d": "Bookkeeping inside the Mercury bank",
+"pro": "Built into the bank",
+"con": "For Mercury customers"
+},
+"540": {
+"d": "Expense management for European companies",
+"pro": "Easy for small teams",
+"con": ""
+},
+"541": {
+"d": "Sell software as merchant of record, with tax handled",
+"pro": "Solves international sales tax",
+"con": "A fee on every transaction"
+},
+"542": {
+"d": "Extracts data from invoices and documents",
+"pro": "High accuracy on invoices",
+"con": "Enterprise pricing"
+},
+"543": {
+"d": "Extracts data from documents with AI",
+"pro": "",
+"con": ""
+},
+"544": {
+"d": "Payroll and HR for small companies",
+"pro": "",
+"con": ""
+},
+"545": {
+"d": "Payroll, devices and HR in one platform",
+"pro": "A single platform",
+"con": ""
+},
+"546": {
+"d": "Hiring and paying contractors internationally",
+"pro": "Covers many countries",
+"con": ""
+},
+"547": {
+"d": "An applicant tracking system and careers page for small companies",
+"pro": "Easy, and suited to small companies",
+"con": ""
+},
+"548": {
+"d": "A hiring system for large teams",
+"pro": "",
+"con": "Relatively expensive"
+},
+"549": {
+"d": "A hiring system and analytics in one platform",
+"pro": "Clear data",
+"con": "Mostly for technical teams"
+},
+"550": {
+"d": "An ATS and recruiting CRM",
+"pro": "",
+"con": "Relatively dated"
+},
+"551": {
+"d": "Job posting and AI candidate screening",
+"pro": "",
+"con": ""
+},
+"552": {
+"d": "A collaborative hiring system",
+"pro": "Simple interface",
+"con": "Fewer AI features"
+},
+"553": {
+"d": "Finds candidates across many sources",
+"pro": "Searches out talent",
+"con": "Enterprise pricing"
+},
+"554": {
+"d": "A recruiting CRM and sourcing tool",
+"pro": "Gathers the sources",
+"con": ""
+},
+"555": {
+"d": "Automatic interview notes for hiring",
+"pro": "Writes the interview notes",
+"con": ""
+},
+"556": {
+"d": "An assistant that schedules interviews and answers candidates",
+"pro": "Saves scheduling time",
+"con": "For large companies"
+},
+"557": {
+"d": "HR software for small companies in Europe",
+"pro": "",
+"con": ""
+},
+"558": {
+"d": "HR, attendance and time tracking",
+"pro": "Competitive prices",
+"con": ""
+},
+"559": {
+"d": "An HR platform for medium companies",
+"pro": "A modern interface",
+"con": ""
+},
+"560": {
+"d": "Performance reviews and employee development",
+"pro": "Combines review and learning",
+"con": ""
+},
+"561": {
+"d": "Performance and employee engagement management",
+"pro": "",
+"con": ""
+},
+"562": {
+"d": "Payroll for French companies",
+"pro": "",
+"con": ""
+},
+"563": {
+"d": "Employer branding and job posting",
+"pro": "A strong company page",
+"con": "France and Europe"
+},
+"564": {
+"d": "Property valuation and price forecasting",
+"pro": "Deep valuation data",
+"con": ""
+},
+"565": {
+"d": "Leasing automation and the tenant lifecycle",
+"pro": "Answers tenants",
+"con": ""
+},
+"566": {
+"d": "A smart assistant for property and tenant management",
+"pro": "Inside the management system",
+"con": ""
+},
+"567": {
+"d": "3D tours and floor plans for property",
+"pro": "Realistic tours",
+"con": "The special camera costs money"
+},
+"568": {
+"d": "Connected property data for analysis",
+"pro": "Connects data sources",
+"con": ""
+},
+"569": {
+"d": "Matches buyers to properties",
+"pro": "Saves agents time",
+"con": ""
+},
+"570": {
+"d": "Virtual furnishing and interior design from a photo",
+"pro": "Fast and cheap",
+"con": "Not accurate on dimensions"
+},
+"571": {
+"d": "Property, investor and off-market deal data",
+"pro": "Wide data",
+"con": ""
+},
+"572": {
+"d": "Site feasibility studies and generative design",
+"pro": "Tests scenarios quickly",
+"con": ""
+},
+"573": {
+"d": "A CRM and client management for agents",
+"pro": "",
+"con": ""
+},
+"574": {
+"d": "A client follow-up CRM for agents",
+"pro": "",
+"con": ""
+},
+"575": {
+"d": "AI lead generation",
+"pro": "Automates follow-up",
+"con": ""
+},
+"576": {
+"d": "Ready listing copy for property ads",
+"pro": "",
+"con": ""
+},
+"577": {
+"d": "An all-round assistant for agents",
+"pro": "One platform",
+"con": ""
+},
+"578": {
+"d": "Find and contact property owners, for investors",
+"pro": "Data and outreach",
+"con": ""
+},
+"579": {
+"d": "Predicts likely sellers",
+"pro": "Identifies homes likely to come to market",
+"con": ""
+},
+"580": {
+"d": "Predicts likely buyer clients",
+"pro": "Data-driven predictions",
+"con": ""
+},
+"581": {
+"d": "Qualifies property-site leads through chat",
+"pro": "Chat on the site",
+"con": ""
+},
+"582": {
+"d": "Coordinates property transactions",
+"pro": "Organises the tasks",
+"con": ""
+},
+"583": {
+"d": "Humanoid robots for factory and warehouse work",
+"pro": "One of the most prominent humanoid companies in the US",
+"con": "Not yet available to individuals"
+},
+"584": {
+"d": "A Chinese company making humanoid and service robots",
+"pro": "Large shipments according to industry sources",
+"con": "Not for ordinary consumers"
+},
+"585": {
+"d": "Humanoid and quadruped robots at lower prices than competitors",
+"pro": "Among the cheapest, available to researchers",
+"con": "Limited ability next to the hype"
+},
+"586": {
+"d": "A humanoid robot developed by Tesla",
+"pro": "A factory and deep AI experience",
+"con": "Not for sale to individuals"
+},
+"587": {
+"d": "A Chinese company making humanoid and educational robots",
+"pro": "A varied product line",
+"con": "More widespread in Asia"
+},
+"588": {
+"d": "The Apollo humanoid robot for warehouses and manufacturing",
+"pro": "Industrial partnerships",
+"con": "Not for individuals"
+},
+"589": {
+"d": "Spot and Atlas robots for industry and research",
+"pro": "The most stable movement of any robot",
+"con": ""
+},
+"590": {
+"d": "The GPUs that train and run most AI models",
+"pro": "A huge CUDA ecosystem with ready tools",
+"con": "Expensive, and limited supply"
+},
+"591": {
+"d": "AMD accelerators for training and running models",
+"pro": "An NVIDIA competitor on price and memory",
+"con": "Less mature software ecosystem"
+},
+"592": {
+"d": "Google's custom AI chips, rented from the cloud",
+"pro": "Designed for efficient training",
+"con": "Only on Google Cloud"
+},
+"593": {
+"d": "Amazon's chips for training models on AWS",
+"pro": "Cheaper than GPUs in some cases",
+"con": "Fewer tools than CUDA"
+},
+"594": {
+"d": "The AI processor inside Apple devices",
+"pro": "Local, private processing",
+"con": "Less power than the cloud"
+},
+"595": {
+"d": "Phone and computer chips with on-device AI",
+"pro": "Saves battery on a phone",
+"con": "Less capable than servers"
+},
+"596": {
+"d": "Open-source monitoring and evaluation for model applications",
+"pro": "Built on OpenTelemetry and free",
+"con": "Needs technical experience"
+},
+"597": {
+"d": "An evaluation platform that ties tests to deployment",
+"pro": "Evaluates before release",
+"con": "SaaS, not open"
+},
+"598": {
+"d": "Tracing and evaluation for LLM applications from W&B",
+"pro": "Suits ML teams",
+"con": "Tied to the W&B stack"
+},
+"599": {
+"d": "A gateway that logs model requests and their cost",
+"pro": "",
+"con": "Fewer evaluation features"
+},
+"600": {
+"d": "A testing framework that evaluates model output like unit tests",
+"pro": "Open and flexible",
+"con": "Requires code"
+},
+"601": {
+"d": "Evaluation for RAG systems",
+"pro": "Suited to research and experiments",
+"con": "Less for production"
+},
+"602": {
+"d": "Open monitoring and evaluation from Comet",
+"pro": "",
+"con": "Smaller community"
+},
+"603": {
+"d": "Evaluation and safety guardrails for enterprises",
+"pro": "Enterprise-ready",
+"con": ""
+},
+"604": {
+"d": "Prompt management and evaluation for teams",
+"pro": "Team collaboration",
+"con": "Check its current status"
+},
+"605": {
+"d": "Monitoring and testing for LLM applications",
+"pro": "",
+"con": ""
+},
+"606": {
+"d": "Prompt management that brings in non-programmers",
+"pro": "",
+"con": "Limited features"
+},
+"607": {
+"d": "Open tracing built on OpenTelemetry",
+"pro": "",
+"con": "Small community"
+},
+"608": {
+"d": "LLM monitoring inside Datadog",
+"pro": "Useful if you already use Datadog",
+"con": ""
+},
+"609": {
+"d": "Model monitoring and safety for enterprises",
+"pro": "Suited to enterprises",
+"con": ""
+},
+"610": {
+"d": "AI endpoint security with automatic response",
+"pro": "Automatic response",
+"con": ""
+},
+"611": {
+"d": "Threat detection that learns network behaviour",
+"pro": "Learns what normal looks like",
+"con": "Can raise false alarms"
+},
+"612": {
+"d": "Detects attacks inside networks and the cloud",
+"pro": "",
+"con": ""
+},
+"613": {
+"d": "Cloud security and cloud risk",
+"pro": "Full visibility across the cloud",
+"con": ""
+},
+"614": {
+"d": "Endpoint and cloud protection platform",
+"pro": "",
+"con": ""
+},
+"615": {
+"d": "Finds and classifies sensitive data",
+"pro": "Finds exposed data",
+"con": ""
+},
+"616": {
+"d": "Protects AI models and their supply chain",
+"pro": "Security for the models themselves",
+"con": ""
+},
+"617": {
+"d": "Protects models from attacks and supply-chain risk",
+"pro": "Specialised in model security",
+"con": ""
+},
+"618": {
+"d": "Runtime protection against prompt injection",
+"pro": "",
+"con": ""
+},
+"619": {
+"d": "Tests and validates models before release",
+"pro": "Part of Cisco",
+"con": ""
+},
+"620": {
+"d": "Light guardrails for LLM applications",
+"pro": "",
+"con": ""
+},
+"621": {
+"d": "Protects GenAI use inside companies",
+"pro": "Policies for employees",
+"con": ""
+},
+"622": {
+"d": "AI governance and testing in enterprises",
+"pro": "",
+"con": ""
+},
+"623": {
+"d": "Governance and risk for AI systems",
+"pro": "Visibility over assets",
+"con": ""
+},
+"624": {
+"d": "Red teaming for AI systems",
+"pro": "Automated attack testing",
+"con": ""
+},
+"625": {
+"d": "Security for AI agents and low-code tools",
+"pro": "Specialised in agents",
+"con": ""
+},
+"626": {
+"d": "API protection",
+"pro": "Protects APIs",
+"con": ""
+},
+"627": {
+"d": "A TypeScript framework for building agents and workflows",
+"pro": "Suited to JavaScript developers",
+"con": "Newer than competitors"
+},
+"628": {
+"d": "Microsoft's framework for agents, especially with .NET",
+"pro": "Integrates with Microsoft",
+"con": "Tied to their stack"
+},
+"629": {
+"d": "A platform for building agents inside Microsoft 365",
+"pro": "The shortest route for Microsoft users",
+"con": "Tied to the Microsoft stack"
+},
+"630": {
+"d": "A managed runtime for agents on AWS",
+"pro": "Good if your data is on AWS",
+"con": "Tied to AWS"
+},
+"631": {
+"d": "Microsoft's platform for building and deploying agents and models",
+"pro": "Integration with Azure",
+"con": "A complex stack"
+},
+"632": {
+"d": "A Claude mode that works across several files on long tasks, with a point where you approve",
+"pro": "Suited to office work",
+"con": "For paid plans"
+},
+"633": {
+"d": "An agent mode in ChatGPT that finishes long tasks and produces documents and sheets",
+"pro": "Built into ChatGPT",
+"con": "For paid plans, and needs supervision"
+},
+"634": {
+"d": "AI agents inside HubSpot",
+"pro": "Inside the CRM",
+"con": "Tied to HubSpot"
+},
+"635": {
+"d": "A cloud Linux machine for each coding agent",
+"pro": "Gives the agent its own environment",
+"con": "New in November 2026"
+},
+"636": {
+"d": "Workflows that keep agents inside your process, with human approval gates",
+"pro": "Human approvals",
+"con": "New, single source"
+},
+"637": {
+"d": "Records coding-agent sessions so agents can search each other's work",
+"pro": "Shared memory for the team",
+"con": "New, single source"
+},
+"638": {
+"d": "Turns your machines into GitHub Actions runners",
+"pro": "Saves CI cost",
+"con": "New, single source"
+},
+"639": {
+"d": "Shared cloud storage for a team and its agents over MCP",
+"pro": "10 GB free",
+"con": "New, single source"
+},
+"640": {
+"d": "Hosts your fine-tuned models behind an OpenAI-compatible interface",
+"pro": "Scales to zero when idle",
+"con": "New, single source"
+},
+"641": {
+"d": "Hosts Sarvam and open models on GPUs in India, priced in rupees",
+"pro": "Local pricing for India",
+"con": ""
+},
+"642": {
+"d": "Runs experiments and simulations in parallel",
+"pro": "Has a free plan",
+"con": "New, single source"
+},
+"643": {
+"d": "Detects AI content and plagiarism for publishers and SEO teams",
+"pro": "Popular with publishers",
+"con": "Sometimes wrong"
+},
+"644": {
+"d": "Plagiarism and AI detection for schools and companies",
+"pro": "Covers both",
+"con": "Price by enquiry"
+},
+"645": {
+"d": "Rewrites AI text to look human while keeping paragraph structure",
+"pro": "Suited to long text",
+"con": "Using it for assignments usually breaks the rules"
+},
+"646": {
+"d": "Rewriting that preserves terminology",
+"pro": "Suited to academic writing",
+"con": "Not guaranteed to pass detectors"
+},
+"647": {
+"d": "Multilingual rewriting",
+"pro": "Many languages",
+"con": "Variable quality"
+},
+"648": {
+"d": "A free AI detector with no sign-up",
+"pro": "Easy and free",
+"con": "Results vary a lot"
+},
+"649": {
+"d": "Moves text to a different reading level",
+"pro": "",
+"con": "Variable quality"
+},
+"650": {
+"d": "Detection and rewriting in one step",
+"pro": "",
+"con": "The site rates itself first"
+},
+"651": {
+"d": "A research writing assistant with language review and plagiarism checks",
+"pro": "Checks against many sources",
+"con": "For academic papers"
+},
+"652": {
+"d": "A smart meeting recorder that produces summaries",
+"pro": "Easy, and suited to individuals",
+"con": "Usually a bot in the meeting"
+},
+"653": {
+"d": "Meeting notes without a bot in the call",
+"pro": "More privacy",
+"con": "Priced in euros"
+},
+"654": {
+"d": "Bot-free meeting notes, with an experimental Linux app",
+"pro": "",
+"con": "New, and the article's author built it"
+},
+"655": {
+"d": "Lecture notes and study cards",
+"pro": "",
+"con": "Paid for the full features"
+},
+"656": {
+"d": "A notes app built on typed objects",
+"pro": "Clear structure",
+"con": "A learning curve"
+},
+"657": {
+"d": "Visual notes for studying from PDFs",
+"pro": "Visual thinking",
+"con": ""
+},
+"658": {
+"d": "Meeting notes inside Zoom",
+"pro": "",
+"con": "Inside Zoom only"
+},
+"659": {
+"d": "An email client that writes, follows up and sorts with AI",
+"pro": "Writes in your style",
+"con": ""
+},
+"660": {
+"d": "A layer over your inbox that sorts and drafts replies in your tone",
+"pro": "",
+"con": "Tone features are on the paid plan"
+},
+"661": {
+"d": "Email with AI, translation and automatic replies",
+"pro": "Supports many accounts",
+"con": "AI features are paid"
+},
+"662": {
+"d": "An email client with tone options and natural-language search",
+"pro": "Supports many accounts",
+"con": "Smaller than competitors"
+},
+"663": {
+"d": "AI email filtering that works with any client",
+"pro": "Works with any email account",
+"con": ""
+},
+"664": {
+"d": "Email with a smart assistant that works over IMAP",
+"pro": "Supports iCloud, Yahoo and others",
+"con": ""
+},
+"665": {
+"d": "A writing and summarising assistant inside Gmail",
+"pro": "",
+"con": "Features depend on the plan"
+},
+"666": {
+"d": "Replies and summaries inside Outlook",
+"pro": "",
+"con": "Needs a Microsoft 365 Copilot subscription"
+},
+"667": {
+"d": "Reports and slides from documents and open data",
+"pro": "A free daily credit",
+"con": ""
+},
+"668": {
+"d": "A smart assistant inside Google Sheets",
+"pro": "Inside the sheet",
+"con": "Needs a subscription"
+},
+"669": {
+"d": "Spreadsheet analysis that shows where each number came from",
+"pro": "Shows the source of each figure",
+"con": "New, and the source's author built it"
+},
+"670": {
+"d": "A slide generator at a low price",
+"pro": "",
+"con": "Many details missing in testing"
+},
+"671": {
+"d": "Builds a deck and coaches you on delivering it",
+"pro": "Coaches you",
+"con": ""
+},
+"672": {
+"d": "Interactive sales decks and proposals",
+"pro": "An interactive format",
+"con": "Expensive for teams"
+},
+"673": {
+"d": "A slide generator that produces a PPTX you can open in PowerPoint",
+"pro": "High number accuracy in testing",
+"con": "A watermark on the free plan"
+},
+"674": {
+"d": "Generates and redesigns decks from files",
+"pro": "Redesigns your file",
+"con": "Its numbers were incomplete in testing"
+},
+"675": {
+"d": "A slides assistant inside Google Slides",
+"pro": "",
+"con": "Export can produce blank slides"
+},
+"676": {
+"d": "A deck generator inside PowerPoint",
+"pro": "Accurate numbers in testing",
+"con": "Needs a subscription"
+},
+"677": {
+"d": "Decks and landing pages in your brand identity, inside Claude",
+"pro": "Respects the brand",
+"con": "For paid plans"
+},
+"678": {
+"d": "Lesson planning and teaching material for teachers",
+"pro": "Many templates",
+"con": ""
+},
+"679": {
+"d": "English pronunciation practice",
+"pro": "Corrects pronunciation",
+"con": "Focused on English"
+},
+"680": {
+"d": "Plans and writes social media with AI",
+"pro": "Schedules and writes",
+"con": "Mostly English"
+},
+"681": {
+"d": "A marketing suite that tracks how your brand appears in AI answers",
+"pro": "Tracks your brand in AI answers",
+"con": ""
+},
+"682": {
+"d": "SEO content reports with unlimited users",
+"pro": "",
+"con": ""
+},
+"683": {
+"d": "An open alternative to SEO tools that runs from Claude or Codex",
+"pro": "",
+"con": ""
+},
+"684": {
+"d": "Semantic search built for agents",
+"pro": "Search by meaning",
+"con": "An API for developers"
+},
+"685": {
+"d": "A CRM that fills its records from email and meetings",
+"pro": "Saves data entry",
+"con": ""
+},
+"686": {
+"d": "Agents for customer onboarding and renewals",
+"pro": "Automates customer success",
+"con": "New, and highly priced"
+},
+"687": {
+"d": "An iPhone assistant that files your voice notes to the right client",
+"pro": "",
+"con": ""
+},
+"688": {
+"d": "A customer service agent from Salesforce",
+"pro": "Integrated with Salesforce",
+"con": "Tied to the platform"
+},
+"689": {
+"d": "A chat bot trained on your site",
+"pro": "",
+"con": ""
+},
+"690": {
+"d": "Chat and a smart agent for customer service",
+"pro": "A human agent and an assistant",
+"con": ""
+},
+"691": {
+"d": "A no-code chat bot from your site content",
+"pro": "",
+"con": ""
+},
+"692": {
+"d": "The Aura agent for customer conversations",
+"pro": "Automates conversations",
+"con": ""
+},
+"693": {
+"d": "Customer service with the Freddy AI assistant",
+"pro": "",
+"con": ""
+},
+"694": {
+"d": "Customer case management with AI",
+"pro": "",
+"con": "Complex and expensive"
+},
+"695": {
+"d": "No-code agents on the web, WhatsApp and Instagram",
+"pro": "Works on WhatsApp",
+"con": ""
+},
+"696": {
+"d": "An image generator from ByteDance at a low price per image",
+"pro": "Cheap and fast",
+"con": "Its ranking comes from a single test"
+},
+"697": {
+"d": "An image generator from xAI",
+"pro": "High quality in tests",
+"con": "A higher price per image"
+},
+"698": {
+"d": "An image generator from Meta inside the Muse app",
+"pro": "Built into Meta",
+"con": "Ranked lower"
+},
+"699": {
+"d": "A platform gathering several image generators",
+"pro": "Gathers models",
+"con": "Rates itself"
+},
+"700": {
+"d": "A video studio from Google with sound, free within daily limits",
+"pro": "50 free credits a day according to the source",
+"con": "Changes quickly"
+},
+"701": {
+"d": "A video model from ByteDance for longer shots from references",
+"pro": "Scenes up to 30 seconds",
+"con": ""
+},
+"702": {
+"d": "Video from xAI with speech in many languages",
+"pro": "Good non-English speech",
+"con": ""
+},
+"703": {
+"d": "Video with stereo sound from MiniMax",
+"pro": "Always has sound",
+"con": ""
+},
+"704": {
+"d": "Dubbing and video editing by talking",
+"pro": "",
+"con": ""
+},
+"705": {
+"d": "Dubbing with lip sync, priced per minute",
+"pro": "Lip sync",
+"con": ""
+},
+"706": {
+"d": "Automatic dubbing for YouTube videos",
+"pro": "",
+"con": "YouTube only"
+},
+"707": {
+"d": "Dubbing, voice and translation on one balance",
+"pro": "",
+"con": "Its interface is English"
+},
+"708": {
+"d": "Music with clear licensing from ElevenLabs",
+"pro": "Clearer licensing",
+"con": "Ranks lower in the vote"
+},
+"709": {
+"d": "A music generator ranked highly, priced close to Suno",
+"pro": "Ranked highly",
+"con": "Professional features are paid"
+},
+"710": {
+"d": "A music generator with vocals that exports MIDI",
+"pro": "Leads on vocals in the vote",
+"con": ""
+},
+"711": {
+"d": "Google's music model inside Gemini and Flow",
+"pro": "Free within limits",
+"con": ""
+},
+"712": {
+"d": "An audio model with open weights for developers",
+"pro": "You run it yourself",
+"con": "Needs a machine"
+},
+"713": {
+"d": "An open music model",
+"pro": "",
+"con": ""
+},
+"714": {
+"d": "Expressive voice generation and cloning",
+"pro": "Control over expression",
+"con": "Arabic quality varies"
+},
+"715": {
+"d": "Accurate speech for numbers and names, fast",
+"pro": "Accurate with numbers",
+"con": ""
+},
+"716": {
+"d": "A voice-over studio",
+"pro": "Varied characters",
+"con": ""
+},
+"717": {
+"d": "A voice for real-time voice agents",
+"pro": "",
+"con": ""
+},
+"718": {
+"d": "Text to speech at a low price for large volume",
+"pro": "Cheap at large volume",
+"con": "Less expressive"
+},
+"719": {
+"d": "Speech to text across many languages",
+"pro": "Supports dialects",
+"con": ""
+},
+"720": {
+"d": "Turns voice notes into organised text",
+"pro": "",
+"con": "The free plan is limited"
+},
+"721": {
+"d": "Reads books and articles in a smart voice",
+"pro": "",
+"con": ""
+},
+"722": {
+"d": "A 3D model generator from Tencent",
+"pro": "An open version",
+"con": "Quality varies"
+},
+"723": {
+"d": "An open 3D generator from a single image",
+"pro": "",
+"con": ""
+},
+"724": {
+"d": "Models from text and images",
+"pro": "",
+"con": "No commercial rights on the free plan"
+},
+"725": {
+"d": "A 3D generator with monthly pricing",
+"pro": "Supports rigging",
+"con": ""
+},
+"726": {
+"d": "Fast 3D models from an image",
+"pro": "Free under a million in revenue",
+"con": "No rigging"
+},
+"727": {
+"d": "A text-to-3D generator from Roblox",
+"pro": "",
+"con": "Its licence is unclear"
+},
+"728": {
+"d": "Ready 3D game assets, from Norway",
+"pro": "",
+"con": "Limited categories"
+},
+"729": {
+"d": "Models from text, with animation",
+"pro": "",
+"con": "Quality varies"
+},
+"730": {
+"d": "Scans real objects into 3D",
+"pro": "",
+"con": "Scan quality depends on the light"
+},
+"731": {
+"d": "3D models from text",
+"pro": "",
+"con": "Check that it is still available"
+},
+"732": {
+"d": "Animates 3D characters with physics",
+"pro": "Realistic animation",
+"con": ""
+},
+"733": {
+"d": "Puts CG characters into real footage",
+"pro": "Saves VFX work",
+"con": ""
+},
+"734": {
+"d": "Motion capture without a suit",
+"pro": "",
+"con": ""
+},
+"735": {
+"d": "Motion capture from video",
+"pro": "",
+"con": "Variable quality"
+},
+"736": {
+"d": "Motion capture from a camera",
+"pro": "",
+"con": ""
+},
+"737": {
+"d": "Motion capture from video",
+"pro": "",
+"con": ""
+},
+"738": {
+"d": "Game characters that talk and understand",
+"pro": "Natural dialogue",
+"con": ""
+},
+"739": {
+"d": "Smart characters for games and VR",
+"pro": "",
+"con": ""
+},
+"740": {
+"d": "Ideas and assets for game design",
+"pro": "Produces ideas",
+"con": "Originally Brazilian"
+},
+"741": {
+"d": "A Saudi Arabic voice",
+"pro": "Understands Arabic well",
+"con": "In trial"
+},
+"742": {
+"d": "Voice generation in Arabic dialects",
+"pro": "Arabic dialects",
+"con": "Variable quality"
+},
+"743": {
+"d": "Recitation and voice for Quran content",
+"pro": "",
+"con": "For Quran content"
+},
+"744": {
+"d": "Arabic text and voice agents for companies",
+"pro": "Arabic dialects",
+"con": "Company pricing"
+},
+"745": {
+"d": "Arabic voice dictation",
+"pro": "Understands the dialect",
+"con": ""
+},
+"746": {
+"d": "An Arabic pronunciation tutor",
+"pro": "Suited to learning",
+"con": "English interface"
+},
+"747": {
+"d": "An Arabic model from Saudi Arabia's SDAIA",
+"pro": "Trained on Arabic",
+"con": "Limited availability"
+},
+"748": {
+"d": "An Arabic model from the Qatar Computing Research Institute",
+"pro": "",
+"con": "Check the API"
+},
+"749": {
+"d": "Meta's Muse app with voice chat, an animated character and planning spaces",
+"pro": "Free within limits, and a Power plan at $20 according to the source",
+"con": "Some features are US first"
+},
+"750": {
+"d": "An agent from Perplexity that works on ongoing projects, with a Teammates feature",
+"pro": "Keeps working after the conversation ends",
+"con": "The Max plan is $200 according to the source"
+},
+"751": {
+"d": "Google's model for video and media, 1.2 Flash version, clips up to 15 seconds",
+"pro": "Free in Google Vids",
+"con": "Longer clips are for higher tiers"
+},
+"752": {
+"d": "The desktop version of Devin, with the SWE-2 Flash model for fast code",
+"pro": "Fast and cheap",
+"con": "A Pro plan at $20 according to the source"
+},
+"753": {
+"d": "A development environment from Google built on agents",
+"pro": "Agents work in parallel",
+"con": ""
+},
+"754": {
+"d": "A coding tool from xAI",
+"pro": "Integrated with the Grok stack",
+"con": "Few details in the sources"
+},
+"755": {
+"d": "An open coding and task agent from Nous Research",
+"pro": "",
+"con": ""
+},
+"756": {
+"d": "A /ship command in Claude Code to review and send changes",
+"pro": "Built into Claude Code",
+"con": "Needs an admin to enable it"
+},
+"757": {
+"d": "Reads a policy file in the repository and approves routine changes",
+"pro": "Cuts the review queue",
+"con": ""
+},
+"758": {
+"d": "Google's assistant inside the browser",
+"pro": "",
+"con": ""
+},
+"759": {
+"d": "A browser from Opera with a smart agent that carries out tasks",
+"pro": "",
+"con": ""
+},
+"760": {
+"d": "A Claude extension in Chrome that acts on web pages",
+"pro": "Controls the browser",
+"con": "You have to watch it"
+},
+"761": {
+"d": "Agents that hold an ongoing research task",
+"pro": "Runs by itself",
+"con": ""
+},
+"762": {
+"d": "AI search, formerly Bagoodex",
+"pro": "A Perplexity alternative",
+"con": "Few reviews"
+},
+"763": {
+"d": "An open chemistry model for research and materials",
+"pro": "",
+"con": ""
+},
+"764": {
+"d": "Drug discovery with AI from DeepMind",
+"pro": "Advanced research",
+"con": "Not available to the public"
+},
+"765": {
+"d": "A protein structure prediction database from DeepMind",
+"pro": "",
+"con": ""
+},
+"766": {
+"d": "A research agent for systematic reviews",
+"pro": "Strong at reviews",
+"con": "The professional plan is $49 per person according to the source"
+},
+"767": {
+"d": "Searches peer-reviewed papers with a consensus meter",
+"pro": "A consensus indicator",
+"con": "The analysis is on the paid plan"
+},
+"768": {
+"d": "An image model from Microsoft",
+"pro": "",
+"con": "Few details"
+},
+"769": {
+"d": "An image generator from Kling",
+"pro": "The same platform as the video model",
+"con": ""
+},
+"770": {
+"d": "New in November 2026 from Ideogram, for text inside images",
+"pro": "Strong at writing text on an image",
+"con": ""
+},
+"771": {
+"d": "A new HeyGen avatar with dubbing and lip sync",
+"pro": "Three free videos a month",
+"con": "The plan is $29"
+},
+"772": {
+"d": "A video model with English dialogue and a defined start and end shot",
+"pro": "Long human movement",
+"con": ""
+},
+"773": {
+"d": "A live voice model for call agents from OpenAI",
+"pro": "Completes the highest share of tasks on an independent index",
+"con": ""
+},
+"774": {
+"d": "A live voice model from Google at a low price",
+"pro": "The cheapest of the good ones according to the source",
+"con": ""
+},
+"775": {
+"d": "A voice model from xAI",
+"pro": "The fastest to reply according to the source",
+"con": ""
+},
+"776": {
+"d": "IBM's open models for enterprises",
+"pro": "Apache 2.0",
+"con": ""
+},
+"777": {
+"d": "A fully open model, with data, code and weights, from Ai2",
+"pro": "You can inspect everything",
+"con": "Less powerful than the big ones"
+},
+"778": {
+"d": "NVIDIA's open models",
+"pro": "The OpenMDW licence",
+"con": "Many details are changing"
+},
+"779": {
+"d": "An open-weight model from Meta",
+"pro": "",
+"con": "The licence asks for attribution to Meta"
+},
+"780": {
+"d": "Tencent's open Hy4 flash model",
+"pro": "",
+"con": "Available with few details"
+},
+"781": {
+"d": "A Thinking Machines model under Apache 2.0",
+"pro": "",
+"con": ""
+},
+"782": {
+"d": "An Amazon model with open weights, December 2026, on Bedrock",
+"pro": "$1 in and $3 out per million tokens",
+"con": "Amazon's own licence"
+},
+"783": {
+"d": "A Microsoft open model built into Edge, under MIT",
+"pro": "Built into Edge",
+"con": ""
+},
+"784": {
+"d": "Indian open models and an API",
+"pro": "Indian languages",
+"con": ""
+},
+"785": {
+"d": "Amazon's model family on Bedrock",
+"pro": "",
+"con": ""
+},
+"786": {
+"d": "An API for tuning open models",
+"pro": "",
+"con": ""
+},
+"787": {
+"d": "Builds native iPhone and Android apps (Swift and Kotlin) and web apps from a spoken description",
+"pro": "Produces native mobile apps, not just web",
+"con": "Building and publishing need a paid plan; the free plan is design only",
+"pd": "Free (design) · Rork Max from $20/month for 100 credits",
+"note": "The free plan: 35 credits/month in the main countries and only 5 in the other countries. Egypt is not named explicitly in the list, so check your account.",
+"who": "Anyone who wants a mobile app without programming"
+},
+"788": {
+"d": "An agent that builds complete mobile and web apps: design, database, sign-in, payments and hosting",
+"pro": "Covers payments, hosting and App Store publishing",
+"con": "Mobile apps are still maturing and can hit limits, per the official documentation",
+"pd": "Free · $19/month (20 thousand credits) · $199/month (220 thousand credits)",
+"note": "The documentation itself says mobile support is still developing",
+"who": "Founders and freelancers"
+},
+"789": {
+"d": "An iPhone app for building native iPhone apps (Swift/SwiftUI) from a description and trying them on your phone",
+"pro": "Builds and tests on the phone itself, with no Mac",
+"con": "Publishing to the App Store needs an Apple Developer account ($99 a year)",
+"pd": "The first app is free · Plus 20 · Pro 50 · Max 200 dollars/month (according to the official page, October 2026)",
+"note": "Plus does not include source code download according to the pricing page",
+"who": "iPhone owners"
+},
+"790": {
+"d": "Google's cloud environment for building apps with AI. New sign-ups are closed and it is shutting down",
+"pro": "Still works for people with existing projects",
+"con": "Not a place to start: sign-ups are closed and it ends on 22 March 2027",
+"pd": "Not available to new users",
+"note": "Google directs you to move to Google AI Studio or Google Antigravity",
+"who": "Only people with old projects",
+"sunset": "Stops on 22 March 2027"
+},
+"791": {
+"d": "An always-available personal agent you talk to by text or voice, that carries out tasks instead of only replying. This is the reference we compare against",
+"pro": "Actually acts: trips, bookings, cancelling subscriptions",
+"con": "In a private beta, not open to anyone (per TechCrunch)",
+"pd": "Not announced (private beta)",
+"note": "The source here is TechCrunch only: $1 billion funding at a $10 billion valuation in September 2026, dedicated email addresses for the assistant, and support for making calls",
+"who": "Beta users"
+},
+"792": {
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pro": "Free forever with email and calendar connected",
+"con": "The smarter background automation is on paid plans",
+"pd": "Free · Pro $19/month · Ultra (price on the official page)",
+"note": "Cognition acquired the developing company, The Interaction Company of California, in July 2026 (TechCrunch and the company's official LinkedIn)",
+"who": "A user who wants an assistant in their messages"
+},
+"793": {
+"d": "A personal assistant you talk to like a friend, connecting messages, email and calendar to reply, book and follow up",
+"pro": "Free for everyone according to the page, no card and no waitlist",
+"con": "Supported countries are not documented on the page",
+"pd": "Free (according to the official page)",
+"note": "Channels according to TechCrunch: iMessage, RCS and Telegram. Their own page mentions WhatsApp and email sources",
+"who": "People with busy schedules"
+},
+"794": {
+"d": "A personal assistant inside WhatsApp, iMessage or the web app. It asks for your approval before sending, booking or paying",
+"pro": "Explicit approval before email, calendar and payments",
+"con": "Invite-only, on your phone number",
+"pd": "Not documented on the page that was reviewed",
+"note": "Calls are available in supported countries only and there is no emergency calling",
+"who": "Whoever wants control before it acts"
+},
+"795": {
+"d": "A personal assistant you reach by call, SMS, WhatsApp, email, Slack or the iOS app: calendar, email and reminders",
+"pro": "Very many channels, including calls",
+"con": "Relatively expensive",
+"pd": "From $21/month (according to TechCrunch, not confirmed from the official page)",
+"note": "I could not find the official prices on the page that was checked",
+"who": "Whoever likes voice calls"
+},
+"796": {
+"d": "A companion in iMessage that joins group chats: plans, books, follows up and cancels subscriptions",
+"pro": "Asks before acting, and joins groups",
+"con": "Beta, and iMessage only",
+"pd": "Free (beta) · Pro 27 euros/month with 500 tasks and 20 apps (TechCrunch)",
+"note": "The financial details are from TechCrunch, not the official page",
+"who": "Whoever plans with friends"
+},
+"797": {
+"d": "An iMessage agent that joins group chats. Reminds, tracks goals, searches and edits photos",
+"pro": "Works inside groups",
+"con": "Phone number only, with no alternative mentioned",
+"pd": "From $19.99/month (TechCrunch)",
+"note": "The pricing is from TechCrunch, and the official page has no prices",
+"who": "Whoever wants a social assistant"
+},
+"798": {
+"d": "A friend in your messages (iMessage, Telegram, WhatsApp) that tracks habits and goals and carries out tasks on its own cloud computer",
+"pro": "Free with a daily limit, and includes a cloud computer",
+"con": "Their pages conflict: one says no paid plan, another mentions Pro",
+"pd": "Free with a daily message limit. TechCrunch: Pro about $8.33/month",
+"note": "WhatsApp is opening gradually by region",
+"who": "Whoever wants motivation and habits"
+},
+"799": {
+"d": "An assistant on iMessage for iPhone and RCS for Android: turns email and messages into appointments and follow-ups",
+"pro": "Works on iPhone and Android",
+"con": "Public beta, and can be wrong",
+"pd": "Not documented",
+"note": "Has an app on the App Store",
+"who": "Whoever has scattered messages"
+},
+"800": {
+"d": "An open-source personal agent running 24 hours on a cloud computer and a Mac, reachable from Telegram, iMessage or Signal",
+"pro": "Open source (AGPL-3.0), and you can host it yourself",
+"con": "Needs configuration if you host it",
+"pd": "Free with no chat limit with your own key · Pro with credits",
+"note": "The code is on GitHub (AFK-surf/Comma)",
+"who": "People who control their data"
+},
+"801": {
+"d": "An agent called Fo that calls companies, sends email, books and buys, with its own email address, phone number and payment card",
+"pro": "The agent has its own identity, so you do not hand over your details",
+"con": "A daily limit on the free plan",
+"pd": "Free with a daily limit · Pro (price on the official page)",
+"note": "A human assistant steps in when it cannot manage (according to TechCrunch)",
+"who": "Whoever does not want to share their data"
+},
+"802": {
+"d": "An SMS assistant with no app: gifts, plans, reminders, and it suggests things first",
+"pro": "The first 30 messages free, with no app",
+"con": "American (a US SMS number)",
+"pd": "$1/day for personal use (TechCrunch); for companies from $15 per employee/month",
+"note": "The US number is 820-732-2625 and you send \"start\"",
+"who": "The US"
+},
+"803": {
+"d": "An assistant in your messages: tasks, reminders and summaries, with a browser, code writing and buying",
+"pro": "WhatsApp and Telegram on Android",
+"con": "Price not documented",
+"pd": "Not documented",
+"note": "iPhone: Messages, WhatsApp or Telegram. Android: WhatsApp or Telegram",
+"who": "Personal use"
+},
+"804": {
+"d": "A personal assistant on iMessage running Hermes Agent: reminders, priorities and follow-ups",
+"pro": "Starts from one message, no app",
+"con": "Best on iPhone",
+"pd": "Not documented",
+"note": "Google linking is optional",
+"who": "People on iPhone"
+},
+"805": {
+"d": "A travel agent on iMessage with a human travel team: books flights around your preferences and points",
+"pro": "A human team behind it",
+"con": "Premium, aimed at frequent travellers",
+"pd": "Not documented",
+"note": "It says it is the first Apple-approved travel agent on iMessage",
+"who": "Frequent travellers"
+},
+"806": {
+"d": "An agent on iMessage and WhatsApp that books, buys and calls, asking for your approval before paying",
+"pro": "Asks before buying",
+"con": "Private beta with a waitlist",
+"pd": "Not documented",
+"note": "It came out of stealth in October 2026 at a $300 million valuation (TechCrunch)",
+"who": "Whoever wants to delegate purchases"
+},
+"807": {
+"d": "A work assistant called Townie that learns your style and works with email, calendar, documents and Slack",
+"pro": "Slack, Telegram and iMessage integration",
+"con": "Pricing not documented",
+"pd": "Not documented",
+"note": "Raised $55 million in a Series A (TechCrunch)",
+"who": "Professionals"
+},
+"808": {
+"d": "A chief of staff for the family: school, sport, meals and calendar, with a summary every night",
+"pro": "App, SMS and web",
+"con": "Beta, and will be paid",
+"pd": "Free in the beta (it intends a Netflix-like price according to TechCrunch)",
+"note": "It links Gmail, Google Calendar, Outlook and WhatsApp",
+"who": "Families"
+},
+"809": {
+"d": "A home assistant for the family: schedules, tasks and meals, from messages and email",
+"pro": "iOS and Android apps",
+"con": "Pricing by family size",
+"pd": "Free basic · from $9.99/month (TechCrunch)",
+"who": "Families"
+},
+"810": {
+"d": "A home assistant: lists, conversations, tasks, bookings and quotes for services",
+"pro": "iOS, Android and SMS",
+"con": "Price not documented",
+"pd": "Not documented",
+"note": "Backed by a16z Speedrun (TechCrunch)",
+"who": "Families"
+},
+"811": {
+"d": "A digital twin: builds a memory of your preferences and how you decide",
+"pro": "Free in beta on iPhone, Android and web",
+"con": "A new idea, untested",
+"pd": "Free (beta)",
+"note": "Announced $15 million in funding (PRNewswire)",
+"who": "People interested in trying it"
+},
+"812": {
+"d": "An assistant for content creators on iMessage, Telegram and the web: ideas, scripts and scheduling",
+"pro": "A content calendar and scheduling",
+"con": "Not for general personal use",
+"pd": "Not documented",
+"who": "Content creators"
+},
+"813": {
+"d": "An agent that runs errands and follow-ups in one conversation: messages, voice, photos, email, calls and sending",
+"pro": "Calls and follows up",
+"con": "Usage figures come from their own site",
+"pd": "Not documented",
+"who": "Busy people"
+},
+"814": {
+"d": "An agentic home screen for iPhone: cards, summaries and reminders from your services",
+"pro": "A different idea: no conversation",
+"con": "TechCrunch says no public launch yet, though an App Store page exists",
+"pd": "Not documented",
+"note": "A small conflict between TechCrunch and the App Store, so check yourself",
+"who": "iPhone owners"
+},
+"815": {
+"d": "A private assistant that runs the model on your own machine: Mac and Windows. Invite-only beta",
+"pro": "Privacy: the data stays on your device",
+"con": "Invite-only, and no iPhone or Android app yet",
+"pd": "Free at the start with no ads (TechCrunch)",
+"who": "People who care about privacy"
+}
+}

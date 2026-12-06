@@ -71,6 +71,12 @@ export function GlobalErrorToast({ lang }: { lang: 'ar' | 'en' }) {
     window.addEventListener('unhandledrejection', on);
     return () => window.removeEventListener('unhandledrejection', on);
   }, [lang]);
+  React.useEffect(() => {
+    const root = document.documentElement;
+    if (!text) return;
+    root.classList.add('has-toast');
+    return () => root.classList.remove('has-toast');
+  }, [text]);
   if (!text) return null;
   return (
     <div className="net-toast" role="alert" data-testid="error-toast">

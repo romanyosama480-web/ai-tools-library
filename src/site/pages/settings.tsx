@@ -124,7 +124,7 @@ export function SettingsPage() {
     <>
       {signedIn ? <PersonalSettings /> : null}
       <Group label={tx('اللغة', 'Language')} heading={tx('لغة الواجهة', 'Interface language')}>
-        <ChoiceRow label={tx('اللغة', 'Language')} value={p.lang || 'ar'} onChange={(v: string) => set({ lang: v as Prefs['lang'] })} options={[{ value: 'ar', label: 'العربية (مصري)' }, { value: 'en', label: 'English' }]} />
+        <ChoiceRow label={tx('اللغة', 'Language')} value={p.lang || 'ar'} onChange={(v: string) => set({ lang: v as Prefs['lang'] })} options={[{ value: 'ar', label: tx('العربية (مصري)', 'Arabic (Egyptian)') }, { value: 'en', label: 'English' }]} />
         <p className="lib-meta">{tx('العربية هي الافتراضية. الإنجليزية بتنقل الواجهة كلها من اليمين للشمال. ترجمة المحتوى الطويل (الأدلة والتحليلات) بتتضاف على مراحل، وأسماء الأدوات إنجليزي في اللغتين. اللغة الافتراضية لكل الزوار هتتحدد من حساب المالك في مرحلة الحسابات.', 'Arabic is the default. English flips the whole interface left-to-right. Long-form content (guides and deep dives) is being translated in stages; tool names stay English in both. The site-wide default for all visitors will be owner-controlled in the accounts stage.')}</p>
       </Group>
       {signedIn ? null : (

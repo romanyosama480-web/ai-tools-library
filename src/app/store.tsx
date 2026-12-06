@@ -262,6 +262,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', lang === 'ar' ? '\u0645\u0643\u062a\u0628\u0629 \u0645\u0631\u062a\u0628\u0629 \u0644\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a: \u0643\u0644 \u0623\u062f\u0627\u0629 \u0641\u064a \u0642\u0633\u0645\u0647\u0627\u060c \u0628\u0623\u0633\u0645\u0627\u0621 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 \u0648\u0634\u0631\u062d \u0628\u0627\u0644\u0645\u0635\u0631\u064a.' : 'An organised library of AI tools: every tool in its own section, with English names and plain explanations.');
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {

@@ -1,3 +1,6 @@
+import modelsEnRaw from './en/models.json';
+import { lazyMap, dataLang } from '../lib/l10n';
+
 export const picks: { need: string; tool: string; why: string; cat: string }[] = [
   { need: 'شغل يومي مختلط: كتابة وتحليل وصور', tool: 'ChatGPT', why: 'أوسع أداة وبيفهم العامية المصرية', cat: 'Assistants' },
   { need: 'قراية مستندات وعقود طويلة', tool: 'Claude', why: 'أدق في النصوص الطويلة والملفات الكبيرة', cat: 'Assistants' },
@@ -65,7 +68,7 @@ export const glossary: [string, string][] = [
   ['AGI', 'ذكاء اصطناعي عام بمستوى الإنسان في كل شيء. مفيش تعريف متفق عليه ولا منتج دلوقتي.'],
 ];
 
-export const models: { co: string; items: { n: string; d: string; note: string; src?: string }[] }[] = [
+const modelsAr: { co: string; items: { n: string; d: string; note: string; src?: string }[] }[] = [
   { co: 'OpenAI', items: [
     { n: 'GPT-6.2 Astra وGPT-6.2 Sol', src: 'https://openai.com/index/introducing-gpt-6-2-astra-sol/', d: '17 نوفمبر 2026', note: 'في الـAPI وChatGPT Work وCodex وGitHub Copilot. بدأ ينزل في تبويب Chat لمشتركي Plus وPro وBusiness وEnterprise من 23 نوفمبر. سعر Astra في الـAPI أقل 20% من GPT-6 Astra.' },
     { n: 'GPT-Live-1.1', d: '19 نوفمبر 2026', note: 'موديل صوت مباشر عبر Live API.' },
@@ -144,6 +147,7 @@ export const models: { co: string; items: { n: string; d: string; note: string; 
     { n: 'Olmo 3.1 32B', d: 'مفتوح', note: 'Apache 2.0، البيانات والشيفرة والنقاط الوسيطة منشورة.' },
   ] },
 ];
+export const models: { co: string; items: { n: string; d: string; note: string; src?: string }[] }[] = lazyMap(() => (dataLang() === 'ar' ? modelsAr : (modelsEnRaw as unknown as typeof modelsAr)));
 
 export const licences: string[][] = [
   ['Qwen3.8-2.4T', 'ترخيص Qwen3.8-Max', 'نعم', 'إشعار، والاسم في الواجهة عند الانتشار', 'حد 100 مليون مستخدم شهريًا أو 20 مليون دولار شهريًا'],

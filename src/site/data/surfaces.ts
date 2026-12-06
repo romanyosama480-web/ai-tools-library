@@ -1,19 +1,23 @@
+import { liveProfiles, lazyMap, dataLang, surfKey, surfStatus } from '../lib/l10n';
+
 export type SKey = 'web' | 'android' | 'ios' | 'desktop' | 'browser' | 'office' | 'wa' | 'msgr' | 'ig' | 'tg' | 'sms' | 'x' | 'phone' | 'wear' | 'api';
 export type St = 'yes' | 'limited' | 'ended' | 'no';
 export type Surf = { k: SKey; s: St; note: string; src?: string };
 export type Levels = { b: string[]; m: string[]; p: string[] };
 export type Prof = { id: number; checked: string; surfaces: Surf[]; levels: Levels };
 
-export const SK: Record<SKey, string> = {
+const SKAr: Record<SKey, string> = {
   web: 'موقع (متصفح)', android: 'تطبيق Android', ios: 'تطبيق iPhone', desktop: 'تطبيق كمبيوتر', browser: 'إضافة متصفح / متصفح خاص',
   office: 'داخل Office/Workspace', wa: 'WhatsApp', msgr: 'Messenger', ig: 'Instagram', tg: 'Telegram', sms: 'رسايل SMS/RCS/iMessage',
   x: 'داخل X', phone: 'مكالمة تليفون', wear: 'نظارات/أجهزة', api: 'API للمطورين',
 };
-export const STL: Record<St, string> = { yes: 'موجود', limited: 'بشروط', ended: 'اتوقف', no: 'مفيش (رسمي)' };
+const STLAr: Record<St, string> = { yes: 'موجود', limited: 'بشروط', ended: 'اتوقف', no: 'مفيش (رسمي)' };
 export const STI: Record<St, string> = { yes: '✅', limited: '⚠️', ended: '⛔', no: '➖' };
+export const SK: Record<SKey, string> = lazyMap(() => (dataLang() === 'ar' ? SKAr : Object.fromEntries(Object.keys(SKAr).map((k) => [k, surfKey(k)]))) as Record<SKey, string>);
+export const STL: Record<St, string> = lazyMap(() => (dataLang() === 'ar' ? STLAr : Object.fromEntries(Object.keys(STLAr).map((k) => [k, surfStatus(k)]))) as Record<St, string>);
 
 const WAP = 'https://techcrunch.com/2025/11/25/microsofts-ai-chatbot-copilot-leaves-whatsapp-on-january-15/';
-export const profiles: Prof[] = [
+const profilesAr: Prof[] = [
 { id: 1, checked: '3 ديسمبر 2026', surfaces: [
   { k: 'web', s: 'yes', note: 'chatgpt.com' },
   { k: 'android', s: 'yes', note: 'تطبيق ChatGPT' },
@@ -101,3 +105,5 @@ export const profiles: Prof[] = [
   m: ['استخدم Deep Research للأبحاث الأطول، وComet لو عايز متصفح فيه بحث مدمج.'],
   p: ['حالة روبوت واتساب متضاربة بين الصفحة الرسمية والمصادر الثانوية: ما تبنيش workflow عليه، واستخدم التطبيق أو API.'] } },
 ];
+
+export const profiles: Prof[] = liveProfiles(profilesAr) as Prof[];

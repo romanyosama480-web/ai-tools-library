@@ -1,0 +1,188 @@
+{
+  "groups": {
+    "core": { "ar": "The basics", "note": "Where most people start" },
+    "create": { "ar": "Creation and media", "note": "Images, video, audio and design" },
+    "work": { "ar": "Work and productivity", "note": "Writing, meetings, email and data" },
+    "industry": { "ar": "Professions and industries", "note": "Medicine, law, money, hiring, real estate and marketing" },
+    "dev": { "ar": "For developers and specialists", "note": "Code, agents, models, security and hardware" },
+    "open": { "ar": "Open source and Arabic", "note": "Running locally, and tools built for Arabic" }
+  },
+  "arabic": { "Yes": "Supported", "Works": "Works", "Partial": "Partial", "No": "No", "Unknown": "Not documented" },
+  "cats": {
+    "Assistants": {
+      "ar": "Assistants and chat",
+      "intro": "A general assistant is the first tool most people use: you write to it and it answers, analyses, translates and generates images. What separates assistants now is integrations, how well they handle Arabic and usage limits rather than raw intelligence. The model inside changes every few months; the product stays.",
+      "pick": "Start with the free tiers of ChatGPT, Claude and Gemini on the same questions for a week, then pick the one whose style suits you. That is my opinion, not a scientific ranking."
+    },
+    "Search": {
+      "ar": "Search and academic research",
+      "intro": "Answer engines combine web search with summarising and come back with sources. Always open the source yourself, because a written answer can be summarised wrongly. Alongside them sit academic tools that search peer-reviewed papers.",
+      "pick": "For everyday questions Perplexity or Google AI Mode, for studying from your own sources NotebookLM, for academic research Elicit or Consensus."
+    },
+    "Education": {
+      "ar": "Education and studying",
+      "intro": "Study tools help the student who asks and revises; they do not help someone submitting finished homework. The best ones explain the steps and ask you to answer, not the ones that hand you the final answer.",
+      "pick": "For revision: NotebookLM with Anki or Knowt. For languages: Duolingo with Speak. Keep the conversation in explain mode, not answer mode."
+    },
+    "Writing": {
+      "ar": "Writing and editing",
+      "intro": "AI writing is useful for drafts, editing and proofreading, and weak at the original idea. If you are writing for study, know your university's rules before you use it.",
+      "pick": "For proofreading Grammarly or LanguageTool, for drafts ChatGPT or Claude. Then edit by hand so your voice shows."
+    },
+    "Detectors and humanizers": {
+      "ar": "Detectors and text humanizers",
+      "intro": "Text detectors get it wrong in both directions and accuse people who write well. Humanizers try to push text past those detectors. Better to understand the rules where you study or publish and write it yourself.",
+      "pick": "If you are checking your own text, GPTZero is free within limits. If you are at a university, ask first: banned, or allowed with conditions?"
+    },
+    "Image": {
+      "ar": "Image generation and editing",
+      "intro": "Image quality is high everywhere now. The real difference is control over detail, text inside the image, commercial licensing and price.",
+      "pick": "For everyday use ChatGPT or Gemini images, for art Midjourney, for text on the image Ideogram, for full control FLUX and ComfyUI."
+    },
+    "Video": {
+      "ar": "Video and avatars",
+      "intro": "The fastest-moving area. Clips are still short, usually up to fifteen seconds, and the newest tools generate sound with them. Credits run out quickly, so work out the cost before subscribing.",
+      "pick": "Start with Google Flow if you want to try without paying, Kling for human movement, Runway if you want control over the shot, HeyGen for a presenter reading a script."
+    },
+    "Audio": {
+      "ar": "Audio and music",
+      "intro": "Audio is the closest to professional: voice-over and transcription are excellent, though Arabic sounds less natural than English. AI music now produces a whole song, and licensing is the problem.",
+      "pick": "ElevenLabs for voice-over, Whisper for transcription, Suno for songs, and check the commercial licence before publishing."
+    },
+    "Presentations": {
+      "ar": "Presentations",
+      "intro": "Slides are one of the tasks AI saves the most time on. The tests I read show some tools changing or losing numbers, so check every figure.",
+      "pick": "Gamma for speed, Copilot in PowerPoint if you work in Microsoft, and always check the numbers yourself."
+    },
+    "Design": {
+      "ar": "Design and websites",
+      "intro": "AI design works for fast content and prototypes, and does not replace a designer when you need a full identity.",
+      "pick": "Canva for quick content, Figma for serious design, Framer or Webflow if you want a site."
+    },
+    "3D and game": {
+      "ar": "3D and games",
+      "intro": "A field still at the start. 3D generators work for prototypes and game assets and need cleaning before professional use. Animation and game-character tools are moving fast.",
+      "pick": "Meshy or Tripo to try 3D, Polycam for scanning, Inworld for game characters that talk."
+    },
+    "Productivity": {
+      "ar": "Productivity and organisation",
+      "intro": "Most of the value here is time saved on admin: PDFs, spreadsheets, appointments and tasks. Many tools are trying to be your personal assistant.",
+      "pick": "Start with the tool already in your environment: Microsoft 365 Copilot if you work in Office, Gemini for Workspace if you use Google."
+    },
+    "Notes and meetings": {
+      "ar": "Meetings and notes",
+      "intro": "Meeting recorders come in two kinds: a bot that joins the call, and an app that records from your device. The first question is where the audio goes and whether you agreed to it. Note apps now include search and summarising.",
+      "pick": "For meetings Fathom or Granola, for personal notes Obsidian or NotebookLM, and get the other participants' consent before recording."
+    },
+    "Email": {
+      "ar": "Email and messages",
+      "intro": "Email assistants come in two kinds: ones that draft in your style, and ones that act on your inbox, sorting, archiving and sending. The second kind is riskier because it acts, so start with drafts.",
+      "pick": "On Gmail try Gemini in Gmail or Shortwave, on Outlook use Copilot, and read the message before it goes out."
+    },
+    "Data": {
+      "ar": "Data and analysis",
+      "intro": "Analysing data by talking to it is now open to anyone: upload a file and ask. The risk is that numbers get computed wrongly without you noticing, so always ask how it calculated.",
+      "pick": "Julius or ChatGPT for a single file, Copilot in Excel if that is where you work, and check the formulas."
+    },
+    "Coding": {
+      "ar": "Coding and development",
+      "intro": "The market has split: an assistant inside the editor, an agent working on the project by itself, and a full build environment in the browser for people who do not code. Agents save real time, but you have to review their code.",
+      "pick": "Beginners: Lovable or Bolt. Developers: Cursor or Claude Code. Large projects: Codex or Claude Code with human review."
+    },
+    "Agents and automation": {
+      "ar": "Agents and automation",
+      "intro": "Automation saves real time on repeated tasks. Agents are more powerful but less predictable, because they decide for themselves. Give them a point where you approve before anything important happens.",
+      "pick": "Zapier for easy automation, n8n if you want full control, and for agents start with small tasks you review."
+    },
+    "Customer support": {
+      "ar": "Customer support",
+      "intro": "The area with the clearest cost-saving numbers. Success depends more on the quality of your knowledge base than on the tool, and you need to design when the customer is handed to a person.",
+      "pick": "If you are on Zendesk or Salesforce use their built-in AI, otherwise try Intercom Fin or Tidio."
+    },
+    "Sales and marketing": {
+      "ar": "Sales and marketing",
+      "intro": "Sales tools save the research and the writing. Marketing gains from content and ad generation. Ready-made content all looks the same, so the difference is the idea and the tailoring.",
+      "pick": "HubSpot for CRM, Semrush or Surfer for content, ChatGPT or Claude for ideas and drafts."
+    },
+    "Translation": {
+      "ar": "Translation",
+      "intro": "Machine translation is very good in the big languages now. Errors show up in legal terms, names and numbers.",
+      "pick": "DeepL for style, Google Translate for coverage, and have legal text checked by a human translator."
+    },
+    "Health and medical": {
+      "ar": "Health and medical",
+      "intro": "This section is not a substitute for a doctor. Clinician tools, references and note documentation, usually need a licence. Consumer tools are useful for understanding, not for diagnosis or treatment. In an emergency call an ambulance.",
+      "pick": "For individuals: ask an assistant to understand, then see a doctor for the decision. For clinicians: a documented reference such as UpToDate or OpenEvidence, depending on your licence."
+    },
+    "Legal": {
+      "ar": "Legal",
+      "intro": "Law is sensitive: mistakes, especially invented citations, carry real penalties for lawyers. Specialist tools are built on documented legal databases and most of them are American.",
+      "pick": "For professionals, tools such as Harvey, CoCounsel or Lexis+ AI. If you are not a lawyer, use an assistant to understand and consult a lawyer."
+    },
+    "Finance": {
+      "ar": "Money and accounting",
+      "intro": "The tools here serve companies, with accounting, payments and expenses, and individuals, with budgeting. Most are American or European and some do not work in Egypt. Never treat an investment analysis as advice.",
+      "pick": "For individuals a budgeting app, for small companies QuickBooks, Xero or Zoho Books depending on what is available in your country."
+    },
+    "HR and recruiting": {
+      "ar": "HR and recruiting",
+      "intro": "Recruiting tools organise applications and interviews, HR tools manage performance and pay. Bias in AI screening is a legal question in many countries.",
+      "pick": "Small companies Teamtailor or Workable, large ones Greenhouse or Ashby, and keep the final decision with a human."
+    },
+    "Real estate": {
+      "ar": "Real estate",
+      "intro": "Most tools here are American: valuation, CRM, client follow-up and virtual staging. The ideas travel to any market, but the data is not available in Egypt.",
+      "pick": "For an agent: a CRM, virtual staging and listing copy. For an investor: local market data matters more than the tool."
+    },
+    "Science": {
+      "ar": "Science and research",
+      "intro": "Models for science: proteins, chemistry and drugs. Most are for researchers and some are open.",
+      "pick": "If you are a researcher, start with AlphaFold and paper-search tools."
+    },
+    "Robotics and humanoids": {
+      "ar": "Robotics and humanoids",
+      "intro": "Humanoid robots are being tested in factories and warehouses. Most are not available to individuals, and filmed demos look better than reality.",
+      "pick": "If you are interested, follow the news. There is no product suitable for the home today, from what I have read."
+    },
+    "Hardware and chips": {
+      "ar": "Hardware and chips",
+      "intro": "AI is trained and run on specialised chips. NVIDIA is the largest, and Google, Amazon and AMD are building alternatives. On your own device it runs on the neural processor inside the phone or computer.",
+      "pick": "As an ordinary user you need nothing. As a developer, rent a GPU in the cloud before buying one."
+    },
+    "AI security": {
+      "ar": "AI security",
+      "intro": "Two kinds: AI that protects systems, and tools that protect models and agents from attacks such as prompt injection. Most are for companies.",
+      "pick": "As an individual: turn on two-factor authentication and do not give an agent more permissions than it needs."
+    },
+    "LLM ops and evaluation": {
+      "ar": "Model monitoring and evaluation",
+      "intro": "If you are building on a model you need to trace requests and score outputs. These tools answer one question: is the application working, and at what cost.",
+      "pick": "Langfuse or Arize Phoenix are open, LangSmith if you are on LangChain."
+    },
+    "Open source and self-hosted": {
+      "ar": "Open source and self-hosted",
+      "intro": "If privacy matters more, or you want control, run the model on your own machine. Open models are close to closed ones on many tasks, but their licences differ.",
+      "pick": "Ollama or LM Studio to start, Open WebUI as the interface. Check the licence before commercial use."
+    },
+    "Model providers and APIs": {
+      "ar": "Models and APIs for developers",
+      "intro": "If you are building a product you choose a model provider or a platform to run them. The decision usually comes down to price, speed and how easily you can switch models.",
+      "pick": "OpenRouter to try several models, OpenAI, Anthropic or Google APIs for production."
+    },
+    "Arabic-first": {
+      "ar": "Arabic-first tools",
+      "intro": "Models and tools built for Arabic from the start, or tools known for strong Arabic. Egyptian dialect is still weaker than standard Arabic in most tools.",
+      "pick": "ChatGPT, Gemini and Claude are the strongest in Arabic today, and for open projects try Jais and Falcon."
+    },
+    "Vibe coding": {
+      "ar": "Building apps from a description (vibe coding)",
+      "intro": "You write a description of the product and the tool writes the code and runs it on a link. What really separates the tools: web only or native mobile, credits or tokens for pricing, and whether you can export the code. The result needs a security review before real people use it.",
+      "pick": "Start on a free plan to test the idea. For web: Lovable or v0. For native mobile: Rork. If you want control of the code: Replit."
+    },
+    "Personal AI assistants": {
+      "ar": "Personal AI assistants (Instinct competitors)",
+      "intro": "Assistants you talk to from your messages, on iMessage, WhatsApp, Telegram and SMS, that carry out tasks instead of only replying. Most are American and in beta, and prices and supported countries change quickly. The source for this list: a TechCrunch report dated 21 November 2026, and each tool's own page was checked.",
+      "pick": "Before you sign up: confirm the service works in your country, start with read-only permission, and do not switch on automatic payment."
+    }
+  }
+}

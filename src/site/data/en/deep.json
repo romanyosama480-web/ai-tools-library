@@ -1,0 +1,3093 @@
+{
+"1": {
+"tag": "General chat that writes, analyses, generates images, speaks, and includes an agent that carries out tasks on its own.",
+"best": "Mixed daily work: writing, analysis, images, voice, small tasks",
+"who": "Anyone who wants one assistant for everything",
+"price": "Free, a Go plan at about $8, Plus at $20, and Pro from $100 up per month",
+"ar": "Full: understands and writes good Arabic, and replies in Egyptian dialect",
+"eg": "Available in Egypt; Egypt is on OpenAI's supported-countries list",
+"pros": [
+"The widest tool on the market: text, image, voice, search, code",
+"More add-ons and integrations than any competitor",
+"The best grasp of Egyptian dialect among assistants"
+],
+"cons": [
+"Usage limits run out fast on Plus",
+"Plans and prices change every few months",
+"Sometimes states a wrong fact with confidence"
+],
+"benefit": "Saves time on any text or analysis task, and replaces two or three tools.",
+"harm": "Leaning on it too much weakens your writing, and anything it tells you has to be checked before you publish it.",
+"alts": [
+{
+"n": "Claude",
+"d": "More accurate on long texts and code",
+"pros": "Calmer writing, with less padding",
+"cons": "Runs out of messages sooner, with tighter limits"
+},
+{
+"n": "Gemini",
+"d": "Tied into the Google apps",
+"pros": "Works inside Gmail and Docs",
+"cons": "Its Arabic is less fluent"
+}
+],
+"verdict": "Start with it as your main tool, and put Claude next to it if your work is long-form writing."
+},
+"3": {
+"tag": "An assistant from Anthropic, focused on long texts, code and file analysis.",
+"best": "Analysing large documents, careful writing, code and code review",
+"who": "Writers, analysts and developers",
+"price": "Pro at $20 (17 annual), Max at $100 or $200 a month",
+"ar": "Almost full: writes tidy Arabic, though its grasp of the dialect is below ChatGPT",
+"eg": "Available in Egypt; Egypt is on Anthropic's supported-countries list",
+"pros": [
+"The most accurate assistant on long texts and big files",
+"Natural writing with no padding",
+"Code review and error explanation at a high level"
+],
+"cons": [
+"Lower message limits than competitors",
+"No image or video generation",
+"The app has fewer features than ChatGPT"
+],
+"benefit": "Cuts reading and review time, especially with contracts, research or large code files.",
+"harm": "Trusting its summary too much can lose important detail if you do not check the original.",
+"alts": [
+{
+"n": "ChatGPT",
+"d": "Wider, and cheaper on the basic plan",
+"pros": "Images, voice and more tools",
+"cons": "Less accurate on long texts"
+},
+{
+"n": "Gemini",
+"d": "A very long context, and more of it free",
+"pros": "Reads huge files and integrates with Google",
+"cons": "Its writing is less polished"
+}
+],
+"verdict": "The first choice if your work is reading and writing, not images and video."
+},
+"2": {
+"tag": "Google's assistant built into Gmail, Docs and Drive, with long context and an understanding of images and video.",
+"best": "Work inside the Google stack: email, documents, scheduling",
+"who": "Android and Google Workspace users",
+"price": "Free, AI Plus at about $5, AI Pro at $19.99, and AI Ultra from $99.99 a month",
+"ar": "Full: replies in Arabic and produces acceptable Arabic summaries",
+"eg": "Available in Egypt according to several reports, not from Google's own page",
+"pros": [
+"Built into the Google apps you already use",
+"Very long context, and it reads images and video",
+"A generous free plan"
+],
+"cons": [
+"Arabic quality on complex tasks is below English",
+"Features vary by country and device",
+"Answers are sometimes shallow"
+],
+"benefit": "Saves a lot of time on email and documents if your whole life is on Google.",
+"harm": "Connecting it to your account means it sees your data, so review the permissions of every service you link.",
+"alts": [
+{
+"n": "ChatGPT",
+"d": "Stronger at analysis and writing",
+"pros": "More tools and better Arabic",
+"cons": "Not built into Google"
+},
+{
+"n": "Microsoft Copilot",
+"d": "The same idea for Microsoft",
+"pros": "Works inside Word and Excel",
+"cons": "Weaker on hard tasks"
+}
+],
+"verdict": "I would recommend it if your daily work is in Gmail and Docs; otherwise ChatGPT fits better."
+},
+"29": {
+"tag": "A code editor close to VS Code that reads the whole project and edits files directly.",
+"best": "Work on an existing project: editing, fixing, adding a feature",
+"who": "Developers working on a real codebase",
+"price": "Free within limits, plans from $8 to $200 a month, and the new subscription is now part of The X Subscription",
+"ar": "Explains and comments in Arabic; the code itself is English",
+"eg": "Available in Egypt, paid by international card",
+"pros": [
+"The best grasp of the whole project context",
+"Edits several files in one step",
+"Most VS Code extensions work with it"
+],
+"cons": [
+"Heavy use burns credits fast",
+"Gets large, complex projects wrong if you do not review",
+"Pricing is now tied to the X subscription"
+],
+"benefit": "Visibly cuts time on repetitive coding tasks.",
+"harm": "Accepting its edits without review puts weak code or vulnerabilities into the project.",
+"alts": [
+{
+"n": "GitHub Copilot",
+"d": "Cheaper, and built into VS Code",
+"pros": "Free for students, at a lower price",
+"cons": "Less able to edit the whole project"
+},
+{
+"n": "Claude Code",
+"d": "Works from the terminal",
+"pros": "Strong on long tasks and review",
+"cons": "You have to get used to the command line"
+}
+],
+"verdict": "The best choice if you work on an existing project and want an assistant inside the editor."
+},
+"30": {
+"tag": "GitHub's official code assistant: autocomplete, explanations and tests inside the editor.",
+"best": "Fast code completion, writing tests, explaining old code",
+"who": "Developers in VS Code or JetBrains, and students",
+"price": "Free within limits, Pro at $10, Pro+ at $39, Business at $19 per user a month",
+"ar": "Explanations work in Arabic; the code is English",
+"eg": "Available in Egypt, with a free plan",
+"pros": [
+"The cheapest serious option, and the most widespread",
+"Free for students and open-source projects",
+"Built into the editors you already use"
+],
+"cons": [
+"Weaker than Cursor at editing a whole project",
+"Repetitive or generic suggestions on large projects",
+"Does not read the whole project like competitors"
+],
+"benefit": "Saves time on routine writing: boilerplate, tests, comments.",
+"harm": "Relying on it from the start stops you learning the basics, and its code can repeat common mistakes.",
+"alts": [
+{
+"n": "Cursor",
+"d": "Stronger on project context",
+"pros": "Edits across several files",
+"cons": "More expensive and heavier"
+},
+{
+"n": "Tabnine",
+"d": "Focused on privacy",
+"pros": "Runs on your own server",
+"cons": "Weaker suggestions"
+}
+],
+"verdict": "I would recommend it to start with, or if the budget is tight, or if you are a student."
+},
+"31": {
+"tag": "A coding agent from Anthropic that works from the terminal, reads the project and carries out whole tasks.",
+"best": "Large tasks: refactoring, fixing a complex bug, writing tests",
+"who": "Developers comfortable with the command line",
+"price": "Inside Claude Pro at $20 or Max at $100 and $200, or pay per use through the API",
+"ar": "Explains in Arabic; the code is English",
+"eg": "Available in Egypt with an Anthropic account",
+"pros": [
+"Strongest on long tasks that need thinking",
+"Works inside the project and edits files itself",
+"Precise code review"
+],
+"cons": [
+"No graphical interface, all terminal",
+"Eats through limits on large tasks",
+"Needs you supervising step by step"
+],
+"benefit": "Finishes tasks that take hours in minutes if you describe them properly.",
+"harm": "Left editing without review, it can break the project or delete files.",
+"alts": [
+{
+"n": "OpenAI Codex",
+"d": "The same idea from OpenAI",
+"pros": "Integrated with ChatGPT",
+"cons": "Less experience on large projects"
+},
+{
+"n": "Cursor",
+"d": "A comfortable interface",
+"pros": "Visual and easy",
+"cons": "Less capable on complex tasks"
+}
+],
+"verdict": "I would recommend it if you are a developer working in a terminal and want an agent, not just completion."
+},
+"34": {
+"tag": "A build-and-deploy environment with an agent, and a mobile app.",
+"best": "Building and deploying in one place",
+"who": "Beginners and developers",
+"price": "Core $20 a month, Pro $100",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"An Android and iOS app",
+"Built-in deployment",
+"Pro: 10 parallel tasks"
+],
+"cons": [
+"Starter is closed to new users",
+"Power mode is billed by usage",
+"Best for people who like code"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Lovable",
+"d": "Simpler for a beginner",
+"pros": "Fast",
+"cons": "Less control"
+},
+{
+"n": "Base44",
+"d": "A ready app",
+"pros": "Easy",
+"cons": "Credits"
+}
+],
+"verdict": "Suitable if you want to control the code and deploy from the same place."
+},
+"77": {
+"tag": "An artistic image tool at high quality, known for its distinctive visual style.",
+"best": "Artistic and advertising images with a strong visual style",
+"who": "Designers, artists and social content",
+"price": "No free plan: Basic at $10, Standard at $30, Pro at $60, Mega at $120 a month",
+"ar": "An English prompt gives much better results",
+"eg": "There are reports of Egyptian cards being declined at payment",
+"pros": [
+"The best-looking output on the market",
+"Precise control over style and lighting",
+"A huge community with ready examples"
+],
+"cons": [
+"No free plan to try it",
+"The interface takes getting used to for a beginner",
+"Weak at text inside the image"
+],
+"benefit": "Raises the quality of marketing images without a designer for every one.",
+"harm": "Relying on it for images of people or brands opens up rights problems.",
+"alts": [
+{
+"n": "Ideogram",
+"d": "Stronger at text inside the image",
+"pros": "Has a free plan",
+"cons": "Less beautiful for artistic images"
+},
+{
+"n": "Leonardo AI",
+"d": "Cheaper, with more control",
+"pros": "A free daily plan",
+"cons": "Less consistent quality"
+}
+],
+"verdict": "I would recommend it if visual beauty is the priority and the budget is there."
+},
+"81": {
+"tag": "An image platform with several models and control tools, plus free daily credits.",
+"best": "Images in a controlled style, game assets, product shots",
+"who": "Designers, game developers and content makers",
+"price": "A free plan with daily credits, Apprentice at $12, Artisan at $30, Maestro at $60 a month",
+"ar": "English prompts; Arabic gives weaker results",
+"eg": "Available, paid by international card",
+"pros": [
+"Free credits every day",
+"Several models and precise controls",
+"Train a style of your own"
+],
+"cons": [
+"Quality is inconsistent between models",
+"The interface is packed with options and tiring for a beginner",
+"The free plan is slow"
+],
+"benefit": "Covers a lot of image needs at a lower cost than Midjourney.",
+"harm": "The open models inside put the rights responsibility on you.",
+"alts": [
+{
+"n": "Midjourney",
+"d": "Higher beauty",
+"pros": "Better artistic results",
+"cons": "No free tier"
+},
+{
+"n": "Stability AI",
+"d": "Open models",
+"pros": "Flexible, and runs locally",
+"cons": "Needs experience"
+}
+],
+"verdict": "I would recommend it if you want to experiment a lot at the lowest cost."
+},
+"82": {
+"tag": "A strong image tool for clear text inside the picture, suited to posters.",
+"best": "Images with words in them: posters, logos, ads",
+"who": "Marketers and small brand owners",
+"price": "Free within limits, Basic at $8, Plus at $20, Pro at $60 a month",
+"ar": "It draws Arabic text poorly; Latin text is better",
+"eg": "Available, paid by international card",
+"pros": [
+"The most accurate tool for Latin text inside an image",
+"A free plan to try",
+"Simple interface"
+],
+"cons": [
+"Arabic inside images is very weak",
+"Artistic image quality is below Midjourney",
+"The free plan has limited credits"
+],
+"benefit": "Saves the time of designing posters and text ads without Photoshop.",
+"harm": "Text errors inside the image need hand correction, and it sometimes invents letters that do not exist.",
+"alts": [
+{
+"n": "Midjourney",
+"d": "More beautiful artistic images",
+"pros": "Higher visual quality",
+"cons": "Weak at text"
+},
+{
+"n": "Canva Magic Media",
+"d": "Built into a design editor",
+"pros": "Edit after generating",
+"cons": "Lower quality"
+}
+],
+"verdict": "I would recommend it if your work is posters and ads with Latin text."
+},
+"104": {
+"tag": "A video model from OpenAI, used inside ChatGPT, that makes realistic scenes.",
+"best": "Short cinematic scenes and imagined ideas",
+"who": "Content creators and ad directors",
+"price": "No subscription of its own; it runs inside ChatGPT and the limits grow with Plus and Pro",
+"ar": "English prompts; Arabic gives less accurate results",
+"eg": "Available as ChatGPT is available in Egypt; I am not sure of the video limits",
+"pros": [
+"High realism in short scenes",
+"Easy if you have a ChatGPT account",
+"A good grasp of a long description"
+],
+"cons": [
+"Short clips",
+"Tight limits and a high cost",
+"Hands and text still come out wrong"
+],
+"benefit": "Lets you try a video idea before spending on a shoot.",
+"harm": "Realistic video of real people opens the door to misinformation and legal trouble.",
+"alts": [
+{
+"n": "Veo",
+"d": "A video model from Google",
+"pros": "High quality, integrated with Google",
+"cons": "Limited availability"
+},
+{
+"n": "Runway",
+"d": "Editing tools and control",
+"pros": "More control over movement",
+"cons": "Less realism"
+}
+],
+"verdict": "I would recommend it for a quick test if you already have ChatGPT Plus."
+},
+"106": {
+"tag": "An AI video studio with generation, editing and tools for controlling movement.",
+"best": "Short advertising videos, effects and smart editing",
+"who": "Editors, content creators and agencies",
+"price": "Free within limits, Standard at $15, Pro at $35, Unlimited at $95 a month (cheaper annually)",
+"ar": "English prompts; no real Arabic support",
+"eg": "Available, paid by international card",
+"pros": [
+"Professional control over movement and camera",
+"Generation and editing in one place",
+"Constant model updates"
+],
+"cons": [
+"High cost for serious use",
+"Credits run out fast on video",
+"Needs editing experience"
+],
+"benefit": "Cuts the production cost of a small ad video a great deal.",
+"harm": "Unpredictable results need many retries, which multiplies the cost.",
+"alts": [
+{
+"n": "Kling AI",
+"d": "Cheaper and faster",
+"pros": "Lower price, close quality",
+"cons": "Less control"
+},
+{
+"n": "Descript",
+"d": "Editing by talking",
+"pros": "Faster everyday editing",
+"cons": "Not for generating scenes"
+}
+],
+"verdict": "I would recommend it if you are an agency or an editor who needs precise control."
+},
+"109": {
+"tag": "A Chinese video model with high quality at a lower price than competitors.",
+"best": "Short videos at high quality for the lowest cost",
+"who": "Content creators working at volume",
+"price": "From about $7 to $545 a month depending on the credits",
+"ar": "English prompts; Arabic is weak",
+"eg": "Available, paid by international card",
+"pros": [
+"Among the cheapest credits on the market",
+"Very good movement quality",
+"Flexible plans from small to large"
+],
+"cons": [
+"The interface and translation are imprecise",
+"Restrictions on sensitive content",
+"Limited support"
+],
+"benefit": "Makes AI video production possible on a small budget.",
+"harm": "Using images of real people carries serious legal responsibility.",
+"alts": [
+{
+"n": "Runway",
+"d": "More control tools",
+"pros": "More professional",
+"cons": "Much more expensive"
+},
+{
+"n": "Hailuo (MiniMax)",
+"d": "A similar Chinese competitor",
+"pros": "Close quality at a low price",
+"cons": "The same regional restrictions"
+}
+],
+"verdict": "I would recommend it if volume is high and cost is the constraint."
+},
+"135": {
+"tag": "The best text-to-speech and voice-cloning tool, at a quality close to human.",
+"best": "Voice-over, dubbing, audio for books and videos",
+"who": "Content creators, podcasts, companies",
+"price": "Free with 10,000 credits, Starter at $6, Creator at $22, Pro at $99, Scale at $299 a month",
+"ar": "It speaks Arabic, but the pronunciation is weaker than English",
+"eg": "Available, paid by international card",
+"pros": [
+"The best voice on the market",
+"Clones a voice from a minute of recording",
+"Automatic video dubbing"
+],
+"cons": [
+"Arabic has a less natural tone",
+"Credits run out fast",
+"Prices rise with use"
+],
+"benefit": "Saves the whole cost of a voice-over studio.",
+"harm": "Cloning someone's voice without their consent is a crime and a privacy violation.",
+"alts": [
+{
+"n": "Murf",
+"d": "Professional voices for presentations",
+"pros": "Easy, comfortable interface",
+"cons": "Less varied voices"
+},
+{
+"n": "Azure Speech",
+"d": "Strong Arabic support",
+"pros": "Official Arabic voices",
+"cons": "Technical interface"
+}
+],
+"verdict": "The first choice for voice if English or multilingual is the base."
+},
+"136": {
+"tag": "Generates complete songs with words and melody from a text description.",
+"best": "Songs, background music and jingles",
+"who": "Content creators and musicians experimenting",
+"price": "Free within limits, Pro at $10, Premier at $30 a month (cheaper annually)",
+"ar": "It sings in Arabic, but pronunciation and melody are weaker",
+"eg": "Available, paid by international card",
+"pros": [
+"Produces a whole song in a minute",
+"High melody quality in English",
+"Commercial use on paid plans"
+],
+"cons": [
+"Arabic comes out with strange pronunciation",
+"Limited control over detail",
+"The legal rights in the output are still disputed"
+],
+"benefit": "Gives you original music with no licensing cost.",
+"harm": "Songs imitating a real artist's voice put you in legal trouble.",
+"alts": [
+{
+"n": "Udio",
+"d": "A direct competitor",
+"pros": "Clean audio quality",
+"cons": "Smaller library"
+},
+{
+"n": "Mubert",
+"d": "Background music for video",
+"pros": "Licensed for use",
+"cons": "No vocals"
+}
+],
+"verdict": "I would recommend it for instrumental beds and backgrounds, not for serious Arabic songs."
+},
+"150": {
+"tag": "An open-source speech-to-text model from OpenAI that runs on your own machine.",
+"best": "Transcribing recordings, lectures and calls",
+"who": "Researchers, journalists and developers",
+"price": "Free and open source; you run it on your own machine",
+"ar": "Very good Arabic support for something free",
+"eg": "Works anywhere, with no internet",
+"pros": [
+"Completely free with no limits",
+"High accuracy in Arabic",
+"Works offline with full privacy"
+],
+"cons": [
+"Needs technical setup or a front-end tool",
+"Does not separate speakers on its own",
+"Slow on weak machines"
+],
+"benefit": "Saves the cost of transcribing hours at a price of zero.",
+"harm": "A wrong transcript in sensitive or legal content can change the meaning.",
+"alts": [
+{
+"n": "Otter.ai",
+"d": "A ready interface for meetings",
+"pros": "Easy, and works straight away",
+"cons": "Weaker Arabic, and paid"
+},
+{
+"n": "AssemblyAI",
+"d": "A ready API",
+"pros": "High accuracy, easy integration",
+"cons": "Paid per use"
+}
+],
+"verdict": "I would recommend it if privacy or cost matters more than ease."
+},
+"167": {
+"tag": "An English corrector that works everywhere, fixing grammar, style and tone.",
+"best": "Correcting and reviewing English in email and documents",
+"who": "Anyone who writes English at work",
+"price": "Free, Pro at $12 a month (annual) or $30 monthly",
+"ar": "It does not support Arabic correction",
+"eg": "Available, paid by international card",
+"pros": [
+"Works in the browser, Word and email",
+"Fixes style and tone, not just grammar",
+"A light extension that does not interrupt you"
+],
+"cons": [
+"No Arabic correction",
+"The paid plan is relatively expensive",
+"Style suggestions are sometimes too formal"
+],
+"benefit": "Raises the quality of any English you write without a reviewer.",
+"harm": "Trusting it blindly stops you learning the rule, and you repeat the same mistake.",
+"alts": [
+{
+"n": "LanguageTool",
+"d": "An open, cheaper alternative",
+"pros": "Free, and supports more languages",
+"cons": "Less accurate on style"
+},
+{
+"n": "ProWritingAid",
+"d": "Deeper writing analysis",
+"pros": "Detailed style reports",
+"cons": "Heavier and slower"
+}
+],
+"verdict": "I would recommend it if English is a core part of your daily work."
+},
+"168": {
+"tag": "A marketing writing platform that keeps the brand voice and works for a whole team.",
+"best": "Marketing content at volume in a consistent voice",
+"who": "Marketing teams and agencies",
+"price": "From about $59 a month (annual) or $69 monthly",
+"ar": "It produces Arabic, but at a lower quality than English",
+"eg": "Available, paid by international card",
+"pros": [
+"A consistent brand voice across the team",
+"Ready templates for every content type",
+"Integrations with marketing tools"
+],
+"cons": [
+"Expensive next to ChatGPT",
+"Output is sometimes generic and repetitive",
+"Needs proper setup for the voice"
+],
+"benefit": "Cuts the time to produce marketing content at volume.",
+"harm": "Relying on it increases the sameness of the writing, and Google penalises repeated content.",
+"alts": [
+{
+"n": "Copy.ai",
+"d": "Cheaper and simpler",
+"pros": "A free plan and a quick start",
+"cons": "Lower quality on voice"
+},
+{
+"n": "ChatGPT",
+"d": "Cheaper and wider",
+"pros": "Full flexibility",
+"cons": "No team voice management"
+}
+],
+"verdict": "I would recommend it if you are an agency or a marketing team writing every day."
+},
+"204": {
+"tag": "A Google tool that reads your documents and answers only from them, with summaries and an audio podcast.",
+"best": "Studying and reviewing documents and lots of files",
+"who": "Students, researchers, anyone with sources",
+"price": "Free within limits, with more features on Google AI Pro at $19.99 a month",
+"ar": "It answers in Arabic from Arabic sources, at acceptable quality",
+"eg": "Available in Egypt with a Google account",
+"pros": [
+"Answers only from your sources and cites them",
+"Turns documents into an audio podcast",
+"Usefully free"
+],
+"cons": [
+"Does not search the web by itself",
+"Large files slow it down",
+"The Arabic podcast is limited"
+],
+"benefit": "Saves hours of review and exam preparation from your own sources.",
+"harm": "Trusting it as your only source stops you reading the original, and it can miss detail.",
+"alts": [
+{
+"n": "ChatPDF",
+"d": "Simpler for a single file",
+"pros": "Fast and direct",
+"cons": "Not multi-source"
+},
+{
+"n": "Elicit",
+"d": "Scientific research",
+"pros": "Brings peer-reviewed papers",
+"cons": "Not for your own documents"
+}
+],
+"verdict": "I would recommend it to anyone with PDFs, books or lectures they want to understand quickly."
+},
+"197": {
+"tag": "A research assistant that searches peer-reviewed papers and extracts the findings into a table.",
+"best": "Literature reviews and academic research",
+"who": "Researchers and postgraduate students",
+"price": "Free within limits, with paid monthly plans for larger research",
+"ar": "It works on English papers mainly; Arabic is weak",
+"eg": "Available, paid by international card",
+"pros": [
+"Brings peer-reviewed papers with real sources",
+"Tables that extract data from studies",
+"Saves weeks of literature review"
+],
+"cons": [
+"Arabic research is almost absent",
+"It does not understand your research context without a precise description",
+"The free plan is limited"
+],
+"benefit": "Turns a literature review from weeks into days.",
+"harm": "Relying on it for citations can lead you to inaccurate or unsuitable papers.",
+"alts": [
+{
+"n": "Consensus",
+"d": "Answers from research",
+"pros": "Answers a direct question",
+"cons": "Less depth in tables"
+},
+{
+"n": "Semantic Scholar",
+"d": "A free index",
+"pros": "Free and huge",
+"cons": "No analysis"
+}
+],
+"verdict": "I would recommend it if you do academic research in English."
+},
+"174": {
+"tag": "AI inside Notion that searches your pages, writes, summarises and acts as an agent on tasks.",
+"best": "Organising company knowledge and writing inside a workspace",
+"who": "Teams already using Notion",
+"price": "No longer sold on its own: it is now inside the Business plan at about $20 per member a month",
+"ar": "It answers in Arabic, but the wording quality is below English",
+"eg": "Available, paid by international card",
+"pros": [
+"Searches across the whole workspace",
+"Built into where the work already happens",
+"An agent that carries out repeated tasks"
+],
+"cons": [
+"Expensive for a large team",
+"Not as strong as ChatGPT on general tasks",
+"Slow on large pages"
+],
+"benefit": "Saves the time of hunting for information inside the company and writing documents.",
+"harm": "Connecting it to all company documents means sensitive data goes into a cloud service.",
+"alts": [
+{
+"n": "ChatGPT",
+"d": "Stronger and cheaper",
+"pros": "Full flexibility",
+"cons": "Not built into your workspace"
+},
+{
+"n": "ClickUp Brain",
+"d": "The same idea for task management",
+"pros": "Built into projects",
+"cons": "Less organised for knowledge"
+}
+],
+"verdict": "I would recommend it only if your team already lives in Notion."
+},
+"151": {
+"tag": "Records meetings, transcribes them, summarises them and makes searchable notes.",
+"best": "English meeting transcription and automatic reports",
+"who": "Teams, lecturers and students",
+"price": "Free with 300 minutes on Basic, Pro at about $8.33 per user a month (annual)",
+"ar": "Very weak Arabic support",
+"eg": "Available, paid by international card",
+"pros": [
+"Live transcription and ready summaries",
+"Joins Zoom and Meet calls",
+"Search across all past meetings"
+],
+"cons": [
+"Arabic is not a real option",
+"Accuracy drops with dialects",
+"Sharing is limited on the free plan"
+],
+"benefit": "Saves the time of writing notes and tracking decisions.",
+"harm": "Recording meetings without the participants' consent is a legal and ethical problem in many places.",
+"alts": [
+{
+"n": "Fireflies.ai",
+"d": "A direct competitor",
+"pros": "Deeper analysis and summaries",
+"cons": "The same weakness in Arabic"
+},
+{
+"n": "Whisper",
+"d": "Free transcription",
+"pros": "Better Arabic",
+"cons": "Does not join meetings by itself"
+}
+],
+"verdict": "I would recommend it if your meetings are in English and online."
+},
+"210": {
+"tag": "A bot that records, transcribes and summarises meetings and extracts the tasks and decisions.",
+"best": "Meeting notes with analysis and tasks",
+"who": "Sales teams and project management",
+"price": "Free within limits, with paid plans per user a month depending on minutes",
+"ar": "Weak, like its competitor",
+"eg": "Available, paid by international card",
+"pros": [
+"Extracts tasks and decisions automatically",
+"Integrations with project management tools",
+"Search across the meeting archive"
+],
+"cons": [
+"Summaries are sometimes shallow",
+"Arabic is not seriously supported",
+"Needs wide calendar permissions"
+],
+"benefit": "Connects meetings to tasks with no manual work.",
+"harm": "Recording everything builds an archive of sensitive talk that can leak.",
+"alts": [
+{
+"n": "Otter.ai",
+"d": "Simpler and better known",
+"pros": "Live, accurate transcription",
+"cons": "Less analysis"
+},
+{
+"n": "tl;dv",
+"d": "Record and share",
+"pros": "More free",
+"cons": "Fewer features"
+}
+],
+"verdict": "I would recommend it if your team makes a lot of decisions in English meetings."
+},
+"245": {
+"tag": "Makes a whole presentation from a description or a file, with tidy, editable design.",
+"best": "Quick decks from text or a PDF",
+"who": "Anyone with a presentation due tomorrow",
+"price": "Free, Plus at $9, Pro at $18, Ultra at $90 per seat a month (annual)",
+"ar": "It produces Arabic decks, but the layout and fonts need adjusting",
+"eg": "Available, paid by international card",
+"pros": [
+"The fastest tool from idea to a full deck",
+"Pleasant default design",
+"Shares as a site or a PDF"
+],
+"cons": [
+"Templates look the same across users",
+"Arabic sometimes comes out with broken layout",
+"Limited fine control over layout"
+],
+"benefit": "Saves the hours of designing a deck that used to take a whole day.",
+"harm": "Relying on it makes every deck look the same, and the final review falls on you.",
+"alts": [
+{
+"n": "Beautiful.ai",
+"d": "Smarter automatic design",
+"pros": "Always tidy layout",
+"cons": "Less flexible"
+},
+{
+"n": "Canva",
+"d": "Full manual design",
+"pros": "Complete control and brand identity",
+"cons": "Slower"
+}
+],
+"verdict": "I would recommend it for any deck you need to prepare quickly."
+},
+"246": {
+"tag": "A presentation tool that adjusts the layout automatically as you add content.",
+"best": "Tidy decks with no design skill",
+"who": "Employees and managers",
+"price": "Paid monthly plans, with a limited trial",
+"ar": "The interface is English, and Arabic needs manual adjusting",
+"eg": "Available, paid by international card",
+"pros": [
+"The layout fixes itself",
+"A consistent professional look",
+"Very easy for beginners"
+],
+"cons": [
+"Little flexibility if you have your own design idea",
+"No real free plan",
+"Export is limited on the small plans"
+],
+"benefit": "Raises the quality of decks for anyone who is not a designer.",
+"harm": "Every deck comes out looking alike, so you need to add a personal touch.",
+"alts": [
+{
+"n": "Gamma",
+"d": "Faster and cheaper",
+"pros": "A free plan and generation from text",
+"cons": "Less consistent formatting"
+},
+{
+"n": "Pitch",
+"d": "Team collaboration",
+"pros": "Group work on a deck",
+"cons": "Needs a subscription"
+}
+],
+"verdict": "I would recommend it if a tidy-looking deck matters more than freedom in design."
+},
+"251": {
+"tag": "An all-round design tool with AI for posters, social media, slides and video.",
+"best": "Fast social design in a brand identity",
+"who": "Business owners, marketers and beginners",
+"price": "Free, and Pro at $18 a month or $144 a year",
+"ar": "The interface and support are in Arabic, and Arabic design is acceptable",
+"eg": "Available, paid by international card",
+"pros": [
+"A huge template library",
+"Very easy with no design experience",
+"Built-in AI tools: images, writing, backgrounds"
+],
+"cons": [
+"Designs look generic if you do not work on them",
+"Fine control is weaker than professional tools",
+"All the important features are on the paid plan"
+],
+"benefit": "Lets a small business owner make visual content alone.",
+"harm": "Relying on templates makes brands look alike, and can break rights on some elements.",
+"alts": [
+{
+"n": "Adobe Express",
+"d": "Adobe's ecosystem",
+"pros": "Stronger editing tools",
+"cons": "A harder interface"
+},
+{
+"n": "Figma",
+"d": "Professional design",
+"pros": "Full control",
+"cons": "Not for beginners"
+}
+],
+"verdict": "I would recommend it to anyone who needs fast design with no experience."
+},
+"252": {
+"tag": "An interface design tool at industry standard, with AI that generates interfaces and edits layers.",
+"best": "Designing app and website interfaces and a design system",
+"who": "UI/UX designers and product teams",
+"price": "Free, and Professional at about $16 per seat a month (annual) or $20 monthly",
+"ar": "The interface is English; Arabic design is possible but needs fonts and direction settings",
+"eg": "Available, paid by international card",
+"pros": [
+"The industry standard for collaboration",
+"Components and an organised design system",
+"AI that generates an interface from a description"
+],
+"cons": [
+"A real learning curve",
+"AI features are limited compared with expectations",
+"Expensive for large teams"
+],
+"benefit": "Joins design and development in one file instead of surprises at build time.",
+"harm": "Relying on generated interfaces produces similar designs that users find confusing.",
+"alts": [
+{
+"n": "Figma Make",
+"d": "The same platform, turning design into code",
+"pros": "Connects design to code",
+"cons": "Still limited"
+},
+{
+"n": "Canva",
+"d": "Much simpler",
+"pros": "Easy and fast",
+"cons": "Not for designing a product"
+}
+],
+"verdict": "Essential if you design a digital product, and not suited to social media design."
+},
+"268": {
+"tag": "Turns text or an image into an exportable 3D model.",
+"best": "Game assets and quick 3D models",
+"who": "Game developers and designers",
+"price": "Free within limits, and paid monthly plans",
+"ar": "English prompts",
+"eg": "Available, paid by international card",
+"pros": [
+"Text to a model in minutes",
+"Export in common formats",
+"Automatic texturing"
+],
+"cons": [
+"The models are not ready to use directly",
+"Face and hand detail is weak",
+"The free plan is limited"
+],
+"benefit": "Saves time on rough modelling before hand editing.",
+"harm": "Generated models sometimes carry topology problems that break animation.",
+"alts": [
+{
+"n": "Tripo",
+"d": "Faster and cheaper",
+"pros": "Close quality at a lower price",
+"cons": "Fewer export options"
+},
+{
+"n": "Kaedim",
+"d": "A human service with AI",
+"pros": "Production quality",
+"cons": "Expensive"
+}
+],
+"verdict": "I would recommend it as a quick start before professional modelling."
+},
+"269": {
+"tag": "Generates 3D models from an image or text quickly.",
+"best": "Quick models and small assets",
+"who": "Designers and game developers",
+"price": "Free within limits, and paid monthly plans",
+"ar": "English prompts",
+"eg": "Available, paid by international card",
+"pros": [
+"Very fast generation",
+"A lower price than competitors",
+"Simple interface"
+],
+"cons": [
+"Less fine detail",
+"A limited set of tools",
+"Export sometimes needs repair"
+],
+"benefit": "Cuts the cost of simple 3D assets.",
+"harm": "Unpredictable quality needs rework, which saves less time than expected.",
+"alts": [
+{
+"n": "Meshy",
+"d": "Higher quality",
+"pros": "Better detail",
+"cons": "More expensive"
+},
+{
+"n": "Hyper3D Rodin",
+"d": "High quality",
+"pros": "Accurate results",
+"cons": "Slower"
+}
+],
+"verdict": "I would recommend it if volume and cost matter more than final quality."
+},
+"273": {
+"tag": "A data analyst that works by talking: you upload a file, ask, and it does the analysis and charts.",
+"best": "Analysing Excel and CSV files with ordinary questions",
+"who": "Analysts and business owners who are not programmers",
+"price": "Free within limits, and paid monthly plans by number of messages",
+"ar": "It answers in Arabic, but column names and analysis are easier in English",
+"eg": "Available, paid by international card",
+"pros": [
+"Works on real files and produces charts",
+"No programming or Python needed",
+"Records the steps it took"
+],
+"cons": [
+"Gets large or dirty data wrong",
+"The free plan is tight",
+"Not suited to confidential data"
+],
+"benefit": "Lets anyone do the data analysis that used to need an analyst.",
+"harm": "A wrong analysis drives decisions, and nobody reviews the code it wrote.",
+"alts": [
+{
+"n": "ChatGPT",
+"d": "Also analyses files",
+"pros": "Cheaper and wider",
+"cons": "Less specialised in analysis"
+},
+{
+"n": "Hex",
+"d": "An analysis platform for teams",
+"pros": "Collaboration and SQL",
+"cons": "Needs technical knowledge"
+}
+],
+"verdict": "I would recommend it if you analyse files every month and are not a programmer."
+},
+"274": {
+"tag": "AI inside Power BI that builds reports and answers questions about your data.",
+"best": "Enterprise reports on connected data",
+"who": "Analysts in Microsoft-based companies",
+"price": "Pro at $14 per user a month (annual), and Premium Per User at $24",
+"ar": "It answers in Arabic, and the interface is Arabic too",
+"eg": "Available, paid by international card",
+"pros": [
+"Built on the company's official data",
+"Enterprise permissions and security",
+"Reports ready to share"
+],
+"cons": [
+"Copilot's quality depends on clean data",
+"Every user needs a licence",
+"Complex first setup"
+],
+"benefit": "Saves the time of building recurring reports in companies.",
+"harm": "A wrong report reaches decision makers fast, and trust in it grows beyond what it deserves.",
+"alts": [
+{
+"n": "Tableau AI",
+"d": "Stronger data visualisation",
+"pros": "High visual flexibility",
+"cons": "More expensive and harder"
+},
+{
+"n": "Julius AI",
+"d": "Easier for individuals",
+"pros": "No setup",
+"cons": "Not enterprise"
+}
+],
+"verdict": "I would recommend it if your company runs on Microsoft and has organised data."
+},
+"291": {
+"tag": "Open-source automation that connects apps and runs AI agents, and you can run it on your own server.",
+"best": "Complex automation with full control of the data",
+"who": "Developers and technical teams",
+"price": "Self-hosted is free, and n8n Cloud from $20 a month (annual) or $24 monthly",
+"ar": "The interface is English, and you can build Arabic bots with it",
+"eg": "Available, and self-hosting works from anywhere",
+"pros": [
+"Free if you run it on your own server",
+"High programming flexibility",
+"Built-in AI agents"
+],
+"cons": [
+"Needs technical knowledge to set up",
+"Security of self-hosting is your responsibility",
+"A steeper learning curve than Zapier"
+],
+"benefit": "Saves monthly subscriptions and keeps the data with you.",
+"harm": "Wrong automation on sensitive data can send information outside.",
+"alts": [
+{
+"n": "Zapier",
+"d": "Much easier",
+"pros": "Ready in minutes",
+"cons": "More expensive and limited"
+},
+{
+"n": "Make",
+"d": "Between the two",
+"pros": "A visual interface and a fair price",
+"cons": "Less flexible"
+}
+],
+"verdict": "I would recommend it if you have a technical person or you understand servers."
+},
+"289": {
+"tag": "The best-known automation platform, connecting thousands of apps with no code.",
+"best": "Connecting ready-made apps quickly",
+"who": "Anyone who wants automation without code",
+"price": "Free with 100 tasks a month, and paid plans counted by number of tasks",
+"ar": "The interface is English, and the automation itself does not depend on language",
+"eg": "Available, paid by international card",
+"pros": [
+"The largest integration library",
+"Very easy for beginners",
+"Saves time on repeated tasks"
+],
+"cons": [
+"Expensive as tasks grow",
+"Complex logic is hard on it",
+"Your data passes through their servers"
+],
+"benefit": "Links your tools together without a programmer.",
+"harm": "Wrong automation can send emails or log data wrongly at large scale.",
+"alts": [
+{
+"n": "Make",
+"d": "Cheaper and more flexible",
+"pros": "A lower price per operation",
+"cons": "A harder interface"
+},
+{
+"n": "n8n",
+"d": "Free and open",
+"pros": "Full control",
+"cons": "Needs technical setup"
+}
+],
+"verdict": "I would recommend it if you need simple automation fast and you are not technical."
+},
+"290": {
+"tag": "A visual automation platform at a lower price than Zapier and more flexibility.",
+"best": "Automation scenarios of medium complexity",
+"who": "Small teams and freelancers",
+"price": "Free, and Core at about $9 a month (annual) or $12 monthly, and Pro from $16",
+"ar": "The interface is English",
+"eg": "Available, paid by international card",
+"pros": [
+"Cheaper per operation than Zapier",
+"A visual interface that shows the sequence",
+"More flexibility in transforming data"
+],
+"cons": [
+"A steeper learning curve",
+"A smaller library than Zapier",
+"Errors are hard to trace"
+],
+"benefit": "Saves the cost of automation at large volume.",
+"harm": "A complex scenario with no monitoring fails silently and loses data.",
+"alts": [
+{
+"n": "Zapier",
+"d": "Easier and wider",
+"pros": "More integrations",
+"cons": "More expensive"
+},
+{
+"n": "n8n",
+"d": "Full control",
+"pros": "Free self-hosted",
+"cons": "Technical"
+}
+],
+"verdict": "I would recommend it if you run many operations each month and want to save."
+},
+"314": {
+"tag": "A support agent that answers customers from your knowledge base and hands over to a person when needed.",
+"best": "Cutting repeated support tickets",
+"who": "Support teams at large volume",
+"price": "Charged per conversation the tool resolves, on top of an Intercom subscription",
+"ar": "It works in Arabic depending on the knowledge base content",
+"eg": "Available, paid by international card",
+"pros": [
+"Answers from the company's own content",
+"Cuts support cost a great deal",
+"Hands over to a human at the right time"
+],
+"cons": [
+"Expensive for small companies",
+"Reply quality depends on how clean the content is",
+"Needs setup and follow-up"
+],
+"benefit": "Reduces the number of repeated tickets and the time spent on them.",
+"harm": "A wrong automatic reply to a customer loses trust and costs more than an ordinary ticket.",
+"alts": [
+{
+"n": "Zendesk AI",
+"d": "Built into Zendesk",
+"pros": "A full support system",
+"cons": "Higher cost and longer setup"
+},
+{
+"n": "Tidio",
+"d": "Cheaper for small companies",
+"pros": "Easy and cheap",
+"cons": "Less capable"
+}
+],
+"verdict": "I would recommend it if you have a large ticket volume and organised knowledge content."
+},
+"315": {
+"tag": "AI inside Zendesk that triages tickets, suggests replies and summarises conversations.",
+"best": "Organising and assisted replies inside an existing support system",
+"who": "Support teams already using Zendesk",
+"price": "A paid add-on over a Zendesk plan, by number of agents",
+"ar": "Arabic support depends on the knowledge base setup",
+"eg": "Available, paid by international card",
+"pros": [
+"Built into an existing ticketing system",
+"Automatic categorising and priority",
+"Summaries for the agent"
+],
+"cons": [
+"Not a standalone agent like competitors",
+"Cost rises per agent",
+"Complex setup"
+],
+"benefit": "Cuts reply time and organises the team's priorities.",
+"harm": "Wrong categorising leaves important tickets at the back of the queue.",
+"alts": [
+{
+"n": "Intercom Fin",
+"d": "An agent that resolves tickets",
+"pros": "Fully automatic resolution",
+"cons": "Expensive"
+},
+{
+"n": "Crisp",
+"d": "Cheaper",
+"pros": "Simple, at a lower price",
+"cons": "Fewer features"
+}
+],
+"verdict": "I would recommend it if Zendesk is already your system."
+},
+"328": {
+"tag": "AI inside HubSpot that writes emails, summarises deals and runs campaigns.",
+"best": "CRM, sales and marketing on one platform",
+"who": "B2B companies and sales teams",
+"price": "Built into HubSpot plans, with a limited free plan",
+"ar": "The interface is partly Arabic, and Arabic content is possible",
+"eg": "Available, paid by international card",
+"pros": [
+"Customer data in one place",
+"Ready-made email writing and summaries",
+"Huge integrations"
+],
+"cons": [
+"Very expensive on the higher plans",
+"Hard to leave once you depend on the platform",
+"AI features vary between plans"
+],
+"benefit": "Connects marketing to sales and cuts manual work.",
+"harm": "Wrong marketing automation sends unsuitable messages to thousands of customers.",
+"alts": [
+{
+"n": "Salesforce Agentforce",
+"d": "A wider enterprise platform",
+"pros": "Power and customisation",
+"cons": "More expensive and more complex"
+},
+{
+"n": "Apollo.io",
+"d": "Focused on collecting customers",
+"pros": "A huge database",
+"cons": "Less complete"
+}
+],
+"verdict": "I would recommend it if your team needs CRM, marketing and sales together."
+},
+"330": {
+"tag": "A huge prospect database with automated outreach sequences.",
+"best": "Collecting B2B customers and contacting them",
+"who": "Sales teams and people doing cold outreach",
+"price": "Free within limits, and paid plans per user a month",
+"ar": "The data is mainly English, with little Arabic",
+"eg": "Available, paid by international card",
+"pros": [
+"The largest database of companies and people",
+"Automated email sequences",
+"Direct contact details"
+],
+"cons": [
+"Data is sometimes out of date or wrong",
+"Cold emails end up in spam",
+"Prices rise with credits"
+],
+"benefit": "Saves the time of searching for contacts from scratch.",
+"harm": "Mass messages without consent damage the domain's reputation and can get it blocked.",
+"alts": [
+{
+"n": "Clay",
+"d": "Smarter data enrichment",
+"pros": "Deep message personalisation",
+"cons": "More expensive and needs skill"
+},
+{
+"n": "Instantly",
+"d": "High-volume sending",
+"pros": "Better sending prices",
+"cons": "No database"
+}
+],
+"verdict": "I would recommend it if you sell to companies and need a contact list."
+},
+"352": {
+"tag": "An AI tutor from Khan Academy that guides the student instead of handing over the answer.",
+"best": "Learning maths and science with step-by-step help",
+"who": "Students, teachers and parents",
+"price": "A simple monthly subscription for parents and teachers, and free in partner schools",
+"ar": "The content is mainly English",
+"eg": "Not sure it can be paid for from Egypt",
+"pros": [
+"Builds the habit of thinking, not memorising",
+"Curriculum-based content",
+"Tools for teachers"
+],
+"cons": [
+"Content is mainly English",
+"Not a substitute for a teacher",
+"The curriculum is American"
+],
+"benefit": "Raises the student's understanding of the subject instead of giving a ready solution.",
+"harm": "If it is used only to solve homework, it weakens the student's skill.",
+"alts": [
+{
+"n": "Socratic",
+"d": "Photograph the problem and solve it",
+"pros": "Free and fast",
+"cons": "Gives a direct answer"
+},
+{
+"n": "ChatGPT",
+"d": "Cheaper and wider",
+"pros": "Explains in Arabic",
+"cons": "Not curriculum-based"
+}
+],
+"verdict": "I would recommend it if the student studies in English and the curriculum is American."
+},
+"354": {
+"tag": "Revision cards and quizzes with AI for fast review before an exam.",
+"best": "Memorising and quickly reviewing terms",
+"who": "School and university students",
+"price": "Free, Plus at $35.99 a year, and Plus Unlimited at $44.99",
+"ar": "It handles Arabic content, but the tools are built for English",
+"eg": "Available, paid by international card",
+"pros": [
+"A huge library of ready cards",
+"Fast, enjoyable revision",
+"Generates a quiz from your notes"
+],
+"cons": [
+"Shallow revision does not build understanding",
+"The free plan is full of ads",
+"Not strong on practical subjects"
+],
+"benefit": "Saves time preparing revision cards.",
+"harm": "Memorising without understanding gets you through the exam and loses the subject.",
+"alts": [
+{
+"n": "Anki",
+"d": "Open spaced repetition",
+"pros": "Free and strongest for long-term memory",
+"cons": "Dated interface"
+},
+{
+"n": "Knowt",
+"d": "A free alternative",
+"pros": "Free, with AI tools",
+"cons": "Smaller library"
+}
+],
+"verdict": "I would recommend it for fast revision, and Anki for long-term memory."
+},
+"383": {
+"tag": "The most accurate machine translator in European languages, and it keeps the style of the text.",
+"best": "Translating documents and professional content",
+"who": "Translators, companies and multilingual content",
+"price": "Free, Individual at about $8.74 a month (annual), and Team at $28.74 per user",
+"ar": "A strong translator, but Arabic is not its strongest language",
+"eg": "Available, paid by international card",
+"pros": [
+"More accurate than Google in European languages",
+"Keeps file formatting",
+"Specialised terminology"
+],
+"cons": [
+"Arabic is lower quality than English",
+"The free plan is limited in size",
+"Fewer languages than Google"
+],
+"benefit": "Saves the cost of translating whole documents at high quality.",
+"harm": "A translation that is correct linguistically and unclear culturally always needs human review.",
+"alts": [
+{
+"n": "Google Translate",
+"d": "Free and the widest languages",
+"pros": "Free and covers everything",
+"cons": "Less accurate on style"
+},
+{
+"n": "Microsoft Translator",
+"d": "Built into Office",
+"pros": "Works inside documents",
+"cons": "Lower quality"
+}
+],
+"verdict": "I would recommend it for professional translation between European languages and Arabic, with review."
+},
+"384": {
+"tag": "The best-known free translator, supporting more languages than anyone and working everywhere.",
+"best": "Fast everyday translation, photos and signs",
+"who": "Anyone who needs instant translation",
+"price": "Free for ordinary use, and the API is paid per use",
+"ar": "An acceptable Arabic translator for simple sentences",
+"eg": "Available in Egypt and built into Android",
+"pros": [
+"Free, with the widest language coverage",
+"Photo and live speech translation",
+"Works offline in the app"
+],
+"cons": [
+"Weak on long texts and style",
+"Mistakes in specialised terms",
+"Sometimes translates literally"
+],
+"benefit": "Covers the need for quick translation anywhere.",
+"harm": "Relying on it for official documents causes legal or financial errors.",
+"alts": [
+{
+"n": "DeepL",
+"d": "More accurate on style",
+"pros": "Higher quality on documents",
+"cons": "Paid, and fewer languages"
+},
+{
+"n": "Reverso",
+"d": "Context examples",
+"pros": "Shows real usage",
+"cons": "Not for long translation"
+}
+],
+"verdict": "I would recommend it for fast daily use, and not for official documents."
+},
+"399": {
+"tag": "A medical search engine that answers from peer-reviewed research with sources, free for doctors.",
+"best": "Fast clinical questions with reliable sources",
+"who": "Doctors, pharmacists and medical students",
+"price": "Free for verified doctors",
+"ar": "The content is English",
+"eg": "Available with a check of professional status",
+"pros": [
+"Peer-reviewed, numbered sources",
+"Free for doctors",
+"Fast answers within clinic time"
+],
+"cons": [
+"Entirely in English",
+"Not a substitute for clinical judgement",
+"Verification takes time"
+],
+"benefit": "Saves the time of searching research while making a medical decision.",
+"harm": "A short answer on a complex case can mislead a medical decision.",
+"alts": [
+{
+"n": "Glass Health",
+"d": "Help with differential diagnosis",
+"pros": "Organises diagnostic thinking",
+"cons": "Less documented content"
+},
+{
+"n": "UpToDate",
+"d": "The accredited medical reference",
+"pros": "Trusted and institutional",
+"cons": "Paid and expensive"
+}
+],
+"verdict": "I would recommend it to any doctor who needs a fast answer with a source."
+},
+"400": {
+"tag": "An AI platform for law firms: contract review, legal research and drafting.",
+"best": "Enterprise legal work at large volume",
+"who": "Law firms and legal departments",
+"price": "Enterprise pricing, not published openly",
+"ar": "Works according to the language and the legal content available",
+"eg": "Enterprise, not available to individuals",
+"pros": [
+"Built on real legal workflows",
+"Contract review at high accuracy",
+"Integrates with the firm's documents"
+],
+"cons": [
+"Not available to individuals",
+"Very expensive",
+"Always needs a lawyer's review"
+],
+"benefit": "Cuts contract review hours in large firms.",
+"harm": "A wrong legal citation with no human review is a professional disaster.",
+"alts": [
+{
+"n": "Casetext CoCounsel",
+"d": "US legal research",
+"pros": "A strong case database",
+"cons": "Limited geographically"
+},
+{
+"n": "Spellbook",
+"d": "Contract review",
+"pros": "Faster at drafting",
+"cons": "Narrower scope"
+}
+],
+"verdict": "I would recommend it for large firms only, and not for individuals."
+},
+"414": {
+"tag": "An open Arabic model from G42, trained mainly on Arabic content.",
+"best": "Arabic applications that need a local model",
+"who": "Arab developers and companies",
+"price": "An open model that you run yourself or through service providers",
+"ar": "Native Arabic, among the best models at understanding Arabic",
+"eg": "Available to download from anywhere",
+"pros": [
+"Better Arabic than most general models",
+"Open source and free",
+"Runs on your own server"
+],
+"cons": [
+"Weaker than the big models at reasoning",
+"Needs GPU infrastructure",
+"A smaller library and tooling"
+],
+"benefit": "Lets you build an Arabic application with no model licence cost.",
+"harm": "Running it locally makes security and data updates your responsibility.",
+"alts": [
+{
+"n": "Falcon",
+"d": "An open model from TII",
+"pros": "Strong performance and a large community",
+"cons": "Less Arabic than Jais"
+},
+{
+"n": "ChatGPT",
+"d": "Easier and stronger",
+"pros": "No setup",
+"cons": "Paid, and not open"
+}
+],
+"verdict": "I would recommend it if you are building an Arabic product and understand running models."
+},
+"415": {
+"tag": "Open models from TII in Abu Dhabi, with strong performance and a large community.",
+"best": "Open and local projects in the region",
+"who": "Developers and researchers",
+"price": "Open source and free",
+"ar": "Good Arabic, though not as specialised as Jais",
+"eg": "Available to download from anywhere",
+"pros": [
+"Strong performance for its size",
+"Open for commercial use",
+"A community and ready tools"
+],
+"cons": [
+"Arabic is less distinctive than Jais",
+"Needs resources to run",
+"Updates are slower than commercial models"
+],
+"benefit": "Provides an open alternative for building products without API fees.",
+"harm": "An open model opens the door to misuse with no controls.",
+"alts": [
+{
+"n": "Jais",
+"d": "Higher Arabic specialisation",
+"pros": "Better in Arabic",
+"cons": "Weaker at reasoning"
+},
+{
+"n": "Qwen open models",
+"d": "A strong open family",
+"pros": "Multilingual performance",
+"cons": "Average Arabic"
+}
+],
+"verdict": "I would recommend it for an open project that needs a strong model at no cost."
+},
+"424": {
+"tag": "The easiest way to run open models on your own machine with one command.",
+"best": "Running a local model with full privacy",
+"who": "Developers and anyone who cares about privacy",
+"price": "Free and open source",
+"ar": "It runs Arabic models such as Jais and Qwen",
+"eg": "Works anywhere",
+"pros": [
+"Install and run with one command",
+"Full privacy with no internet",
+"Runs many models"
+],
+"cons": [
+"Needs a strong machine or GPU",
+"Lower quality than cloud models",
+"No interface by default"
+],
+"benefit": "Saves monthly subscriptions and keeps your data with you.",
+"harm": "Small models give weak answers with high confidence.",
+"alts": [
+{
+"n": "LM Studio",
+"d": "A graphical interface",
+"pros": "Easier for non-technical people",
+"cons": "Less flexible"
+},
+{
+"n": "llama.cpp",
+"d": "Lighter and faster",
+"pros": "Runs on weak hardware",
+"cons": "Very technical"
+}
+],
+"verdict": "I would recommend it to anyone who wants local AI with privacy."
+},
+"425": {
+"tag": "A desktop app with a graphical interface for running local models on your machine.",
+"best": "Trying local models without a command line",
+"who": "Non-technical users and Windows and Mac users",
+"price": "Free for personal use, with a paid commercial licence for companies",
+"ar": "It runs Arabic models",
+"eg": "Works anywhere",
+"pros": [
+"An easy, comfortable interface",
+"Runs many GGUF models",
+"A ready local server for integration"
+],
+"cons": [
+"Not fully open source",
+"Needs a licence for commercial use",
+"Heavier than command-line tools"
+],
+"benefit": "Makes running local models available to anyone.",
+"harm": "Trusting a small local model without review puts errors into your work.",
+"alts": [
+{
+"n": "Ollama",
+"d": "Lighter and easier to integrate",
+"pros": "Fully free and open",
+"cons": "No interface"
+},
+{
+"n": "Jan",
+"d": "Open, with an interface",
+"pros": "Free and open",
+"cons": "Less mature"
+}
+],
+"verdict": "I would recommend it if you are not comfortable with the terminal."
+},
+"435": {
+"tag": "A node editor for image generation with custom workflows, the standard of the open community.",
+"best": "Advanced, automated image workflows",
+"who": "Advanced users and technical artists",
+"price": "Free and open source",
+"ar": "Prompts are mostly in English",
+"eg": "Runs on your machine or a server",
+"pros": [
+"Full control over every step",
+"Works with many open models",
+"Automates complex workflows"
+],
+"cons": [
+"A steep learning curve",
+"Needs a strong GPU",
+"No official support"
+],
+"benefit": "Saves image subscription costs with full control.",
+"harm": "A wrong setup gives unexpected results and uses a lot of time.",
+"alts": [
+{
+"n": "Stable Diffusion WebUI",
+"d": "Simpler for beginners",
+"pros": "A direct interface",
+"cons": "Less flexible"
+},
+{
+"n": "InvokeAI",
+"d": "An organised interface",
+"pros": "Easier than ComfyUI",
+"cons": "A less free workflow"
+}
+],
+"verdict": "I would recommend it if you are advanced and want full control."
+},
+"452": {
+"tag": "Programmatic access to OpenAI models for building apps and products.",
+"best": "Building a product on GPT models",
+"who": "Developers and companies",
+"price": "Pay per use, by number of tokens",
+"ar": "The models understand and write Arabic",
+"eg": "Available in Egypt, which is on the supported countries list",
+"pros": [
+"The widest set of tools and libraries",
+"Several models for each task",
+"Excellent documentation"
+],
+"cons": [
+"Cost grows with use",
+"Prices change",
+"Restrictions on some uses"
+],
+"benefit": "Lets you build an AI product in days instead of months.",
+"harm": "Unplanned costs can reach large bills, and customer data is your responsibility.",
+"alts": [
+{
+"n": "Anthropic API",
+"d": "Claude models",
+"pros": "Stronger on long texts",
+"cons": "Less variety"
+},
+{
+"n": "OpenRouter",
+"d": "A gateway to many models",
+"pros": "Easy comparison and testing",
+"cons": "An extra layer"
+}
+],
+"verdict": "I would recommend it as a start for any product that needs a strong, reliable model."
+},
+"453": {
+"tag": "Programmatic access to Claude models, with a focus on safety and long context.",
+"best": "Apps that need long text analysis and accuracy",
+"who": "Developers and companies",
+"price": "Pay per use, by number of tokens",
+"ar": "The models write good Arabic",
+"eg": "Available in Egypt, which is on the supported countries list",
+"pros": [
+"More accurate on long tasks",
+"A very large context",
+"Clear safety policies"
+],
+"cons": [
+"A smaller toolset than OpenAI",
+"Higher prices on some models",
+"No image generation or audio"
+],
+"benefit": "Raises the accuracy of apps that read long documents.",
+"harm": "Depending on one provider exposes you to price or limit changes.",
+"alts": [
+{
+"n": "OpenAI API",
+"d": "The widest tools",
+"pros": "Several models",
+"cons": "Less accurate on long texts"
+},
+{
+"n": "Google Gemini API",
+"d": "A competitive price and long context",
+"pros": "A generous free plan",
+"cons": "Variable quality"
+}
+],
+"verdict": "I would recommend it if your product deals with documents and deep analysis."
+},
+"466": {
+"tag": "One gateway that reaches hundreds of models from different providers with one key.",
+"best": "Trying and comparing models with no contracts",
+"who": "Developers and small projects",
+"price": "Pay per model, with a small percentage on use",
+"ar": "It covers Arabic models such as Jais and Qwen",
+"eg": "Available, paid by international card",
+"pros": [
+"One key for hundreds of models",
+"Easy comparison of price and quality",
+"A useful fallback if one provider goes down"
+],
+"cons": [
+"Adds a small layer of delay",
+"Privacy depends on the chosen provider",
+"Not every model is always available"
+],
+"benefit": "Saves time and money when trying models and choosing the right one.",
+"harm": "Data passes through an extra intermediary, which raises a privacy question.",
+"alts": [
+{
+"n": "Together AI",
+"d": "Hosting for open models",
+"pros": "A good price and speed",
+"cons": "Fewer models"
+},
+{
+"n": "Groq",
+"d": "High speed",
+"pros": "The fastest response",
+"cons": "A limited choice"
+}
+],
+"verdict": "I would recommend it if you try many models and want flexibility."
+},
+"35": {
+"tag": "Builds a web app from a description and runs it on a link, with a mobile app for building from your phone.",
+"best": "A quick web product prototype",
+"who": "Founders and non-programmers",
+"price": "Free (5 credits a day), Pro $25, Business $50 a month",
+"ar": "Not documented on the official pages",
+"eg": "Not stated explicitly. Try signing up yourself",
+"pros": [
+"A free plan to try it",
+"An iOS and Android app for building from mobile",
+"Connects databases and GitHub"
+],
+"cons": [
+"Builds web, not native",
+"Credits run out according to task complexity",
+"Monthly credits roll over for one month only"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Bolt.new",
+"d": "Builds web and mobile through Expo",
+"pros": "Covers mobile",
+"cons": "Tokens run out fast on large projects"
+},
+{
+"n": "Base44",
+"d": "An app with a database",
+"pros": "Android and iOS app",
+"cons": "Credits per message"
+}
+],
+"verdict": "Start with it if your idea is a web one and you are not a programmer. For native mobile, compare with Rork."
+},
+"36": {
+"tag": "Builds web and mobile (Expo) apps from a description.",
+"best": "Quick experiments and a mobile app with Expo",
+"who": "Developers and founders",
+"price": "Free, Pro $25, Teams $30 per member",
+"ar": "Not documented",
+"eg": "Not stated explicitly. Try it",
+"pros": [
+"One million free tokens a month",
+"Builds iOS and Android through Expo",
+"Unused tokens roll over for two months on paid plans"
+],
+"cons": [
+"The free daily limit is 300 thousand (about 3 messages by their description)",
+"It uses tokens for both reading and writing",
+"It needs store accounts from you"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Lovable",
+"d": "Cleaner for the web",
+"pros": "An easy interface",
+"cons": "Web only"
+},
+{
+"n": "Rork",
+"d": "Native mobile",
+"pros": "Swift and Kotlin",
+"cons": "The free plan is design only"
+}
+],
+"verdict": "Suitable if you want mobile and web in one tool and can put up with watching tokens."
+},
+"37": {
+"tag": "Interfaces and web apps from Vercel, built by chat.",
+"best": "Next.js interfaces and deploying to Vercel",
+"who": "Front-end developers",
+"price": "Free (7 messages a day), Plus $30, Business $100 per user",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"An official iPhone app",
+"Integration with Vercel and GitHub",
+"Transparent per-token model prices"
+],
+"cons": [
+"Premium is being discontinued",
+"No Android app",
+"The free daily limit is small"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Lovable",
+"d": "Full apps",
+"pros": "Easy",
+"cons": "Less tied to Next.js"
+},
+{
+"n": "Bolt.new",
+"d": "Web and mobile",
+"pros": "Expo",
+"cons": "Tokens"
+}
+],
+"verdict": "Choose v0 if your project is Next.js and you deploy on Vercel."
+},
+"68": {
+"tag": "The agent inside Replit (the same product).",
+"best": "Building with an agent",
+"who": "The same as Replit",
+"price": "The same plans as Replit",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"Same as Replit"
+],
+"cons": [
+"Same as Replit"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Replit",
+"d": "The parent product",
+"pros": "Nothing to install",
+"cons": "Weaker performance than a local environment"
+}
+],
+"verdict": "Read the Replit card."
+},
+"69": {
+"tag": "Builds a complete app with a database from a description.",
+"best": "An app with a database and sign-in",
+"who": "Non-programmers",
+"price": "Free 25 credits, $16 to $160 a month (annual billing)",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"An official Android and iOS app",
+"A free domain for a year on paid plans",
+"The cheapest entry point ($16)"
+],
+"cons": [
+"Credits per message",
+"Advertised prices are with annual billing",
+"Limited technical detail"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Lovable",
+"d": "Easier for design",
+"pros": "Interface",
+"cons": "Credits"
+},
+{
+"n": "Emergent",
+"d": "Web and mobile",
+"pros": "Expo",
+"cons": "Pricing"
+}
+],
+"verdict": "Try the free plan first."
+},
+"70": {
+"tag": "Builds web, iOS and Android apps.",
+"best": "Mobile and web from one tool",
+"who": "Founders",
+"price": "Free, Standard $20, a $200 plan",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"Managed publishing to the stores",
+"Expo",
+"A free plan"
+],
+"cons": [
+"Monthly credits are limited",
+"Mobile Agent works on a fixed set",
+"Prices change"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Rork",
+"d": "Native",
+"pros": "Swift and Kotlin",
+"cons": "Paid to build"
+},
+{
+"n": "Base44",
+"d": "Simpler",
+"pros": "Easy",
+"cons": "Web"
+}
+],
+"verdict": "Suitable for a founder who wants web and mobile."
+},
+"71": {
+"tag": "A visual build platform with an AI agent.",
+"best": "Apps with visual control",
+"who": "People who want more control",
+"price": "Check the official page",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"A visual editor",
+"Web and mobile apps",
+"Agent 2 and MCP"
+],
+"cons": [
+"A learning curve",
+"Pricing was not verified",
+"Slower than the others"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Lovable",
+"d": "Faster",
+"pros": "Easy",
+"cons": "Less control"
+}
+],
+"verdict": "If you want to understand what is being built."
+},
+"72": {
+"tag": "Internal work apps from a spreadsheet or a description.",
+"best": "Internal tools",
+"who": "Small teams",
+"price": "Free, 25, 50, 125 dollars",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"From a spreadsheet",
+"Teams",
+"AI"
+],
+"cons": [
+"Not for a public product",
+"Annual billing is coming soon",
+"Credits"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Bubble",
+"d": "More powerful",
+"pros": "Control",
+"cons": "Harder"
+}
+],
+"verdict": "For internal work."
+},
+"787": {
+"tag": "Native iPhone and Android apps from a description.",
+"best": "A native mobile app",
+"who": "Anyone",
+"price": "Free for design, Max from $20",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"Real Swift and Kotlin",
+"Design is free",
+"Rork AI Cloud"
+],
+"cons": [
+"Building is paid",
+"The free plan gives 5 credits outside the main countries",
+"You need an Apple Developer account to publish"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Vibecode",
+"d": "iPhone only",
+"pros": "Builds from the device",
+"cons": "iOS only"
+},
+{
+"n": "Bolt.new",
+"d": "Expo",
+"pros": "Web and mobile",
+"cons": "Tokens"
+}
+],
+"verdict": "The best fit for native mobile."
+},
+"788": {
+"tag": "An agent that builds mobile and web apps with payments and hosting.",
+"best": "A product with payments and hosting",
+"who": "Founders",
+"price": "$19 or $199 a month",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"Payments and hosting",
+"40+ integrations",
+"Plan mode"
+],
+"cons": [
+"Mobile is still developing",
+"The documentation warns",
+"Credits"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Lovable",
+"d": "More mature",
+"pros": "Web",
+"cons": "No native mobile"
+},
+{
+"n": "Rork",
+"d": "Mobile",
+"pros": "Native",
+"cons": "Free design only"
+}
+],
+"verdict": "Try a small project first."
+},
+"789": {
+"tag": "An iPhone app that builds native iPhone apps.",
+"best": "Building from your phone",
+"who": "iPhone owners",
+"price": "The first build is free, then $20, $50 and $200",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"From an iPhone without a Mac",
+"A QR code to install",
+"Swift"
+],
+"cons": [
+"iOS only",
+"Apple Developer costs $99",
+"Plus has no code download"
+],
+"benefit": "Saves weeks of prototype building, and lets you test an idea before paying a programmer.",
+"harm": "The code it produces needs a security and database review before real people use it, and credits can run out fast.",
+"alts": [
+{
+"n": "Rork",
+"d": "iOS and Android",
+"pros": "Wider",
+"cons": "The web"
+}
+],
+"verdict": "If you build from your iPhone."
+},
+"790": {
+"tag": "Google's discontinued environment.",
+"best": "",
+"who": "",
+"price": "Closed to new users",
+"ar": "Not documented",
+"eg": "Not documented",
+"pros": [
+"Still working for existing projects"
+],
+"cons": [
+"Sign-up is closed",
+"It stops on 22 March 2027",
+"Move your project"
+],
+"benefit": "",
+"harm": "If your project is there, move it.",
+"alts": [
+{
+"n": "Google AI Studio",
+"d": "The official replacement",
+"pros": "Build mode",
+"cons": "Cloud Run is billed"
+},
+{
+"n": "Antigravity",
+"d": "An official alternative",
+"pros": "Free",
+"cons": "Less polished"
+}
+],
+"verdict": "Discontinued: do not start with it."
+},
+"791": {
+"tag": "The comparison reference: an always-available personal agent, in private beta.",
+"best": "Carrying out tasks",
+"who": "Beta users",
+"price": "Not announced",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Carries out real tasks",
+"Text and voice",
+"Connected apps"
+],
+"cons": [
+"Private beta",
+"The source is TechCrunch",
+"Privacy and security"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A messaging assistant",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Pally",
+"d": "Free",
+"pros": "Free for everyone according to the page, no card and no waiting list",
+"cons": "Supported countries are not documented on the page"
+}
+],
+"verdict": "We compare the others against it."
+},
+"792": {
+"tag": "An assistant in messages (Messages, WhatsApp, Telegram and RCS).",
+"best": "Email, calendar and reminders",
+"who": "Ordinary users",
+"price": "Free, Pro $19 a month, Ultra",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Free forever",
+"Many channels",
+"Email linking"
+],
+"cons": [
+"The top price is not listed here",
+"It makes mistakes",
+"Cognition acquired it"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Pally",
+"d": "Free",
+"pros": "Free for everyone according to the page, no card and no waiting list",
+"cons": "Supported countries are not documented on the page"
+},
+{
+"n": "Folk",
+"d": "Habits",
+"pros": "Free with a daily limit, and it has a cloud computer",
+"cons": "Their pages conflict: one says there is no paid plan and another lists Pro"
+}
+],
+"verdict": "The closest direct alternative."
+},
+"793": {
+"tag": "An assistant you talk to like a friend, free according to its site.",
+"best": "Organising plans",
+"who": "Busy people",
+"price": "Free",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Free with no card",
+"Memory",
+"Channels"
+],
+"cons": [
+"Countries are not documented",
+"Broad permissions",
+"Its limits are not documented"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "More mature",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Dana",
+"d": "Approvals",
+"pros": "Explicit approval before email, calendar and payment",
+"cons": "Invite-only, on your mobile number"
+}
+],
+"verdict": "Try it free."
+},
+"794": {
+"tag": "A WhatsApp and iMessage assistant that works with your approval.",
+"best": "Control before it acts",
+"who": "The cautious",
+"price": "Not documented on the page",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Approval before payment",
+"WhatsApp",
+"Memory review"
+],
+"cons": [
+"Invite",
+"Calling countries are limited",
+"Price not documented"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Tab",
+"d": "Shopping",
+"pros": "Asks before buying",
+"cons": "Private beta with a waiting list"
+},
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+}
+],
+"verdict": "The best fit if safety comes first."
+},
+"795": {
+"tag": "A multi-channel assistant including voice calls and Slack.",
+"best": "Voice and Slack",
+"who": "Professionals",
+"price": "From $21 (TechCrunch)",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Many channels",
+"Voice calls",
+"Slack"
+],
+"cons": [
+"Relatively expensive",
+"It replies in your name",
+"The price is not official"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Town",
+"d": "A work assistant called Townie that learns your style and works with email, calendar, documents and Slack",
+"pros": "Slack, Telegram and iMessage integration",
+"cons": "Its prices are not documented"
+}
+],
+"verdict": "If you like phone calls."
+},
+"796": {
+"tag": "An iMessage assistant that joins group chats.",
+"best": "Group coordination",
+"who": "Friends",
+"price": "Free beta, Pro 27 euros (TechCrunch)",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Asks first",
+"Groups",
+"500 tasks"
+],
+"cons": [
+"iMessage only",
+"Beta",
+"Unofficial price"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Tomo",
+"d": "An iMessage agent that joins group chats. It reminds, tracks goals, searches and edits photos",
+"pros": "Works inside groups",
+"cons": "Works on the number only, and no alternative is listed"
+},
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+}
+],
+"verdict": "For groups."
+},
+"797": {
+"tag": "An iMessage agent in group chats.",
+"best": "Groups and goals",
+"who": "Young people",
+"price": "From $19.99 (TechCrunch)",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Groups",
+"Reminders",
+"Photos"
+],
+"cons": [
+"Unofficial pricing",
+"iMessage",
+"Not documented"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Maverick",
+"d": "An iMessage companion you add to a group chat: it plans, books, follows up and cancels subscriptions",
+"pros": "Asks before it acts and joins groups",
+"cons": "Beta and iMessage only"
+},
+{
+"n": "Folk",
+"d": "A friend in messages (iMessage, Telegram and WhatsApp) that tracks your habits and goals and carries out tasks on a private cloud computer",
+"pros": "Free with a daily limit, and it has a cloud computer",
+"cons": "Their pages conflict: one says there is no paid plan and another lists Pro"
+}
+],
+"verdict": "Social."
+},
+"798": {
+"tag": "A friend in messages that tracks your habits.",
+"best": "Habits and workouts",
+"who": "Students",
+"price": "Free with a daily limit",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Free",
+"A cloud computer",
+"WhatsApp is opening"
+],
+"cons": [
+"Their pages conflict",
+"A daily limit",
+"Pro is unclear"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Comma",
+"d": "An open-source personal agent running 24 hours on a cloud computer and a Mac, which you reach from Telegram, iMessage or Signal",
+"pros": "Open source (AGPL-3.0) and you can host it yourself",
+"cons": "Needs setup if you host it yourself"
+}
+],
+"verdict": "For motivation."
+},
+"799": {
+"tag": "Turns messages into tasks.",
+"best": "Appointments",
+"who": "Every user",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"iPhone and Android",
+"An app",
+"Public beta"
+],
+"cons": [
+"Beta",
+"The price is not documented",
+"It may make mistakes"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Pally",
+"d": "A personal assistant you talk to like a friend. It links messages, email and calendar, and replies, books and follows up",
+"pros": "Free for everyone according to the page, no card and no waiting list",
+"cons": "Supported countries are not documented on the page"
+},
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+}
+],
+"verdict": "Try it."
+},
+"800": {
+"tag": "An open-source agent that runs 24 hours.",
+"best": "Self-hosting",
+"who": "Developers",
+"price": "Free with your own key, and Pro",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"AGPL-3.0",
+"Self-hosted",
+"Signal"
+],
+"cons": [
+"Setup",
+"Security is on you",
+"Credit limits"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Hermes Agent",
+"d": "An open coding and task agent from Nous Research",
+"pros": "Open",
+"cons": "Technical"
+},
+{
+"n": "Hermes Agent",
+"d": "An open coding and task agent from Nous Research",
+"pros": "",
+"cons": ""
+},
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+}
+],
+"verdict": "For control."
+},
+"801": {
+"tag": "An agent with its own identity.",
+"best": "Calls and bookings",
+"who": "People who care about privacy",
+"price": "Free with a limit, and Pro",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Its own email, number and card",
+"It calls",
+"It asks for approval"
+],
+"cons": [
+"A daily limit",
+"The price is not documented",
+"New"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Tab",
+"d": "An agent on iMessage and WhatsApp that books, buys and calls, and asks your approval before paying",
+"pros": "Asks before buying",
+"cons": "Private beta with a waiting list"
+},
+{
+"n": "Dana",
+"d": "A personal assistant inside WhatsApp, iMessage or the web app. It asks your approval before any send, booking or payment",
+"pros": "Explicit approval before email, calendar and payment",
+"cons": "Invite-only, on your mobile number"
+}
+],
+"verdict": "Excellent for privacy."
+},
+"802": {
+"tag": "An SMS assistant with no app.",
+"best": "The US",
+"who": "Americans",
+"price": "$1 a day (TechCrunch)",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"No app",
+"30 free messages",
+"Proactive"
+],
+"cons": [
+"American",
+"Paid daily",
+"Limited"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Martin",
+"d": "A personal assistant you reach by call, SMS, WhatsApp, email, Slack or an iOS app: calendar, email and reminders",
+"pros": "Very many channels including calls",
+"cons": "Relatively expensive"
+}
+],
+"verdict": "Probably not for Egypt."
+},
+"803": {
+"tag": "A messaging assistant with a browser and code.",
+"best": "Varied tasks",
+"who": "Anyone",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"WhatsApp and Telegram",
+"A browser",
+"It buys"
+],
+"cons": [
+"The price is not documented",
+"New",
+"Untested"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Folk",
+"d": "A friend in messages (iMessage, Telegram and WhatsApp) that tracks your habits and goals and carries out tasks on a private cloud computer",
+"pros": "Free with a daily limit, and it has a cloud computer",
+"cons": "Their pages conflict: one says there is no paid plan and another lists Pro"
+}
+],
+"verdict": "Suitable if you want WhatsApp."
+},
+"804": {
+"tag": "An iMessage assistant on Hermes Agent.",
+"best": "Reminders",
+"who": "iPhone",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Starts with a message",
+"Google is optional",
+"Proactive"
+],
+"cons": [
+"iPhone",
+"Not documented",
+"Small"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Comma",
+"d": "An open-source personal agent running 24 hours on a cloud computer and a Mac, which you reach from Telegram, iMessage or Signal",
+"pros": "Open source (AGPL-3.0) and you can host it yourself",
+"cons": "Needs setup if you host it yourself"
+}
+],
+"verdict": "Simple."
+},
+"805": {
+"tag": "A travel agent on iMessage.",
+"best": "Booking flights",
+"who": "Travellers",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"A human team",
+"Points",
+"Apple approved"
+],
+"cons": [
+"Premium",
+"Not documented",
+"iMessage"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Tab",
+"d": "An agent on iMessage and WhatsApp that books, buys and calls, and asks your approval before paying",
+"pros": "Asks before buying",
+"cons": "Private beta with a waiting list"
+},
+{
+"n": "Instinct",
+"d": "An always-available personal agent you talk to by text or voice, and it carries out tasks instead of only replying. This is the reference we compare against",
+"pros": "It actually acts: trips, bookings and cancelling subscriptions",
+"cons": "In a private beta and not available to everyone (according to TechCrunch)"
+}
+],
+"verdict": "For the frequent traveller."
+},
+"806": {
+"tag": "A shopping agent on iMessage and WhatsApp.",
+"best": "Buying and booking",
+"who": "Practical people",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Approval before payment",
+"Booking",
+"WhatsApp"
+],
+"cons": [
+"Private beta",
+"Not documented",
+"A TechCrunch assessment"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Wajo",
+"d": "An agent with its own identity: calls and bookings",
+"pros": "Its own email, number and card",
+"cons": "A daily limit"
+},
+{
+"n": "Dana",
+"d": "A personal assistant inside WhatsApp, iMessage or the web app. It asks your approval before any send, booking or payment",
+"pros": "Explicit approval before email, calendar and payment",
+"cons": "Invite-only, on your mobile number"
+}
+],
+"verdict": "A waiting list."
+},
+"807": {
+"tag": "Townie, a work assistant.",
+"best": "Slack and email",
+"who": "Professionals",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Slack",
+"Email",
+"Series A funding"
+],
+"cons": [
+"The price is not documented",
+"Slack permissions",
+"American"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Martin",
+"d": "A personal assistant you reach by call, SMS, WhatsApp, email, Slack or an iOS app: calendar, email and reminders",
+"pros": "Very many channels including calls",
+"cons": "Relatively expensive"
+},
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+}
+],
+"verdict": "For work."
+},
+"808": {
+"tag": "The family's chief of staff.",
+"best": "School and sport",
+"who": "Families",
+"price": "Free beta",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"A nightly summary",
+"An app and SMS",
+"WhatsApp"
+],
+"cons": [
+"It will become paid",
+"Beta",
+"American"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Ohai",
+"d": "A household assistant for the family: schedules, tasks and meals from messages and emails",
+"pros": "An iOS and Android app",
+"cons": "Prices depend on family size"
+},
+{
+"n": "Orbits",
+"d": "A home assistant: lists, chats, tasks, bookings and service price quotes",
+"pros": "An iOS and Android app and SMS",
+"cons": "The price is not documented"
+}
+],
+"verdict": "For the family."
+},
+"809": {
+"tag": "A family assistant.",
+"best": "Schedules",
+"who": "Families",
+"price": "From $9.99 (TechCrunch)",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"A free basic plan",
+"Two apps",
+"Email"
+],
+"cons": [
+"The price depends on size",
+"Not documented",
+"American"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Fambot",
+"d": "A family chief of staff: school, sport, meals and calendar, with a summary every night",
+"pros": "An app, SMS and web",
+"cons": "Beta, and it will become paid"
+},
+{
+"n": "Orbits",
+"d": "A home assistant: lists, chats, tasks, bookings and service price quotes",
+"pros": "An iOS and Android app and SMS",
+"cons": "The price is not documented"
+}
+],
+"verdict": "For the family."
+},
+"810": {
+"tag": "A home assistant.",
+"best": "Household tasks",
+"who": "Families",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Two apps",
+"SMS",
+"a16z"
+],
+"cons": [
+"The price is not documented",
+"American",
+"New"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Ohai",
+"d": "A household assistant for the family: schedules, tasks and meals from messages and emails",
+"pros": "An iOS and Android app",
+"cons": "Prices depend on family size"
+},
+{
+"n": "Fambot",
+"d": "A family chief of staff: school, sport, meals and calendar, with a summary every night",
+"pros": "An app, SMS and web",
+"cons": "Beta, and it will become paid"
+}
+],
+"verdict": "For the home."
+},
+"811": {
+"tag": "A digital twin.",
+"best": "Trying it",
+"who": "The curious",
+"price": "Free beta",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Free",
+"Memory",
+"Two apps"
+],
+"cons": [
+"A new idea",
+"Beta",
+"Untested"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Pally",
+"d": "A personal assistant you talk to like a friend. It links messages, email and calendar, and replies, books and follows up",
+"pros": "Free for everyone according to the page, no card and no waiting list",
+"cons": "Supported countries are not documented on the page"
+}
+],
+"verdict": "Worth a try."
+},
+"812": {
+"tag": "A content assistant.",
+"best": "Content creators",
+"who": "Creators",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Scheduling",
+"Instagram",
+"Voice"
+],
+"cons": [
+"Specialised",
+"Not documented",
+"New"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Rene",
+"d": "An assistant in messages: tasks, reminders and summaries, with a browser, it writes code and buys",
+"pros": "WhatsApp and Telegram on Android",
+"cons": "The price is not documented"
+}
+],
+"verdict": "For content creators."
+},
+"813": {
+"tag": "Tasks in a conversation.",
+"best": "Follow-ups",
+"who": "Busy people",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"Calls",
+"Follow-up",
+"Email"
+],
+"cons": [
+"Not documented",
+"Numbers come from their site",
+"American"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Tab",
+"d": "An agent on iMessage and WhatsApp that books, buys and calls, and asks your approval before paying",
+"pros": "Asks before buying",
+"cons": "Private beta with a waiting list"
+},
+{
+"n": "Martin",
+"d": "A personal assistant you reach by call, SMS, WhatsApp, email, Slack or an iOS app: calendar, email and reminders",
+"pros": "Very many channels including calls",
+"cons": "Relatively expensive"
+}
+],
+"verdict": "Try it."
+},
+"814": {
+"tag": "An agentic home screen.",
+"best": "Summaries",
+"who": "iPhone",
+"price": "Not documented",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"No chat",
+"Cards",
+"Summaries"
+],
+"cons": [
+"Conflict over the launch",
+"iPhone",
+"Not documented"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Poke",
+"d": "A personal assistant in Apple Messages, Telegram, WhatsApp and RCS: email, calendar, reminders and search",
+"pros": "Free forever with email and calendar linking",
+"cons": "The smartest and background automation are for paid plans"
+},
+{
+"n": "Iris",
+"d": "A personal assistant on iMessage running on Hermes Agent: reminders, priorities and follow-ups",
+"pros": "Starts from a message with no app",
+"cons": "Best on iPhone"
+}
+],
+"verdict": "A different idea."
+},
+"815": {
+"tag": "A local assistant.",
+"best": "Privacy",
+"who": "People who care about privacy",
+"price": "Free at the start",
+"ar": "Not documented",
+"eg": "Not officially documented, and most are built for the US. Check before paying",
+"pros": [
+"On your device",
+"No ads",
+"Mac and Windows"
+],
+"cons": [
+"Invite",
+"No mobile",
+"New"
+],
+"benefit": "Finishes small tasks from one message, with no need to open apps.",
+"harm": "It can send or buy by mistake, and it needs access to your messages and email. Open permissions gradually.",
+"alts": [
+{
+"n": "Ollama",
+"d": "The easiest way to run models on your machine",
+"pros": "Installs with one command",
+"cons": "Needs a strong machine"
+},
+{
+"n": "LM Studio",
+"d": "An app with an interface for running local models",
+"pros": "Easy for non-technical people",
+"cons": "Not fully open"
+}
+],
+"verdict": "If privacy comes first."
+}
+}

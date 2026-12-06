@@ -6,7 +6,9 @@ export type Deep = {
     alts: Alt[]; verdict: string;
 };
 
-export const deepA: Deep[] = [
+import { liveDeep } from '../lib/l10n';
+
+const deepAAr: Deep[] = [
     {
         id: 1, n: 'ChatGPT', cat: 'Assistants',
         tag: 'محادثة عامة بتكتب وتحلل وتولّد صور وتتكلم، وفيه وكيل بينفّذ مهام لوحده.',
@@ -296,3 +298,5 @@ export const deepA: Deep[] = [
         verdict: 'أنصح بيه لو الخصوصية أو التكلفة أهم من السهولة.',
     },
 ];
+
+export const deepA: Deep[] = liveDeep(deepAAr) as Deep[];

@@ -1,0 +1,32 @@
+import puppeteer from 'puppeteer-core';
+const B = 'http://localhost:8898/';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'] });
+const p = await b.newPage();
+const errs = [];
+p.on('pageerror', (e) => errs.push('PAGEERROR ' + String(e).slice(0,160)));
+await p.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 2 });
+await p.goto(B + '#/admin', { waitUntil: 'networkidle2' });
+await new Promise(r => setTimeout(r, 2500));
+const has = await p.evaluate(() => Boolean(document.querySelector('[data-testid="theme-editor"]')));
+console.log('editor', has);
+if (has) {
+  await (await p.$('[data-testid="theme-editor"]')).screenshot({ path: '/downloads/v-editor-ar.png' });
+  await p.evaluate(() => document.querySelector('[data-testid="token-logo4"]').click());
+  await new Promise(r => setTimeout(r, 250));
+  const noteShown = await p.evaluate(() => Boolean(document.querySelector('[data-testid="tile-note"]')));
+  await p.evaluate(() => document.querySelector('[data-testid="sw-red-600"]').click());
+  await new Promise(r => setTimeout(r, 350));
+  const fills = await p.evaluate(() => [...document.querySelectorAll('.logo-tiles rect')].map((r) => getComputedStyle(r).fill));
+  console.log('tileNote', noteShown, 'fills', JSON.stringify(fills));
+  await (await p.$('[data-testid="theme-editor"]')).screenshot({ path: '/downloads/v-editor-ar-picked.png' });
+  await p.screenshot({ path: '/downloads/v-admin-header-after-pick.png', clip: { x: 0, y: 0, width: 1440, height: 88 } });
+  await p.evaluate(() => document.querySelector('[data-testid="preset-navy"]').click());
+  await new Promise(r => setTimeout(r, 400));
+  await (await p.$('[data-testid="theme-editor"]')).screenshot({ path: '/downloads/v-editor-ar-preset.png' });
+  await p.click('.appbar .lang');
+  await new Promise(r => setTimeout(r, 900));
+  await (await p.$('[data-testid="theme-editor"]')).screenshot({ path: '/downloads/v-editor-en.png' });
+  await p.screenshot({ path: '/downloads/v-admin-full-en.png' });
+}
+console.log('ERRORS', JSON.stringify(errs.slice(0,6)));
+await b.close();

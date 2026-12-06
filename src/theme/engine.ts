@@ -37,12 +37,14 @@ export type TokenKey =
   | 'bg' | 'surface' | 'surface2' | 'text' | 'text2' | 'line'
   | 'brand' | 'brand2' | 'brandInk' | 'accent' | 'accentInk'
   | 'warm' | 'warmLine' | 'ok' | 'warn' | 'danger'
-  | 'logoInk' | 'logoMark'
+  | 'logoInk' | 'logo1' | 'logo2' | 'logo3' | 'logo4'
   // Control-level tokens: every picker, dropdown, menu and dialog reads these, so the owner can
   // style the things people actually click with the same depth as the page itself.
   | 'ctlSurface' | 'ctlLine' | 'ctlText' | 'ctlHover' | 'ctlSelected' | 'ctlMark' | 'ctlBackdrop';
 
-export type TokenSpec = { labelAr: string; labelEn: string; family: Family; shade: Shade };
+// A token is a family+shade pair, or a free hex the owner types, or (for the logo
+// tiles) a promise to follow the logo ink so it flips with the theme.
+export type TokenSpec = { labelAr: string; labelEn: string; family: Family; shade: Shade; hex?: string; followInk?: boolean };
 
 // The default theme. Proportions: neutrals (white, grey, black) carry the page;
 // dark blue carries the brand; brown warms the quiet surfaces; yellow is the
@@ -64,8 +66,14 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   ok: { family: 'green', shade: '700', labelAr: 'نجاح', labelEn: 'Success' },
   warn: { family: 'yellow', shade: '700', labelAr: 'تحذير', labelEn: 'Warning' },
   danger: { family: 'red', shade: '800', labelAr: 'خطأ', labelEn: 'Danger' },
-  logoInk: { family: 'black', shade: '900', labelAr: 'لون الشعار', labelEn: 'Logo ink' },
-  logoMark: { family: 'red', shade: '800', labelAr: 'علامة الشعار', labelEn: 'Logo mark' },
+  logoInk: { family: 'black', shade: '900', labelAr: 'لون كلمة الشعار', labelEn: 'Wordmark ink' },
+  // The mark is four tiles and every one of them is the owner's colour. The three ink
+  // tiles follow the logo ink until he picks a colour for one of them, so the mark keeps
+  // flipping with the light and dark themes until he takes over.
+  logo1: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الأول', labelEn: 'Tile one' },
+  logo2: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الثاني', labelEn: 'Tile two' },
+  logo3: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الثالث', labelEn: 'Tile three' },
+  logo4: { family: 'red', shade: '800', labelAr: 'المربع الرابع', labelEn: 'Tile four' },
   ctlSurface: { family: 'white', shade: '50', labelAr: 'خلفية القوايم', labelEn: 'Menu surface' },
   ctlLine: { family: 'grey', shade: '300', labelAr: 'حدود القوايم', labelEn: 'Menu border' },
   ctlText: { family: 'black', shade: '900', labelAr: 'نص القوايم', labelEn: 'Menu text' },
@@ -75,21 +83,28 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   ctlBackdrop: { family: 'black', shade: '900', labelAr: 'خلفية المودال', labelEn: 'Dialog backdrop' },
 };
 
-export type Shape = { radius: number; scale: number; density: number; controlRadius: number };
+export type Shape = { radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10 };
+export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
+// The tiles follow the logo ink when they are flagged for it and still sit on the plain
+// ink shade. Any explicit colour, typed or picked, takes over from that moment on.
+export const followsInk = (spec?: TokenSpec): boolean =>
+  !!spec && !!spec.followInk && !spec.hex && spec.family === 'black' && spec.shade === '900';
+
 export const colorOf = (spec: TokenSpec): string =>
-  SCALES[spec.family]?.[spec.shade] || SCALES.grey[500] || '#8A8A82';
+  (typeof spec.hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(spec.hex)
+    ? spec.hex
+    : SCALES[spec.family]?.[spec.shade] || SCALES.grey[500] || '#8A8A82');
 
 const VAR: Record<TokenKey, string> = {
   bg: '--t-bg', surface: '--t-surface', surface2: '--t-surface2', text: '--t-text', text2: '--t-text2',
   line: '--t-line', brand: '--t-brand', brand2: '--t-brand2', brandInk: '--t-brand-ink',
   accent: '--t-accent', accentInk: '--t-accent-ink', warm: '--t-warm', warmLine: '--t-warm-line',
   ok: '--t-ok', warn: '--t-warn', danger: '--t-danger',
-  logoInk: '--t-logo-ink', logoMark: '--t-logo-mark',
+  logoInk: '--t-logo-ink', logo1: '--t-logo-1', logo2: '--t-logo-2', logo3: '--t-logo-3', logo4: '--t-logo-4',
   ctlSurface: '--t-ctl-surface', ctlLine: '--t-ctl-line', ctlText: '--t-ctl-text',
   ctlHover: '--t-ctl-hover', ctlSelected: '--t-ctl-selected', ctlMark: '--t-ctl-mark',
   ctlBackdrop: '--t-ctl-backdrop',
@@ -100,8 +115,12 @@ const VAR: Record<TokenKey, string> = {
 export function applyTheme(theme: Theme): void {
   const root = document.documentElement;
   (Object.keys(VAR) as TokenKey[]).forEach((key) => {
-    root.style.setProperty(VAR[key], colorOf(theme.tokens[key]));
+    const spec = theme.tokens[key];
+    // A tile follows the theme's own ink only while it is still the plain ink colour, so it
+    // flips with light and dark until the owner gives it a colour of its own.
+    root.style.setProperty(VAR[key], followsInk(spec) ? 'var(--t-logo-ink)' : colorOf(spec));
   });
+  syncFavicon(theme);
   const { radius, scale, density } = theme.shape;
   const controlRadius = typeof theme.shape.controlRadius === 'number' ? theme.shape.controlRadius : DEFAULT_SHAPE.controlRadius;
   root.style.setProperty('--t-ctl-radius', `${controlRadius}px`);
@@ -111,6 +130,21 @@ export function applyTheme(theme: Theme): void {
   root.style.setProperty('--t-radius-pill', '999px');
   root.style.setProperty('--t-font', `${(15 * scale) / 100}px`);
   root.style.setProperty('--t-space', `${density / 100}`);
+  // Page width and shadow depth: two more things the owner decides, not the stylesheet.
+  const container = typeof theme.shape.container === 'number' ? theme.shape.container : DEFAULT_SHAPE.container;
+  const shadow = typeof theme.shape.shadow === 'number' ? theme.shape.shadow : DEFAULT_SHAPE.shadow;
+  root.style.setProperty('--t-container', `${container}px`);
+  const lineW = typeof theme.shape.lineW === 'number' ? theme.shape.lineW : DEFAULT_SHAPE.lineW;
+  const lineHeight = typeof theme.shape.lineHeight === 'number' ? theme.shape.lineHeight : DEFAULT_SHAPE.lineHeight;
+  const rail = typeof theme.shape.rail === 'number' ? theme.shape.rail : DEFAULT_SHAPE.rail;
+  root.style.setProperty('--t-rail', `${rail}px`);
+  const mark = typeof theme.shape.mark === 'number' ? theme.shape.mark : DEFAULT_SHAPE.mark;
+  const header = typeof theme.shape.header === 'number' ? theme.shape.header : DEFAULT_SHAPE.header;
+  root.style.setProperty('--t-mark', `${mark}px`);
+  root.style.setProperty('--t-header', `${header}px`);
+  root.style.setProperty('--t-line-w', `${lineW}px`);
+  root.style.setProperty('--t-lh', String(lineHeight));
+  root.style.setProperty('--t-shadow', shadow <= 0 ? 'none' : `0 ${Math.round(4 * shadow)}px ${Math.round(14 * shadow)}px rgba(0,0,0,${0.06 + 0.05 * shadow})`);
 }
 
 // Keeps the old --eai-* names working while pages migrate to the --t-* names.
@@ -123,6 +157,83 @@ const isTheme = (v: unknown): v is Theme => {
   const t = v as Theme | null;
   return !!t && typeof t === 'object' && !!t.tokens && !!t.shape && typeof t.shape.radius === 'number';
 };
+
+// The mark, as a standalone SVG string. Shared by the tab icon and the static file in
+// public/, so the icon in the browser tab is the same mark, in the same colours, as the
+// header. A data URL is used so a colour change repaints the tab icon with no reload.
+export const markSvg = (cols: string[], box = 100, inkTiles: boolean[] = [false, false, false, false]): string => {
+  const t = 24, r = 7, g = 6, a = (box - (t * 2 + g)) / 2;
+  const b = a + t + g;
+  const rect = (x: number, y: number, c: string, follows: boolean) =>
+    `<rect x="${x}" y="${y}" width="${t}" height="${t}" rx="${r}" fill="${c}"${follows ? ' class="i"' : ''}/>`;
+  // The tab icon sits in the browser's own chrome, which may be dark. Tiles that follow the
+  // ink flip with the system setting exactly like they do on the page; the owner's own
+  // colours never flip.
+  const flip = inkTiles.some(Boolean)
+    ? '<style>@media (prefers-color-scheme: dark){.i{fill:#ECE5DE}}</style>'
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box} ${box}">` + flip +
+    `<g transform="rotate(45 ${box / 2} ${box / 2})">` +
+    rect(a, a, cols[0], inkTiles[0]) + rect(b, a, cols[1], inkTiles[1]) +
+    rect(a, b, cols[2], inkTiles[2]) + rect(b, b, cols[3], inkTiles[3]) +
+    '</g></svg>';
+};
+
+const ICON_BOX = 78; // tight box for the tab, so the mark fills the small square
+
+export function themeMarkColors(theme: Theme): string[] {
+  const ink = colorOf(theme.tokens.logoInk);
+  return ([theme.tokens.logo1, theme.tokens.logo2, theme.tokens.logo3, theme.tokens.logo4] as TokenSpec[])
+    .map((spec) => (followsInk(spec) ? ink : colorOf(spec)));
+}
+
+// Keep the browser tab in step with the mark. Cheap, idempotent, and silent on any failure:
+// an icon is never worth breaking a page for.
+function syncFavicon(theme: Theme): void {
+  try {
+    if (typeof document === 'undefined') return;
+    // The owner can keep the tab icon out of the theme entirely and use the plain one.
+    if (theme.shape.favicon === false) {
+      const plain = document.querySelector('link[rel="icon"]') as HTMLLinkElement | null;
+      if (plain && plain.href.startsWith('data:')) { plain.type = 'image/svg+xml'; plain.href = '/favicon.svg'; }
+      return;
+    }
+    const tiles = [theme.tokens.logo1, theme.tokens.logo2, theme.tokens.logo3, theme.tokens.logo4];
+    const svg = markSvg(themeMarkColors(theme), ICON_BOX, tiles.map(followsInk));
+    const href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    let link = document.querySelector('link[rel="icon"]') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.type = 'image/svg+xml';
+    link.href = href;
+  } catch { /* ignore */ }
+}
+
+// One-click palettes. Each is a full token map built from the same eight families, so a
+// preset can never introduce a colour the site does not already own.
+export type Preset = { id: string; labelAr: string; labelEn: string; tokens: Record<TokenKey, TokenSpec> };
+
+const mk = (labelAr: string, labelEn: string, family: Family, shade: Shade): TokenSpec => ({ labelAr, labelEn, family, shade });
+
+const preset = (over: Partial<Record<TokenKey, [Family, Shade]>>): Record<TokenKey, TokenSpec> =>
+  Object.keys(DEFAULT_TOKENS).reduce((acc, k) => {
+    const key = k as TokenKey;
+    const base = { ...DEFAULT_TOKENS[key] };
+    delete base.hex;
+    const o = over[key];
+    acc[key] = o ? { ...base, family: o[0], shade: o[1], followInk: base.followInk && o[0] === 'black' && o[1] === '900' } : base;
+    return acc;
+  }, {} as Record<TokenKey, TokenSpec>);
+
+export const PRESETS: Preset[] = [
+  { id: 'default', labelAr: 'الافتراضي', labelEn: 'Default', tokens: preset({}) },
+  { id: 'navy', labelAr: 'نيلي', labelEn: 'Navy', tokens: preset({ brand: ['blue', '700'], brand2: ['blue', '900'], warm: ['blue', '50'], warmLine: ['blue', '100'], accent: ['yellow', '400'], logo4: ['blue', '700'] }) },
+  { id: 'warm', labelAr: 'دافئ', labelEn: 'Warm', tokens: preset({ brand: ['brown', '700'], brand2: ['brown', '900'], bg: ['brown', '50'], surface: ['white', '100'], warm: ['brown', '100'], warmLine: ['brown', '200'], logo4: ['brown', '800'] }) },
+  { id: 'ink', labelAr: 'حبر', labelEn: 'Ink', tokens: preset({ brand: ['black', '900'], brand2: ['black', '950'], brandInk: ['white', '50'], accent: ['grey', '300'], logo4: ['black', '900'] }) },
+];
 
 const LOCAL_KEY = 'eai.theme.v1';
 
@@ -139,7 +250,14 @@ export function readLocalTheme(): Theme {
 
 export function mergeWithDefault(theme: Theme): Theme {
   return {
-    tokens: { ...DEFAULT_TOKENS, ...theme.tokens },
+    // Per token, not per map: a theme saved before a token existed, or before it grew a
+    // flag such as followInk, keeps the default for anything it does not carry.
+    tokens: Object.keys(DEFAULT_TOKENS).reduce((acc, k) => {
+      const key = k as TokenKey;
+      const saved = (theme.tokens || {})[key];
+      acc[key] = saved ? { ...DEFAULT_TOKENS[key], ...saved } : { ...DEFAULT_TOKENS[key] };
+      return acc;
+    }, {} as Record<TokenKey, TokenSpec>),
     shape: { ...DEFAULT_SHAPE, ...theme.shape },
   };
 }
@@ -165,5 +283,9 @@ export async function saveTheme(theme: Theme): Promise<void> {
   try { localStorage.setItem(LOCAL_KEY, JSON.stringify(theme)); } catch { /* ignore */ }
   if (!appConfig.features.accountsConfigured) return;
   const { db } = firebaseReady();
-  await setDoc(doc(db, 'meta', 'theme'), { tokens: theme.tokens, shape: theme.shape });
+  // Firestore rejects undefined field values, and a token carries whichever of
+  // family/shade/hex applies. Round-tripping through JSON drops the empty ones so a
+  // save never fails on a token that simply has no hex (or no family).
+  const payload = JSON.parse(JSON.stringify({ tokens: theme.tokens, shape: theme.shape }));
+  await setDoc(doc(db, 'meta', 'theme'), payload);
 }

@@ -43,7 +43,7 @@ function Shell() {
           {appConfig.features.accounts &&
             (session ? <a href="#/account">{t('account')}</a> : <a href="#/signin">{t('signIn')}</a>)}
           <button className="lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}>
-            {lang === 'ar' ? 'EN' : 'عربي'}
+            {lang === 'ar' ? 'EN' : 'Arabic'}
           </button>
         </nav>
       </header>

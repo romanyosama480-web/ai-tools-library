@@ -74,9 +74,15 @@ export function SurfacesPage() {
       </Group>
       <Group label={tx('مهم تعرفه', 'Good to know')} heading={tx('ليه بوتات واتساب اختفت؟', 'Why did WhatsApp bots disappear?')}>
         <ol className="pf-steps">
+          {tx('ar', 'en') === 'ar' ? (<>
           <li>في 15 يناير 2026 بدأ تطبيق شروط واتساب Business اللي بتمنع مساعدات الذكاء الاصطناعي العامة (مش بوتات خدمة العملاء). ده سبب خروج Copilot، وChatGPT خارج البرازيل وإيطاليا. المصادر: <a href="https://techcrunch.com/2025/11/25/microsofts-ai-chatbot-copilot-leaves-whatsapp-on-january-15/" target="_blank" rel="noopener noreferrer">TechCrunch</a> و<a href="https://chatgpt.com/call" target="_blank" rel="noopener noreferrer">صفحة OpenAI</a>.</li>
           <li>بعد كده قرار أوروبي مؤقت في يونيو 2026 رجّع ChatGPT للأرقام الأوروبية. المصدر ثانوي (مدونة Perisclaw، 3 نوفمبر 2026)، وصفحة OpenAI الرسمية بتقول "EEA وسويسرا".</li>
           <li>Meta AI هو الوحيد المدمج في واتساب في مصر وأغلب الدول. أي بوت تاني بيقول إنه "ChatGPT على واتساب" برقم مش رسمي: احذر، لأنك بتبعتله محادثاتك.</li>
+          </>) : (<>
+          <li>On 15 January 2026 the WhatsApp Business terms took effect, which ban general-purpose AI assistants (not customer-service bots). That is why Copilot left, and ChatGPT outside Brazil and Italy. Sources: <a href="https://techcrunch.com/2025/11/25/microsofts-ai-chatbot-copilot-leaves-whatsapp-on-january-15/" target="_blank" rel="noopener noreferrer">TechCrunch</a> and <a href="https://chatgpt.com/call" target="_blank" rel="noopener noreferrer">OpenAI's page</a>.</li>
+          <li>After that, a temporary European decision in June 2026 brought ChatGPT back for European numbers. The source is secondary (the Perisclaw blog, 3 November 2026), and OpenAI's official page says "EEA and Switzerland".</li>
+          <li>Meta AI is the only one built into WhatsApp in Egypt and most countries. Any other bot that says it is "ChatGPT on WhatsApp" is on an unofficial number: be careful, because you are sending it your chats.</li>
+          </>)}
         </ol>
       </Group>
     </>

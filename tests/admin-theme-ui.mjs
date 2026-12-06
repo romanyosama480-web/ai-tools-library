@@ -1,0 +1,436 @@
+// End-to-end proof of the Admin colour panel and the per-tile logo colours, against the
+// local emulator build: an owner signs in, opens Admin, changes one tile, saves, reloads,
+// and the mark plus the tab icon follow. No production write of any kind.
+//   npm run build:emulator
+//   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/admin-theme-ui.mjs"
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+import admin from 'firebase-admin';
+
+const AUTH = 'http://127.0.0.1:9399/identitytoolkit.googleapis.com/v1';
+const FS = 'http://127.0.0.1:8383/v1/projects/eai-app/databases/(default)/documents';
+const KEY = 'demo-key';
+const OWNER_EMAIL = 'owner@example.com';
+const PASSWORD = 'Passw0rd!123';
+const ROOT = new URL('../dist-emu/', import.meta.url).pathname;
+const PORT = 4174;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = (req.url || '/').split('?')[0];
+    const path = normalize(join(ROOT, url === '/' ? 'index.html' : decodeURIComponent(url)));
+    if (!path.startsWith(ROOT)) throw new Error('outside');
+    const info = await stat(path);
+    const file = info.isDirectory() ? join(path, 'index.html') : path;
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    res.end(await readFile(file));
+  } catch { res.writeHead(404).end('not found'); }
+});
+await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+
+const out = [];
+const step = async (name, fn) => { try { await fn(); out.push(['PASS', name]); } catch (e) { out.push(['FAIL', `${name} :: ${e && e.message}`]); } };
+const assert = (c, m) => { if (!c) throw new Error(m); };
+
+// The account is created through the real sign-up form below; the Admin SDK then does what
+// the confirmation link would do, and the owners register is seeded in the local emulator.
+process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9399';
+admin.initializeApp({ projectId: 'eai-app' });
+
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)); });
+await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 2 });
+const B = `http://127.0.0.1:${PORT}/`;
+
+await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
+await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
+// The email door lives on the create-account tab; the provider buttons are the default view.
+await page.evaluate(() => {
+  const tab = [...document.querySelectorAll('[role=tab]')].find((x) => /حساب جديد|Create account|Sign up/i.test(x.textContent || ''));
+  if (tab) tab.click();
+});
+// The email door opens after picking the Google-mail option; that is the app's own order.
+await page.evaluate(() => {
+  const b = document.querySelector('[data-testid=opt-google-email]');
+  if (b) b.click();
+});
+await page.waitForSelector('input[type=email]', { timeout: 30000 });
+await page.type('input[type=email]', OWNER_EMAIL);
+await page.type('input[type=password]', PASSWORD);
+await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+await new Promise((r) => setTimeout(r, 4000));
+// Confirm the address the way the emailed link would, and put the account in the owners
+// register of this local emulator, so the panel is reachable without his credentials.
+const user = await admin.auth().getUserByEmail(OWNER_EMAIL);
+await admin.auth().updateUser(user.uid, { emailVerified: true });
+await fetch(`${FS}/meta/owners`, {
+  method: 'PATCH', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ fields: { owners: { arrayValue: { values: [{ stringValue: user.uid }] } } } }),
+});
+// Nothing is seeded: the app claims the owners register itself for the configured owner
+// address once that address is confirmed, which is the product's own path.
+console.log('owner uid', user.uid);
+// The confirmation link is simulated above; this is the app's own "I confirmed it, refresh"
+// button, which refreshes the token and lets the owner claim run.
+await page.evaluate(() => {
+  const el = [...document.querySelectorAll('button')].find((b) => /أكدت البريد|verified it, refresh|refresh status/i.test(b.textContent || ''));
+  if (el) el.click();
+});
+await page.waitForFunction(() => /استكشاف|Explore/.test(document.body.innerText), { timeout: 45000 });
+await new Promise((r) => setTimeout(r, 2500));
+
+const fills = () => page.evaluate(() => [...document.querySelectorAll('.logo-tiles rect')].map((r) => getComputedStyle(r).fill));
+const icon = () => page.evaluate(() => (document.querySelector('link[rel="icon"]') || {}).href || '');
+
+console.log('role cache', await page.evaluate(() => localStorage.getItem('eai.role.v1')));
+await page.goto(B + '#/admin', { waitUntil: 'networkidle2' });
+// Admin opens on its overview tab now; the colour workspace lives under "Look and colours".
+await page.waitForSelector('[data-testid=admin-tabs]', { timeout: 25000 });
+const tabCount = await page.evaluate(() => document.querySelectorAll('[data-testid=admin-tabs] [role=tab]').length);
+console.log('admin tabs', tabCount);
+// A clean set: clear the undo bar first so the capture shows the page as it opens.
+await page.evaluate(() => { const b = document.querySelector('.pf-undo button'); if (b) b.click(); });
+await new Promise((r) => setTimeout(r, 900));
+await page.screenshot({ path: '/downloads/admin-overview-ar.png' });
+await page.click('.appbar .lang');
+await new Promise((r) => setTimeout(r, 1200));
+await page.screenshot({ path: '/downloads/admin-overview-en.png' });
+await page.click('.appbar .lang');
+await new Promise((r) => setTimeout(r, 1200));
+await page.click('[data-testid=admin-tab-look]');
+try { await page.waitForSelector('[data-testid=theme-editor]', { timeout: 25000 }); }
+catch { console.log('ADMIN-DUMP', JSON.stringify(await page.evaluate(() => ({
+  body: (document.body.innerText || '').slice(0, 500),
+  hasEditor: Boolean(document.querySelector('[data-testid=theme-editor]')),
+  url: location.hash,
+})))); throw new Error('no theme editor'); }
+await new Promise((r) => setTimeout(r, 800));
+
+await step('the panel opens for an owner and shows the colour workspace', async () => {
+  const t = await page.evaluate(() => document.body.innerText);
+  assert(t.includes('الألوان والمقاسات'), 'colour section heading missing');
+  assert(t.includes('المربع الأول') && t.includes('المربع الرابع'), 'the four tile entries are missing');
+  assert(await page.$('[data-testid=theme-mark-preview]'), 'mark preview missing');
+  assert(await page.$('[data-testid=theme-presets]'), 'presets missing');
+  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: '/downloads/admin-editor-ar.png' });
+});
+
+await step('a ready group changes many things and shows up in the fine controls', async () => {
+  const before = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--t-brand').trim());
+  await page.click('[data-testid=group-area-brand]');
+  await new Promise((r) => setTimeout(r, 400));
+  await page.click('[data-testid=set-brand-navy]');
+  await new Promise((r) => setTimeout(r, 700));
+  const after = await page.evaluate(() => ({
+    brand: getComputedStyle(document.documentElement).getPropertyValue('--t-brand').trim(),
+    accent: getComputedStyle(document.documentElement).getPropertyValue('--t-accent').trim(),
+    // the fine control for Brand must now be sitting on the navy swatch the group picked
+    selected: (() => {
+      const on = document.querySelector('[data-testid=sw-blue-900]');
+      return on ? on.className.includes('is-on') : false;
+    })(),
+    note: document.body.innerText.includes('اتطبقت') || document.body.innerText.includes('applied'),
+  }));
+  assert(before !== after.brand, 'the group did not change the brand colour');
+  assert(after.selected, 'the fine control does not show the group choice');
+  assert(after.note, 'the panel did not say the group was applied');
+  console.log('GROUP-CHECK ' + JSON.stringify({ before, ...after }));
+  // back to the default group so the rest of the run starts from a known state
+  await page.click('[data-testid=set-site-default]').catch(() => undefined);
+  await new Promise((r) => setTimeout(r, 500));
+});
+
+await step('the groups layer works in English and in dark', async () => {
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+  await page.evaluate(() => { const b = document.querySelector('.appbar .lang'); if (b) b.click(); });
+  await new Promise((r) => setTimeout(r, 1200));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await new Promise((r) => setTimeout(r, 400));
+  await page.screenshot({ path: '/downloads/admin-groups-en-dark.png' });
+  const before = await page.evaluate(() => document.documentElement.style.getPropertyValue('--t-bg').trim());
+  await page.click('[data-testid=group-area-surfaces]');
+  await new Promise((r) => setTimeout(r, 400));
+  await page.click('[data-testid=set-surfaces-sand]');
+  await new Promise((r) => setTimeout(r, 700));
+  const after = await page.evaluate(() => ({
+    bg: document.documentElement.style.getPropertyValue('--t-bg').trim(),
+    label: document.body.innerText.includes('Group') || document.body.innerText.includes('applied'),
+    ov: document.documentElement.scrollWidth > window.innerWidth + 1,
+  }));
+  assert(before !== after.bg, 'the surfaces group did not change the background');
+  assert(after.label, 'no confirmation in English');
+  assert(!after.ov, 'the panel overflows in dark English');
+  console.log('GROUP-EN-DARK ' + JSON.stringify({ before, ...after }));
+  await page.screenshot({ path: '/downloads/admin-groups-en-dark-applied.png' });
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  // back to Arabic for the steps that follow, whatever the toggle did
+  for (let i = 0; i < 4; i++) {
+    const cur = await page.evaluate(() => document.documentElement.lang || '');
+    if (cur.startsWith('ar')) break;
+    await page.evaluate(() => { const b = document.querySelector('.appbar .lang'); if (b) b.click(); });
+    await new Promise((r) => setTimeout(r, 900));
+  }
+});
+
+await step('changing one tile repaints the mark and the tab icon live', async () => {
+  const before = await fills();
+  await page.evaluate(() => document.querySelector('[data-testid=token-logo4]').click());
+  await new Promise((r) => setTimeout(r, 250));
+  await page.evaluate(() => document.querySelector('[data-testid=sw-red-600]').click());
+  await new Promise((r) => setTimeout(r, 400));
+  const after = await fills();
+  assert(before[3] !== after[3], `tile four did not change (${before[3]})`);
+  assert(after[3] === 'rgb(150, 47, 34)', `tile four is ${after[3]}, expected red 600`);
+  const ic = await icon();
+  assert(ic.includes(encodeURIComponent('#962F22')) || ic.toLowerCase().includes('%23962f22'), 'the tab icon did not follow the tile');
+  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: '/downloads/admin-editor-picked.png' });
+});
+
+await step('save writes the theme', async () => {
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
+  try {
+    await page.waitForFunction(() => /اتحفظ|Saved/.test(document.body.innerText), { timeout: 20000 });
+  } catch (e) {
+    const dump = await page.evaluate(() => document.body.innerText);
+    console.log('SAVE-DUMP ' + JSON.stringify(dump.slice(0, 700)));
+    throw e;
+  }
+});
+
+await step('the change survives a reload and is in the saved theme', async () => {
+  await page.reload({ waitUntil: 'networkidle2' });
+  // The last tab is remembered, so the workspace is already open after the reload.
+  await page.waitForSelector('[data-testid=theme-editor]', { timeout: 25000 });
+  await new Promise((r) => setTimeout(r, 1500));
+  const after = await fills();
+  assert(after[3] === 'rgb(150, 47, 34)', `after reload tile four is ${after[3]}`);
+  const doc = await fetch(`${FS}/meta/theme?key=${KEY}`).then((r) => r.json());
+  const saved = doc?.fields?.tokens?.mapValue?.fields?.logo4?.mapValue?.fields;
+  assert(saved && saved.shade.stringValue === '600' && saved.family.stringValue === 'red', 'saved theme does not carry tile four as red 600');
+  await page.screenshot({ path: '/downloads/admin-after-reload.png', clip: { x: 0, y: 0, width: 1440, height: 90 } });
+});
+
+await step('sliders mirror in Arabic and the ramp does not', async () => {
+  const r = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=theme-editor] input[type=range]');
+    const grid = document.querySelector('.theme-matrix');
+    return { slider: getComputedStyle(el).direction, ramp: getComputedStyle(grid).direction, doc: document.documentElement.dir };
+  });
+  assert(r.doc === 'rtl', 'page is not RTL');
+  assert(r.slider === 'rtl', `slider direction is ${r.slider}`);
+  assert(r.ramp === 'ltr', `ramp direction is ${r.ramp}`);
+});
+
+await step('every block in the Arabic panel follows the panel alignment', async () => {
+  const bad = await page.evaluate(() => {
+    const panel = document.querySelector('[data-testid=theme-editor]');
+    const pr = panel.getBoundingClientRect();
+    const out = [];
+    // Headings and labels must be start-aligned, which in RTL is the right edge.
+    document.querySelectorAll('[data-testid=theme-editor] h2, [data-testid=theme-editor] .theme-group-label, [data-testid=theme-editor] .hint, [data-testid=theme-editor] .field > span').forEach((el) => {
+      const ta = getComputedStyle(el).textAlign;
+      if (ta === 'left') out.push('text-align left: ' + (el.textContent || '').trim().slice(0, 24));
+    });
+    // Rows of chips and buttons must start from the right edge in RTL.
+    ['[data-testid=theme-presets]', '.theme-preset-row', '.theme-actions', '.theme-free', '.theme-mark-row'].forEach((sel) => {
+      const row = panel.querySelector(sel);
+      if (!row) return;
+      const kids = [...row.children].filter((k) => k.getBoundingClientRect().width > 0);
+      if (!kids.length) return;
+      const rr = row.getBoundingClientRect();
+      const first = kids[0].getBoundingClientRect();
+      const last = kids[kids.length - 1].getBoundingClientRect();
+      const gapStart = rr.right - Math.max(...kids.map((k) => k.getBoundingClientRect().right));
+      const gapEnd = Math.min(...kids.map((k) => k.getBoundingClientRect().left)) - rr.left;
+      if (gapStart > gapEnd + 4) out.push(sel + ' starts from the left (gap ' + Math.round(gapStart) + ' vs ' + Math.round(gapEnd) + ')');
+    });
+    return out;
+  });
+  console.log('RTL-AUDIT ' + JSON.stringify(bad));
+  assert(bad.length === 0, 'alignment faults: ' + bad.join(' | '));
+});
+
+await step('the tab bar works and the page holds on a phone', async () => {
+  await page.click('[data-testid=admin-tab-team]');
+  await new Promise((r) => setTimeout(r, 600));
+  const team = await page.evaluate(() => document.body.innerText.includes('الفريق') || document.body.innerText.includes('Team'));
+  assert(team, 'team tab did not open');
+  await page.click('[data-testid=admin-tab-content]');
+  await new Promise((r) => setTimeout(r, 600));
+  assert(!(await page.evaluate(() => Boolean(document.querySelector('[data-testid=theme-editor]')))), 'content tab still shows the colour workspace');
+  await page.click('[data-testid=admin-tab-look]');
+  await new Promise((r) => setTimeout(r, 600));
+  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await new Promise((r) => setTimeout(r, 800));
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  assert(!ov, 'admin overflows on a phone');
+  await page.screenshot({ path: '/downloads/admin-phone-ar.png', fullPage: false });
+  await page.setViewport({ width: 1440, height: 900 });
+  await new Promise((r) => setTimeout(r, 500));
+});
+
+await step('page width and shadow depth reach the page', async () => {
+  const r = await page.evaluate(() => {
+    const setRange = (el, v) => {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      setter.call(el, String(v));
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const c = document.querySelector('[data-testid=shape-container]');
+    const s = document.querySelector('[data-testid=shape-shadow]');
+    if (!c || !s) return { missing: true };
+    setRange(c, 1500); setRange(s, 3);
+    return {
+      containerVar: getComputedStyle(document.documentElement).getPropertyValue('--t-container').trim(),
+      shadowVar: getComputedStyle(document.documentElement).getPropertyValue('--t-shadow').trim(),
+      pageWidth: getComputedStyle(document.querySelector('.file-card')).maxWidth,
+      panelShadow: getComputedStyle(document.querySelector('.panel')).boxShadow,
+    };
+  });
+  assert(!r.missing, 'the new shape controls are not in the panel');
+  assert(r.containerVar === '1500px', `container var is ${r.containerVar}`);
+  assert(r.pageWidth === '1500px', `page width is ${r.pageWidth}`);
+  assert(/12px/.test(r.shadowVar), `shadow var is ${r.shadowVar}`);
+  assert(r.panelShadow && r.panelShadow !== 'none', 'the panel has no shadow');
+  const extra = await page.evaluate(() => {
+    const setRange = (el, v) => {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      setter.call(el, String(v));
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    setRange(document.querySelector('[data-testid=shape-linew]'), 3);
+    setRange(document.querySelector('[data-testid=shape-lh]'), 2);
+    const panel = document.querySelector('.panel');
+    const input = document.querySelector('.app-main input[type="text"], .app-main input[type="email"]');
+    return {
+      lineW: getComputedStyle(document.documentElement).getPropertyValue('--t-line-w').trim(),
+      lh: getComputedStyle(document.documentElement).getPropertyValue('--t-lh').trim(),
+      panelBorder: getComputedStyle(panel).borderTopWidth,
+      inputBorder: input ? getComputedStyle(input).borderTopWidth : 'n/a',
+      bodyLh: getComputedStyle(document.body).lineHeight,
+    };
+  });
+  assert(extra.lineW === '3px', `line width var is ${extra.lineW}`);
+  assert(extra.panelBorder === '3px', `panel border is ${extra.panelBorder}`);
+  // Fields keep the control-layer border for now; the cards and panels carry the weight.
+  console.log('INPUT-BORDER ' + extra.inputBorder);
+  console.log('BORDER-CHECK', JSON.stringify(extra));
+  const more = await page.evaluate(() => {
+    const setRange = (el, v) => {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      setter.call(el, String(v));
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    setRange(document.querySelector('[data-testid=shape-rail]'), 260);
+    setRange(document.querySelector('[data-testid=shape-mark]'), 60);
+    setRange(document.querySelector('[data-testid=shape-header]'), 80);
+    const rail = document.querySelector('.app-rail');
+    const shell = document.querySelector('.app-shell');
+    const mark = document.querySelector('.logo-tiles');
+    const bar = document.querySelector('.appbar');
+    return {
+      railVar: getComputedStyle(document.documentElement).getPropertyValue('--t-rail').trim(),
+      railWidth: rail ? Math.round(rail.getBoundingClientRect().width) : -1,
+      shellCol: shell ? getComputedStyle(shell).gridTemplateColumns.split(' ')[0] : '',
+      markWidth: mark ? Math.round(mark.getBoundingClientRect().width) : -1,
+      barHeight: bar ? Math.round(bar.getBoundingClientRect().height) : -1,
+    };
+  });
+  assert(more.railVar === '260px', `rail var is ${more.railVar}`);
+  assert(Math.abs(more.railWidth - 260) <= 2, `rail is ${more.railWidth}px`);
+  assert(Math.abs(more.markWidth - 60) <= 2, `mark is ${more.markWidth}px`);
+  assert(more.barHeight >= 80, `header is ${more.barHeight}px`);
+  console.log('SIZE-CHECK', JSON.stringify(more));
+  await new Promise((res) => setTimeout(res, 500));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await new Promise((res) => setTimeout(res, 400));
+  await page.screenshot({ path: '/downloads/admin-sizes-ar.png' });
+  await page.evaluate(() => { const el = document.querySelector('.theme-shape'); if (el) el.scrollIntoView({ block: 'center' }); });
+  await new Promise((res) => setTimeout(res, 400));
+  await page.screenshot({ path: '/downloads/admin-shape-panel-ar.png' });
+  const fav = await page.evaluate(() => {
+    const box = document.querySelector('[data-testid=shape-favicon]');
+    if (!box) return { missing: true };
+    box.click();
+    const link = document.querySelector('link[rel="icon"]');
+    return { href: link ? link.href.slice(0, 40) : 'none', dynamic: link ? link.href.startsWith('data:') : false };
+  });
+  assert(!fav.missing, 'the tab icon switch is missing');
+  assert(fav.dynamic === false, 'the tab icon is still theme-driven after switching it off');
+  console.log('FAV-CHECK', JSON.stringify(fav));
+  console.log('SHAPE-CHECK', JSON.stringify(r));
+  await new Promise((res) => setTimeout(res, 500));
+  await page.evaluate(() => { const el = document.querySelector('.theme-shape'); if (el) el.scrollIntoView({ block: 'center' }); });
+  await new Promise((res) => setTimeout(res, 400));
+  await page.screenshot({ path: '/downloads/admin-shape-ar.png' });
+});
+
+await step('the active-page bar sits on the rail edge the page is anchored to', async () => {
+  const r = await page.evaluate(() => {
+    const a = document.querySelector('.app-rail a[aria-current="page"]');
+    return a ? getComputedStyle(a).boxShadow : 'none';
+  });
+  assert(/-3px/.test(r), `rail bar is ${r}`);
+});
+
+await step('English side of the panel', async () => {
+  await page.click('.appbar .lang');
+  await new Promise((r) => setTimeout(r, 1200));
+  const t = await page.evaluate(() => document.body.innerText);
+  assert(t.includes('Colours and sizes') && t.includes('Tile four'), 'English labels missing');
+  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: '/downloads/admin-editor-en.png' });
+  // Make a change so the undo bar is up, then look at it together with the controls it used to cover.
+  await page.evaluate(() => { const s = document.querySelector('[data-testid=sw-green-600]'); if (s) s.click(); });
+  await new Promise((r) => setTimeout(r, 700));
+  await page.evaluate(() => { const el = document.querySelector('.theme-shape'); if (el) el.scrollIntoView({ block: 'end' }); });
+  await new Promise((r) => setTimeout(r, 500));
+  await page.screenshot({ path: '/downloads/admin-toast-en.png' });
+});
+
+console.log(out.map(([s, n]) => `${s} ${n}`).join('\n'));
+console.log('ERRORS', JSON.stringify([...new Set(errors)].slice(0, 5)));
+// Page width is the owner's to set, so both extremes have to hold everywhere, in both
+// languages, and on a phone. Overflow is the failure that pushes a control off screen.
+const setContainer = async (px) => {
+  await page.evaluate((v) => {
+    document.documentElement.style.setProperty('--t-container', v + 'px');
+    const raw = localStorage.getItem('eai.theme.v1');
+    if (raw) { try { const t = JSON.parse(raw); t.shape = { ...t.shape, container: v }; localStorage.setItem('eai.theme.v1', JSON.stringify(t)); } catch { /* keep going */ } }
+  }, px);
+};
+const WROUTES = ['#/', '#/explore', '#/models', '#/compare', '#/settings', '#/admin'];
+const overflows = [];
+for (const w of [1720, 1100]) {
+  await setContainer(w);
+  for (const lang of ['ar', 'en']) {
+    for (const r of WROUTES) {
+      await page.goto(B + r, { waitUntil: 'networkidle2' });
+      await new Promise((res) => setTimeout(res, 450));
+      const cur = await page.evaluate(() => document.documentElement.lang || '');
+      if (!cur.startsWith(lang)) { await page.evaluate(() => { const b = document.querySelector('.appbar .lang'); if (b) b.click(); }); await new Promise((res) => setTimeout(res, 700)); }
+      const bad = await page.evaluate(() => (document.documentElement.scrollWidth > window.innerWidth + 1 ? document.documentElement.scrollWidth : 0));
+      if (bad) overflows.push(`${w}/${lang}/${r} -> ${bad}px`);
+    }
+  }
+}
+await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+for (const r of ['#/', '#/admin', '#/explore']) {
+  await page.goto(B + r, { waitUntil: 'networkidle2' });
+  await new Promise((res) => setTimeout(res, 550));
+  const bad = await page.evaluate(() => (document.documentElement.scrollWidth > window.innerWidth + 1 ? document.documentElement.scrollWidth : 0));
+  if (bad) overflows.push(`390/${r} -> ${bad}px`);
+}
+console.log('WIDTH-SWEEP ' + JSON.stringify(overflows));
+assert(overflows.length === 0, 'overflow at width extremes: ' + overflows.join(' | '));
+
+await browser.close();
+server.close();

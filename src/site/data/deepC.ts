@@ -1,6 +1,8 @@
 import type { Deep } from './deepA';
 
-export const deepC: Deep[] = [
+import { liveDeep } from '../lib/l10n';
+
+const deepCAr: Deep[] = [
     {
         id: 273, n: 'Julius AI', cat: 'Data',
         tag: 'محلل بيانات بيشتغل بالكلام: بترفع ملف وإنت بتسأل وهو بيعمل التحليل والرسوم.',
@@ -416,3 +418,5 @@ export const deepC: Deep[] = [
         verdict: 'أنصح بيه لو بتجرب موديلات كتير وعايز مرونة.',
     },
 ];
+
+export const deepC: Deep[] = liveDeep(deepCAr) as Deep[];
