@@ -699,3 +699,18 @@ is still a real link, so the keyboard works. `DOUBLE-TAP-PASS` on a gate-off bui
 Constants: `DOUBLE_TAP_MS = 320`, `DRAG_PX = 12`, in `src/site/components/catalogue.tsx`.
 Live verification of the cards is behind the gate, so it rests on the live bundle names matching
 the build and the measurement on the same source with the gate off.
+
+## Combination run on r90 - every item against every other
+
+Run together, one after another, on the same build, rather than one at a time:
+- live domain, gate on: `PANEL-PASS` (bidi, paragraph start, button label, cancel on the start
+  side) and `GATE-CENTRING-PASS` (every pill control within 1.5px, both axes, both languages,
+  430 and 1280).
+- gate-off build of the same source: `CARD-BUTTONS-PASS` (the toast colours, the swap, the token
+  driving the paint, nothing outside a card repainted), `DOUBLE-TAP-PASS` (one tap, two taps,
+  drags, inner controls, keyboard), `VIEW-SWITCH-PASS` at 390 (equal segments, nothing clipped).
+- live domain: `LANG-SWITCH-PASS` (the switch names the language it switches to).
+
+No item broke another: the toast colours did not disturb the card's tap handling, the tap
+handling did not disturb the card's buttons, and the panel's alignment work left the gate's
+centring and the language switch intact.
