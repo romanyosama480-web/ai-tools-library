@@ -1,0 +1,26 @@
+# Fails when a single Arabic character appears in English mode.
+# The same walk as `npm run test:english`: gate, every page, both owner tabs, every long-form
+# page, and the empty/toast/offline states, with an Arabic-mode control run so a broken counter
+# cannot pass as a clean page.
+name: english-check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  english:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: npm run build:emulator
+      - run: npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/english-sweep.mjs"

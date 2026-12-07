@@ -219,9 +219,25 @@ await wait(400);
 console.log('EN-STATES ' + JSON.stringify({ toastRaised, states }));
 
 console.log('EN-TOTAL ' + JSON.stringify({ signedOutGate: gateScan.hits.length, signedInTotal: total, errors: errors.slice(0, 3) }));
+// The gate's own control: with EN_PROVE_FAIL set, one Arabic word is put on the page. The run
+// must then fail, or a green run proves nothing.
+let injected = [];
+if (process.env.EN_PROVE_FAIL) {
+  await page.evaluate(() => {
+    const el = document.createElement('span');
+    el.textContent = 'مرحبا';
+    el.id = 'en-prove-fail';
+    document.body.appendChild(el);
+  });
+  await wait(250);
+  const s4 = await page.evaluate(scan);
+  injected = s4.hits.filter((h) => h.text.includes('مرحبا')).map((h) => ({ surface: 'injected', ...h }));
+  console.log('EN-PROVE-FAIL-INJECTED ' + JSON.stringify({ found: injected.length }));
+}
 // The gate: any Arabic character anywhere in English mode fails this run. The count above is
 // the report; this is the wall.
 const offenders = [
+  ...injected,
   ...gateScan.hits.map((h) => ({ surface: 'gate', ...h })),
   ...states.flatMap((s) => (s.samples || []).map((h) => ({ surface: s.state, ...h }))),
   ...artRows.flatMap((r) => (r.samples || []).map((h) => ({ surface: 'article ' + r.id, ...h }))),
