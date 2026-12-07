@@ -717,7 +717,7 @@ centring and the language switch intact.
 
 ## r91 - the card buttons inverted, and one tap instead of two (deployed)
 
-Live: `index-UjvCRk9Q.js` / `index-CHYBy_rX.css`, sw `77d2b2080761`, deployment `e2e3592de`.
+Live: `index-UjvCRk9Q.js` / `index-CHYBy_rX.css`, sw `77d2b2080761`, deployment `e2e3592e`.
 Rollback: `61175b64` (r90).
 
 ### The card buttons are light at rest, dark when pressed
