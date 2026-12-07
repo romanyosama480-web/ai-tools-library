@@ -629,7 +629,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* A finger is not a mouse: every control a thumb can press is at least 44px tall on a
    touch screen. Inline links inside running text are left alone, because padding them
-   would break the line they sit in. */
+   would break the line they sit in; the card links get their band further down. */
 /* Below the desktop layout every screen is a thumb: the small controls get a 44px floor.
    Width is the reliable signal here; pointer: coarse is not reported consistently. */
 @media (max-width: 1099px) {
@@ -637,6 +637,18 @@ html, body { max-width: 100%; overflow-x: hidden; }
      !important; without it the floor loses to specificity, not to order. */
   :is(button, [role='button'], .file-button, .tact, .chip, .pick, .theme-set) { min-height: 44px !important; }
   :is(.tact, .chip, .file-button, .theme-set) { display: inline-flex; align-items: center; }
+}
+
+/* Card links on a phone. A tool name, a provider link or a source link sits in a card, not in
+   running text, and it was measuring 21 to 24px tall at 320 and 360. The vertical padding
+   grows the pressable band to 44px and the equal negative margin hands the line box its
+   height back, so the text sits exactly where it did and nothing on the page moves by a
+   pixel. Inline links inside running sentences are still left alone. */
+@media (max-width: 1099px) {
+  main a.tcard-name,
+  main a.lib-name,
+  main .lib-meta a,
+  main .lib-src a { padding-block: 12px; margin-block: -12px; }
 }
 
 /* Direction rule, kept in one place so it cannot drift.
