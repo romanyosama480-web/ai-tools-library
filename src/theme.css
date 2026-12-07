@@ -1506,3 +1506,14 @@ html[data-track-head] .file-group-heading,
 html[data-track-head] .cat-heading,
 html[data-track-head] .cat-title { letter-spacing: calc(0em + var(--t-track-head, 0em)) !important; }
 html[data-track-badge] .pf-tag { letter-spacing: calc(0em + var(--t-track-badge, 0em)); }
+
+/* ---------- borders and corners of the surfaces ----------
+   Card corners and card borders, in pixels, for the person who wants the cards square or the
+   edges drawn. Both rules wait for the engine's flag, so nothing is repainted until the owner
+   asks for it. */
+html[data-card-radius] .tcard,
+html[data-card-radius] .lib-item,
+html[data-card-radius] .file-group,
+html[data-card-radius] .auth-card { border-radius: var(--t-card-radius, 14px) !important; }
+html[data-card-line] .tcard,
+html[data-card-line] .lib-item { border-width: var(--t-card-line, 1px) !important; }
