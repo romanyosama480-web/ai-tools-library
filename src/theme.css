@@ -1517,3 +1517,11 @@ html[data-card-radius] .file-group,
 html[data-card-radius] .auth-card { border-radius: var(--t-card-radius, 14px) !important; }
 html[data-card-line] .tcard,
 html[data-card-line] .lib-item { border-width: var(--t-card-line, 1px) !important; }
+
+/* ---------- how tall a button and a field are ----------
+   Two heights, in pixels, never below the site's 44px tap floor. Both rules wait for the
+   engine's flag, so the site as shipped keeps its own heights. */
+html[data-btn-h] .btn,
+html[data-btn-h] .file-button,
+html[data-btn-h] .oauth-btn,
+html[data-btn-h] .pf-filters-toggle { min-height: var(--t-btn-h, 44px) !important; }
