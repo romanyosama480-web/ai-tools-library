@@ -1538,3 +1538,9 @@ html[data-ctl-shadow] .btn,
 html[data-ctl-shadow] .pf-bb,
 html[data-ctl-shadow] .file-button,
 html[data-ctl-shadow] .oauth-btn { box-shadow: var(--t-ctl-shadow, none) !important; }
+
+/* ---------- how tall a field is ----------
+   The floor is the site's own 44px tap target. Waits for the engine's flag. */
+html[data-field-h] .field input,
+html[data-field-h] .af input,
+html[data-field-h] .pick-btn { min-height: var(--t-field-h, 44px) !important; }

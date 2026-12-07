@@ -463,6 +463,7 @@ export function ThemeEditor() {
         ))}
         {([
           ['btnH', 'طول الأزرار', 'Button height', 'btn-h'],
+          ['fieldH', 'طول حقول الكتابة', 'Field height', 'field-h'],
         ] as const).map(([key, arLabel, enLabel, testId]) => (
           <label className="field" key={key}>
             <span>

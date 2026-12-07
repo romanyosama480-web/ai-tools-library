@@ -96,8 +96,16 @@ const read = (sel, prop) => page.evaluate((s, p) => {
   return cs[p];
 }, sel, prop);
 
+const openContent = async () => {
+  await hashTo('#/admin');
+  await page.waitForSelector('[data-testid=admin-tabs]', { timeout: 40000 });
+  await page.evaluate(() => document.querySelector('[data-testid=admin-tab-content]').click());
+  await page.waitForSelector('.field input', { timeout: 40000 });
+  await wait(350);
+};
 const gotoPage = async (where) => {
   if (where === 'admin') { await openEditor(); return; }
+  if (where === 'content') { await openContent(); return; }
   await hashTo('#/' + where);
   const sel = where === 'explore' ? '.lib-item' : where === 'settings' ? '.field input' : '.pf-tag';
   await page.waitForSelector(sel, { timeout: 60000 });
@@ -128,6 +136,7 @@ const reset = async (testId) => {
 
 const ROLES = [
   ['button height', 'btn-h', 'explore', '.file-button', 'minHeight'],
+  ['field height', 'field-h', 'content', '.field input', 'minHeight'],
 ];
 
 const rows = [];
