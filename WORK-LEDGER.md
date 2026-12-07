@@ -658,3 +658,27 @@ Next: find what the engine writes and where (the computed value on the button su
 `!important` on a nearer node than the one I wrote to), then re-run
 `node tests/card-buttons.mjs <origin> <prefix>` - it already checks the paint, the swap, the
 token and that nothing outside a card moved.
+
+## r89 - the card buttons in the toast colours (deployed)
+
+Live: `index-Bb2SQaJp.js` / `index-CHYBy_rX.css`, sw `6b34cb7c3dcb`, deployment `530adc8a`.
+Rollback: `824d1391` (r88).
+
+The wip entry above stands, with its open question answered: the token path was fine and the
+harness was wrong. `.tact` transitions its background, so a read taken in the same tick as the
+write returns the value the transition started from. Reading again after the transition settles
+shows the paint following the token: the button reads `--pf-tact-bg: #3B2A1F` before, and after
+the harness writes `rgb(1, 2, 3)` the button paints `rgb(1, 2, 3)`.
+
+`CARD-BUTTONS-PASS`. Measured on a gate-off build of the same source:
+- default: surface `rgb(59,42,31)`, label `rgb(246,236,211)`, edge `rgb(226,206,156)`;
+- pressed: surface `rgb(246,236,211)`, label `rgb(59,42,31)`, `aria-pressed=true` - the swap;
+- the token drives the paint, and nothing outside a card is repainted.
+Both colours are tokens (`tactBg`, `tactFg`, `tactEdge`) in the "Undo toast and card buttons"
+section, so either look the owner picks - dark brown surface with beige label, or the beige
+surface with dark label - is a two-value change in `engine.ts`, and he can set any colour from
+the section without a build.
+
+Live verification of the card itself is behind the gate, so it rests on: the live CSS carrying
+the rule (checked), the live bundle names matching the build, and the measurement above on the
+same source with the gate off.

@@ -36,7 +36,7 @@ const read = () => {
 const before = await page.evaluate(read);
 if (before.missing) { console.log('CARD-BUTTONS-FAIL the card with three buttons was not found'); await browser.close(); process.exit(1); }
 console.log('default ' + JSON.stringify(before));
-await page.screenshot({ path: '/downloads/${PREFIX}-default.png' });
+await page.screenshot({ path: `/downloads/${PREFIX}-default.png` });
 
 const measured = { add: before.add, cmp: before.cmp };
 if (before.tag) measured.tag = before.tag;
@@ -54,7 +54,7 @@ console.log('pressed ' + JSON.stringify(pressed.add));
 ok(pressed.add.pressed === 'true', 'the pressed button did not report aria-pressed=true');
 ok(pressed.add.bg === BEIGE, `pressed: the surface is ${pressed.add.bg}, not the toast's beige ${BEIGE}`);
 ok(pressed.add.fg === DARK, `pressed: the label is ${pressed.add.fg}, not the toast's dark brown ${DARK}`);
-await page.screenshot({ path: '/downloads/${PREFIX}-pressed.png' });
+await page.screenshot({ path: `/downloads/${PREFIX}-pressed.png` });
 
 // the section's own token drives it: write the variable the section writes and read again
 await page.evaluate(() => document.querySelector('.tcard .tact').click()); // back to its default state
@@ -69,8 +69,11 @@ const moved = await page.evaluate(() => {
   const el = document.querySelector('.tcard .tact');
   return { bg: getComputedStyle(el).backgroundColor, was: window.__was };
 });
-console.log('the token the button reads before the change: ' + JSON.stringify(moved.was));
-ok(moved.bg === 'rgb(1, 2, 3)', `changing the card button surface token left the button at ${moved.bg} (it read ${moved.was} before)`);
+// the button transitions its background, so read the paint again once the transition settled
+await wait(450);
+const settled = await page.evaluate(() => getComputedStyle(document.querySelector('.tcard .tact')).backgroundColor);
+console.log('the token the button reads before the change: ' + JSON.stringify(moved.was) + ', paint after the change: ' + settled);
+ok(settled === 'rgb(1, 2, 3)', `changing the card button surface token left the button at ${settled} (it read ${moved.was} before)`);
 
 // and nothing outside a card was repainted by this rule
 const outside = await page.evaluate(() => {
