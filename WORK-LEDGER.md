@@ -413,3 +413,27 @@ flags are inline text links, deliberately unpadded).
 - Not covered, and said plainly: dividers. The only `.divider` in the app sits on the gate, which no owner session can reach, so a divider control would be another unprovable knob. It waits for a harness that can open the gate with a theme already set.
 - Pushed 94e1988. Production r78: index-CQboo1mz.js / index-DRiqZNDY.css, sw 15f97e2e9a1f, deployment 67c8d88e, rollback ea7e25ac (r77). Live check after deploy: gate renders, both email rows toggle, zero page errors.
 - Last in the sequence: per-page colours.
+
+## r79 — per-page colours (source 94e1988 -> r79)
+
+Per-page colouring already had the controls; what it did not have was a page colour that
+survived leaving the editor. The editor read its starting theme from storage, while a picked
+page colour was applied straight to the live theme and only reached storage on Save. Two
+consequences, both real: the page carried a colour the editor could not see, so Clear was
+disabled while the colour was visibly in force; and after a reload the colour was gone unless
+the owner had saved.
+
+Change: `currentTheme()` in `src/theme/engine.ts` returns the theme that is on screen (the last
+one applied, merged over the defaults), and the editor starts from that instead of from
+storage. Nothing else moves: the site tokens are untouched by a page pick, Save still writes
+the whole theme (page tokens included) to localStorage and to meta/theme.
+
+Proof: `tests/page-colors.mjs` PAGECOLOR-PASS. Site brand #173A28; set brand for explore to
+black-600 (#42423E) with the target on "selected page"; explore shows #42423E, home and news
+stay #173A28, the editor's own page stays #173A28 (a page pick never touches the site); save
+and reload: explore still #42423E, home still #173A28; Clear: explore back to #173A28 after a
+save and a reload.
+
+Deploy: r79, deployment 9499406c, live assets index-BAaCOK9D.js / index-DRiqZNDY.css,
+sw 145e86a45707. Rollback 67c8d88e (r78). Live check: LIVE-TOGGLE-PASS on the real domain,
+LIVE-ASSETS matching this build.
