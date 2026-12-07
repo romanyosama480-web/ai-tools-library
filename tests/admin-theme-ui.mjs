@@ -398,6 +398,9 @@ await step('the tab bar works and the page holds on a phone', async () => {
 });
 
 await step('page width and shadow depth reach the page', async () => {
+  // the previous step leaves the page at phone width and on another tab; open the panel first
+  await page.evaluate(() => { const t = document.querySelector('[data-testid=admin-tab-look]'); if (t) t.click(); });
+  await new Promise((res) => setTimeout(res, 450));
   const r = await page.evaluate(() => {
     const setRange = (el, v) => {
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
