@@ -448,6 +448,21 @@ export function ThemeEditor() {
           <Slider min={0} max={32} step={1} value={theme.shape.radius} onChange={(v: number) => setShape({ radius: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-radius" />
         </label>
         {([
+          ['ctlLine', 'سُمك حدود الأزرار', 'Control border', 'ctl-line', 8],
+          ['fieldLine', 'سُمك حدود الحقول', 'Field border', 'field-line', 8],
+          ['fieldRadius', 'استدارة الحقول', 'Field corners', 'field-radius', 24],
+        ] as const).map(([key, arLabel, enLabel, testId, top]) => (
+          <label className="field" key={key}>
+            <span>
+              {ar ? arLabel : enLabel} — {theme.shape[key] ? `${theme.shape[key]}px` : ar ? 'زي ما هو' : 'As shipped'}
+              <button type="button" className="theme-reset" onClick={() => setShape({ [key]: 0 } as any)} data-testid={`${testId}-reset`}>
+                {ar ? 'افتراضي' : 'Default'}
+              </button>
+            </span>
+            <Slider min={0} max={top} step={1} value={theme.shape[key] ?? 0} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
+          </label>
+        ))}
+        {([
           ['cardShadow', 'ظل الكروت', 'Card elevation', 'card-shadow'],
           ['ctlShadow', 'ظل الأزرار', 'Control elevation', 'ctl-shadow'],
         ] as const).map(([key, arLabel, enLabel, testId]) => (

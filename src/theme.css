@@ -1544,3 +1544,17 @@ html[data-ctl-shadow] .oauth-btn { box-shadow: var(--t-ctl-shadow, none) !import
 html[data-field-h] .field input,
 html[data-field-h] .af input,
 html[data-field-h] .pick-btn { min-height: var(--t-field-h, 44px) !important; }
+
+/* ---------- borders and corners of the controls and the fields ----------
+   Absolute, and only painted while the engine's flag is up. */
+html[data-ctl-line] .btn,
+html[data-ctl-line] .pf-bb,
+html[data-ctl-line] .pf-ba,
+html[data-ctl-line] .file-button,
+html[data-ctl-line] .oauth-btn { border-width: var(--t-ctl-line-w, 1px) !important; }
+html[data-field-line] .field input,
+html[data-field-line] .af input,
+html[data-field-line] .pick-btn { border-width: var(--t-field-line-w, 1px) !important; }
+html[data-field-radius] .field input,
+html[data-field-radius] .af input,
+html[data-field-radius] .pick-btn { border-radius: var(--t-field-radius, 10px) !important; }
