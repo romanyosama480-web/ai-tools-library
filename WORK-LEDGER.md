@@ -714,3 +714,40 @@ Run together, one after another, on the same build, rather than one at a time:
 No item broke another: the toast colours did not disturb the card's tap handling, the tap
 handling did not disturb the card's buttons, and the panel's alignment work left the gate's
 centring and the language switch intact.
+
+## r91 - the card buttons inverted, and one tap instead of two (deployed)
+
+Live: `index-UjvCRk9Q.js` / `index-CHYBy_rX.css`, sw `77d2b2080761`, deployment `e2e3592de`.
+Rollback: `61175b64` (r90).
+
+### The card buttons are light at rest, dark when pressed
+He answered the colour question: light at rest, dark on press. The token names stay
+(`tactBg`, `tactFg`, `tactEdge`, still in the "Undo toast and card buttons" section), only the
+shipped defaults swap: surface `#F6ECD3` with label `#3B2A1F` at rest, the two swapped on press.
+Measured, same state, before and after: rest was `rgb(59,42,31)` surface with `rgb(246,236,211)`
+label, now `rgb(246,236,211)` with `rgb(59,42,31)`; pressed is the reverse, `aria-pressed=true`.
+`CARD-BUTTONS-PASS` in both directions (the test takes the rest direction as an argument).
+Captures: `btn-before-default.png`, `btn-after-default.png`, `btn-after-pressed.png`.
+
+### One tap opens the card, with no timer
+Two taps were not practical for him, and a wait-and-see delay is exactly the heaviness he
+rejected. The tool now opens on `pointerup` for a genuine tap, immediately. What separates a tap
+from a scroll is the gesture: a press that travels past `DRAG_PX = 10`, a press whose page
+scrolled under it, or a press landing within `COAST_MS = 120` of the last scroll event is not a
+tap; a press starting on a link, button, field or label belongs to that control. No timer decides
+anything.
+
+`SINGLE-TAP-PASS`, driven by real CDP touch sequences, not synthetic clicks:
+- a tap opens `#/t/1` 34ms after release;
+- a slow scroll (30 moves over 1200ms), a medium one (12 moves over 400ms) and a fast flick
+  (4 moves over 90ms) each moved the page (316 / 356 / 1414px) and opened nothing;
+- a tap during the coast after a flick opened nothing;
+- a tap on the card's own button toggled the button and did not open the card;
+- the keyboard on the card name still opens the tool.
+Before (r90 source): the same test failed at the first step, a single tap opened nothing.
+
+### Combination run on r91
+Live: `LIVE-SMOKE-PASS`, `PANEL-PASS`, `GATE-CENTRING-PASS`, `LANG-SWITCH-PASS`.
+Gate-off build of the same source: `CARD-BUTTONS-PASS` (light at rest), `SINGLE-TAP-PASS`,
+`VIEW-SWITCH-PASS` at 390. The card's tap handling and its buttons changed together and neither
+disturbed the other, nor the panel, the gate centring, the language switch or the view switch.

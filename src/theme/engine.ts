@@ -103,8 +103,8 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   undoEdge: { family: 'brown', shade: '200', hex: '#E2CE9C', labelAr: 'حدود شريط التراجع', labelEn: 'Undo toast edge' },
   // The card buttons start as the toast's dark brown surface with its beige as the label, and
   // swap the two when pressed.
-  tactBg: { family: 'brown', shade: '900', hex: '#3B2A1F', labelAr: 'خلفية أزرار البطاقة', labelEn: 'Card button surface' },
-  tactFg: { family: 'brown', shade: '100', hex: '#F6ECD3', labelAr: 'نص أزرار البطاقة', labelEn: 'Card button label' },
+  tactBg: { family: 'brown', shade: '100', hex: '#F6ECD3', labelAr: 'خلفية أزرار البطاقة', labelEn: 'Card button surface' },
+  tactFg: { family: 'brown', shade: '900', hex: '#3B2A1F', labelAr: 'نص أزرار البطاقة', labelEn: 'Card button label' },
   tactEdge: { family: 'brown', shade: '200', hex: '#E2CE9C', labelAr: 'حدود أزرار البطاقة', labelEn: 'Card button edge' },
 };
 

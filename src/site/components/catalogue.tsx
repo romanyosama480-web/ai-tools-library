@@ -18,22 +18,26 @@ const oneLine = (s: string, max = 120) => {
 };
 
 
-// A double tap anywhere on a card's body opens the tool. One tap does nothing, a drag or a
-// scroll never opens anything, and a tap that starts on a link, button or field is left alone
-// so the card's own controls keep working. The keyboard path is the card's name link, which
-// stays a real link with a real focus ring.
-const DOUBLE_TAP_MS = 320;
-const DRAG_PX = 12;
-const tapState = new WeakMap<Element, { x: number; y: number; moved: boolean; last: number }>();
+// One tap anywhere on a card's body opens the tool, on release, with no waiting and no timer.
+// What separates a tap from a scroll is the gesture, not a delay: a press that moves past
+// DRAG_PX, a press whose page scrolled under it, or a press that lands while the page is still
+// coasting from a scroll is not a tap. A press that starts on a link, button, field or label
+// belongs to that control. The keyboard path is the card's name link, a real link with a real
+// focus ring.
+const DRAG_PX = 10;
+const COAST_MS = 120;
+let lastScrollAt = 0;
+if (typeof window !== 'undefined') {
+  window.addEventListener('scroll', () => { lastScrollAt = Date.now(); }, { passive: true, capture: true });
+}
+const tapState = new WeakMap<Element, { x: number; y: number; scrollY: number; moved: boolean; at: number }>();
 const isInnerControl = (target: EventTarget | null) =>
   !!(target instanceof Element && target.closest('a, button, input, textarea, select, label, [role="button"], [contenteditable="true"]'));
 
 function onCardPointerDown(e: React.PointerEvent) {
   const el = e.currentTarget as HTMLElement;
-  if (isInnerControl(e.target)) return;
-  const st = tapState.get(el) || { x: 0, y: 0, moved: false, last: 0 };
-  st.x = e.clientX; st.y = e.clientY; st.moved = false;
-  tapState.set(el, st);
+  if (isInnerControl(e.target)) { tapState.delete(el); return; }
+  tapState.set(el, { x: e.clientX, y: e.clientY, scrollY: window.scrollY, moved: false, at: Date.now() });
 }
 
 function onCardPointerMove(e: React.PointerEvent) {
@@ -45,16 +49,17 @@ function onCardPointerMove(e: React.PointerEvent) {
 function onCardPointerUp(e: React.PointerEvent) {
   const el = e.currentTarget as HTMLElement;
   const st = tapState.get(el);
+  tapState.delete(el);
   if (!st) return;
-  if (st.moved) { st.last = 0; return; }          // a drag or a scroll, never a tap
-  const now = Date.now();
-  if (now - st.last <= DOUBLE_TAP_MS) {
-    st.last = 0;
-    const id = Number(el.dataset.toolId);
-    if (id) window.location.hash = toolPath(id);
-  } else {
-    st.last = now;                                 // the first tap: nothing happens
-  }
+  if (st.moved) return;                                   // the finger travelled: a drag
+  if (Math.abs(window.scrollY - st.scrollY) > 2) return;  // the page moved under the press
+  if (Date.now() - lastScrollAt < COAST_MS) return;       // still coasting from a scroll
+  const id = Number(el.dataset.toolId);
+  if (id) window.location.hash = toolPath(id);
+}
+
+function onCardPointerCancel(e: React.PointerEvent) {
+  tapState.delete(e.currentTarget as HTMLElement);
 }
 
 export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[]; title?: React.ReactNode; sub?: React.ReactNode; nav?: boolean; initialQuery?: string }) {
@@ -133,6 +138,7 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
               onPointerDown={onCardPointerDown}
               onPointerMove={onCardPointerMove}
               onPointerUp={onCardPointerUp}
+              onPointerCancel={onCardPointerCancel}
             >
               <div className="tcard-top">
                 <Link className="tcard-name" to={toolPath(t.id)}><bdi>{t.n}</bdi></Link>
