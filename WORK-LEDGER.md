@@ -379,3 +379,14 @@ flags are inline text links, deliberately unpadded).
 - Regression: device-matrix.mjs MATRIX-COUNT 0 on the same tree.
 - Pushed f520b56. Production r74: index-C6EslRiQ.js / index-DxW573Db.css, sw 8a13a196d93b, deployment 37ea9254, rollback 38a48853 (r73). Live check after the deploy: gate renders, both email rows toggle, zero page errors.
 - Still owed in this sequence: S3 component sizes, S5 elevation, then per-page colours. Also still owed from earlier: the addemail panel's inline Arabic strings, and the account page not listing attached addresses.
+
+
+## S3 slice: the height of a button (2026-12-07 20:48)
+
+- One control: `طول الأزرار` / button height, 44-64px, 0 = "زي ما هو", applied as `min-height` to `.btn`, `.file-button`, `.oauth-btn` and the filters toggle. The floor is 44px because that is the site's own tap-target rule, so this control cannot make a button too small to press.
+- Flag-gated like the others, so nothing is repainted at rest.
+- tests/sizes.mjs: a real `.file-button` measures 36px, moves to 64px, and returns to 36px on Default. SIZE-PASS.
+- Field height was built and then pulled before shipping: it needs a page an owner can reach that renders a `.field input`, and `#/settings` does not. A control I cannot prove does not go live, so it waits for a harness that can open the page it lives on.
+- Regression: device-matrix.mjs MATRIX-COUNT 0 on the same tree.
+- Pushed 415aba8. Production r75: index-Bw_u1jGc.js / index-ihdrG_Ey.css, sw c110ea01e415, deployment dc21da43, rollback 37ea9254 (r74). Live check after deploy: gate renders, both email rows toggle, zero page errors.
+- Still owed: the rest of S4 (controls and dividers beyond the three existing controls), the rest of S3 (field height and the chips, once a harness can reach their pages), S5 elevation, then per-page colours.
