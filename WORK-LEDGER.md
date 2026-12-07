@@ -610,3 +610,24 @@ out to the border, its square inner corner cut by the pill's `overflow: hidden`.
 After: a 2px inset track with an inner radius and equal segments (106px, 50/50 in Arabic;
 98px, 46/46 in English), inside the toolbar at 320, 360 and 390, not clipped.
 `tests/view-switch.mjs` at W=320/360/390, `W=... node tests/view-switch.mjs <prefix> <origin>`.
+
+## r88 - the cancel link joins the panel's column (deployed)
+
+Live: `index-9ghC_x8A.js` / `index-DYdBHib-.css`, sw `d092b7a727c2`, deployment `824d1391`.
+Rollback: `8c522b6e` (r87).
+
+The cancel link under the instruction panel was centred (`align-self: center` from `.linkish`)
+while the panel's text and its filled button sat on the start side. It is now start-aligned,
+scoped to `.phone-panel` so the other gates keep their centred link, with `padding-inline: 0`
+so its text lines up with the paragraph and a 44px minimum target.
+
+Measured start edge of the link against the panel's content edge: before 225.6 against 384
+(phone, Arabic) and 620.7 against 837 (desktop); after 383/383, 836/836 and 47/47 in English.
+
+`tests/gate-centring.mjs` measures every pill control on the gate - the tabs, the six rows,
+the coming soon badge, the filled button, the cancel link, the waiting controls - as the real
+text box against its own container box, both axes, both languages, at 430 and 1280.
+GATEAFTER-PASS: tabs (0, 0), filled button (0, 0), badge (0, -0.7), cancel (0, -0.5), and the
+rows exact on the vertical axis (11/11 and 12/12). The rows put their label on the start side
+after the icon by design, so only their vertical centring is a centring question; the harness
+says so in a comment so a later run does not "fix" a deliberate layout.

@@ -171,6 +171,7 @@ for (const [w, h, tag] of [[430, 932, 'phone'], [1280, 1000, 'desktop']]) {
     }
     // 4. the filled button and the cancel link sit on the text's start side
     ok(m.openBoxStart === null || Math.abs(m.openBoxStart - m.content[0]) <= TOL, `${who}: the filled button's box starts at ${m.openBoxStart}, the panel's content edge is ${m.content[0]}`);
+    ok(m.cancelEdge === null || Math.abs(m.cancelEdge - m.content[0]) <= TOL, `${who}: the cancel link starts at ${m.cancelEdge}, the panel's content edge is ${m.content[0]}`);
     await page.screenshot({ path: `/downloads/${PREFIX}-${tag}-${lang}.png` });
     await page.close();
   }

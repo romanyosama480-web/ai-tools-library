@@ -1237,6 +1237,15 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   line-height: 1.2;
   text-align: center;
 }
+.phone-panel .linkish {
+  /* the panel reads as one column: text, then the button, then the cancel link, all on the
+     same start side. Scoped here so the other gates keep their centred link. */
+  align-self: flex-start;
+  padding-inline: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
 .phone-done { background: color-mix(in srgb, var(--t-ok) 8%, var(--t-surface)); }
 
 /* ---------- the sign-in gate: three groups ----------
