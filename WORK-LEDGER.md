@@ -631,3 +631,30 @@ GATEAFTER-PASS: tabs (0, 0), filled button (0, 0), badge (0, -0.7), cancel (0, -
 rows exact on the vertical axis (11/11 and 12/12). The rows put their label on the start side
 after the icon by design, so only their vertical centring is a centring question; the harness
 says so in a comment so a later run does not "fix" a deliberate layout.
+
+## wip - the three card buttons in the toast colours (NOT deployed)
+
+Built and measured, deliberately not shipped yet.
+
+`tactBg` / `tactFg` / `tactEdge` are new tokens (engine.ts + the "Undo toast and card buttons"
+section in theme-editor.tsx), and `.tcard :is(.tact, .pf-bb)` paints them with the swap on
+`:active`, `.is-on` and `[aria-pressed='true']`.
+
+Measured on a gate-off build of the same source, same state:
+- before: surface `rgb(239,239,236)`, label `rgb(107,107,100)`; pressed surface a green tint
+  `color(srgb 0.890824 0.907294 0.898824)` with `rgb(23,58,40)` text.
+- after: surface `rgb(59,42,31)`, label `rgb(246,236,211)`, edge `rgb(226,206,156)`; pressed
+  surface `rgb(246,236,211)` with `rgb(59,42,31)` text, `aria-pressed=true`. Captures:
+  `/downloads/card-before-default.png`, `card-after-default.png`, `card-after-pressed.png`.
+- nothing outside a card was repainted.
+
+Why it is not live: the section must be able to change these colours, and the probe that writes
+`--pf-tact-bg` and reads the paint back did not move it - the button still painted
+`rgb(59,42,31)` while its own computed `--pf-tact-bg` read `#3B2A1F`. So the token is emitted
+and read, but something between the property and the paint is not following it. Until that is
+settled the section control would be dead, and a dead control does not ship.
+
+Next: find what the engine writes and where (the computed value on the button suggests an inline
+`!important` on a nearer node than the one I wrote to), then re-run
+`node tests/card-buttons.mjs <origin> <prefix>` - it already checks the paint, the swap, the
+token and that nothing outside a card moved.

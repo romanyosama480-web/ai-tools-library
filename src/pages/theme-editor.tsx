@@ -36,9 +36,9 @@ const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
     keys: ['ctlSurface', 'ctlLine', 'ctlText', 'ctlHover', 'ctlSelected', 'ctlMark', 'ctlBackdrop'],
   },
   {
-    ar: 'شريط التراجع',
-    en: 'Undo toast',
-    keys: ['undoBg', 'undoFg', 'undoEdge'],
+    ar: 'شريط التراجع وأزرار البطاقة',
+    en: 'Undo toast and card buttons',
+    keys: ['undoBg', 'undoFg', 'undoEdge', 'tactBg', 'tactFg', 'tactEdge'],
   },
 ];
 

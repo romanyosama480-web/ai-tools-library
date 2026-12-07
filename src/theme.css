@@ -1042,6 +1042,28 @@ main h1 { font-family: var(--t-font-head); font-size: calc(clamp(20px, 1.7vw, 26
 .tact { font: inherit; font-size: 11.5px; line-height: 1; padding: 6px 10px; cursor: pointer; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text2); }
 .tact:hover { border-color: var(--t-brand); color: var(--t-text); }
 .tact.is-on { background: color-mix(in srgb, var(--t-brand) 12%, var(--t-surface)); border-color: var(--t-brand); color: var(--t-brand); font-weight: 600; }
+/* The three buttons on a card - add to my list, compare, tag or note - wear the toast's own
+   two colours, and swap them when pressed: dark brown surface with the toast's beige label
+   becomes the beige surface with the dark brown label. Both colours come from the tokens the
+   "Undo toast and card buttons" section writes, so the owner can change them there. */
+.tcard :is(.tact, .pf-bb) {
+  background: var(--pf-tact-bg, #3B2A1F);
+  color: var(--pf-tact-fg, #F6ECD3);
+  border-color: var(--pf-tact-edge, #E2CE9C);
+  font-weight: 600;
+}
+.tcard :is(.tact, .pf-bb):hover {
+  background: color-mix(in srgb, var(--pf-tact-bg, #3B2A1F) 86%, var(--pf-tact-fg, #F6ECD3));
+  color: var(--pf-tact-fg, #F6ECD3);
+  border-color: var(--pf-tact-edge, #E2CE9C);
+}
+.tcard :is(.tact, .pf-bb):active,
+.tcard :is(.tact, .pf-bb).is-on,
+.tcard :is(.tact, .pf-bb)[aria-pressed='true'] {
+  background: var(--pf-tact-fg, #F6ECD3);
+  color: var(--pf-tact-bg, #3B2A1F);
+  border-color: var(--pf-tact-edge, #E2CE9C);
+}
 
 /* ---------- pickers, menus and dialogs read the control layer, all the way down ---------- */
 select, .cat-field select, .pf-row select, .list select, .af select {

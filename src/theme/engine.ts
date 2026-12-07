@@ -46,7 +46,10 @@ export type TokenKey =
   | 'headerBg' | 'railBg' | 'cardBg' | 'fieldBg'
   // The undo toast: its own surface, ink and edge, so the owner can colour it without
   // repainting anything else. The shipped values are the gold the owner picked.
-  | 'undoBg' | 'undoFg' | 'undoEdge';
+  | 'undoBg' | 'undoFg' | 'undoEdge'
+  // The card's own buttons wear the toast's two colours and invert on press, so the three
+  // actions on every card read as one family with the toast the owner already approved.
+  | 'tactBg' | 'tactFg' | 'tactEdge';
 
 // A token is a family+shade pair, or a free hex the owner types, or (for the logo
 // tiles) a promise to follow the logo ink so it flips with the theme.
@@ -98,6 +101,11 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   undoBg: { family: 'brown', shade: '100', hex: '#F6ECD3', labelAr: 'خلفية شريط التراجع', labelEn: 'Undo toast surface' },
   undoFg: { family: 'brown', shade: '900', hex: '#3B2A1F', labelAr: 'نص شريط التراجع', labelEn: 'Undo toast text' },
   undoEdge: { family: 'brown', shade: '200', hex: '#E2CE9C', labelAr: 'حدود شريط التراجع', labelEn: 'Undo toast edge' },
+  // The card buttons start as the toast's dark brown surface with its beige as the label, and
+  // swap the two when pressed.
+  tactBg: { family: 'brown', shade: '900', hex: '#3B2A1F', labelAr: 'خلفية أزرار البطاقة', labelEn: 'Card button surface' },
+  tactFg: { family: 'brown', shade: '100', hex: '#F6ECD3', labelAr: 'نص أزرار البطاقة', labelEn: 'Card button label' },
+  tactEdge: { family: 'brown', shade: '200', hex: '#E2CE9C', labelAr: 'حدود أزرار البطاقة', labelEn: 'Card button edge' },
 };
 
 // Type faces and motion, named in the owner's terms. Every choice resolves to a
@@ -159,6 +167,7 @@ const VAR: Record<TokenKey, string> = {
   ctlBackdrop: '--t-ctl-backdrop',
   headerBg: '--t-header-bg', railBg: '--t-rail-bg', cardBg: '--t-card-bg', fieldBg: '--t-field-bg',
   undoBg: '--pf-undo-bg', undoFg: '--pf-undo-fg', undoEdge: '--pf-undo-edge',
+  tactBg: '--pf-tact-bg', tactFg: '--pf-tact-fg', tactEdge: '--pf-tact-edge',
 };
 
 // Paint the document. Called on load, and again the moment the owner changes a
