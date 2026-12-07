@@ -112,6 +112,10 @@ export const LEVELS = [
 // What one page may change about the site's own shape. Everything else is shared.
 export type PageKnob = 'container' | 'density' | 'radius' | 'shadow' | 'headScale' | 'fontText' | 'fontHead';
 export const PAGE_KNOBS: PageKnob[] = ['container', 'density', 'radius', 'shadow', 'headScale', 'fontText', 'fontHead'];
+// The pages the owner can style on their own. One list, used by the panel and by the
+// engine's route mapping, so the two cannot drift apart.
+export const PAGE_IDS = ['home', 'search', 'explore', 'surfaces', 'companies', 'tree', 'compare', 'mine', 'models', 'guide', 'news', 'sources', 'about', 'settings', 'account'] as const;
+export type PageId = (typeof PAGE_IDS)[number];
 export type PageOverrides = Record<string, Partial<Record<PageKnob, number>>>;
 // A page may also carry its own colours: the same tokens, set for that page only.
 export type PageTokens = Record<string, Partial<Record<TokenKey, TokenSpec>>>;

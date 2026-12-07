@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, type TokenSpec } from '../theme/engine';
+import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, PAGE_IDS, type TokenSpec } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -84,12 +84,26 @@ const LAYOUT_BLOCKS = [
   { id: 'defaults', ar: 'إعدادات الموقع', en: 'Site settings' },
 ];
 
-const PAGE_LIST = [
-  { id: 'home', ar: 'الرئيسية', en: 'Home' },
-  { id: 'library', ar: 'المكتبة', en: 'Library' },
-  { id: 'account', ar: 'الحساب', en: 'Account' },
-  { id: 'settings', ar: 'الإعدادات', en: 'Settings' },
-];
+// Labels only; the list of pages itself comes from the engine, which is also what maps a
+// route to a page, so a page can never be styled under a name the site does not have.
+const PAGE_LABELS: Record<string, { ar: string; en: string }> = {
+  home: { ar: 'الرئيسية', en: 'Home' },
+  search: { ar: 'البحث', en: 'Search' },
+  explore: { ar: 'استكشاف', en: 'Explore' },
+  surfaces: { ar: 'بيشتغل فين', en: 'Where it works' },
+  companies: { ar: 'الشركات', en: 'Companies' },
+  tree: { ar: 'الهيكل', en: 'Tree' },
+  compare: { ar: 'مقارنة', en: 'Compare' },
+  mine: { ar: 'قائمتي', en: 'My list' },
+  models: { ar: 'الموديلات', en: 'Models' },
+  guide: { ar: 'الدليل', en: 'Guide' },
+  news: { ar: 'جديد', en: 'News' },
+  sources: { ar: 'المصادر', en: 'Sources' },
+  about: { ar: 'عن EAI World', en: 'About' },
+  settings: { ar: 'الإعدادات', en: 'Settings' },
+  account: { ar: 'الحساب', en: 'Account' },
+};
+const PAGE_LIST = PAGE_IDS.map((id) => ({ id, ...(PAGE_LABELS[id] || { ar: id, en: id }) }));
 
 const PAGE_KNOB_UI: { key: PageKnob; ar: string; en: string; min: number; max: number; step: number; unit: string }[] = [
   { key: 'container', ar: 'عرض الصفحة', en: 'Page width', min: 1100, max: 1720, step: 20, unit: 'px' },

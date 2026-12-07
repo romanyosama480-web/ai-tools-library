@@ -255,21 +255,21 @@ await step('one page can carry its own width', async () => {
   await page.evaluate(() => document.querySelector('[data-testid=admin-tab-look]').click());
   await new Promise((r) => setTimeout(r, 600));
   const homeWidth = await page.evaluate(() => Number(document.querySelector('[data-testid=page-home-container]').getAttribute('aria-valuenow')));
-  await page.evaluate(() => document.querySelector('[data-testid=page-pick-library]').click());
+  await page.evaluate(() => document.querySelector('[data-testid=page-pick-explore]').click());
   await new Promise((r) => setTimeout(r, 400));
   await page.evaluate(() => {
-    const el = document.querySelector('[data-testid=page-library-container]');
+    const el = document.querySelector('[data-testid=page-explore-container]');
     el.scrollIntoView({ block: 'center' });
     el.focus();
   });
   await page.keyboard.press('End');
   await new Promise((r) => setTimeout(r, 400));
-  const chosen = await page.evaluate(() => Number(document.querySelector('[data-testid=page-library-container]').getAttribute('aria-valuenow')));
+  const chosen = await page.evaluate(() => Number(document.querySelector('[data-testid=page-explore-container]').getAttribute('aria-valuenow')));
   assert(chosen > homeWidth, `the library width did not move (${chosen} vs ${homeWidth})`);
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
   await new Promise((r) => setTimeout(r, 2500));
   // Reload straight into the library page: the proof is what a visitor sees, not the document.
-  await page.evaluate(() => { window.location.hash = '#/library'; });
+  await page.evaluate(() => { window.location.hash = '#/explore'; });
   await new Promise((r) => setTimeout(r, 900));
   await page.reload({ waitUntil: 'networkidle2' });
   await new Promise((r) => setTimeout(r, 2500));
@@ -285,7 +285,7 @@ await step('one page can carry its own width', async () => {
   await new Promise((r) => setTimeout(r, 1200));
   await page.evaluate(() => document.querySelector('[data-testid=admin-tab-look]').click());
   await new Promise((r) => setTimeout(r, 700));
-  await page.evaluate(() => document.querySelector('[data-testid=page-pick-library]').click());
+  await page.evaluate(() => document.querySelector('[data-testid=page-pick-explore]').click());
   await new Promise((r) => setTimeout(r, 300));
   await page.evaluate(() => document.querySelector('[data-testid=page-color-page]').click());
   await new Promise((r) => setTimeout(r, 300));
@@ -293,7 +293,7 @@ await step('one page can carry its own width', async () => {
   await new Promise((r) => setTimeout(r, 500));
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
   await new Promise((r) => setTimeout(r, 2500));
-  await page.evaluate(() => { window.location.hash = '#/library'; });
+  await page.evaluate(() => { window.location.hash = '#/explore'; });
   await new Promise((r) => setTimeout(r, 900));
   await page.reload({ waitUntil: 'networkidle2' });
   await new Promise((r) => setTimeout(r, 2500));
