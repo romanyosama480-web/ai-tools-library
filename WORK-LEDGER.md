@@ -252,6 +252,22 @@ Options, cheapest first:
 
 Recommendation if it is ever prioritised: option 1.
 
+
+## Shipped to production (night of 2026-12-07)
+
+| build | deployment | assets | what |
+|---|---|---|---|
+| r44 | ef381935 | index-hyyTXPAu.js / index-BAoBgWwl.css | groups layer, size controls, per-area colour tokens, type faces, heading size, motion controls |
+| r45 | 2732edf7 | index-DtKqQhwK.js / index-DQhIq_KA.css | native menus, checkboxes and the OS colour dialog replaced with site components |
+| r46 | c85e8bd9 | index-BofAjCxk.js / index-DQhIq_KA.css | language and theme paint the last-seen owner default before the network answers |
+
+Each one was verified by matching the live page's asset filenames against the build directory
+before reporting. Rollback for r46 is 2732edf7, for r45 it is ef381935.
+
+Suite state: `tests/admin-theme-ui.mjs` 17/17, `tests/lang-default.mjs` 7/7,
+`tests/device-matrix.mjs` 42 combinations with no overflow or clipping (remaining small-target
+flags are inline text links, deliberately unpadded).
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
