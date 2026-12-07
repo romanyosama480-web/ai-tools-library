@@ -1471,3 +1471,38 @@ html[dir=rtl] .admin-taborder-list li button { transform: scaleX(-1); }
 .addemail-btn:disabled { opacity: .5; cursor: default; }
 /* The reset beside a spacing control: back to the value the site ships with. */
 .theme-reset { font: inherit; font-size: 11.5px; margin-inline-start: 8px; padding: 3px 9px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text2); cursor: pointer; }
+
+/* ---------- per-role type ----------
+   Six roles, each with its own size, weight and tracking. Every rule below only speaks for a
+   role the owner has actually set (the data flag is raised by the theme engine), so a site
+   nobody has touched is pixel-identical to the site before these rules existed. Sizes are
+   percentages of the value the role already has; weights are absolute; tracking is a delta
+   added to whatever tracking that element carries. */
+html[data-type-body] body { font-size: calc(1rem * var(--t-type-body, 1)); }
+html[data-type-small] .lib-meta { font-size: calc(14px * var(--t-type-small, 1)); }
+html[data-type-label] .field > span,
+html[data-type-label] .af > span { font-size: calc(13px * var(--t-type-label, 1)); }
+html[data-type-button] .pf-bb,
+html[data-type-button] .pf-ba { font-size: calc(14px * var(--t-type-button, 1)); }
+html[data-type-badge] .pf-tag { font-size: calc(14px * var(--t-type-badge, 1)); }
+
+html[data-w-body] body { font-weight: var(--t-w-body, 400); }
+html[data-w-small] .lib-meta { font-weight: var(--t-w-small, 400); }
+html[data-w-label] .field > span,
+html[data-w-label] .af > span { font-weight: var(--t-w-label, 600); }
+html[data-w-head] main h1,
+html[data-w-head] .file-group-heading,
+html[data-w-head] .cat-heading,
+html[data-w-head] .cat-title,
+html[data-w-head] .auth-title { font-weight: var(--t-w-head, 800) !important; }
+html[data-w-button] .btn,
+html[data-w-button] .pf-bb,
+html[data-w-button] .pf-ba,
+html[data-w-button] .oauth-btn { font-weight: var(--t-w-button, 600); }
+html[data-w-badge] .pf-tag { font-weight: var(--t-w-badge, 600); }
+
+html[data-track-head] main h1,
+html[data-track-head] .file-group-heading,
+html[data-track-head] .cat-heading,
+html[data-track-head] .cat-title { letter-spacing: calc(0em + var(--t-track-head, 0em)) !important; }
+html[data-track-badge] .pf-tag { letter-spacing: calc(0em + var(--t-track-badge, 0em)); }

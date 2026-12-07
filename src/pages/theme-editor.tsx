@@ -487,6 +487,58 @@ export function ThemeEditor() {
             />
           </label>
         ))}
+        {/* Type, role by role. A size is a percentage of what the role already is; a weight
+            is an absolute, and 0 means the stylesheet keeps its own; tracking is a delta on
+            top of whatever tracking the element already carries. */}
+        {([
+          ['typeBody', 'حجم النص الأساسي', 'Body size', 'type-body'],
+          ['typeSmall', 'حجم النص الصغير', 'Small text size', 'type-small'],
+          ['typeLabel', 'حجم التسميات', 'Label size', 'type-label'],
+          ['typeButton', 'حجم نص الأزرار', 'Button text size', 'type-button'],
+          ['typeBadge', 'حجم الشرائط', 'Badge size', 'type-badge'],
+        ] as const).map(([key, arLabel, enLabel, testId]) => (
+          <label className="field" key={key}>
+            <span>
+              {ar ? arLabel : enLabel} — {theme.shape[key] ?? 100}%
+              <button type="button" className="theme-reset" onClick={() => setShape({ [key]: 100 } as any)} data-testid={`${testId}-reset`}>
+                {ar ? 'افتراضي' : 'Default'}
+              </button>
+            </span>
+            <Slider min={60} max={160} step={5} value={theme.shape[key] ?? 100} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
+          </label>
+        ))}
+        {([
+          ['wBody', 'ثقل النص الأساسي', 'Body weight', 'w-body'],
+          ['wSmall', 'ثقل النص الصغير', 'Small text weight', 'w-small'],
+          ['wLabel', 'ثقل التسميات', 'Label weight', 'w-label'],
+          ['wHead', 'ثقل العناوين', 'Heading weight', 'w-head'],
+          ['wButton', 'ثقل الأزرار', 'Button weight', 'w-button'],
+          ['wBadge', 'ثقل الشرائط', 'Badge weight', 'w-badge'],
+        ] as const).map(([key, arLabel, enLabel, testId]) => (
+          <label className="field" key={key}>
+            <span>
+              {ar ? arLabel : enLabel} — {theme.shape[key] ? theme.shape[key] : ar ? 'زي ما هو' : 'As shipped'}
+              <button type="button" className="theme-reset" onClick={() => setShape({ [key]: 0 } as any)} data-testid={`${testId}-reset`}>
+                {ar ? 'افتراضي' : 'Default'}
+              </button>
+            </span>
+            <Slider min={400} max={800} step={100} value={theme.shape[key] ?? 0} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
+          </label>
+        ))}
+        {([
+          ['trackHead', 'تباعد حروف العناوين', 'Heading tracking', 'track-head'],
+          ['trackBadge', 'تباعد حروف الشرائط', 'Badge tracking', 'track-badge'],
+        ] as const).map(([key, arLabel, enLabel, testId]) => (
+          <label className="field" key={key}>
+            <span>
+              {ar ? arLabel : enLabel} — {theme.shape[key] ? `${(theme.shape[key] / 100).toFixed(2)}em` : ar ? 'زي ما هو' : 'As shipped'}
+              <button type="button" className="theme-reset" onClick={() => setShape({ [key]: 0 } as any)} data-testid={`${testId}-reset`}>
+                {ar ? 'افتراضي' : 'Default'}
+              </button>
+            </span>
+            <Slider min={-10} max={20} step={1} value={theme.shape[key] ?? 0} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
+          </label>
+        ))}
         <label className="field">
           <span>{ar ? 'عرض الصفحة' : 'Page width'} — {theme.shape.container ?? 1200}px</span>
           <Slider min={1100} max={1720} step={20} value={theme.shape.container ?? 1200} onChange={(v: number) => setShape({ container: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-container" />
