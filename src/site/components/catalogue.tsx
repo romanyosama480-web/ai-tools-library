@@ -17,6 +17,46 @@ const oneLine = (s: string, max = 120) => {
   return cut;
 };
 
+
+// A double tap anywhere on a card's body opens the tool. One tap does nothing, a drag or a
+// scroll never opens anything, and a tap that starts on a link, button or field is left alone
+// so the card's own controls keep working. The keyboard path is the card's name link, which
+// stays a real link with a real focus ring.
+const DOUBLE_TAP_MS = 320;
+const DRAG_PX = 12;
+const tapState = new WeakMap<Element, { x: number; y: number; moved: boolean; last: number }>();
+const isInnerControl = (target: EventTarget | null) =>
+  !!(target instanceof Element && target.closest('a, button, input, textarea, select, label, [role="button"], [contenteditable="true"]'));
+
+function onCardPointerDown(e: React.PointerEvent) {
+  const el = e.currentTarget as HTMLElement;
+  if (isInnerControl(e.target)) return;
+  const st = tapState.get(el) || { x: 0, y: 0, moved: false, last: 0 };
+  st.x = e.clientX; st.y = e.clientY; st.moved = false;
+  tapState.set(el, st);
+}
+
+function onCardPointerMove(e: React.PointerEvent) {
+  const st = tapState.get(e.currentTarget as HTMLElement);
+  if (!st) return;
+  if (Math.abs(e.clientX - st.x) > DRAG_PX || Math.abs(e.clientY - st.y) > DRAG_PX) st.moved = true;
+}
+
+function onCardPointerUp(e: React.PointerEvent) {
+  const el = e.currentTarget as HTMLElement;
+  const st = tapState.get(el);
+  if (!st) return;
+  if (st.moved) { st.last = 0; return; }          // a drag or a scroll, never a tap
+  const now = Date.now();
+  if (now - st.last <= DOUBLE_TAP_MS) {
+    st.last = 0;
+    const id = Number(el.dataset.toolId);
+    if (id) window.location.hash = toolPath(id);
+  } else {
+    st.last = now;                                 // the first tap: nothing happens
+  }
+}
+
 export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[]; title?: React.ReactNode; sub?: React.ReactNode; nav?: boolean; initialQuery?: string }) {
   const store = useStore();
   const tx = useTx();
@@ -86,7 +126,14 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
           const g = guideById[t.id];
           const plats = platformsOf(g, tx('كمبيوتر', 'Desktop')).slice(0, 3);
           return (
-            <li className="tcard" key={t.id}>
+            <li
+              className="tcard"
+              key={t.id}
+              data-tool-id={t.id}
+              onPointerDown={onCardPointerDown}
+              onPointerMove={onCardPointerMove}
+              onPointerUp={onCardPointerUp}
+            >
               <div className="tcard-top">
                 <Link className="tcard-name" to={toolPath(t.id)}><bdi>{t.n}</bdi></Link>
                 <span className="tcard-price" data-price={t.p}>{P[t.p] || t.p}</span>

@@ -682,3 +682,20 @@ the section without a build.
 Live verification of the card itself is behind the gate, so it rests on: the live CSS carrying
 the rule (checked), the live bundle names matching the build, and the measurement above on the
 same source with the gate off.
+
+## r90 - the double tap on a card body (deployed)
+
+Live: `index-*.js` / `index-*.css` as printed above, sw `df2e65a08e66`, deployment `61175b64`.
+Rollback: `530adc8a` (r89).
+
+Two taps anywhere on a card body open the tool; one tap does nothing; a drag or a scroll never
+opens anything; a tap that starts on a link, button or field is left alone; the card's name link
+is still a real link, so the keyboard works. `DOUBLE-TAP-PASS` on a gate-off build:
+- before (r88 source): a double tap left the hash at `#/` - nothing was wired at all;
+- after: a double tap opens `#/t/1`, the keyboard on the card name opens `#/t/1`, a single tap
+  leaves `#/`, two quick drags over the body leave `#/`, and two quick taps on the card's own
+  button only toggle it (it ends `aria-pressed=false`, and the page does not move).
+
+Constants: `DOUBLE_TAP_MS = 320`, `DRAG_PX = 12`, in `src/site/components/catalogue.tsx`.
+Live verification of the cards is behind the gate, so it rests on the live bundle names matching
+the build and the measurement on the same source with the gate off.
