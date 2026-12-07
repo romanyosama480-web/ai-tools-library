@@ -213,6 +213,20 @@ harness quirk to get a green line.
 The harness now opens the look tab at the start of the width step; the earlier "controls
 missing" failure was that sequencing, not a missing control.
 
+
+## Fresh-mount control check (required)
+
+Every control in the theme panel must change a measurable value on a **freshly mounted**
+panel: mount the panel, set one control, read the value back off the page, remount, next
+control. A control that only works after some other update is a dead control to the owner,
+so this check runs before any slice ships. Build it once and keep it in the suite.
+
+Order of work next run: reproduce the border-weight case in isolation, fix control or
+assertion, then this fresh-mount sweep, then the two native checkboxes, the colour popover,
+green suite, deploy with fingerprints and one capture. The customisation inventory (every
+visual property per component, mapped to a token or marked missing) comes before any new
+control is added.
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
