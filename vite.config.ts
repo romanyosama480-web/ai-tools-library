@@ -15,6 +15,15 @@ if (claimAsked && !accountsPresent) {
       'A copy without accounts must never ship with ownership claiming armed.',
   );
 }
+// Claiming without a named owner address produces a copy where nobody can ever claim, so the
+// admin route stays dead forever. Fail loudly instead of shipping that.
+const ownerAddressPresent = Boolean(process.env.VITE_OWNER_EMAIL);
+if (claimAsked && !ownerAddressPresent) {
+  throw new Error(
+    'Refusing to build: VITE_OWNER_CLAIM=1 needs VITE_OWNER_EMAIL. ' +
+      'A copy that arms claiming without naming the owner address can never be claimed.',
+  );
+}
 
 export default defineConfig({
   base: './',

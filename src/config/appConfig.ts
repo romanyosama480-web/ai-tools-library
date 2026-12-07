@@ -13,12 +13,17 @@ const accountsConfigured = Boolean(import.meta.env.VITE_FB_API_KEY) || import.me
 
 export const appConfig = {
   appName: 'EAI World',
+
+  // True only on a build that names the owner address, which is the only copy allowed to
+  // bootstrap the owners register.
+  ownerBootstrap: Boolean(import.meta.env.VITE_OWNER_EMAIL),
   tagline: 'Every AI. One world.',
 
   // Owner identity. The same address is written into firestore.rules as the only account
   // allowed to claim the first full-owner record, and that claim also needs a verified email.
-  // Change it in both places (or override at build time with VITE_OWNER_EMAIL).
-  ownerEmail: (import.meta.env.VITE_OWNER_EMAIL as string) || 'owner@example.com',
+  // Empty when the build does not set VITE_OWNER_EMAIL: a public copy must carry no address at
+  // all, and it then resolves ownership only from the owners register at runtime.
+  ownerEmail: (import.meta.env.VITE_OWNER_EMAIL as string) || '',
 
   // GUESS: Arabic first, and the owner can change the default from Settings.
   defaultLang: 'ar' as Lang,

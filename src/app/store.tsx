@@ -180,7 +180,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
     const cachedRole = readRole(s.uid);
     const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-    const isOwnerEmail = !!s.email && s.email.toLowerCase() === appConfig.ownerEmail.toLowerCase();
+    const isOwnerEmail = !!appConfig.ownerEmail && !!s.email && s.email.toLowerCase() === appConfig.ownerEmail.toLowerCase();
     if (offline && cachedRole) {
       // Nothing can be read right now; the last role this device saw is better than a blank
       // account page, as long as the screen says it is a saved copy.
@@ -328,8 +328,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       needsVerification:
         !!session &&
         !isConfirmedIdentity(session) &&
-        !(!!session.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase()),
-      ownerEmailMatches: !!session?.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase(),
+        !(!!appConfig.ownerEmail && !!session.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase()),
+      ownerEmailMatches:
+        !!appConfig.ownerEmail && !!session?.email && session.email.toLowerCase() === appConfig.ownerEmail.toLowerCase(),
       sendVerification: async () => {
         await auth.sendVerificationEmail();
       },
