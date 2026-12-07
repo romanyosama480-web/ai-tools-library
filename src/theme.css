@@ -907,7 +907,7 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
   .rail-sheet summary::-webkit-details-marker { display: none; }
   .rail-sheet summary::after { content: '▾'; float: inline-end; opacity: .6; }
   .rail-sheet[open] .rail-sheet-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 2px; padding: 4px 8px 12px; }
-  .rail-sheet-nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--t-text2); }
+  .rail-sheet-nav a { display: flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--t-text2); }
   .rail-sheet-nav a[aria-current='page'] { background: var(--t-warm); color: var(--t-brand); font-weight: 600; }
 }
 /* Navigation, not a form control: the sections sheet must not read as a second copy of the
