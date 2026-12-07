@@ -437,3 +437,21 @@ save and a reload.
 Deploy: r79, deployment 9499406c, live assets index-BAaCOK9D.js / index-DRiqZNDY.css,
 sw 145e86a45707. Rollback 67c8d88e (r78). Live check: LIVE-TOGGLE-PASS on the real domain,
 LIVE-ASSETS matching this build.
+
+## r80 — the offline banner's clock, and the English sweep that found it (source e8631aa)
+
+- The first leak in English mode, and it was not a missing translation: the offline banner's
+  time formatter was pinned to the Arabic locale, so an English sentence read "from ٠٩:٢٠".
+  `timeOf` now takes the language and uses Latin numerals in English.
+- Found by forcing the states rather than assuming them: empty my-list, empty compare, empty
+  search, empty tree, the toast from adding a tool to my list, and the offline banner. Every one
+  of them 0 Arabic characters in English mode after the fix.
+- Measurement that stands after this deploy: gate 0; fifteen pages 0; both owner-dashboard tabs
+  0; all 106 long-form pages 0; every forced state 0. The Arabic-mode control on the same walk
+  reads 424 elements / 4,950 characters on explore and 86-98 elements / 1,500-2,100 characters
+  per tool page, so the zeros are pages that render and are English, not pages timed empty.
+- tests/english-sweep.mjs now fails the run (exit 1, EN-FAIL with the offending elements) when
+  any Arabic character appears in English mode. `npm run test:english` runs it against the
+  emulator build.
+- Deploy: r80, deployment 333d001a, live assets index-BUFKSuvm.js / index-DRiqZNDY.css,
+  sw 89fe61b4822c. Rollback 9499406c (r79). Live check: LIVE-TOGGLE-PASS, assets matching.

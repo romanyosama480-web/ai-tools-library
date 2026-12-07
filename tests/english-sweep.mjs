@@ -219,5 +219,17 @@ await wait(400);
 console.log('EN-STATES ' + JSON.stringify({ toastRaised, states }));
 
 console.log('EN-TOTAL ' + JSON.stringify({ signedOutGate: gateScan.hits.length, signedInTotal: total, errors: errors.slice(0, 3) }));
+// The gate: any Arabic character anywhere in English mode fails this run. The count above is
+// the report; this is the wall.
+const offenders = [
+  ...gateScan.hits.map((h) => ({ surface: 'gate', ...h })),
+  ...states.flatMap((s) => (s.samples || []).map((h) => ({ surface: s.state, ...h }))),
+  ...artRows.flatMap((r) => (r.samples || []).map((h) => ({ surface: 'article ' + r.id, ...h }))),
+];
 await browser.close();
 server.close();
+if (offenders.length || errors.length) {
+  console.log('EN-FAIL ' + JSON.stringify({ arabicInEnglishMode: offenders.length, offenders: offenders.slice(0, 20), errors: errors.slice(0, 3) }, null, 1));
+  process.exit(1);
+}
+console.log('EN-PASS');
