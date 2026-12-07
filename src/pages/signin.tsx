@@ -62,6 +62,19 @@ export function SignInPage() {
     setTgNoKey(false);
   };
 
+  // One tap opens a door and the same tap closes it again. Nothing in this gate is a one-way
+  // trip, so a person who opened the wrong row gets out with the control they used to get in.
+  const openEmailDoor = (kind: 'google' | 'microsoft') => {
+    setStage('form');
+    setCode('');
+    setCodeOnly(false);
+    setEmailKind(emailKind === kind ? 'any' : kind);
+  };
+  // A Telegram door keeps its own row in place and puts its panel under it, so the row itself
+  // is the close control. Same for the two email doors above.
+  const phoneDoorOpen = tgMode === 'phone' && tgStage !== 'off';
+  const tgDoorOpen = tgMode === 'identity' && tgStage !== 'off';
+
   // The server mints a session only for what Telegram itself confirmed. If its signing key is
   // not configured yet, the door says so instead of pretending the person is signed in.
   const finishTg = async (token: string) => {
@@ -276,7 +289,7 @@ export function SignInPage() {
     });
   };
   const emailForm = (
-      <form className="auth-form" onSubmit={submit} data-testid="email-form">
+      <form className="auth-form" id={emailKind === 'microsoft' ? 'gate-microsoft-email-panel' : 'gate-google-email-panel'} onSubmit={submit} data-testid="email-form">
         {stage === 'code' ? (
           <>
             <p className="otp-lead">
@@ -398,7 +411,7 @@ export function SignInPage() {
 
   // One panel, two doors. The phone door adds the code step; the Telegram door has none.
   const tgPanel = (
-    <div className="phone-panel" data-testid={tgMode === 'identity' ? 'tg-panel' : 'phone-panel'}>
+    <div className="phone-panel" id={tgMode === 'identity' ? 'gate-tg-panel' : 'gate-phone-panel'} data-testid={tgMode === 'identity' ? 'tg-panel' : 'phone-panel'}>
       {tgStage === 'waiting' && (
         <>
           <p className="phone-lead">{tgMode === 'identity' ? t('tgIdentityWaitLead') : t('phoneWaitLead')}</p>
@@ -479,7 +492,9 @@ export function SignInPage() {
         <button
           type="button"
           className={`oauth-btn gate-opt${emailKind === 'google' ? ' on' : ''}`}
-          onClick={() => { setEmailKind('google'); setStage('form'); setCode(''); }}
+          aria-expanded={emailKind === 'google'}
+          aria-controls="gate-google-email-panel"
+          onClick={() => openEmailDoor('google')}
           data-testid="opt-google-email"
         >
           <GoogleIcon /> <span>{t(mode === 'in' ? 'optGoogleEmailIn' : 'optGoogleEmailUp')}</span>
@@ -488,7 +503,9 @@ export function SignInPage() {
         <button
           type="button"
           className={`oauth-btn gate-opt${emailKind === 'microsoft' ? ' on' : ''}`}
-          onClick={() => { setEmailKind('microsoft'); setStage('form'); setCode(''); }}
+          aria-expanded={emailKind === 'microsoft'}
+          aria-controls="gate-microsoft-email-panel"
+          onClick={() => openEmailDoor('microsoft')}
           data-testid="opt-microsoft-email"
         >
           <MicrosoftIcon /> <span>{t(mode === 'in' ? 'optMicrosoftEmailIn' : 'optMicrosoftEmailUp')}</span>
@@ -512,16 +529,28 @@ export function SignInPage() {
         </button>
         {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
         {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
-        {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : (
-          <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')} data-testid="phone-option">
-            <PhoneIcon /> <span>{t('optPhoneTelegram')}</span>
-          </button>
-        )}
-        {tgMode === 'identity' && tgStage !== 'off' ? tgPanel : (
-          <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('identity')} data-testid="tg-option">
-            <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
-          </button>
-        )}
+        <button
+          type="button"
+          className={`oauth-btn gate-opt${phoneDoorOpen ? ' on' : ''}`}
+          aria-expanded={phoneDoorOpen}
+          aria-controls="gate-phone-panel"
+          onClick={() => { if (phoneDoorOpen) resetTg(); else void startTg('phone'); }}
+          data-testid="phone-option"
+        >
+          <PhoneIcon /> <span>{t('optPhoneTelegram')}</span>
+        </button>
+        {phoneDoorOpen && tgPanel}
+        <button
+          type="button"
+          className={`oauth-btn gate-opt${tgDoorOpen ? ' on' : ''}`}
+          aria-expanded={tgDoorOpen}
+          aria-controls="gate-tg-panel"
+          onClick={() => { if (tgDoorOpen) resetTg(); else void startTg('identity'); }}
+          data-testid="tg-option"
+        >
+          <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
+        </button>
+        {tgDoorOpen && tgPanel}
       </div>
 
 

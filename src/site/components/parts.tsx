@@ -22,9 +22,9 @@ export function TNE({ id }: { id: number }) {
     <div className="pf-tne">
       {tags.map((t) => <span key={t} className="pf-tag pf-t-all pf-tne-tag"><bdi>{t}</bdi><button type="button" aria-label={tx(`شيل وسم ${t}`, `Remove tag ${t}`)} onClick={() => s.removeTag(id, t)}>×</button></span>)}
       {note && !open ? <div className="lib-meta pf-tne-note">{tx('ملاحظتك:', 'Your note:')} {note}</div> : null}
-      <button type="button" className="pf-bb" onClick={() => setOpen(!open)}>{open ? tx('قفل', 'Close') : (tags.length || note ? tx('وسومك وملاحظتك', 'Your tags and note') : tx('وسم أو ملاحظة', 'Tag or note'))}</button>
+      <button type="button" className="pf-bb" aria-expanded={open} aria-controls={`pf-tne-${id}`} onClick={() => setOpen(!open)}>{open ? tx('قفل', 'Close') : (tags.length || note ? tx('وسومك وملاحظتك', 'Your tags and note') : tx('وسم أو ملاحظة', 'Tag or note'))}</button>
       {open && (
-        <div className="pf-tne-edit">
+        <div className="pf-tne-edit" id={`pf-tne-${id}`}>
           <div className="pf-tne-row">
             <input className="pf-tne-in" value={tagIn} maxLength={30} placeholder={tx('وسم جديد (لحد 30 حرف)', 'New tag (up to 30 chars)')} onChange={(e) => setTagIn(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') addTag(); }} />
             <button type="button" className="pf-bb" onClick={addTag} disabled={tags.length >= 10}>{tx('أضف الوسم', 'Add tag')}</button>
@@ -61,15 +61,22 @@ export function BulkBar({ ids, mode }: { ids: number[]; mode: 'browse' | 'mine' 
   const [on, setOn] = useState(false);
   const open = on || eff.length > 0;
   const done = () => { setOn(false); s.setSel(s.sel.filter((i) => !ids.includes(i))); };
-  if (!open) {
-    return (
-      <div className="pf-bulk-head">
-        <button type="button" className="pf-bb" data-testid="select-toggle" aria-expanded={false} onClick={() => setOn(true)}>{tx('تحديد', 'Select')}</button>
-      </div>
-    );
-  }
+  // The control that opens selection mode stays in place and is also the way out of it, so the
+  // same tap that opened the toolbar closes it. A ticked card still opens it on its own.
   return (
-    <div className="pf-bulk" role="toolbar" aria-label={tx('تحديد متعدد', 'Multi-select')}>
+    <>
+      <div className="pf-bulk-head">
+        <button
+          type="button"
+          className={`pf-bb${open ? ' is-on' : ''}`}
+          data-testid="select-toggle"
+          aria-expanded={open}
+          aria-controls="pf-bulk-toolbar"
+          onClick={() => (open ? done() : setOn(true))}
+        >{open ? tx('قفل', 'Close') : tx('تحديد', 'Select')}</button>
+      </div>
+      {open && (
+      <div className="pf-bulk" id="pf-bulk-toolbar" role="toolbar" aria-label={tx('تحديد متعدد', 'Multi-select')}>
       <div className="pf-bulk-top">
         <span className="pf-bulk-n">{tx(`محدد ${eff.length} من ${ids.length}`, `${eff.length} of ${ids.length} selected`)}</span>
         <span className="pf-bulk-sel">
@@ -91,7 +98,9 @@ export function BulkBar({ ids, mode }: { ids: number[]; mode: 'browse' | 'mine' 
           )}
         </div>
       )}
-    </div>
+      </div>
+      )}
+    </>
   );
 }
 export function RoList({ cat, list, byId }: { cat: string; list: number[]; byId: (i: number) => Tool }) {
