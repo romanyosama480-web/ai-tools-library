@@ -164,7 +164,8 @@ export function Pick({
   );
 }
 
-export function Select({
+// Named for what it is: the site's own choice control, not the browser's <select>.
+export function ChoiceField({
   label,
   value,
   onChange,

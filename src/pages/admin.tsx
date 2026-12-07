@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { roles, rosterCounts, type Counts, type Invite, type InviteRole, type Member } from '../data/roles';
 import { useStore } from '../app/store';
 import { grantableRoles, roleLabels, type Role } from '../roles';
-import { Badge, Btn, Notice, Pick, Select, Spinner } from '../ui/kit';
+import { Badge, Btn, ChoiceField, Notice, Pick, Spinner } from '../ui/kit';
 import { RequestsPanel, SchemaBuilder } from './personalize';
 import { ThemeEditor } from './theme-editor';
 import { CustomCats, CustomTools, HiddenTools } from '../site/pages/settings';
@@ -164,7 +164,7 @@ export function AdminPage() {
       {tab === 'overview' && isFullOwner && (
         <div className="panel" data-testid="site-defaults" data-block="defaults">
           <h2>{lang === 'ar' ? 'إعدادات الموقع (بتأثر على كل الزوار)' : 'Site settings (affect every visitor)'}</h2>
-          <Select
+          <ChoiceField
             label={t('defaultLanguage')}
             value={defaultLang}
             onChange={(v) => act(() => setDefaultLang(v as 'ar' | 'en'), '')}
