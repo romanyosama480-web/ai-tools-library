@@ -352,3 +352,19 @@ flags are inline text links, deliberately unpadded).
 - `altmap:eaialt7011@euploading.com` in the `eai-world-otp` KV namespace (bb38273d64b8431aa896fec1efc2d641) was the last trace of the second-address QA round. Its value was `CgwJIHqgxOf1I3WlHU6NwA18MbN2`, a throwaway account, not the owner's uid.
 - Deleted through the Cloudflare API. `keys?prefix=altmap:` now returns an empty list, so no address resolves to an account through `/api/otp/signin` any more.
 - A wrong-password attempt against that address answers INVALID_LOGIN_CREDENTIALS, which Firebase returns for both a wrong password and a missing user, so it does not settle whether the Auth user is still there. Nothing points at it now; deleting the Auth user itself needs either its mailbox or a service account, neither of which is here.
+
+
+## S1: type, role by role (2026-12-07 20:37)
+
+- Six roles: body, small, label, heading, button, badge. Heading size already had a control (`head-scale`, 85-125%), so this stage adds the five sizes that were missing, all six weights, and tracking for headings and badges. 13 new controls, each with its own Default reset.
+- How they work, and why the site at rest cannot move:
+  - A size is a percentage of what the role already is (`--t-type-<role>`, 60-160, default 100) applied as `calc(<shipped> * var(...))`.
+  - A weight is absolute (`--t-w-<role>`, 400-800), and 0 means "as shipped", shown as "زي ما هو".
+  - Tracking is a delta in hundredths of an em (`--t-track-<role>`, -0.10 to 0.20).
+  - Every rule lives in one appended block in src/theme.css and only applies while the engine has raised `data-type-<role>` / `data-w-<role>` / `data-track-<role>` on the root. At defaults no flag is raised, so not one of those rules is in play.
+- Base sizes were taken from the rules that own them, then corrected against what the browser actually computes: `.pf-tag` computes 14px, not the 13px its own declaration suggests, so the badge base is 14px. `.file-group-heading` carries `font-weight: 700 !important` and `letter-spacing: 0 !important`, so the heading weight and tracking rules carry `!important` too; without it the two controls moved nothing, which the harness caught.
+- Label tracking was dropped before shipping: `.field > span` inherits -0.15px from the base font, so an absolute tracking control would have shifted it the moment it was touched at "as shipped". Headings and badges carry no inherited tracking, so their controls are honest.
+- tests/type-roles.mjs: 13 rows, each one sets its control, measures its own target on its own page, resets, and measures again. TYPE-PASS. Measured, for the record: body 16 -> 25.6px, small 14 -> 22.4px, label 13 -> 20.8px, button 14 -> 22.4px, badge 14 -> 22.4px; weights 400/350/600/700 -> 800; heading tracking normal -> 5.4px, badge tracking -0.15 -> 2.8px. Every one returned exactly to its starting value on Default.
+- Regression: device-matrix.mjs MATRIX-COUNT 0 on the same tree, so nothing moved at rest across three widths, both languages and both themes.
+- Pushed f31918d. Production r73: index-DU-94Wh0.js / index-eJbuh39G.css, sw b72cf872fdda, deployment 38a48853, rollback b6e64a48 (r72). Live check on the real domain after the deploy: gate renders, both email rows still toggle, zero page errors.
+- Next in the sequence: S4 border and radius, then S3 component sizes, S5 elevation, then per-page colours.
