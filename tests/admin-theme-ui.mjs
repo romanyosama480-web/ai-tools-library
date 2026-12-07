@@ -314,6 +314,78 @@ await step('type faces, heading size and motion are real controls', async () => 
 
 // Layout order/visibility is held back until its show/hide check passes; see WORK-LEDGER.md.
 
+await step('no native menu, picker or checkbox is left in the panel', async () => {
+  const natives = await page.evaluate(() => {
+    const root = document.querySelector('[data-testid=theme-editor]') || document;
+    return {
+      selects: root.querySelectorAll('select').length,
+      colors: root.querySelectorAll('input[type=color]').length,
+      checks: root.querySelectorAll('input[type=checkbox], input[type=radio]').length,
+      files: root.querySelectorAll('input[type=file]').length,
+      dates: root.querySelectorAll('input[type=date], input[type=time]').length,
+    };
+  });
+  console.log('NATIVE-SWEEP ' + JSON.stringify(natives));
+  assert(natives.selects === 0, `${natives.selects} native selects remain`);
+  assert(natives.colors === 0, `${natives.colors} native colour dialogs remain`);
+  assert(natives.checks === 0, `${natives.checks} native checkboxes or radios remain`);
+  assert(natives.files === 0, `${natives.files} native file inputs remain`);
+  assert(natives.dates === 0, `${natives.dates} native date or time pickers remain`);
+});
+
+await step('the switch is the site\'s own control and works from the keyboard', async () => {
+  const before = await page.evaluate(() => ({
+    role: (document.querySelector('[data-testid=shape-favicon]') || {}).getAttribute ? document.querySelector('[data-testid=shape-favicon]').getAttribute('role') : '',
+    checked: document.querySelector('[data-testid=shape-favicon]').getAttribute('aria-checked'),
+    box: (() => { const r = document.querySelector('[data-testid=shape-favicon]').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(),
+    icon: (document.querySelector('link[rel="icon"]') || {}).href || '',
+  }));
+  await page.evaluate(() => { const el = document.querySelector('[data-testid=shape-favicon]'); el.focus(); });
+  await page.keyboard.press('Space');
+  await new Promise((res) => setTimeout(res, 400));
+  const after = await page.evaluate(() => ({
+    checked: document.querySelector('[data-testid=shape-favicon]').getAttribute('aria-checked'),
+    icon: (document.querySelector('link[rel="icon"]') || {}).href || '',
+    focused: document.activeElement === document.querySelector('[data-testid=shape-favicon]'),
+  }));
+  console.log('SWITCH-CHECK ' + JSON.stringify({ before, after }));
+  assert(before.role === 'switch', `the switch does not announce itself as a switch (${before.role})`);
+  assert(before.box[0] >= 44 && before.box[1] >= 44, `the switch is ${before.box.join('x')}, under the 44px floor`);
+  assert(before.checked !== after.checked, 'Space did not toggle the switch');
+  assert(after.focused, 'the switch lost focus after toggling');
+  // put it back
+  await page.evaluate(() => { const el = document.querySelector('[data-testid=shape-favicon]'); if (el.getAttribute('aria-checked') === 'false') el.click(); });
+  await new Promise((res) => setTimeout(res, 300));
+});
+
+await step('the colour picker opens the panel\'s own popover and paints the choice', async () => {
+  // work on the header surface token, so the check reads the token this picker is painting
+  await page.evaluate(() => { const t = document.querySelector('[data-testid=token-headerBg]'); if (t) t.click(); });
+  await new Promise((res) => setTimeout(res, 400));
+  const before = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--t-header-bg').trim());
+  await page.evaluate(() => { const b = document.querySelector('[data-testid=theme-free-color]'); if (b) b.click(); });
+  await new Promise((res) => setTimeout(res, 350));
+  const opened = await page.evaluate(() => ({
+    pop: !!document.querySelector('.theme-color-pop'),
+    swatches: document.querySelectorAll('.theme-color-pop-sw').length,
+    nativeColor: document.querySelectorAll('input[type=color]').length,
+  }));
+  await page.evaluate(() => { const b = document.querySelector('[data-testid=pop-blue-900]'); if (b) b.click(); });
+  await new Promise((res) => setTimeout(res, 450));
+  const after = await page.evaluate(() => ({
+    val: getComputedStyle(document.documentElement).getPropertyValue('--t-header-bg').trim(),
+    closed: !document.querySelector('.theme-color-pop'),
+  }));
+  console.log('COLOR-CHECK ' + JSON.stringify({ before, opened, after }));
+  assert(opened.pop, 'the colour button did not open a popover');
+  assert(opened.swatches > 40, `the popover shows only ${opened.swatches} colours`);
+  assert(opened.nativeColor === 0, 'a native colour input is still in the page');
+  assert(after.val !== before, `the picked colour did not reach the page (${after.val})`);
+  assert(after.closed, 'the popover stayed open after picking');
+  await page.evaluate(() => { const el = document.querySelector('[data-testid=sw-white-50]'); if (el) el.click(); });
+  await new Promise((res) => setTimeout(res, 300));
+});
+
 await step('save writes the theme', async () => {
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
   try {
@@ -428,7 +500,7 @@ await step('page width and shadow depth reach the page', async () => {
   assert(parseFloat(r.pageWidth) > 1200, `page width did not grow past the default (${r.pageWidth})`);
   assert(/12px/.test(r.shadowVar), `shadow var is ${r.shadowVar}`);
   assert(r.panelShadow && r.panelShadow !== 'none', 'the panel has no shadow');
-  const extra = await page.evaluate(() => {
+  const setOk = await page.evaluate(() => {
     const setRange = (el, v) => {
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
       setter.call(el, String(v));
@@ -437,22 +509,29 @@ await step('page width and shadow depth reach the page', async () => {
     };
     setRange(document.querySelector('[data-testid=shape-linew]'), 3);
     setRange(document.querySelector('[data-testid=shape-lh]'), 2);
+    return true;
+  });
+  // The panel repaints on the next React commit, so read the result after it, not in the
+  // same synchronous block that set the control.
+  await new Promise((res) => setTimeout(res, 500));
+  const extra = await page.evaluate(() => {
     const panel = document.querySelector('.panel');
     const input = document.querySelector('.app-main input[type="text"], .app-main input[type="email"]');
     return {
       lineW: getComputedStyle(document.documentElement).getPropertyValue('--t-line-w').trim(),
       lh: getComputedStyle(document.documentElement).getPropertyValue('--t-lh').trim(),
-      panelBorder: getComputedStyle(panel).borderTopWidth,
+      panelBorder: panel ? getComputedStyle(panel).borderTopWidth : 'no-panel',
       inputBorder: input ? getComputedStyle(input).borderTopWidth : 'n/a',
       bodyLh: getComputedStyle(document.body).lineHeight,
     };
   });
+  assert(setOk, 'the border weight control could not be set');
   assert(extra.lineW === '3px', `line width var is ${extra.lineW}`);
   assert(extra.panelBorder === '3px', `panel border is ${extra.panelBorder}`);
   // Fields keep the control-layer border for now; the cards and panels carry the weight.
   console.log('INPUT-BORDER ' + extra.inputBorder);
   console.log('BORDER-CHECK', JSON.stringify(extra));
-  const more = await page.evaluate(() => {
+  await page.evaluate(() => {
     const setRange = (el, v) => {
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
       setter.call(el, String(v));
@@ -462,6 +541,9 @@ await step('page width and shadow depth reach the page', async () => {
     setRange(document.querySelector('[data-testid=shape-rail]'), 260);
     setRange(document.querySelector('[data-testid=shape-mark]'), 60);
     setRange(document.querySelector('[data-testid=shape-header]'), 80);
+  });
+  await new Promise((res) => setTimeout(res, 500));
+  const more = await page.evaluate(() => {
     const rail = document.querySelector('.app-rail');
     const shell = document.querySelector('.app-shell');
     const mark = document.querySelector('.logo-tiles');

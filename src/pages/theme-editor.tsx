@@ -1,5 +1,5 @@
-import React from 'react';
-import { Btn, Notice, Pick } from '../ui/kit';
+import React, { useEffect, useState } from 'react';
+import { Btn, Notice, Pick, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
 import { applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
@@ -112,6 +112,17 @@ export function ThemeEditor() {
     update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, hex: undefined, followInk: def.followInk } } });
     setMsg('');
   };
+  const [colorOpen, setColorOpen] = useState(false);
+  const colorRef = React.useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!colorOpen) return;
+    const away = (e: MouseEvent | TouchEvent) => {
+      if (colorRef.current && !colorRef.current.contains(e.target as Node)) setColorOpen(false);
+    };
+    document.addEventListener('mousedown', away);
+    document.addEventListener('touchstart', away, { passive: true });
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('touchstart', away); };
+  }, [colorOpen]);
   const setShape = (patch: Partial<Shape>) => update({ ...theme, shape: { ...theme.shape, ...patch } });
 
   // A group press writes ordinary token values, exactly as picking a swatch does, so the
@@ -259,16 +270,49 @@ export function ThemeEditor() {
           )}
 
           <div className="theme-free">
-            <label className="theme-free-pick">
+            <span className="theme-free-pick" ref={colorRef}>
               <span>{ar ? 'أي لون' : 'Any colour'}</span>
-              <input
-                type="color"
-                value={colorOf(spec)}
-                onChange={(e) => pickHex(e.target.value)}
-                data-testid="theme-free-color"
+              <button
+                type="button"
+                className="theme-color-btn"
+                style={{ background: colorOf(spec) }}
+                onClick={() => setColorOpen((o: boolean) => !o)}
+                onKeyDown={(e) => { if (e.key === 'Escape') setColorOpen(false); }}
+                aria-haspopup="dialog"
+                aria-expanded={colorOpen}
                 aria-label={ar ? 'أي لون' : 'Any colour'}
+                data-testid="theme-free-color"
               />
-            </label>
+              {colorOpen && (
+                <div
+                  className="theme-color-pop"
+                  role="dialog"
+                  aria-label={ar ? 'اختار لون' : 'Pick a colour'}
+                  onKeyDown={(e) => { if (e.key === 'Escape') setColorOpen(false); }}
+                >
+                  {FAMILIES.map((f) => (
+                    <div className="theme-color-pop-row" key={f}>
+                      {SHADES.map((sh) => {
+                        const c = SCALES[f][sh];
+                        if (!c) return null;
+                        return (
+                          <button
+                            key={sh}
+                            type="button"
+                            className="theme-color-pop-sw"
+                            style={{ background: c }}
+                            title={`${f} ${sh} ${c}`}
+                            aria-label={`${f} ${sh}`}
+                            onClick={() => { pickHex(c); setColorOpen(false); }}
+                            data-testid={`pop-${f}-${sh}`}
+                          />
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </span>
             <input
               type="text"
               className="theme-hex"
@@ -399,8 +443,8 @@ export function ThemeEditor() {
         </label>
         <label className="field theme-switch">
           <span>{ar ? 'أيقونة التاب تتبع ألوان الشعار' : 'Tab icon follows the mark colours'}</span>
-          <input type="checkbox" checked={theme.shape.favicon !== false}
-            onChange={(e) => setShape({ favicon: e.target.checked })} data-testid="shape-favicon" />
+          <Switch checked={theme.shape.favicon !== false}
+            onChange={(v) => setShape({ favicon: v })} label={ar ? 'أيقونة التاب تتبع ألوان الشعار' : 'Tab icon follows the mark colours'} testId="shape-favicon" />
         </label>
         <label className="field">
           <span>{ar ? 'خط النصوص' : 'Text face'}</span>
@@ -430,8 +474,8 @@ export function ThemeEditor() {
         </label>
         <label className="field theme-switch">
           <span>{ar ? 'حركة البطاقات واللوحات' : 'Card and panel motion'}</span>
-          <input type="checkbox" checked={theme.shape.surfaces !== false}
-            onChange={(e) => setShape({ surfaces: e.target.checked })} data-testid="shape-surfaces" />
+          <Switch checked={theme.shape.surfaces !== false}
+            onChange={(v) => setShape({ surfaces: v })} label={ar ? 'حركة البطاقات واللوحات' : 'Card and panel motion'} testId="shape-surfaces" />
         </label>
       </div>
 

@@ -193,3 +193,36 @@ export function Notice({ children, tone = 'plain' }: { children: React.ReactNode
 export function Spinner({ label }: { label: string }) {
   return <p className="spinner">{label}</p>;
 }
+
+export function Switch({
+  checked,
+  onChange,
+  label,
+  testId,
+  disabled,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  label: string;
+  testId?: string;
+  disabled?: boolean;
+}) {
+  const toggle = () => { if (!disabled) onChange(!checked); };
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      className={`sw${checked ? ' is-on' : ''}`}
+      data-testid={testId}
+      disabled={disabled}
+      onClick={toggle}
+      onKeyDown={(e) => {
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+      }}
+    >
+      <span className="sw-track" aria-hidden="true"><span className="sw-thumb" /></span>
+    </button>
+  );
+}
