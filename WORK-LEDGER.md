@@ -414,7 +414,7 @@ flags are inline text links, deliberately unpadded).
 - Pushed 94e1988. Production r78: index-CQboo1mz.js / index-DRiqZNDY.css, sw 15f97e2e9a1f, deployment 67c8d88e, rollback ea7e25ac (r77). Live check after deploy: gate renders, both email rows toggle, zero page errors.
 - Last in the sequence: per-page colours.
 
-## r79 — per-page colours (source 94e1988 -> r79)
+## r79 — per-page colours (source 0b6d63c)
 
 Per-page colouring already had the controls; what it did not have was a page colour that
 survived leaving the editor. The editor read its starting theme from storage, while a picked
