@@ -154,6 +154,29 @@ rule, or a fresh deployment has no way to create its first owner. Options, cheap
 Whatever is chosen must be proven by tests: the owner still opens the admin, a non-owner
 still cannot, and a signed-out visitor sees the wall. Do not deploy this without those three.
 
+
+## Owner role model (read from firestore.rules, no live data needed)
+
+- Full owner: uid present in the single document `meta/owners` (map of uid → true).
+- Partial owner: `members/{uid}.role == 'partial_owner'`.
+- Normal user: `members/{uid}.role == 'user'`.
+- A full owner is always let through by the rules on purpose, so the owner cannot be
+  locked out of his own site.
+- The rule guarding creation of the first owners record compares against the literal
+  `'owner@example.com'` (a placeholder), not the real address. The real owner record was
+  seeded out of band, so the rules never gated on his address.
+
+Consequence for route 2: the only place his address ships to visitors is the app's
+build-time constant (`src/config/appConfig.ts`). The emulator proof seeds `meta/owners`
+plus `members/{uid}` exactly as the rules require, which tests the contract rather than
+one instance of it. No need to read his owner document at all.
+
+Promotion checklist for this change: emulator three cases (seeded owner reaches admin,
+non-owner refused, signed-out sees the wall) → Cloudflare preview deployment with the same
+three → production. Rollback named before promoting: the deployment serving production at
+the time of writing is ef381935 (r44, assets index-hyyTXPAu.js + index-BAoBgWwl.css); the
+alias is re-pointed to it in one action.
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
