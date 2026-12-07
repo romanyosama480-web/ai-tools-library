@@ -1458,3 +1458,6 @@ html[data-hide~='defaults'] .admin-blocks > [data-block='defaults'] { display: n
 .admin-taborder-list li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border: 1px solid var(--t-line); border-radius: var(--t-radius-pill); background: var(--t-surface); color: var(--t-text2); font-size: 12.5px; }
 .admin-taborder-list button { font: inherit; line-height: 1; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text); cursor: pointer; }
 .admin-taborder-list button:disabled { opacity: .4; cursor: default; }
+/* In a right-to-left row the first pill sits on the right, so "earlier" points right. The
+   chevrons mirror with the interface; the aria-labels already say it in words. */
+html[dir=rtl] .admin-taborder-list li button { transform: scaleX(-1); }
