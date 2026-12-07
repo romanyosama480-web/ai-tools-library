@@ -227,6 +227,31 @@ green suite, deploy with fingerprints and one capture. The customisation invento
 visual property per component, mapped to a token or marked missing) comes before any new
 control is added.
 
+
+## First-visit flash: what server rendering would cost (not started)
+
+Today: the pre-paint script can only know the visitor's stored choice or the device cache.
+On a device that has never visited, the browser language paints first and the owner's
+language/theme arrive with the network (measured: en → ar; the palette behaves the same).
+
+Options, cheapest first:
+
+1. **Edge injection, no React SSR (about 1–2 days).** A Pages Function rewrites index.html
+   per request, injecting `<html lang dir>` and the theme variables as an inline `<style>`
+   from a cached read of `meta/settings` and `meta/theme` (short TTL, refreshed on save).
+   The SPA stays exactly as it is; the first paint is correct; no hydration risk. Main cost:
+   a cache-invalidation path when the owner saves, and one more place that must not leak
+   the owner address.
+2. **True SSR with react-dom/server on Workers (about 3–5 days).** New build target,
+   per-request data fetch, hydration-mismatch class of bugs, the service worker and the
+   offline shell reworked, and every client-only assumption in the app audited. Better long
+   term for SEO and perceived speed, much larger blast radius.
+3. **Bake the defaults into index.html at deploy time (hours).** Correct first paint, but
+   the owner's changes only reach visitors at the next deploy, which contradicts "change it
+   and it is live". Not recommended.
+
+Recommendation if it is ever prioritised: option 1.
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
