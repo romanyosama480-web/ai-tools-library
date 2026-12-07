@@ -109,10 +109,14 @@ export const LEVELS = [
   { labelAr: 'حيوية', labelEn: 'Lively', m: 1.45 },
 ];
 
-export type Shape = { radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
+// What one page may change about the site's own shape. Everything else is shared.
+export type PageKnob = 'container' | 'density' | 'radius' | 'shadow' | 'headScale' | 'fontText' | 'fontHead';
+export const PAGE_KNOBS: PageKnob[] = ['container', 'density', 'radius', 'shadow', 'headScale', 'fontText', 'fontHead'];
+export type PageOverrides = Record<string, Partial<Record<PageKnob, number>>>;
+export type Shape = { pages: PageOverrides; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '' };
+export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {} };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -139,17 +143,40 @@ const VAR: Record<TokenKey, string> = {
 
 // Paint the document. Called on load, and again the moment the owner changes a
 // token, so the preview is instant and needs no reload.
-export function applyTheme(theme: Theme): void {
+let lastTheme: Theme | null = null;
+let lastPage = '';
+
+// The page the visitor is on is part of the theme: a page may widen, tighten or
+// restyle itself without touching the rest of the site.
+export function pageOf(hash: string): string {
+  const path = String(hash || '').replace(/^#\/?/, '').split('?')[0].split('/')[0].trim();
+  return path || 'home';
+}
+
+export function setPage(pageId: string): void {
+  lastPage = pageId || 'home';
+  if (lastTheme) applyTheme(lastTheme, lastPage);
+}
+
+export function applyTheme(theme: Theme, pageId?: string): void {
+  const pages = theme.shape.pages || {};
+  const page = pageId ?? lastPage ?? '';
+  const override = (page && pages[page]) || {};
+  const shape: Shape = { ...theme.shape, ...override };
+  const t: Theme = { tokens: theme.tokens, shape };
+  lastTheme = theme;
+  lastPage = page;
   const root = document.documentElement;
+  root.dataset.page = page;
   (Object.keys(VAR) as TokenKey[]).forEach((key) => {
-    const spec = theme.tokens[key];
+    const spec = t.tokens[key];
     // A tile follows the theme's own ink only while it is still the plain ink colour, so it
     // flips with light and dark until the owner gives it a colour of its own.
     root.style.setProperty(VAR[key], followsInk(spec) ? 'var(--t-logo-ink)' : colorOf(spec));
   });
-  syncFavicon(theme);
-  const { radius, scale, density } = theme.shape;
-  const controlRadius = typeof theme.shape.controlRadius === 'number' ? theme.shape.controlRadius : DEFAULT_SHAPE.controlRadius;
+  syncFavicon(t);
+  const { radius, scale, density } = t.shape;
+  const controlRadius = typeof t.shape.controlRadius === 'number' ? t.shape.controlRadius : DEFAULT_SHAPE.controlRadius;
   root.style.setProperty('--t-ctl-radius', `${controlRadius}px`);
   root.style.setProperty('--t-radius', `${radius}px`);
   root.style.setProperty('--t-radius-lg', `${Math.round(radius * 1.35)}px`);
@@ -158,15 +185,15 @@ export function applyTheme(theme: Theme): void {
   root.style.setProperty('--t-font', `${(15 * scale) / 100}px`);
   root.style.setProperty('--t-space', `${density / 100}`);
   // Page width and shadow depth: two more things the owner decides, not the stylesheet.
-  const container = typeof theme.shape.container === 'number' ? theme.shape.container : DEFAULT_SHAPE.container;
-  const shadow = typeof theme.shape.shadow === 'number' ? theme.shape.shadow : DEFAULT_SHAPE.shadow;
+  const container = typeof t.shape.container === 'number' ? t.shape.container : DEFAULT_SHAPE.container;
+  const shadow = typeof t.shape.shadow === 'number' ? t.shape.shadow : DEFAULT_SHAPE.shadow;
   root.style.setProperty('--t-container', `${container}px`);
-  const lineW = typeof theme.shape.lineW === 'number' ? theme.shape.lineW : DEFAULT_SHAPE.lineW;
-  const lineHeight = typeof theme.shape.lineHeight === 'number' ? theme.shape.lineHeight : DEFAULT_SHAPE.lineHeight;
-  const rail = typeof theme.shape.rail === 'number' ? theme.shape.rail : DEFAULT_SHAPE.rail;
+  const lineW = typeof t.shape.lineW === 'number' ? t.shape.lineW : DEFAULT_SHAPE.lineW;
+  const lineHeight = typeof t.shape.lineHeight === 'number' ? t.shape.lineHeight : DEFAULT_SHAPE.lineHeight;
+  const rail = typeof t.shape.rail === 'number' ? t.shape.rail : DEFAULT_SHAPE.rail;
   root.style.setProperty('--t-rail', `${rail}px`);
-  const mark = typeof theme.shape.mark === 'number' ? theme.shape.mark : DEFAULT_SHAPE.mark;
-  const header = typeof theme.shape.header === 'number' ? theme.shape.header : DEFAULT_SHAPE.header;
+  const mark = typeof t.shape.mark === 'number' ? t.shape.mark : DEFAULT_SHAPE.mark;
+  const header = typeof t.shape.header === 'number' ? t.shape.header : DEFAULT_SHAPE.header;
   root.style.setProperty('--t-mark', `${mark}px`);
   root.style.setProperty('--t-header', `${header}px`);
   root.style.setProperty('--t-line-w', `${lineW}px`);
@@ -175,12 +202,12 @@ export function applyTheme(theme: Theme): void {
   // Type faces, heading size and motion: the owner's choices, painted on the root so
   // every existing rule picks them up without being rewritten.
   const pick = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
-  const fontText = FONT_STACKS[pick(theme.shape.fontText, DEFAULT_SHAPE.fontText)] || FONT_STACKS[0];
-  const fontHead = FONT_STACKS[pick(theme.shape.fontHead, DEFAULT_SHAPE.fontHead)] || FONT_STACKS[0];
-  const headScale = pick(theme.shape.headScale, DEFAULT_SHAPE.headScale);
-  const motion = pick(theme.shape.motion, DEFAULT_SHAPE.motion);
-  const easeIdx = pick(theme.shape.ease, DEFAULT_SHAPE.ease);
-  const levelIdx = pick(theme.shape.level, DEFAULT_SHAPE.level);
+  const fontText = FONT_STACKS[pick(t.shape.fontText, DEFAULT_SHAPE.fontText)] || FONT_STACKS[0];
+  const fontHead = FONT_STACKS[pick(t.shape.fontHead, DEFAULT_SHAPE.fontHead)] || FONT_STACKS[0];
+  const headScale = pick(t.shape.headScale, DEFAULT_SHAPE.headScale);
+  const motion = pick(t.shape.motion, DEFAULT_SHAPE.motion);
+  const easeIdx = pick(t.shape.ease, DEFAULT_SHAPE.ease);
+  const levelIdx = pick(t.shape.level, DEFAULT_SHAPE.level);
   const mult = (LEVELS[levelIdx] || LEVELS[1]).m;
   root.style.setProperty('--eai-font-text', fontText.text);
   root.style.setProperty('--t-font-head', fontHead.head);
@@ -189,11 +216,11 @@ export function applyTheme(theme: Theme): void {
   root.style.setProperty('--t-motion-ms', `${Math.max(0, Math.round(motion * mult))}ms`);
   root.style.setProperty('--t-ease', (EASES[easeIdx] || EASES[0]).v);
   root.style.setProperty('--t-move', `${Math.round(8 * mult)}px`);
-  root.dataset.motion = theme.shape.surfaces === false ? 'quiet' : 'full';
+  root.dataset.motion = t.shape.surfaces === false ? 'quiet' : 'full';
   root.dataset.motionLevel = String(levelIdx);
-  const orderIds = String(theme.shape.order ?? DEFAULT_SHAPE.order).split(',').map((x) => x.trim()).filter(Boolean);
+  const orderIds = String(t.shape.order ?? DEFAULT_SHAPE.order).split(',').map((x) => x.trim()).filter(Boolean);
   orderIds.forEach((id, i) => root.style.setProperty(`--t-ord-${id}`, String(i)));
-  const hiddenIds = String(theme.shape.hidden ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+  const hiddenIds = String(t.shape.hidden ?? '').split(',').map((x) => x.trim()).filter(Boolean);
   if (hiddenIds.length) root.setAttribute('data-hide', hiddenIds.join(' '));
   else root.removeAttribute('data-hide');
 }

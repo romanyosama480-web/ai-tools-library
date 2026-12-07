@@ -1398,3 +1398,22 @@ html[data-hide~='defaults'] .admin-blocks > [data-block='defaults'] { display: n
 /* The look pane stays mounted so unsaved edits survive a tab switch, but it must be truly
    out of the page when another tab is open (the hidden attribute is not enough). */
 .look-pane[data-active='no'] { display: none !important; }
+
+/* Per-page overrides: one page may carry its own width, density and faces. */
+.theme-pages { margin-top: 22px; }
+.theme-page-picks { flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.theme-page-picks .btn[aria-pressed='true'] { border-color: var(--t-brand); color: var(--t-brand); }
+.theme-page-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--t-line);
+}
+.theme-page-row[data-override='yes'] > span:first-child { color: var(--t-brand); font-weight: 600; }
+.theme-page-row .pick-slot { min-width: 0; }
+@media (max-width: 560px) {
+  .theme-page-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .theme-page-row > :nth-child(2) { grid-column: 1 / -1; }
+}

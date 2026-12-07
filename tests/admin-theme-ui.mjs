@@ -592,6 +592,41 @@ await step('every block in the Arabic panel follows the panel alignment', async 
   assert(bad.length === 0, 'alignment faults: ' + bad.join(' | '));
 });
 
+await step('one page can carry its own width', async () => {
+  await page.evaluate(() => document.querySelector('[data-testid=admin-tab-look]').click());
+  await new Promise((r) => setTimeout(r, 600));
+  const homeWidth = await page.evaluate(() => Number(document.querySelector('[data-testid=page-home-container]').getAttribute('aria-valuenow')));
+  await page.evaluate(() => document.querySelector('[data-testid=page-pick-library]').click());
+  await new Promise((r) => setTimeout(r, 400));
+  await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=page-library-container]');
+    el.scrollIntoView({ block: 'center' });
+    el.focus();
+  });
+  await page.keyboard.press('End');
+  await new Promise((r) => setTimeout(r, 400));
+  const chosen = await page.evaluate(() => Number(document.querySelector('[data-testid=page-library-container]').getAttribute('aria-valuenow')));
+  assert(chosen > homeWidth, `the library width did not move (${chosen} vs ${homeWidth})`);
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
+  await new Promise((r) => setTimeout(r, 2500));
+  // Reload straight into the library page: the proof is what a visitor sees, not the document.
+  await page.evaluate(() => { window.location.hash = '#/library'; });
+  await new Promise((r) => setTimeout(r, 900));
+  await page.reload({ waitUntil: 'networkidle2' });
+  await new Promise((r) => setTimeout(r, 2500));
+  const onLib = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--t-container').trim());
+  await page.evaluate(() => { window.location.hash = '#/'; });
+  await new Promise((r) => setTimeout(r, 1200));
+  const onHome = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--t-container').trim());
+  console.log('PAGE-CHECK ' + JSON.stringify({ homeWidth, chosen, onLib, onHome }));
+  assert(onLib === chosen + 'px', `the library page carries ${onLib}, expected ${chosen}px`);
+  assert(onHome === homeWidth + 'px', `home carries ${onHome}, expected ${homeWidth}px`);
+  await page.evaluate(() => { window.location.hash = '#/admin'; });
+  await new Promise((r) => setTimeout(r, 1200));
+  await page.evaluate(() => document.querySelector('[data-testid=admin-tab-look]').click());
+  await new Promise((r) => setTimeout(r, 700));
+});
+
 await step('the tab bar works and the page holds on a phone', async () => {
   await page.click('[data-testid=admin-tab-team]');
   await new Promise((r) => setTimeout(r, 600));

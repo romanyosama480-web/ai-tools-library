@@ -1,4 +1,5 @@
 import React from 'react';
+import { pageOf, setPage } from '../theme/engine';
 import { Closing, FileCard, Link, NavLink, Route, Routes } from '../ui/instinct';
 import { LogoB } from './assets/LogoB';
 import { catMeta } from './data/meta';
@@ -97,6 +98,10 @@ function Shell() {
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+  // A page may carry its own shape; the theme repaints the moment the route changes.
+  React.useEffect(() => {
+    setPage(pageOf(route));
+  }, [route]);
   React.useEffect(() => {
     if (!route) return;
     const rail = railRef.current;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import { applyTheme, colorOf, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
+import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -84,6 +84,23 @@ const LAYOUT_BLOCKS = [
   { id: 'defaults', ar: 'إعدادات الموقع', en: 'Site settings' },
 ];
 
+const PAGE_LIST = [
+  { id: 'home', ar: 'الرئيسية', en: 'Home' },
+  { id: 'library', ar: 'المكتبة', en: 'Library' },
+  { id: 'account', ar: 'الحساب', en: 'Account' },
+  { id: 'settings', ar: 'الإعدادات', en: 'Settings' },
+];
+
+const PAGE_KNOB_UI: { key: PageKnob; ar: string; en: string; min: number; max: number; step: number; unit: string }[] = [
+  { key: 'container', ar: 'عرض الصفحة', en: 'Page width', min: 1100, max: 1720, step: 20, unit: 'px' },
+  { key: 'density', ar: 'الكثافة', en: 'Density', min: 80, max: 130, step: 1, unit: '%' },
+  { key: 'radius', ar: 'استدارة الحواف', en: 'Corner radius', min: 0, max: 32, step: 1, unit: 'px' },
+  { key: 'shadow', ar: 'عمق الظل', en: 'Shadow depth', min: 0, max: 3, step: 1, unit: '' },
+  { key: 'headScale', ar: 'حجم العناوين', en: 'Heading size', min: 85, max: 125, step: 5, unit: '%' },
+  { key: 'fontText', ar: 'خط النصوص', en: 'Text face', min: 0, max: 0, step: 1, unit: '' },
+  { key: 'fontHead', ar: 'خط العناوين', en: 'Heading face', min: 0, max: 0, step: 1, unit: '' },
+];
+
 export function ThemeEditor() {
   const { lang } = useStore();
   const ar = lang === 'ar';
@@ -94,6 +111,7 @@ export function ThemeEditor() {
   const [busy, setBusy] = React.useState(false);
   const [importText, setImportText] = React.useState('');
   const [groupArea, setGroupArea] = React.useState<string>('site');
+  const [pageSel, setPageSel] = React.useState<string>('home');
 
   const label = (k: TokenKey) => (ar ? DEFAULT_THEME.tokens[k].labelAr : DEFAULT_THEME.tokens[k].labelEn);
   const spec = theme.tokens[active];
@@ -513,6 +531,54 @@ export function ThemeEditor() {
             );
           })}
         </div>
+      </div>
+
+      <div className="theme-pages" data-testid="theme-pages">
+        <h3>{ar ? 'شكل كل صفحة لوحدها' : 'Each page on its own'}</h3>
+        <p className="hint">
+          {ar
+            ? 'اختار صفحة وظبط عرضها أو كثافتها أو خطها، من غير ما تتغيّر باقي الصفحات. أي قيمة مش متظبطة هنا بتورث شكل الموقع كله.'
+            : 'Pick a page and set its width, density or type face without changing the other pages. Anything you leave alone inherits the site look.'}
+        </p>
+        <div className="row theme-page-picks">
+          {PAGE_LIST.map((pg) => (
+            <button key={pg.id} type="button" className="btn btn-ghost" aria-pressed={pageSel === pg.id}
+              data-testid={`page-pick-${pg.id}`} onClick={() => setPageSel(pg.id)}>
+              {ar ? pg.ar : pg.en}
+            </button>
+          ))}
+        </div>
+        {(() => {
+          const ov = (theme.shape.pages || {})[pageSel] || {};
+          const put = (knob: PageKnob, v: number) =>
+            setShape({ pages: { ...(theme.shape.pages || {}), [pageSel]: { ...ov, [knob]: v } } });
+          const drop = (knob: PageKnob) => {
+            const next = { ...ov };
+            delete next[knob];
+            setShape({ pages: { ...(theme.shape.pages || {}), [pageSel]: next } });
+          };
+          return PAGE_KNOB_UI.map((k) => {
+            const own = typeof ov[k.key] === 'number';
+            const val = own ? Number(ov[k.key]) : Number(theme.shape[k.key]);
+            const isFace = k.key === 'fontText' || k.key === 'fontHead';
+            return (
+              <div className="theme-page-row" key={k.key} data-override={own ? 'yes' : 'no'}>
+                <span>{ar ? k.ar : k.en} — {val}{k.unit}</span>
+                {isFace ? (
+                  <span className="pick-slot" data-testid={`page-${pageSel}-${k.key}`}>
+                    <Pick ariaLabel={ar ? k.ar : k.en} value={String(val)} onChange={(v) => put(k.key, Number(v))}
+                      options={FONT_STACKS.map((f, i) => ({ value: String(i), label: ar ? f.labelAr : f.labelEn }))} />
+                  </span>
+                ) : (
+                  <Slider min={k.min} max={k.max} step={k.step} value={val} onChange={(v: number) => put(k.key, v)}
+                    label={ar ? 'ضبط' : 'Adjust'} testId={`page-${pageSel}-${k.key}`} />
+                )}
+                <button type="button" className="btn btn-ghost" disabled={!own} onClick={() => drop(k.key)}
+                  data-testid={`page-inherit-${pageSel}-${k.key}`}>{ar ? 'ورّث' : 'Inherit'}</button>
+              </div>
+            );
+          });
+        })()}
       </div>
 
       <div className="row theme-actions">
