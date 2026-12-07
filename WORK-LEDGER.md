@@ -332,3 +332,17 @@ flags are inline text links, deliberately unpadded).
   - Page scroll height and every `main ol > li` rectangle are byte-identical before and after at all three widths in both languages (320: 7197/15020/11872 ar, 7755/16043/12516 en; 360: 7142/13633/11346 ar, 7468/15034/12035 en; 768: 3826/7229/9505 ar, 4037/7857/9825 en).
   - device-matrix.mjs: MATRIX-COUNT 0, the first fully clean run.
 - Pushed 3ce691b. Mirror serves index-NvNkQhGe.js / index-BBAc1qgJ.css. Production r65: index-4ccxEB4X.js / index-BBAc1qgJ.css, sw f14de700a3d1, deployment 382513c8, rollback f450fbea (r64).
+
+## One tap closes what it opened (2026-12-07 20:18)
+
+- Bug from the owner on his phone at eai-world.pages.dev: the "تسجيل الدخول بريد جوجل الإلكتروني" row opened the email and password panel, and tapping the same row again left it open. Only a different row closed it.
+- The email doors now toggle on their own row (`openEmailDoor` in src/pages/signin.tsx): the second tap clears the door, the stage, the code step and the code-only flag. Each row carries `aria-expanded` and `aria-controls`, and the form it opens carries the matching id (`#gate-google-email-panel`, `#gate-microsoft-email-panel`).
+- Sweep of the same pattern across the site. Three controls only ever opened:
+  - the gate's two Telegram doors. Their panel used to replace the row, so the row was gone while the panel was up and the code step had no way out at all. The row now stays, gets the accent ring, and the panel sits under it the way the email panels do.
+  - the library's selection toggle. The toolbar replaced the button; the button now stays and reads "قفل" / "Close" while open, and it also closes a toolbar that a ticked card opened on its own.
+- Already toggling, now proved rather than assumed: the Microsoft note row, the filters fold, the tag/note fold, my list drag-to-reorder, the admin tab-order fold, the theme colour pop, the theme transfer fold, the company fold on the tree page.
+- Tabs are the one deliberate exception: the sign-in / create-account tabs keep one selection, because closing the selected tab would leave the gate with no panel at all. The harness asserts exactly that, so the exception is a decision on record and not an oversight.
+- tests/toggle-sweep.mjs: taps each of the 13 controls twice and asserts the opened thing came back to where it started, with `aria-expanded` agreeing both times. TOGGLE-PASS. The harness answers `/api/tg/start` locally so the Telegram door can be opened and closed without a live bot.
+- Regression on the same tree: device-matrix.mjs MATRIX-COUNT 0, spacing.mjs SPACING-PASS (vars 1 -> 0.7 -> 1, page 16px -> 22.4px), selbox.mjs unchanged at three widths and two languages.
+- Pushed 33b7104. Production r72: index-BC6WmIq7.js / index-CiEN1CdK.css (CSS untouched by this change), sw 1dac09be4896, deployment b6e64a48, rollback 336afd99 (r71).
+- Live proof, signed out, 390x844 against the real domain: both email rows open on the first tap and close on the second, `aria-expanded` true then false, page errors 0. Captures: /downloads/live-toggle-open.png, /downloads/live-toggle-closed.png. Reproduce with `node tests/live-toggle.mjs`.
