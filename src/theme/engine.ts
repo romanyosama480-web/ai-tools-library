@@ -90,10 +90,29 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   ctlBackdrop: { family: 'black', shade: '900', labelAr: 'خلفية المودال', labelEn: 'Dialog backdrop' },
 };
 
-export type Shape = { radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean };
+// Type faces and motion, named in the owner's terms. Every choice resolves to a
+// real stack or curve, so the page never falls back to something he did not pick.
+export const FONT_STACKS = [
+  { labelAr: 'الافتراضي', labelEn: 'Default', text: "'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif", head: "'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif" },
+  { labelAr: 'خط النظام', labelEn: 'System', text: "system-ui, -apple-system, 'Segoe UI', sans-serif", head: "system-ui, -apple-system, 'Segoe UI', sans-serif" },
+  { labelAr: 'نسخ (أهدى)', labelEn: 'Naskh (quieter)', text: "'Noto Naskh Arabic', 'Times New Roman', serif", head: "'Noto Naskh Arabic', 'Times New Roman', serif" },
+  { labelAr: 'عريض وواضح', labelEn: 'Bold and clear', text: "'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif", head: "'Cairo', 'Noto Kufi Arabic', 'Segoe UI', sans-serif" },
+];
+export const EASES = [
+  { labelAr: 'هادية', labelEn: 'Calm', v: 'cubic-bezier(.2,.7,.3,1)' },
+  { labelAr: 'طبيعية', labelEn: 'Natural', v: 'cubic-bezier(.4,0,.2,1)' },
+  { labelAr: 'سريعة الأول', labelEn: 'Quick start', v: 'cubic-bezier(.1,.9,.2,1)' },
+];
+export const LEVELS = [
+  { labelAr: 'خفيفة', labelEn: 'Subtle', m: 0.6 },
+  { labelAr: 'عادية', labelEn: 'Normal', m: 1 },
+  { labelAr: 'حيوية', labelEn: 'Lively', m: 1.45 },
+];
+
+export type Shape = { radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true };
+export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100 };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -153,6 +172,25 @@ export function applyTheme(theme: Theme): void {
   root.style.setProperty('--t-line-w', `${lineW}px`);
   root.style.setProperty('--t-lh', String(lineHeight));
   root.style.setProperty('--t-shadow', shadow <= 0 ? 'none' : `0 ${Math.round(4 * shadow)}px ${Math.round(14 * shadow)}px rgba(0,0,0,${0.06 + 0.05 * shadow})`);
+  // Type faces, heading size and motion: the owner's choices, painted on the root so
+  // every existing rule picks them up without being rewritten.
+  const pick = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+  const fontText = FONT_STACKS[pick(theme.shape.fontText, DEFAULT_SHAPE.fontText)] || FONT_STACKS[0];
+  const fontHead = FONT_STACKS[pick(theme.shape.fontHead, DEFAULT_SHAPE.fontHead)] || FONT_STACKS[0];
+  const headScale = pick(theme.shape.headScale, DEFAULT_SHAPE.headScale);
+  const motion = pick(theme.shape.motion, DEFAULT_SHAPE.motion);
+  const easeIdx = pick(theme.shape.ease, DEFAULT_SHAPE.ease);
+  const levelIdx = pick(theme.shape.level, DEFAULT_SHAPE.level);
+  const mult = (LEVELS[levelIdx] || LEVELS[1]).m;
+  root.style.setProperty('--eai-font-text', fontText.text);
+  root.style.setProperty('--t-font-head', fontHead.head);
+  root.style.setProperty('--eai-font-display', fontHead.head);
+  root.style.setProperty('--t-h-scale', String(headScale / 100));
+  root.style.setProperty('--t-motion-ms', `${Math.max(0, Math.round(motion * mult))}ms`);
+  root.style.setProperty('--t-ease', (EASES[easeIdx] || EASES[0]).v);
+  root.style.setProperty('--t-move', `${Math.round(8 * mult)}px`);
+  root.dataset.motion = theme.shape.surfaces === false ? 'quiet' : 'full';
+  root.dataset.motionLevel = String(levelIdx);
 }
 
 // Keeps the old --eai-* names working while pages migrate to the --t-* names.

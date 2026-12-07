@@ -35,6 +35,10 @@
   --t-radius-lg: 22px;
   --t-radius-xl: 28px;
   --t-font: 15px;
+  --t-h-scale: 1;
+  --t-motion-ms: 160ms;
+  --t-ease: cubic-bezier(.2,.7,.3,1);
+  --t-move: 8px;
 
   /* legacy names, kept so every existing rule reads the same tokens */
   --eai-navy: var(--t-brand);
@@ -703,7 +707,7 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
   padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
   box-shadow: var(--eai-shadow-sm);
 }
-.dash-stats b { font-size: 26px; line-height: 1.1; color: var(--t-brand); font-family: var(--t-font-head); }
+.dash-stats b { font-size: calc(26px * var(--t-h-scale)); line-height: 1.1; color: var(--t-brand); font-family: var(--t-font-head); }
 .dash-stats span { font-size: 12.5px; color: var(--t-text2); }
 .dash-stats li:first-child b { color: var(--t-accent-ink); }
 .dash-actions { display: grid; gap: 10px; grid-template-columns: 1fr; }
@@ -909,8 +913,8 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
 
 /* ================= catalogue ================= */
 .cat { display: grid; gap: 12px; }
-.cat-title { margin: 0 0 10px; font-family: var(--t-font-head); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; color: var(--t-text); }
-.cat-heading { margin: 0; font-family: var(--t-font-head); font-size: clamp(21px, 2.4vw, 30px); color: var(--t-text); }
+.cat-title { margin: 0 0 10px; font-family: var(--t-font-head); font-size: calc(clamp(20px, 1.7vw, 26px) * var(--t-h-scale)); line-height: 1.25; color: var(--t-text); }
+.cat-heading { margin: 0; font-family: var(--t-font-head); font-size: calc(clamp(21px, 2.4vw, 30px) * var(--t-h-scale)); color: var(--t-text); }
 .cat-sub { color: var(--t-text2); font-size: 14px; line-height: 1.6; }
 .cat-toolbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px;
@@ -969,7 +973,7 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
 /* the app shell owns its own width; the old document rule capped <main> at 1080 */
 main.app-main { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
 /* page titles inside the shell stay compact and consistent */
-main h1 { font-family: var(--t-font-head); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; margin: 0 0 12px; }
+main h1 { font-family: var(--t-font-head); font-size: calc(clamp(20px, 1.7vw, 26px) * var(--t-h-scale)); line-height: 1.25; margin: 0 0 12px; }
 /* a single-card page sits in the middle of its column, not hugging one edge */
 .account-card { margin-inline: auto !important; width: min(560px, 100%); }
 /* wide tables scroll inside their own box, they never bleed past the column */
@@ -1327,3 +1331,19 @@ body { line-height: var(--t-lh, 1.7); }
 .app-rail { background: var(--t-rail-bg, var(--t-surface)) !important; }
 .panel, .tcard, .counts .count-grid > div { background: var(--t-card-bg, var(--t-surface)) !important; }
 :where(.app-main) :where(input:not([type='checkbox']):not([type='radio']), textarea, select) { background: var(--t-field-bg, var(--t-surface2)) !important; }
+
+/* Motion: one duration and one easing curve for the whole page, both set by the
+   owner in the panel. Cards keep their colour fade when the owner asks for the
+   quieter surface motion, but lose the lift. */
+*, *::before, *::after {
+  transition-duration: var(--t-motion-ms, 160ms) !important;
+  transition-timing-function: var(--t-ease, ease) !important;
+}
+html[data-motion='quiet'] .card,
+html[data-motion='quiet'] .panel,
+html[data-motion='quiet'] .file-card,
+html[data-motion='quiet'] .tcard,
+html[data-motion='quiet'] .btn {
+  transition-property: background-color, border-color, color, box-shadow !important;
+}
+

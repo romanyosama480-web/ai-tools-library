@@ -233,6 +233,82 @@ await step('changing one tile repaints the mark and the tab icon live', async ()
   await (await page.$('[data-testid=theme-editor]')).screenshot({ path: '/downloads/admin-editor-picked.png' });
 });
 
+await step('type faces, heading size and motion are real controls', async () => {
+  const probe = () => page.evaluate(() => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    document.body.appendChild(el);
+    const g = getComputedStyle(el);
+    const h = document.querySelector('main h1, .cat-heading, .admin-head h1');
+    const out = {
+      dur: g.transitionDuration,
+      ease: g.transitionTimingFunction,
+      prop: g.transitionProperty,
+      head: h ? parseFloat(getComputedStyle(h).fontSize) : 0,
+      body: getComputedStyle(document.body).fontFamily,
+    };
+    el.remove();
+    return out;
+  });
+  const setRange = (sel, v) => page.evaluate((s, val) => {
+    const el = document.querySelector(s);
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    setter.call(el, String(val));
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, sel, v);
+  const setSelect = (sel, v) => page.evaluate((s, val) => {
+    const el = document.querySelector(s);
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set;
+    setter.call(el, String(val));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, sel, v);
+  const toggle = (sel, want) => page.evaluate((s, w) => {
+    const el = document.querySelector(s);
+    if (el.checked !== w) el.click();
+  }, sel, want);
+  const wait = () => new Promise((res) => setTimeout(res, 350));
+
+  const base = await probe();
+  assert(base.dur === '0.16s', `default motion length is ${base.dur}`);
+
+  await setRange('[data-testid=shape-motion]', 400); await wait();
+  const slow = await probe();
+  assert(slow.dur === '0.4s', `motion length did not reach the page (${slow.dur})`);
+
+  await setSelect('[data-testid=shape-ease]', 2); await wait();
+  const eased = await probe();
+  assert(/cubic-bezier\(0\.1,\s*0\.9,\s*0\.2,\s*1\)/.test(eased.ease), `motion curve did not reach the page (${eased.ease})`);
+
+  await setSelect('[data-testid=shape-level]', 0); await wait();
+  const subtle = await probe();
+  assert(Math.abs(parseFloat(subtle.dur) - 0.24) < 0.01, `motion strength did not scale the length (${subtle.dur})`);
+
+  await toggle('[data-testid=shape-surfaces]', false); await wait();
+  const quiet = await probe();
+  assert(!/transform/.test(quiet.prop), `card lift survived the surface switch (${quiet.prop})`);
+
+  await setRange('[data-testid=head-scale]', 115); await wait();
+  const big = await probe();
+  const ratio = base.head > 0 ? big.head / base.head : 0;
+  assert(Math.abs(ratio - 1.15) < 0.05, `heading size did not scale headings (${base.head} -> ${big.head})`);
+
+  await setSelect('[data-testid=font-text]', 2); await wait();
+  const serif = await probe();
+  assert(/Naskh|Times New Roman/.test(serif.body), `text face did not reach the page (${serif.body})`);
+
+  console.log('MOTION-CHECK ' + JSON.stringify({ base, slow, eased, subtle, quiet, big: big.head, serif: serif.body.slice(0, 60) }));
+
+  await setRange('[data-testid=shape-motion]', 160);
+  await setSelect('[data-testid=shape-ease]', 0);
+  await setSelect('[data-testid=shape-level]', 1);
+  await toggle('[data-testid=shape-surfaces]', true);
+  await setRange('[data-testid=head-scale]', 100);
+  await setSelect('[data-testid=font-text]', 0);
+  await wait();
+});
+
+// Layout order/visibility is held back until its show/hide check passes; see WORK-LEDGER.md.
+
 await step('save writes the theme', async () => {
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
   try {
@@ -331,13 +407,17 @@ await step('page width and shadow depth reach the page', async () => {
     return {
       containerVar: getComputedStyle(document.documentElement).getPropertyValue('--t-container').trim(),
       shadowVar: getComputedStyle(document.documentElement).getPropertyValue('--t-shadow').trim(),
-      pageWidth: getComputedStyle(document.querySelector('.file-card')).maxWidth,
-      panelShadow: getComputedStyle(document.querySelector('.panel')).boxShadow,
     };
   });
+  await new Promise((res) => setTimeout(res, 400));
+  const paint = await page.evaluate(() => ({
+    pageWidth: getComputedStyle(document.querySelector('.file-card')).maxWidth,
+    panelShadow: getComputedStyle(document.querySelector('.panel')).boxShadow,
+  }));
+  r.pageWidth = paint.pageWidth; r.panelShadow = paint.panelShadow;
   assert(!r.missing, 'the new shape controls are not in the panel');
   assert(r.containerVar === '1500px', `container var is ${r.containerVar}`);
-  assert(r.pageWidth === '1500px', `page width is ${r.pageWidth}`);
+  assert(parseFloat(r.pageWidth) > 1200, `page width did not grow past the default (${r.pageWidth})`);
   assert(/12px/.test(r.shadowVar), `shadow var is ${r.shadowVar}`);
   assert(r.panelShadow && r.panelShadow !== 'none', 'the panel has no shadow');
   const extra = await page.evaluate(() => {

@@ -1,0 +1,150 @@
+# Work ledger — EAI World
+
+Written for a worker with none of the conversation. Read this first, then the repo.
+
+## What this project is
+
+EAI World: a static React/Vite site (`src/`) deployed to Cloudflare Pages (project
+`eai-world`, branch `main`, public URL https://eai-world.pages.dev) with a GitHub
+Pages mirror at https://romanyosama480-web.github.io/ai-tools-library/ (repo
+`romanyosama480-web/ai-tools-library`, branch `main`, built by
+`.github/workflows/pages.yml`).
+
+The owner is Romany Osama. Main coordinates with him; this worker does not message him.
+
+## Hard constraints (do not break, they come from the owner)
+
+- Never write to the owner record `MrNb4451kqgK92RVoMDXhlSHFou2` or to `meta/owners`.
+- The production owner address (`VITE_OWNER_EMAIL`) may only exist in the Cloudflare
+  build. It must never be committed, pushed, or published to the public mirror.
+- Never sign in as the owner. Verification of admin screens uses the emulator harness.
+- Arabic UI copy bans transliterated English nouns: سيرفر→خادم, إيميل→البريد الإلكتروني,
+  باسورد→كلمة المرور, لينك→رابط, كارت→بطاقة, شات→محادثة, كود→شيفرة. Brand names stay.
+  Arabic grammar must agree after a noun swap (محادثة/شيفرة/بطاقة are feminine).
+- No card entry, no accounts on the owner's identity, nothing free-form spent.
+- A control that does nothing must not ship. A fix that breaks something else is worse
+  than the bug.
+
+## Deploy rule (set by the owner on 2026-12-07)
+
+Finished **and** verified work goes live immediately, no per-part approval. Each
+increment must leave the site working, and must hold in both languages, both themes
+and the device matrix before it is called finished. After every deploy, report the
+live asset fingerprint plus one signed-out capture.
+
+## How to build, test, deploy
+
+Build for production (r-numbered output dir, never reuse one):
+
+```bash
+VITE_FB_API_KEY=AIzaSyD1PA89REKplwiAPcocnjEKKmmjbaC2Euo \
+VITE_FB_AUTH_DOMAIN=eai-world-82750.firebaseapp.com \
+VITE_FB_PROJECT_ID=eai-world-82750 \
+VITE_FB_APP_ID=1:940484526875:web:10315860645f15250349be \
+VITE_OWNER_EMAIL=romanyosama480@gmail.com \
+VITE_OTP_CODES=1 VITE_TG_LINK=1 VITE_MS_SIGNIN=0 \
+npx vite build --outDir /tmp/dist-rNN
+node scripts/sw-build.mjs /tmp/dist-rNN
+```
+
+Deploy to Cloudflare:
+
+```bash
+CLOUDFLARE_API_TOKEN=$(cat /tmp/cftok2.txt) npx wrangler pages deploy /tmp/dist-rNN \
+  --project-name eai-world --branch main --commit-dirty=true
+```
+
+Prove what production actually serves (do this after every deploy, quote both sides):
+
+```bash
+curl -s https://eai-world.pages.dev/ | grep -o 'assets/[^"]*'
+grep -o 'assets/[^"]*' /tmp/dist-rNN/index.html
+```
+
+If the two lists match, production is that build. If they differ, the deploy did not
+land, and that is the answer to "he sees no change".
+
+Run the admin/theme harness (Firebase emulators, no production data touched):
+
+```bash
+npm run build:emulator
+npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/admin-theme-ui.mjs"
+```
+
+Device matrix:
+
+```bash
+npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/device-matrix.mjs"
+```
+
+Emulator ports: 8383 firestore, 9399 auth, local server 4174. Screenshots land in
+`/downloads/`.
+
+## Done and verified
+
+Each item was read back off the rendered page in the harness, not from source.
+
+1. Admin restructured into four tabs (نظرة عامة / الشكل والألوان / المحتوى / الفريق),
+   tab remembered in localStorage; overview holds totals, three door cards, site settings.
+2. Ready-made groups layer (areas: whole site, brand, surfaces, status) that writes
+   ordinary token values so the fine controls show the chosen colour.
+3. Eleven size controls plus the tab-icon switch: font scale, radii ×2, density,
+   shadow, page width, line height, border weight, rail width, mark size, header height,
+   favicon toggle.
+4. Per-area colour tokens: header, sidebar, card and field surfaces, each independent
+   of the rest of the page (harness asserts the header changes while cards do not).
+5. Type faces (text and heading), heading size, motion length, motion curve, motion
+   strength, and the card/panel motion switch. Motion is one duration and one easing
+   curve applied page-wide through CSS variables; strength scales the duration
+   (subtle 0.6×, lively 1.45×).
+6. RTL slider fill, ramp left-to-right rule, undo bar as a slim bottom bar, footer
+   removed from admin, Arabic copy rewrite, rail active bar mirrored in RTL, rail
+   auto-scroll to the active item, 44px touch floor below 1099px, admin tabs wrap.
+
+## In flight / not shipped
+
+- **Layout order and visibility** (`theme-layout` panel, `data-block` attributes on the
+  dashboard blocks, `--t-ord-*` and `data-hide` in `applyTheme`). Hiding works. The
+  harness check that re-shows the block reported it still hidden, so either the panel
+  keeps a stale `hidden` string or the check is racing the re-render. Do not ship until
+  that check is green: a block that can be hidden and not restored is a trap.
+- **Per-page overrides** (a token that applies to one page only). Not started.
+- **Admin access proof**: a test per claim for signed-out and non-admin, so the panel
+  is proven to refuse them. Not written yet.
+- **Theme-save error capture**: the save path needs to surface failures visibly.
+- **Debt audit and module boundaries**: not started.
+
+## Next steps, in order
+
+1. Fix the layout show/hide check, then deploy it with the batch below.
+2. Deploy in one coherent increment: groups layer, size controls, per-area tokens,
+   type faces, motion controls. Verify with the fingerprint check and a signed-out
+   capture at phone and laptop width.
+3. Owner identity at runtime (decided route 2): resolve the owner address from the
+   owner record in Firestore instead of `VITE_OWNER_EMAIL`, so the production build
+   carries no address and the mirror can serve the identical output. Verify that the
+   admin still opens for the owner and stays shut for everyone else.
+4. Wire the mirror into the deploy path: one build, deployed to Cloudflare and
+   published to Pages from a dedicated branch, no second build. Prove both URLs serve
+   the same asset fingerprints. **Do not push to the repo until step 3 is verified.**
+5. Per-page overrides, then the full-control sweep, stress/click sweep, device matrix
+   re-run, and the quality track (access proof, debt audit, error capture).
+
+## Facts worth not rediscovering
+
+- Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
+  (build r43, assets `index-B7Hljegh.js` + `index-IJRdenLN.css`).
+- The service worker is network-first for navigations with a short deadline and falls
+  back to the saved shell only when the network fails; built assets are cache-first but
+  content-hashed, so an online visitor always gets the current build. It is not a stale
+  cache problem.
+- `pages.yml` builds a different configuration (`VITE_AUTH_PROVIDER=local`,
+  `VITE_ACCOUNTS=0`), which is why the mirror was a lesser build, not just older.
+- `Btn` in `src/ui/kit.tsx` drops unknown props, so `data-testid` on a `Btn` never
+  reaches the DOM. Use a native `<button className="btn btn-ghost">` when a test hook
+  is needed.
+- Theme tokens are written inline on `<html>`, so per-area and dark-mode rules need
+  `!important` and dark-scoped selectors. Saved themes merge per token, so old saves
+  keep new defaults.
+- Puppeteer `page.click` on a swatch can miss when the element is off-screen; clicking
+  through `page.evaluate` is reliable.

@@ -2,10 +2,7 @@ import React from 'react';
 import { Btn, Notice } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import {
-  applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme,
-  SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey,
-} from '../theme/engine';
+import { applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -404,6 +401,45 @@ export function ThemeEditor() {
           <span>{ar ? 'أيقونة التاب تتبع ألوان الشعار' : 'Tab icon follows the mark colours'}</span>
           <input type="checkbox" checked={theme.shape.favicon !== false}
             onChange={(e) => setShape({ favicon: e.target.checked })} data-testid="shape-favicon" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'خط النصوص' : 'Text face'}</span>
+          <select value={theme.shape.fontText ?? 0} onChange={(e) => setShape({ fontText: Number(e.target.value) })} data-testid="font-text">
+            {FONT_STACKS.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
+          </select>
+        </label>
+        <label className="field">
+          <span>{ar ? 'خط العناوين' : 'Heading face'}</span>
+          <select value={theme.shape.fontHead ?? 0} onChange={(e) => setShape({ fontHead: Number(e.target.value) })} data-testid="font-head">
+            {FONT_STACKS.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
+          </select>
+        </label>
+        <label className="field">
+          <span>{ar ? 'حجم العناوين' : 'Heading size'} — {theme.shape.headScale ?? 100}%</span>
+          <input type="range" min={85} max={125} step={5} value={theme.shape.headScale ?? 100}
+            onChange={(e) => setShape({ headScale: Number(e.target.value) })} data-testid="head-scale" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'مدة الحركة' : 'Motion length'} — {theme.shape.motion ?? 160}ms</span>
+          <input type="range" min={0} max={600} step={20} value={theme.shape.motion ?? 160}
+            onChange={(e) => setShape({ motion: Number(e.target.value) })} data-testid="shape-motion" />
+        </label>
+        <label className="field">
+          <span>{ar ? 'إيقاع الحركة' : 'Motion curve'}</span>
+          <select value={theme.shape.ease ?? 0} onChange={(e) => setShape({ ease: Number(e.target.value) })} data-testid="shape-ease">
+            {EASES.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
+          </select>
+        </label>
+        <label className="field">
+          <span>{ar ? 'قوة الحركة' : 'Motion strength'}</span>
+          <select value={theme.shape.level ?? 1} onChange={(e) => setShape({ level: Number(e.target.value) })} data-testid="shape-level">
+            {LEVELS.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
+          </select>
+        </label>
+        <label className="field theme-switch">
+          <span>{ar ? 'حركة البطاقات واللوحات' : 'Card and panel motion'}</span>
+          <input type="checkbox" checked={theme.shape.surfaces !== false}
+            onChange={(e) => setShape({ surfaces: e.target.checked })} data-testid="shape-surfaces" />
         </label>
       </div>
 
