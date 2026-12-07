@@ -11,7 +11,7 @@
 // proportion: neutrals carry the page, dark blue carries the brand, brown warms
 // the quiet surfaces, yellow is the accent, red and green are status only.
 // ---------------------------------------------------------------------------
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, getDocFromServer, setDoc } from 'firebase/firestore';
 import { firebaseReady } from '../firebase';
 import { appConfig } from '../config/appConfig';
 
@@ -368,5 +368,21 @@ export async function saveTheme(theme: Theme): Promise<void> {
   // family/shade/hex applies. Round-tripping through JSON drops the empty ones so a
   // save never fails on a token that simply has no hex (or no family).
   const payload = JSON.parse(JSON.stringify({ tokens: theme.tokens, shape: theme.shape }));
-  await setDoc(doc(db, 'meta', 'theme'), payload);
+  // A write that only reached the device's cache can sit unresolved while the device is
+  // offline, and resolves like a real one when the cache accepts it. So the save is only
+  // called done when the server itself answers, within a few seconds. Otherwise the owner
+  // is told the truth: it is on this device, not on the site yet.
+  const notLive = () => Object.assign(new Error('not on the server yet'), { code: 'theme-not-on-server' });
+  const live = (async () => {
+    await setDoc(doc(db, 'meta', 'theme'), payload);
+    await getDocFromServer(doc(db, 'meta', 'theme'));
+    return 'live';
+  })();
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(notLive()), 6000));
+  try {
+    await Promise.race([live, timeout]);
+  } catch (e) {
+    live.catch(() => undefined);
+    throw notLive();
+  }
 }

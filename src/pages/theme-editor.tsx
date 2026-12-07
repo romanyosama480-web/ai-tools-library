@@ -109,6 +109,7 @@ export function ThemeEditor() {
   const [msg, setMsg] = React.useState('');
   const [err, setErr] = React.useState('');
   const [busy, setBusy] = React.useState(false);
+  const [errDetail, setErrDetail] = React.useState('');
   const [importText, setImportText] = React.useState('');
   const [groupArea, setGroupArea] = React.useState<string>('site');
   const [pageSel, setPageSel] = React.useState<string>('home');
@@ -168,12 +169,18 @@ export function ThemeEditor() {
   };
 
   const save = async () => {
-    setBusy(true); setErr(''); setMsg('');
+    setBusy(true); setErr(''); setMsg(''); setErrDetail('');
     try {
       await saveTheme(theme);
       setMsg(ar ? 'اتحفظ. أي زائر هيفتح الموقع هيلاقي الشكل ده.' : 'Saved. Every visitor now gets this theme.');
     } catch (e: any) {
-      setErr(String(e?.message || e));
+      // The owner gets a sentence he can act on; the technical text is kept behind a
+      // disclosure so it can be copied for a report without being read as the message.
+      const offline = (typeof navigator !== 'undefined' && navigator.onLine === false) || e?.code === 'theme-not-on-server';
+      setErr(offline
+        ? (ar ? 'مفيش اتصال بالإنترنت، فالتصميم مااتحفظش على الخادم. تعديلاتك لسه موجودة على الجهاز ده، وهتتحفظ أول ما الاتصال يرجع وتضغط احفظ تاني.' : 'There is no connection, so the theme was not saved to the server. Your changes are still on this device and will save as soon as the connection is back and you press Save again.')
+        : (ar ? 'الخادم مارضيش يحفظ التصميم. تعديلاتك لسه موجودة على الجهاز ده. جرّب تحفظ تاني، ولو فضلت المشكلة ابعت التفاصيل.' : 'The server did not accept the theme. Your changes are still on this device. Try saving again, and if it keeps failing send the details.'));
+      setErrDetail((String(e?.code || e?.name || '') + ' ' + String(e?.message || e)).trim());
     } finally { setBusy(false); }
   };
 
@@ -211,7 +218,13 @@ export function ThemeEditor() {
           : 'Pick an element from the list, then give it any shade of any family, or any colour at all with the free picker. The whole page repaints live in front of you. Save and every visitor sees it.'}
       </p>
       {msg && <Notice tone="plain">{msg}</Notice>}
-      {err && <Notice tone="error">{err}</Notice>}
+      {err && <span data-testid="theme-save-error"><Notice tone="error">{err}</Notice></span>}
+      {err && errDetail ? (
+        <details className="theme-err-detail" data-testid="theme-save-detail">
+          <summary>{ar ? 'تفاصيل تقنية' : 'Technical details'}</summary>
+          <p dir="ltr">{errDetail}</p>
+        </details>
+      ) : null}
 
       {/* The first layer: a few named groups that change several things at once. The fine
           controls below are the second layer and always show what the group did. */}
