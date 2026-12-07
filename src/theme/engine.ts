@@ -40,7 +40,10 @@ export type TokenKey =
   | 'logoInk' | 'logo1' | 'logo2' | 'logo3' | 'logo4'
   // Control-level tokens: every picker, dropdown, menu and dialog reads these, so the owner can
   // style the things people actually click with the same depth as the page itself.
-  | 'ctlSurface' | 'ctlLine' | 'ctlText' | 'ctlHover' | 'ctlSelected' | 'ctlMark' | 'ctlBackdrop';
+  | 'ctlSurface' | 'ctlLine' | 'ctlText' | 'ctlHover' | 'ctlSelected' | 'ctlMark' | 'ctlBackdrop'
+  // Area tokens: one surface at a time, so the header can differ from the cards without
+  // repainting the whole site to get there.
+  | 'headerBg' | 'railBg' | 'cardBg' | 'fieldBg';
 
 // A token is a family+shade pair, or a free hex the owner types, or (for the logo
 // tiles) a promise to follow the logo ink so it flips with the theme.
@@ -74,6 +77,10 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   logo2: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الثاني', labelEn: 'Tile two' },
   logo3: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الثالث', labelEn: 'Tile three' },
   logo4: { family: 'red', shade: '800', labelAr: 'المربع الرابع', labelEn: 'Tile four' },
+  headerBg: { family: 'white', shade: '50', labelAr: 'خلفية الهيدر', labelEn: 'Header surface' },
+  railBg: { family: 'white', shade: '50', labelAr: 'خلفية القايمة الجانبية', labelEn: 'Sidebar surface' },
+  cardBg: { family: 'white', shade: '50', labelAr: 'خلفية البطاقات واللوحات', labelEn: 'Card surface' },
+  fieldBg: { family: 'white', shade: '50', labelAr: 'خلفية حقول الكتابة', labelEn: 'Field surface' },
   ctlSurface: { family: 'white', shade: '50', labelAr: 'خلفية القوايم', labelEn: 'Menu surface' },
   ctlLine: { family: 'grey', shade: '300', labelAr: 'حدود القوايم', labelEn: 'Menu border' },
   ctlText: { family: 'black', shade: '900', labelAr: 'نص القوايم', labelEn: 'Menu text' },
@@ -108,6 +115,7 @@ const VAR: Record<TokenKey, string> = {
   ctlSurface: '--t-ctl-surface', ctlLine: '--t-ctl-line', ctlText: '--t-ctl-text',
   ctlHover: '--t-ctl-hover', ctlSelected: '--t-ctl-selected', ctlMark: '--t-ctl-mark',
   ctlBackdrop: '--t-ctl-backdrop',
+  headerBg: '--t-header-bg', railBg: '--t-rail-bg', cardBg: '--t-card-bg', fieldBg: '--t-field-bg',
 };
 
 // Paint the document. Called on load, and again the moment the owner changes a

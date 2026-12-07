@@ -178,6 +178,47 @@ await step('the groups layer works in English and in dark', async () => {
   }
 });
 
+await step('an area surface is independent of the rest of the page', async () => {
+  const before = await page.evaluate(() => ({
+    header: getComputedStyle(document.querySelector('.appbar')).backgroundColor,
+    card: getComputedStyle(document.querySelector('.panel')).backgroundColor,
+  }));
+  const picked = await page.evaluate(() => {
+    const btn = document.querySelector('[data-testid=token-headerBg]');
+    if (!btn) return 'no-token';
+    btn.scrollIntoView({ block: 'center' });
+    btn.click();
+    return 'clicked';
+  });
+  await new Promise((res) => setTimeout(res, 700));
+  const active = await page.evaluate(() => (document.querySelector('.theme-now b') || {}).textContent || '');
+  const sw = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=sw-blue-900]');
+    if (!el) return 'missing';
+    const r = el.getBoundingClientRect();
+    const cover = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    const info = { rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+      bg: getComputedStyle(el).backgroundColor,
+      cover: cover ? (cover.className || cover.tagName) : 'none' };
+    el.click();
+    return info;
+  });
+  await new Promise((res) => setTimeout(res, 700));
+  const after = await page.evaluate(() => ({
+    varVal: document.documentElement.style.getPropertyValue('--t-header-bg').trim(),
+    header: getComputedStyle(document.querySelector('.appbar')).backgroundColor,
+    card: getComputedStyle(document.querySelector('.panel')).backgroundColor,
+    saved: (localStorage.getItem('eai:theme') || '').slice(0, 400),
+  }));
+  console.log('AREA-CHECK ' + JSON.stringify({ picked, active, sw, before, after }));
+  assert(picked === 'clicked', 'the header surface token is not in the panel');
+  assert(after.header !== before.header, `the header did not change colour (${after.header})`);
+  assert(after.card === before.card, 'changing the header also changed the cards');
+  // back to the default white so later captures look normal
+  await page.evaluate(() => { const el = document.querySelector('[data-testid=sw-white-50]'); if (el) el.click(); });
+  await new Promise((res) => setTimeout(res, 400));
+});
+
 await step('changing one tile repaints the mark and the tab icon live', async () => {
   const before = await fills();
   await page.evaluate(() => document.querySelector('[data-testid=token-logo4]').click());

@@ -1321,3 +1321,9 @@ body { line-height: var(--t-lh, 1.7); }
 .theme-set-dots { display: inline-flex; gap: 3px; }
 .theme-set-dots i { width: 12px; height: 12px; border-radius: 4px; border: 1px solid rgba(0,0,0,.12); }
 @media (max-width: 560px) { .theme-group-sets { gap: 6px; } .theme-set { padding: 8px 11px; font-size: 13px; } }
+
+/* Area surfaces: each is the owner's own, with the global surface as the fallback. */
+.appbar { background: var(--t-header-bg, var(--t-surface)) !important; }
+.app-rail { background: var(--t-rail-bg, var(--t-surface)) !important; }
+.panel, .tcard, .counts .count-grid > div { background: var(--t-card-bg, var(--t-surface)) !important; }
+:where(.app-main) :where(input:not([type='checkbox']):not([type='radio']), textarea, select) { background: var(--t-field-bg, var(--t-surface2)) !important; }

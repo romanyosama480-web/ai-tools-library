@@ -29,6 +29,11 @@ const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
   { ar: 'التمييز', en: 'Accent', keys: ['accent', 'accentInk'] },
   { ar: 'الحالة', en: 'Status', keys: ['ok', 'warn', 'danger'] },
   {
+    ar: 'المناطق',
+    en: 'Areas',
+    keys: ['headerBg', 'railBg', 'cardBg', 'fieldBg'],
+  },
+  {
     ar: 'عناصر التحكم',
     en: 'Controls',
     keys: ['ctlSurface', 'ctlLine', 'ctlText', 'ctlHover', 'ctlSelected', 'ctlMark', 'ctlBackdrop'],
