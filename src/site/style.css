@@ -151,7 +151,20 @@ body, .pf-wrap { background: transparent; color: var(--pf-ink); }
 .pf-wrap .lib-badge.lib-new { color: var(--pf-yellow); background: var(--pf-yellow-bg); }
 .pf-wrap .pf-table thead th, .pf-wrap .pf-table thead th * { color: #fff; }
 .pf-selbox { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--pf-brown-700); cursor: pointer; padding: 2px 8px; border: 1px solid var(--pf-brown-300); border-radius: 6px; background: #fff; }
-.pf-selbox input { accent-color: var(--pf-gray-900); width: 16px; height: 16px; }
+.pf-selbox input {
+  appearance: none; -webkit-appearance: none;
+  width: 18px; height: 18px; margin: 0; flex: none;
+  border: 1.5px solid var(--pf-brown-400, #a89078); border-radius: 5px; background: transparent;
+  display: inline-grid; place-content: center; cursor: pointer;
+  transition: background var(--t-motion-ms, 160ms) var(--t-ease, ease), border-color var(--t-motion-ms, 160ms) var(--t-ease, ease);
+}
+.pf-selbox input:checked {
+  background-color: var(--pf-gray-900); border-color: var(--pf-gray-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2 4.3 8.5 11 1.6' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 11px 9px; background-position: center; background-repeat: no-repeat;
+}
+.pf-selbox input:focus-visible { outline: 2px solid var(--t-brand, #8a7358); outline-offset: 2px; }
+.pf-selbox.is-on input { border-color: #fff; }
 .pf-selbox.is-on { background: var(--pf-gray-900); color: #fff; border-color: var(--pf-gray-900); }
 .pf-bulk { position: sticky; top: 64px; z-index: 5; background: var(--pf-brown-100); border: 1px solid var(--pf-brown-300); border-inline-start: 4px solid var(--pf-brown-700); border-radius: 10px; padding: 10px 12px; margin: 14px 0; display: grid; gap: 10px; }
 .pf-bulk-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -209,7 +222,7 @@ body, .pf-wrap { background: transparent; color: var(--pf-ink); }
   .file-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 4px; }
   .pf-chip, .pf-inst-b, .pf-bb, .pf-ba, .pf-tagb { min-height: 44px; display: inline-flex; align-items: center; }
   .pf-selbox { min-height: 44px; align-items: center; }
-  .pf-selbox input { width: 20px; height: 20px; }
+  .pf-selbox input { width: 22px; height: 22px; }
   .pf-det summary { min-height: 44px; display: flex; align-items: center; }
   .lib-cat { padding: 14px 16px; }
 }
@@ -641,3 +654,18 @@ html[data-theme=dark] .pf-wrap .pf-bb { color: #ece5de !important; }
 
 /* Sign-in and create-account: no search in the header, logo and language toggle centred. */
 .appbar.is-auth .appbar-inner { justify-content: center; gap: clamp(14px, 2vw, 24px); }
+
+/* The selection box follows the page theme: a dark page keeps a dark field and a light tick
+   only where the pill itself turns light. */
+html[data-theme=dark] .pf-selbox input { border-color: #8a7a68; }
+html[data-theme=dark] .pf-selbox input:checked {
+  background-color: #e8e0d8; border-color: #e8e0d8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2 4.3 8.5 11 1.6' fill='none' stroke='%231c1a18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme=auto] .pf-selbox input { border-color: #8a7a68; }
+  html[data-theme=auto] .pf-selbox input:checked {
+    background-color: #e8e0d8; border-color: #e8e0d8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2 4.3 8.5 11 1.6' fill='none' stroke='%231c1a18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
