@@ -500,3 +500,23 @@ LIVE-ASSETS matching this build.
   EN-PASS with "Saved. Every visitor now gets this theme." and EN-PASS with "The server did not
   accept the theme…".
 - No source change since r81, so nothing to deploy: r81 already carries the refusal fix.
+
+## r82 — the Microsoft row tells the visitor to wait, not why (source: i18n msPendingDetail)
+
+- The note under "الربط بمايكروسوفت" explained the technical blocker (Entra tenant, work or
+  school account, a non-prepaid card for Azure). Replaced with reassurance only, in both
+  languages, exactly as given: Arabic "الربط بمايكروسوفت سيتوفر في أقرب وقت ممكن. يرجى التحلي
+  بالصبر، شكراً لتفهمك." and English "Microsoft linking will be available as soon as possible.
+  Thank you for your patience." The "سيتوفر قريباً" / "Coming soon" badge is untouched, and the
+  row is still a note, not a sign-in attempt.
+- No technical wording left in the string: checked the two files that carry it for Entra, Azure,
+  prepaid, card, university and work (src/i18n.ts and src/pages/signin.tsx: zero matches).
+- Verified on the live site by tapping the row in both languages, reading what appeared, and
+  capturing it: tests/live-ms-note.mjs MS-NOTE-PASS. Arabic note exact match, badge
+  "سيتوفر قريباً", dir rtl; English exact match, badge "Coming soon", dir ltr; aria-expanded
+  true on the row after the tap; no page errors.
+- Deploy: r82, deployment deb6b511, live assets index-CA79sd3K.js / index-DRiqZNDY.css,
+  sw 154ff5ea7b03. Rollback 9e0e679a (r81).
+- Seen while capturing, not fixed here: switching language on the gate raises the app's
+  "Undo last change (1)" toast at the bottom of the gate. It is the language switch being counted
+  as an undoable change.

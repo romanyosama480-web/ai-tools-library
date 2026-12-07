@@ -99,8 +99,8 @@ const dict = {
   optPhoneTelegram: { ar: 'الربط بالرقم من خلال تيليجرام', en: 'Link a number through Telegram' },
   msSoon: { ar: 'سيتوفر قريباً', en: 'Coming soon' },
   msPendingDetail: {
-    ar: 'الربط بمايكروسوفت محتاج حساب شغل أو جامعة فيه تنظيم Entra، أو بطاقة بنكية عادية (مش مسبق الدفع) لفتح حساب Azure المجاني. باقي الطرق فوق شغالة عادي.',
-    en: 'Linking a Microsoft account needs a work or school account with an Entra tenant, or an ordinary bank card (not prepaid) to open a free Azure account. The other options above work normally.',
+    ar: 'الربط بمايكروسوفت سيتوفر في أقرب وقت ممكن. يرجى التحلي بالصبر، شكراً لتفهمك.',
+    en: 'Microsoft linking will be available as soon as possible. Thank you for your patience.',
   },
   tgIdentityOption: { ar: 'الربط بتيليجرام', en: 'Link with Telegram' },
   tgIdentityWaitLead: { ar: 'افتح الروبوت على تيليجرام واضغط Start.', en: 'Open the bot in Telegram and press Start.' },
