@@ -569,3 +569,14 @@ LIVE-ASSETS matching this build.
   lang-gate-ar.png, lang-gate-en.png.
 - Deploy r86, deployment 23028b9a, assets index-OT1sUDMm.js / index-C82OyHel.css, sw 41f561e868e6,
   rollback d10b691f (r85).
+
+## wip — the grid/list switch (NOT deployed, not yet verified)
+
+- `.cat-view` in src/theme.css is rewritten: a padded rounded surface holding two segments that
+  share its width (`flex: 1 1 0; min-width: 0; white-space: nowrap`), `overflow: hidden` removed so
+  nothing can be cut, and on phones it takes the whole toolbar row (`justify-self: stretch`).
+- NOT DEPLOYED: I have not yet reproduced the owner's clipping capture, so this is unverified.
+  tests/view-switch.mjs measures the switch inside its toolbar and each segment inside the switch
+  (weights within 1px, no clipping), but it looked for `.cat-view` on #/explore and #/ and found
+  neither — Catalogue renders on home and search, so the harness still has the wrong route or the
+  page had not mounted the toolbar. Fix the route, capture before/after, then deploy.
