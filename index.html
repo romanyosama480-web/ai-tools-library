@@ -82,7 +82,15 @@
         try {
           var saved = localStorage.getItem('eai.lang');
           if (saved === 'en' || saved === 'ar') pick = saved;
-          else if (String(navigator.language || '').toLowerCase().indexOf('ar') !== 0) pick = 'en';
+          else {
+            // No choice of their own: use the owner's default as this device last saw it,
+            // if it is recent enough to trust, and only then the browser's language.
+            var site = null;
+            try { site = JSON.parse(localStorage.getItem('eai.site-lang') || 'null'); } catch (e2) { site = null; }
+            var fresh = site && typeof site.at === 'number' && (Date.now() - site.at) < 604800000;
+            if (fresh && (site.lang === 'en' || site.lang === 'ar')) pick = site.lang;
+            else if (String(navigator.language || '').toLowerCase().indexOf('ar') !== 0) pick = 'en';
+          }
         } catch (e) {
           /* storage blocked: keep Arabic, the app will set the right one */
         }

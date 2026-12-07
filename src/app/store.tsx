@@ -80,6 +80,7 @@ type Ctx = {
 
 const StoreCtx = createContext<Ctx | null>(null);
 const LANG_KEY = 'eai.lang';
+const SITE_LANG_KEY = 'eai.site-lang';
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const firstSession = auth.current();
@@ -91,7 +92,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [claim, setClaim] = useState<ClaimState>({ state: 'idle' });
   const [invite, setInvite] = useState<InviteState>({ state: 'none' });
   const [defaultLang, setDefaultLangState] = useState<Lang>(appConfig.defaultLang);
-  const [lang, setLangState] = useState<Lang>((localStorage.getItem(LANG_KEY) as Lang) || appConfig.defaultLang);
+  const [lang, setLangState] = useState<Lang>(() => {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'ar' || saved === 'en') return saved;
+    // The owner's default as this device last saw it: stops the page painting one language
+    // and flipping to the other while Firestore answers.
+    try {
+      const site = JSON.parse(localStorage.getItem(SITE_LANG_KEY) || 'null');
+      if (site && typeof site.at === 'number' && Date.now() - site.at < 604800000 && (site.lang === 'ar' || site.lang === 'en')) return site.lang as Lang;
+    } catch { /* ignore */ }
+    return appConfig.defaultLang;
+  });
   const [ready, setReady] = useState(false);
   const [authPhase, setAuthPhase] = useState<'pending' | 'ready' | 'degraded'>('pending');
   const [authNonce, setAuthNonce] = useState(0);
@@ -107,6 +118,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     guarded(roles.getDefaultLang(), 2500)
       .then((l) => {
         setDefaultLangState(l);
+        try { localStorage.setItem(SITE_LANG_KEY, JSON.stringify({ lang: l, at: Date.now() })); } catch { /* ignore */ }
         if (!localStorage.getItem(LANG_KEY)) setLangState(l);
       })
       .catch(() => undefined)

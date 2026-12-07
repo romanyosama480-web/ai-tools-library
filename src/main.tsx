@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { FileRouter } from './ui/instinct';
 import { StoreProvider } from './app/store';
 import { App } from './site/App';
-import { applyTheme, DEFAULT_THEME, loadTheme } from './theme/engine';
+import { applyTheme, loadTheme, readLocalTheme } from './theme/engine';
 import { NetProvider } from './app/net';
 import { ErrorBoundary } from './app/errors';
 import './site/platform.css';
@@ -12,7 +12,9 @@ import './styles.css';
 import './theme.css';
 
 // Default theme first (no flash of unstyled colours), then the owner's saved theme.
-applyTheme(DEFAULT_THEME);
+// Paint the theme this device last saw from the owner before the network answers, so a
+// returning visitor never sees the default colours first.
+applyTheme(readLocalTheme());
 loadTheme().then(applyTheme).catch(() => undefined);
 
 createRoot(document.getElementById('root')!).render(

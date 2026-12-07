@@ -39,10 +39,14 @@ const B = `http://127.0.0.1:${PORT}/`;
 // Record every value documentElement.lang takes from the first paint on.
 await page.evaluateOnNewDocument(() => {
   window.__langs = [];
+  window.__brands = [];
   const tick = () => {
-    const l = document.documentElement && document.documentElement.lang;
-    if (!l) return;
-    if (window.__langs[window.__langs.length - 1] !== l) window.__langs.push(l);
+    const el = document.documentElement;
+    if (!el) return;
+    const l = el.lang;
+    if (l && window.__langs[window.__langs.length - 1] !== l) window.__langs.push(l);
+    const b = el.style.getPropertyValue('--t-brand').trim();
+    if (b && window.__brands[window.__brands.length - 1] !== b) window.__brands.push(b);
   };
   const id = setInterval(tick, 15);
   setTimeout(() => clearInterval(id), 6000);
@@ -54,6 +58,7 @@ const read = () => page.evaluate(() => ({
   now: document.documentElement.lang,
   dir: document.documentElement.dir,
   log: window.__langs.slice(),
+  brands: window.__brands.slice(),
   text: (document.body.innerText || '').slice(0, 60).replace(/\s+/g, ' '),
 }));
 
@@ -120,6 +125,52 @@ await page.goto(B, { waitUntil: 'domcontentloaded' });
 await settle();
 const flip = await read();
 console.log('FLIP-CHECK ' + JSON.stringify({ lang: flip.now, sequence: flip.log }));
+
+
+// Case 6 — a device that has seen the owner default before: cached, so the first paint is right.
+await db.doc('meta/settings').set({ defaultLang: 'en' });
+await page.evaluate(() => {
+  localStorage.clear();
+  localStorage.setItem('eai.site-lang', JSON.stringify({ lang: 'en', at: Date.now() }));
+});
+await page.goto(B, { waitUntil: 'domcontentloaded' });
+await settle();
+const cached = await read();
+console.log('CACHED-DEFAULT ' + JSON.stringify({ lang: cached.now, sequence: cached.log }));
+await run('a cached owner default is used for the first paint, with no flip', async () => {
+  assert(cached.now === 'en', `ended on ${cached.now}`);
+  assert(cached.log.length === 1, `the page changed language: ${cached.log.join('>')}`);
+  return cached.log.join('>');
+});
+
+// Case 7 — the cache is old, so it must be ignored rather than pin a visitor to a stale default.
+await db.doc('meta/settings').set({ defaultLang: 'en' });
+await page.evaluate(() => {
+  localStorage.clear();
+  localStorage.setItem('eai.site-lang', JSON.stringify({ lang: 'ar', at: Date.now() - 30 * 24 * 3600 * 1000 }));
+});
+await page.goto(B, { waitUntil: 'domcontentloaded' });
+await settle();
+const stale = await read();
+console.log('STALE-CACHE ' + JSON.stringify({ lang: stale.now, sequence: stale.log }));
+await run('a stale cached default is ignored and the live one wins', async () => {
+  assert(stale.now === 'en', `ended on ${stale.now}`);
+  return stale.log.join('>');
+});
+
+// Case 8 — the theme: does the owner's palette paint first, or does the default flash first?
+await db.doc('meta/theme').set({ tokens: { brand: { family: 'red', shade: '700' } }, shape: {} });
+await page.evaluate(() => localStorage.clear());
+await page.goto(B, { waitUntil: 'domcontentloaded' });
+await settle(4500);
+await page.goto(B, { waitUntil: 'domcontentloaded' });
+await settle(4500);
+const themeRun = await read();
+console.log('THEME-SEQUENCE ' + JSON.stringify({ brands: themeRun.brands }));
+await run('the owner theme paints without a default-colour flash on a device that has seen it', async () => {
+  assert(themeRun.brands.length === 1, `the palette changed after paint: ${themeRun.brands.join(' > ')}`);
+  return themeRun.brands.join(' > ');
+});
 
 for (const row of out) console.log(row[0] + ' ' + row[1] + (row[2] ? ' [' + row[2] + ']' : ''));
 await browser.close();
