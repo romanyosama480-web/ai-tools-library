@@ -103,7 +103,9 @@ const dict = {
     en: 'Microsoft linking will be available as soon as possible. Thank you for your patience.',
   },
   tgIdentityOption: { ar: 'الربط بتيليجرام', en: 'Link with Telegram' },
-  tgIdentityWaitLead: { ar: 'افتح الروبوت على تيليجرام واضغط Start.', en: 'Open the bot in Telegram and press Start.' },
+  // U+2066 LRI / U+2069 PDI isolate the Latin word together with its full stop, so in the
+  // Arabic line the stop stays after the word instead of landing at the far edge.
+  tgIdentityWaitLead: { ar: 'افتح الروبوت على تيليجرام واضغط \u2066Start.\u2069', en: 'Open the bot in Telegram and press Start.' },
   tgIdentityWaitHint: {
     ar: 'من غير رمز ومن غير كلمة مرور: تيليجرام نفسه بيقولنا إن الحساب بتاعك. الصفحة بتتحدّث لوحدها.',
     en: 'No code and no password: Telegram itself tells us the account is yours. This page updates by itself.',

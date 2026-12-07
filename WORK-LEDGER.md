@@ -580,3 +580,33 @@ LIVE-ASSETS matching this build.
   (weights within 1px, no clipping), but it looked for `.cat-view` on #/explore and #/ and found
   neither — Catalogue renders on home and search, so the harness still has the wrong route or the
   page had not mounted the toolbar. Fix the route, capture before/after, then deploy.
+
+## r87 - the Telegram panel's text, and the grid/list switch (deployed)
+
+Live: `index-CCjymGsC.js` / `index-CRg6iJe4.css`, sw `f91b5d4280e3`, deployment `8c522b6e`.
+Rollback: `23028b9a` (r86).
+
+### The instruction panel under the Telegram rows
+1. The Latin token and its full stop now travel as one left-to-right unit (`\u2066Start.\u2069`
+   in `tgIdentityWaitLead`). Before, the stop sat on the far side of the word (phone:
+   stop 152.3-156.3, word 156.3-188.7). After: stop 184.7-188.7, immediately after the word.
+2. The panel is explicitly `text-align: start` with `align-items: stretch`, and so are its
+   `.phone-lead` and `.hint`, so no ancestor can flip it. Measured paragraph start edge against
+   the panel's own padding edge: 383 vs 384 at 430, 836 vs 837 at 1280, both languages.
+   (The live r86 build was already start-aligned; the capture that showed it centred predates it.)
+3. The filled button's label rode 8px high: `.btn` sets `min-height: 42px` and `padding: 0 22px`,
+   so as a block box the single line sat at the top. `.phone-open` is now `inline-flex` and
+   centred. Label gaps before: left/right 23/23, top/bottom 2/18, centre delta (0, -8).
+   After: 23/23 and 10/10, centre delta (0, 0), both languages, 430 and 1280.
+
+`tests/panel-check.mjs` measures all three from the rendered text (Range rects, never element
+boxes: a block element's rect is the container width whatever its text-align is). It stubs
+`POST /api/tg/start` with the function's own response shape, so it runs against a local preview
+where Pages Functions do not exist.
+
+### The grid/list switch (the reported clipping)
+Before: a 94px pill whose segments were 48 and 44 wide, with the active segment's fill running
+out to the border, its square inner corner cut by the pill's `overflow: hidden`.
+After: a 2px inset track with an inner radius and equal segments (106px, 50/50 in Arabic;
+98px, 46/46 in English), inside the toolbar at 320, 360 and 390, not clipped.
+`tests/view-switch.mjs` at W=320/360/390, `W=... node tests/view-switch.mjs <prefix> <origin>`.

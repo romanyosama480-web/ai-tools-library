@@ -1033,7 +1033,7 @@ main h1 { font-family: var(--t-font-head); font-size: calc(clamp(20px, 1.7vw, 26
   .cat-field input, .cat-field select { width: 100%; min-width: 0; }
   /* On a phone the switch takes the full row and splits it in two equal halves, so both
      segments are fully inside the surface and neither can be clipped by it. */
-  .cat-view { grid-column: 1 / -1; justify-self: stretch; width: 100%; }
+  .cat-view { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
   .cat-toolbar > * { max-width: 100%; }
 }
 
@@ -1218,10 +1218,25 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   padding: 14px;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 10px;
+  /* The panel's text starts at its own padding edge in either direction: right in Arabic,
+     left in English. Said here so no ancestor alignment can flip it. */
+  text-align: start;
 }
+.phone-panel :is(.phone-lead, .hint) { text-align: start; }
 .phone-lead { margin: 0; font-size: 0.95rem; line-height: 1.65; color: var(--t-text); }
-.phone-open { align-self: flex-start; text-decoration: none; }
+.phone-open {
+  align-self: flex-start;
+  text-decoration: none;
+  /* A pill whose height comes from min-height, with no block padding: as a block box the
+     single line sits at the top and the label rides ~8px high. Centre the label in the box. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  text-align: center;
+}
 .phone-done { background: color-mix(in srgb, var(--t-ok) 8%, var(--t-surface)); }
 
 /* ---------- the sign-in gate: three groups ----------
