@@ -402,3 +402,14 @@ flags are inline text links, deliberately unpadded).
 - Regression on both trees: device-matrix.mjs MATRIX-COUNT 0.
 - Pushed a19845e (r76) and 4831e4c (r77). Production r76: index-xcjDBEnH.js / index-CLzf_2Ef.css, sw aa85edd54e65, deployment c168a5fd, rollback dc21da43. Production r77: index-DR1UsFR5.js / index-Bm0YkCLQ.css, sw 47bc0cedb5b2, deployment ea7e25ac, rollback c168a5fd (r76). Live check after each deploy: gate renders, both email rows toggle, zero page errors.
 - Left in the sequence: the rest of S4 (border and radius for controls and dividers beyond the three existing controls), then per-page colours.
+
+
+## S4 finished: the controls and the fields get their own borders and corners (2026-12-07 21:01)
+
+- Three more controls, all absolute, all "زي ما هو" at 0 and flag-gated: `سُمك حدود الأزرار` / control border (0-8px), `سُمك حدود الحقول` / field border (0-8px), `استدارة الحقول` / field corners (0-24px). Borders stop at 8px on purpose: 24px on a button reads as a frame, not a button.
+- S4 as a whole now covers the three controls that were already there (corner radius, control corners, border weight) plus card corners, card border, control border, field border and field corners.
+- tests/control-borders.mjs: control border 1 -> 8 -> 1px, field border 1 -> 8 -> 1px, field corners 10 -> 24 -> 10px. CBORDER-PASS.
+- Regression: device-matrix.mjs MATRIX-COUNT 0.
+- Not covered, and said plainly: dividers. The only `.divider` in the app sits on the gate, which no owner session can reach, so a divider control would be another unprovable knob. It waits for a harness that can open the gate with a theme already set.
+- Pushed 94e1988. Production r78: index-CQboo1mz.js / index-DRiqZNDY.css, sw 15f97e2e9a1f, deployment 67c8d88e, rollback ea7e25ac (r77). Live check after deploy: gate renders, both email rows toggle, zero page errors.
+- Last in the sequence: per-page colours.
