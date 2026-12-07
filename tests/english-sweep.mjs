@@ -264,7 +264,9 @@ const saveTried = await page.evaluate(() => {
   if (b) { b.click(); return true; }
   return false;
 });
-await wait(3500);
+// A refused write can take the SDK a few seconds to give up, so this wait is longer than the
+// others: the point is to catch the message, not to keep the run short.
+await wait(9000);
 // What the failed save actually said, so the state is known to have rendered rather than
 // assumed from a zero.
 const saveMessage = await page.evaluate(() => {

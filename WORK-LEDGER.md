@@ -455,3 +455,25 @@ LIVE-ASSETS matching this build.
   emulator build.
 - Deploy: r80, deployment 333d001a, live assets index-BUFKSuvm.js / index-DRiqZNDY.css,
   sw 89fe61b4822c. Rollback 9499406c (r79). Live check: LIVE-TOGGLE-PASS, assets matching.
+
+## r81 — a refused save is not a missing connection (source 9b64564)
+
+- Forcing a failed save in English found a wrong sentence rather than a missing translation.
+  Cutting the connection does not fail the save at all: Firestore queues the write, the button
+  stays on "Saving…", and it reports Saved when the connection returns. A real refusal, made by
+  an emulator rules file that denies writes to meta/theme, showed "There is no connection, so the
+  theme was not saved to the server" — every failure out of saveTheme was tagged
+  theme-not-on-server, so a rules refusal, a quota or a bad payload all read as no internet.
+- saveTheme now keeps the server's own code for permission-denied, unauthenticated,
+  invalid-argument, failed-precondition and resource-exhausted, and the editor then uses the
+  message that matches it.
+- Verified: tests/page-colors.mjs still PAGECOLOR-PASS on the same tree, which is the happy path
+  through the same save (set a page colour, save, reload, still there, Clear, save, reload, gone).
+- Not verified, and said plainly: the corrected refusal message has not been seen rendering. The
+  refusal run shows neither message inside a nine-second window, so the save appears to sit on
+  "Saving…" when the write is refused. That is the next thing to watch, and the copy fix is what
+  it is there to prove.
+- Deploy: r81, deployment 9e0e679a, live assets index-DZKBOIhb.js / index-DRiqZNDY.css,
+  sw cf439dbb298f. Rollback 333d001a (r80). Live check: LIVE-TOGGLE-PASS, assets matching.
+- CI: english-check went green on GitHub Actions for 201317d
+  (actions/runs/47903382872); the run for 9b64564 was in progress at the end of this session.
