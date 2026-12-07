@@ -286,3 +286,12 @@ flags are inline text links, deliberately unpadded).
   keep new defaults.
 - Puppeteer `page.click` on a swatch can miss when the element is off-screen; clicking
   through `page.evaluate` is reliable.
+
+## QA test member on production (do not treat as a real user, do not delete mid-run)
+
+- Address: eaiqa1234@euploading.com (mail.tm mailbox, same provider as earlier QA runs; mailbox password is in /tmp/qa-mailbox.json for this session only).
+- Purpose: sign in to https://eai-world.pages.dev so production can be checked as a real member behind the login wall. Created 2026-12-07 on Main's instruction, after the r61 live check was blocked by the gate.
+- Role: ordinary member only. Never admin, never in the owners register. Confirmed: no admin link rendered while signed in.
+- Password: saved in the vault as "EAI World QA member (eaiqa1234@euploading.com)", agent entry, site eai-world.pages.dev. Do not print it.
+- Verification: email verified through the Firebase link from the QA mailbox.
+- The user has not been told it exists yet; Main owns that. If it is removed, remove the vault entry too.
