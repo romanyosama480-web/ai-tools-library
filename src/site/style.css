@@ -271,7 +271,7 @@ body, .pf-wrap { background: transparent; color: var(--pf-ink); }
 .pf-bb:focus-visible, .pf-ba:focus-visible, .pf-inst-b:focus-visible, .pf-tagb:focus-visible,
 .pf-grip:focus-visible, .pf-grip2:focus-visible, .pf-slot-b:focus-visible, .pf-selbox:focus-within,
 .lib-src a:focus-visible, .pf-link:focus-visible, .lib-meta a:focus-visible, .pf-det a:focus-visible {
-  outline: 3px solid var(--pf-blue); outline-offset: 2px; border-radius: 6px;
+  outline: 3px solid var(--t-brand, var(--pf-blue)); outline-offset: 2px; border-radius: 6px;
 }
 
 /* Landscape phones: compact nav */

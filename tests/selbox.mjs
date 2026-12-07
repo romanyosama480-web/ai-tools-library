@@ -164,6 +164,51 @@ await step('dark and English keep the box legible', async () => {
   await new Promise((r) => setTimeout(r, 1000));
 });
 
+await step('one focus ring, ours, in all four states', async () => {
+  const measure = () => page.evaluate(() => {
+    const input = document.querySelector('.pf-selbox input');
+    const pill = input.closest('.pf-selbox');
+    const ci = getComputedStyle(input);
+    const cp = getComputedStyle(pill);
+    const brand = getComputedStyle(document.documentElement).getPropertyValue('--t-brand').trim();
+    return {
+      pillOutline: `${cp.outlineStyle} ${cp.outlineWidth} ${cp.outlineColor}`,
+      inputOutline: `${ci.outlineStyle} ${ci.outlineWidth} ${ci.outlineColor}`,
+      pillShadow: cp.boxShadow.slice(0, 40),
+      inputShadow: ci.boxShadow.slice(0, 40),
+      brand, checked: input.checked, theme: document.documentElement.dataset.theme || 'auto',
+      brandRgb: (() => { const probe = document.createElement('span'); probe.style.color = 'var(--t-brand)'; document.body.appendChild(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; })(),
+    };
+  });
+  const states = [];
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    for (const want of [false, true]) {
+      await page.evaluate((w) => {
+        const el = document.querySelector('.pf-selbox input');
+        if (el.checked !== w) el.click();
+        el.focus();
+      }, want);
+      await new Promise((r) => setTimeout(r, 350));
+      const m = await measure();
+      states.push(m);
+      console.log('RING ' + JSON.stringify(m));
+    }
+  }
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'auto'; });
+  const uaBlue = states.filter((m) => /rgb\(0, 95, 204\)|rgb\(0, 103, 244\)|rgb\(26, 115, 232\)/.test(m.pillOutline + m.inputOutline));
+  console.log('RING-UA-BLUE ' + uaBlue.length);
+  for (const theme of ['light', 'dark']) {
+    const inTheme = states.filter((m) => m.theme === theme);
+    const shapes = new Set(inTheme.map((m) => m.pillOutline));
+    assert(shapes.size === 1, `the ring differs inside ${theme}: ${[...shapes].join(' | ')}`);
+    const colour = inTheme[0].pillOutline.split(' ').slice(2).join(' ');
+    assert(colour === inTheme[0].brandRgb, `the ring is ${colour}, the brand token is ${inTheme[0].brandRgb}`);
+  }
+  assert(states.every((m) => m.inputOutline.startsWith('none')), 'the input draws a second ring');
+  assert(uaBlue.length === 0, 'a browser blue ring is present');
+});
+
 await step('the box is a full tap target on a phone', async () => {
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await new Promise((r) => setTimeout(r, 1000));
