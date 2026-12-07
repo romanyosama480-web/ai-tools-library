@@ -1,20 +1,23 @@
 {
- "checked_at": "2026-12-06",
+ "checked_at": "2026-12-07",
  "total_with_url": 1170,
  "no_url": 11,
  "counts": {
-  "ok": 1100,
-  "blocked": 62,
+  "ok": 1099,
+  "blocked": 61,
   "dead": 3,
-  "unclear": 5
+  "unclear": 7
  },
- "failing_first_time": [],
+ "failing_first_time": [
+  508,
+  606
+ ],
  "suspects": [
   {
    "id": 148,
    "name": "LOVO",
    "url": "https://lovo.ai",
-   "fails": 4,
+   "fails": 5,
    "code": 402,
    "error": null
   },
@@ -22,7 +25,7 @@
    "id": 490,
    "name": "ClinicalKey AI",
    "url": "https://www.clinicalkey.ai",
-   "fails": 4,
+   "fails": 5,
    "code": null,
    "error": "TimeoutError"
   },
@@ -30,7 +33,7 @@
    "id": 503,
    "name": "LegalOn",
    "url": "https://www.legalon.com",
-   "fails": 4,
+   "fails": 5,
    "code": null,
    "error": "DNS"
   },
@@ -38,7 +41,7 @@
    "id": 516,
    "name": "QuickBooks Online",
    "url": "https://quickbooks.intuit.com",
-   "fails": 4,
+   "fails": 5,
    "code": null,
    "error": "TimeoutError"
   },
@@ -46,7 +49,7 @@
    "id": 579,
    "name": "Smartzip",
    "url": "https://www.smartzip.com",
-   "fails": 4,
+   "fails": 5,
    "code": null,
    "error": "SSLError"
   },
@@ -54,7 +57,7 @@
    "id": 694,
    "name": "ServiceNow CSM",
    "url": "https://www.servicenow.com",
-   "fails": 4,
+   "fails": 5,
    "code": null,
    "error": "TimeoutError"
   },
@@ -62,7 +65,7 @@
    "id": 814,
    "name": "Skye",
    "url": "https://apps.apple.com/us/app/skye-personal-ai-agent/id6748042747",
-   "fails": 4,
+   "fails": 5,
    "code": 404,
    "error": null
   },
@@ -70,10 +73,10 @@
    "id": 1010,
    "name": "Poly Pals: Buzz Any Character",
    "url": "https://apps.apple.com/us/app/poly-pals-buzz-any-character/id1671341729",
-   "fails": 4,
+   "fails": 5,
    "code": 404,
    "error": null
   }
  ],
- "duration_seconds": 30.7
+ "duration_seconds": 33.9
 }
