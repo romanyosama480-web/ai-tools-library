@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
+const go = async (u) => { await p.goto(u, { waitUntil: 'networkidle0' }); await new Promise((r) => setTimeout(r, 600)); };
+const probe = () => p.evaluate(() => ({ gate: !!document.querySelector('[data-testid=login-gate]'), cards: document.querySelectorAll('.lib-list > li, .cat .lib-item').length, heading: (document.querySelector('.file-group-heading, .cat-title') || {}).textContent || null, admin: !!document.querySelector('a[href*="/admin"]'), text: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 120) }));
+await go('http://127.0.0.1:8902/#/');
+console.log('mirror home   ', JSON.stringify(await probe()));
+await p.screenshot({ path: '/downloads/mirror-r62-home.png' });
+await go('http://127.0.0.1:8902/#/explore');
+console.log('mirror explore', JSON.stringify(await probe()));
+await go('http://127.0.0.1:8902/#/admin');
+console.log('mirror admin  ', JSON.stringify(await probe()));
+await p.screenshot({ path: '/downloads/mirror-r62-admin.png' });
+await b.close();

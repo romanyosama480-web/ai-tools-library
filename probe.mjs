@@ -1,0 +1,16 @@
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+const ROOT = new URL('./dist-emu/', import.meta.url).pathname;
+const PORT = 4188;
+const MIME = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2' };
+const server = createServer(async (req,res)=>{ let p = normalize(decodeURIComponent(req.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; try { const f = join(ROOT,p); const s = await stat(f); if (!s.isFile()) throw 0; res.writeHead(200,{'content-type':MIME[extname(f)]||'application/octet-stream'}); res.end(await readFile(f)); } catch { res.writeHead(404); res.end('nf'); } });
+await new Promise((r)=>server.listen(PORT,'127.0.0.1',r));
+const b = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:true, args:['--no-sandbox','--disable-dev-shm-usage'] });
+const p = await b.newPage(); await p.setViewport({ width:320, height:640, isMobile:true, hasTouch:true });
+await p.goto(`http://127.0.0.1:${PORT}/#/explore`, { waitUntil:'networkidle2' });
+await new Promise(r=>setTimeout(r,2500));
+const rows = await p.evaluate(()=>{ const m={}; [...document.querySelectorAll('main button, main a')].forEach(e=>{ const r=e.getBoundingClientRect(); if(r.width>0&&r.height>0&&r.height<44){ const k=(e.tagName.toLowerCase()+'.'+(e.className||'').toString().split(' ')[0])+' h='+Math.round(r.height); m[k]=(m[k]||0)+1; } }); return m; });
+console.log(JSON.stringify(rows,null,0));
+await b.close(); server.close();

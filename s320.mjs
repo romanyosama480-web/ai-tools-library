@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:true, args:['--no-sandbox','--disable-dev-shm-usage'] });
+const p = await b.newPage(); await p.setViewport({ width:320, height:640, isMobile:true, hasTouch:true, deviceScaleFactor:2 });
+const bad=[]; p.on('response',(r)=>{ if(r.status()>=400) bad.push(r.status()+' '+r.url().slice(0,60)); });
+const M='https://romanyosama480-web.github.io/ai-tools-library/';
+await p.goto(M+'#/explore', { waitUntil:'networkidle2', timeout:45000 });
+await new Promise(r=>setTimeout(r,2500));
+console.log('EXPLORE320', JSON.stringify(await p.evaluate(()=>({ small: [...document.querySelectorAll('main button, main a')].filter(e=>{const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&r.height<44;}).length, cards: document.querySelectorAll('main ol > li').length }))));
+await p.screenshot({ path:'/downloads/r65-320-explore.png' });
+await p.goto(M+'#/', { waitUntil:'networkidle2', timeout:45000 });
+await new Promise(r=>setTimeout(r,2000));
+await p.screenshot({ path:'/downloads/r65-320-home.png' });
+console.log('BAD', bad.length, bad.slice(0,3));
+await b.close();

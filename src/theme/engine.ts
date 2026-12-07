@@ -400,6 +400,13 @@ export function readLocalTheme(): Theme {
   return DEFAULT_THEME;
 }
 
+// What is on screen right now. The editor starts from this, not from storage: per-page
+// colours are applied the moment they are picked, so an editor that reloaded from storage
+// would show an empty page while the live page still carried its colour.
+export function currentTheme(): Theme {
+  return lastTheme ? mergeWithDefault(lastTheme) : readLocalTheme();
+}
+
 export function mergeWithDefault(theme: Theme): Theme {
   return {
     // Per token, not per map: a theme saved before a token existed, or before it grew a

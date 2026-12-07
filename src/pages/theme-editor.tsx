@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, PAGE_IDS, type TokenSpec } from '../theme/engine';
+import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, PAGE_IDS, type TokenSpec, currentTheme } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -118,7 +118,7 @@ const PAGE_KNOB_UI: { key: PageKnob; ar: string; en: string; min: number; max: n
 export function ThemeEditor() {
   const { lang } = useStore();
   const ar = lang === 'ar';
-  const [theme, setTheme] = React.useState<Theme>(() => readLocalTheme());
+  const [theme, setTheme] = React.useState<Theme>(() => currentTheme());
   const [active, setActive] = React.useState<TokenKey>('brand');
   const [msg, setMsg] = React.useState('');
   const [err, setErr] = React.useState('');

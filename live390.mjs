@@ -1,0 +1,27 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const probe = (p) => p.evaluate(() => {
+  const t = document.querySelector('[data-testid=filters-toggle]');
+  const blk = document.querySelector('[data-testid=filters-block]');
+  const shown = (e) => !!e && e.getBoundingClientRect().height > 0 && getComputedStyle(e).display !== 'none';
+  const navs = [...document.querySelectorAll('.rail-sheet')].filter(shown).length;
+  const nav = [...document.querySelectorAll('.rail-sheet')].find(shown);
+  const card = document.querySelector('.lib-list > li');
+  const h = document.querySelector('.file-group-heading, .cat-title');
+  return { navs, navY: nav ? Math.round(nav.getBoundingClientRect().y) : null, title: h ? h.textContent.trim().slice(0, 20) : null, titleY: h ? Math.round(h.getBoundingClientRect().y) : null, toggle: t ? t.textContent.trim() : null, expanded: t ? t.getAttribute('aria-expanded') : null, block: shown(blk), firstCardY: card ? Math.round(card.getBoundingClientRect().y) : null };
+});
+const go = async (p, path) => { await p.goto(`https://eai-world.pages.dev/${path}`, { waitUntil: 'domcontentloaded' }); await new Promise((r) => setTimeout(r, 2500)); };
+const p = await b.newPage(); await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+await go(p, '#/explore'); console.log('phone explore ', JSON.stringify(await probe(p)));
+await p.screenshot({ path: '/downloads/r61-live-phone-explore.png' });
+await p.click('[data-testid=filters-toggle]'); await new Promise((r) => setTimeout(r, 300));
+console.log('phone opened  ', JSON.stringify(await probe(p)));
+await p.evaluate(() => { const row = document.querySelector('[data-testid=filters-block] .file-choice-row'); row && row.querySelectorAll('button')[1].click(); });
+await new Promise((r) => setTimeout(r, 300));
+console.log('phone filtered', JSON.stringify(await probe(p)));
+await go(p, '#/settings'); console.log('phone settings', JSON.stringify(await probe(p)));
+await go(p, '#/'); console.log('phone home    ', JSON.stringify(await probe(p)));
+await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+await go(p, '#/explore'); console.log('desk explore  ', JSON.stringify(await probe(p)));
+await p.screenshot({ path: '/downloads/r61-live-desk-explore.png' });
+await b.close();

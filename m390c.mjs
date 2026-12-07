@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const p = await b.newPage(); await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+await p.goto('http://127.0.0.1:8901/#/explore', { waitUntil: 'networkidle0' });
+await new Promise((r) => setTimeout(r, 400));
+await p.screenshot({ path: '/downloads/r60-phone-explore-top.png' });
+await p.click('.file-group .rail-sheet summary');
+await new Promise((r) => setTimeout(r, 250));
+await p.screenshot({ path: '/downloads/r60-phone-nav-open.png' });
+await p.click('.file-group .rail-sheet summary');
+await p.click('[data-testid=select-toggle]');
+await new Promise((r) => setTimeout(r, 250));
+await p.screenshot({ path: '/downloads/r60-phone-selecting.png' });
+await b.close();
