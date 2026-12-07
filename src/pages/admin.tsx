@@ -25,6 +25,21 @@ export function AdminPage() {
   const [invRole, setInvRole] = useState<InviteRole>('full_owner');
   const [busy, setBusy] = useState(true);
   const [err, setErr] = useState('');
+  const [errDetail, setErrDetail] = useState('');
+  // What the owner reads is a sentence he can act on; the server's own wording is kept
+  // behind a disclosure so it can be copied for a report without being the message.
+  const humanError = (e: any) => {
+    setErrDetail((String(e?.code || '') + ' ' + String(e?.message || e)).trim());
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (offline) {
+      return lang === 'ar'
+        ? 'مفيش اتصال بالإنترنت، فبيانات الإدارة مش محمّلة. أول ما الشبكة ترجع اضغط تحديث.'
+        : 'There is no connection, so the admin data is not loaded. Refresh once the network is back.';
+    }
+    return lang === 'ar'
+      ? 'حصلت مشكلة وإحنا بنجيب بيانات الإدارة. جرّب تحدّث الصفحة، ولو فضلت ابعت التفاصيل.'
+      : 'Something went wrong while loading the admin data. Try refreshing, and if it keeps failing send the details.';
+  };
   const [ok, setOk] = useState('');
   const [counts, setCounts] = useState<Counts | null>(null);
 
@@ -52,7 +67,7 @@ export function AdminPage() {
       setMembers(m);
       setInvites(inv);
     } catch (e: any) {
-      setErr(String(e?.message || e));
+      setErr(humanError(e));
     } finally {
       setBusy(false);
     }
@@ -77,7 +92,7 @@ export function AdminPage() {
       await reload();
     } catch (e: any) {
       // Rules refusals land here; the last-full-owner case is the important one.
-      setErr(String(e?.message || e));
+      setErr(humanError(e));
     }
   };
 
@@ -102,7 +117,13 @@ export function AdminPage() {
         </div>
       </div>
       {ok && <Notice tone="plain">{ok}</Notice>}
-      {err && <Notice tone="error">{err}</Notice>}
+      {err && <span data-testid="admin-error"><Notice tone="error">{err}</Notice></span>}
+      {err && errDetail ? (
+        <details className="theme-err-detail" data-testid="admin-error-detail">
+          <summary>{lang === 'ar' ? 'تفاصيل تقنية' : 'Technical details'}</summary>
+          <p dir="ltr">{errDetail}</p>
+        </details>
+      ) : null}
 
       {tab === 'overview' && (
         <div className="admin-blocks" data-testid="admin-blocks">

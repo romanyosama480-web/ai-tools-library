@@ -127,6 +127,14 @@ await step('a save with no network tells him, in his language, and keeps the cha
   assert(!/firebase|firestore|unavailable|permission/i.test(info.text), `the raw technical text is the message: ${info.text}`);
   assert(info.detail, 'the technical detail is not kept anywhere');
   assert(!info.success, 'the panel claimed the theme was saved');
+  const stray = await page.evaluate(() => {
+    const details = [...document.querySelectorAll('details')].map((d) => d.textContent || '').join(' ');
+    const visible = (document.body.innerText || '').replace(details, ' ');
+    const bad = visible.match(/Null value error|firebase|firestore|permission-denied|unavailable|L107/gi) || [];
+    return { bad: [...new Set(bad)], hasAdminDetail: Boolean(document.querySelector('[data-testid=admin-error-detail]')) };
+  });
+  console.log('STRAY ' + JSON.stringify(stray));
+  assert(stray.bad.length === 0, 'raw technical text is visible on the page: ' + stray.bad.join(', '));
   await page.screenshot({ path: '/downloads/save-error-ar.png', clip: { x: 0, y: 0, width: 1440, height: 420 } });
   const still = await brand();
   console.log('BRAND-AFTER-FAIL ' + still);
