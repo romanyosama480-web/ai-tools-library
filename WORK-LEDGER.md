@@ -200,6 +200,19 @@ Inventory as of this entry (whole `src/` tree):
 `Pick` (kit.tsx) is the existing custom dropdown: use it, do not write a new one. When a
 test hook is needed, remember `Btn`/`Pick` may not forward `data-testid` — check the DOM.
 
+
+## Open question (next run, first thing)
+
+The theme panel's border-weight control: after setting it to 3, the panel border still
+measures 1px in the harness when the panel was just opened, while the same assertion passed
+earlier when the panel had been open longer in the run. Either the control needs another
+state update before it paints, or the assertion reads the wrong element. Reproduce in
+isolation before touching anything else, then fix whichever is wrong. Do not relabel it a
+harness quirk to get a green line.
+
+The harness now opens the look tab at the start of the width step; the earlier "controls
+missing" failure was that sequencing, not a missing control.
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
