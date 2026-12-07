@@ -520,3 +520,24 @@ LIVE-ASSETS matching this build.
 - Seen while capturing, not fixed here: switching language on the gate raises the app's
   "Undo last change (1)" toast at the bottom of the gate. It is the language switch being counted
   as an undoable change.
+
+## r83 — a language switch is not an undoable change, and the toast never sits on the gate
+
+- The undo snapshot and its comparison left `prefs.lang` out, so choosing Arabic or English no
+  longer counts as a change and undo no longer rewinds the language you are reading in (it keeps
+  the current one). Settings' language row behaves the same way.
+- The store now knows when the sign-in gate is up (new src/site/state/gate.ts, set from the shell
+  for the gate and for /signin while signed out) and does not render the toast there at all, in
+  either language, so nothing on the gate is padded for it.
+- Local static build (accounts off, gate open): tests/undo-lang.mjs UNDO-LANG-PASS. Four language
+  switches with the six-second window watched: zero sightings. A real change (compact view) still
+  raises "تراجع عن آخر تغيير (1)", and undo puts the detailed view back and clears the toast.
+- Live, signed out: tests/live-undo-gate.mjs UNDO-GATE-PASS. Arabic gate, English gate, and back
+  to Arabic; zero sightings across both six-second windows; the gate, the card, the Google row and
+  the Microsoft row come back to the same rectangles (gate 13,80,404,567; Google 32,422; Microsoft
+  32,476), same heading, same four rows; .pf-wrap carries no has-undo. Captures undo-gate-ar.png,
+  undo-gate-en.png, undo-gate-ar-back.png.
+- Deploy: r83, deployment e3fcbbbf, live assets index-CJbZGhQk.js / index-DRiqZNDY.css,
+  sw a66e46dc5767. Rollback deb6b511 (r82).
+- Noticed, not touched: the English gate card is 26px taller than the Arabic one because the
+  English paragraph is longer. Pre-existing, and it is the copy, not the toast.

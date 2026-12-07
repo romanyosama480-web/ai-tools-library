@@ -31,6 +31,7 @@ import { GlobalErrorToast } from '../app/errors';
 import { BootScreen } from '../app/boot';
 import { readSession } from '../auth/cache';
 import { setAppLang } from './state/lang';
+import { setGateUp } from './state/gate';
 import { NavSlotCtx, SectionsNavFallback } from '../ui/navSlot';
 
 // App shell + routes only. Pages/components/state live in their own modules.
@@ -126,6 +127,13 @@ function Shell() {
     if (store.prefs.lang && store.prefs.lang !== session.lang) session.setLang(store.prefs.lang);
   }, [store.prefs.lang]);
   const gated = appConfig.features.accounts && appConfig.features.requireLogin;
+  // Nothing on the sign-in gate is the visitor's own edit, so the undo toast stays away there:
+  // a language switch on the gate is not a change, and there is nothing to undo before signing in.
+  const atSignIn = !session.session && (route === '#/signin' || route === '#/signin/');
+  const gateUp = Boolean((gated && (!session.session || session.needsVerification)) || atSignIn);
+  React.useEffect(() => {
+    setGateUp(gateUp);
+  }, [gateUp]);
   const bar = <TopBar lang={lang} onLang={toggleLang} query={query} setQuery={setQuery} onSearch={search} />;
   // The same bar without the search, for the sign-in and create-account screens.
   const authBar = <TopBar lang={lang} onLang={toggleLang} query={query} setQuery={setQuery} onSearch={search} minimal />;

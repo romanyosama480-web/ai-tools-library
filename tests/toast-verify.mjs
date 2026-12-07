@@ -27,9 +27,9 @@ await p.evaluate(() => { location.hash = '#/'; }); await wait(1200); await stamp
 const shot = async (n) => p.screenshot({ path: `/downloads/toast-clean-${n}.png` }).catch(() => undefined);
 await shot('en-home');
 await p.evaluate(() => { location.hash = '#/t/1'; }); await wait(1100); await stamp('tool page for shot'); await shot('en-tool');
-// one real change (language), which should show the toast, then clear itself
+// a language switch is not a change any more: it must not show the toast (see tests/undo-lang.mjs)
 await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => ['EN', 'Arabic', 'عربي'].includes((y.textContent || '').trim())); if (x) x.click(); });
-await wait(400); await stamp('after a real change (language) +0.4s');
+await wait(400); await stamp('after a language switch, which is not a change +0.4s');
 await wait(2600); await stamp('+3s after change');
 await wait(4000); await stamp('+7s after change');
 await p.evaluate(() => { location.hash = '#/'; }); await wait(1200); await stamp('arabic home after change cleared');

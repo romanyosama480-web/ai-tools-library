@@ -4,6 +4,7 @@ import { tools, type Tool } from '../data/tools';
 import { toolById } from '../lib/lookup';
 import { useAppLang } from './lang';
 import { setDataLang } from '../lib/l10n';
+import { useGateUp } from './gate';
 
 // ---------- shared device-local state
 export type Lang = 'ar' | 'en';
@@ -33,6 +34,8 @@ export function Provider({ children }: { children: React.ReactNode }) {
   const appLang = useAppLang();
   const lang = prefs.lang || appLang || 'ar';
   setDataLang(lang);
+  // The undo toast is the library's own; the sign-in gate keeps it away.
+  const gateUp = useGateUp();
   const merged = useMemo(() => [...tools, ...custom], [custom, lang]);
   const customById = useMemo(() => Object.fromEntries(custom.map((t) => [t.id, t])) as Record<number, Tool>, [custom]);
   const [undoCount, setUndoCount] = useState(0);
@@ -47,7 +50,10 @@ export function Provider({ children }: { children: React.ReactNode }) {
   };
   const hist = useRef<string[]>([]);
   const hyd = useRef(false);
-  const stateStr = JSON.stringify({ favs, inst, cmp, prefs, ord, custom, hidden, ccats, hcats, tags, notes, views });
+  // The language is the visitor reading the page, not an edit to their copy: switching it must
+  // never count as a change, so it stays out of the snapshot and out of the comparison. Undo
+  // then restores everything except the language you are reading in.
+  const stateStr = JSON.stringify({ favs, inst, cmp, prefs: { ...prefs, lang: undefined }, ord, custom, hidden, ccats, hcats, tags, notes, views });
   const prevRef = useRef(stateStr);
   useEffect(() => {
     if (!ready) return;
@@ -65,7 +71,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
     if (!snap || !ready) return;
     try {
       const d = JSON.parse(snap);
-      setFavs(d.favs); setInstR(d.inst); setCmp(d.cmp); setPrefs(d.prefs); setOrd(d.ord); setCustom(d.custom); setHidden(d.hidden); setCcats(d.ccats); setHcats(d.hcats); setTags(d.tags); setNotes(d.notes); setViews(d.views);
+      setFavs(d.favs); setInstR(d.inst); setCmp(d.cmp); setPrefs({ ...d.prefs, lang: prefs.lang }); setOrd(d.ord); setCustom(d.custom); setHidden(d.hidden); setCcats(d.ccats); setHcats(d.hcats); setTags(d.tags); setNotes(d.notes); setViews(d.views);
       prevRef.current = snap;
       setUndoCount(hist.current.length);
       if (undoTimer.current) clearTimeout(undoTimer.current);
@@ -126,7 +132,8 @@ export function Provider({ children }: { children: React.ReactNode }) {
   useEffect(() => { document.documentElement.dataset.theme = prefs.theme || 'auto'; }, [prefs.theme]);
   const fontCls = prefs.font === 'xl' ? ' pf-xl' : (prefs.font === 'b' || (!prefs.font && prefs.big)) ? ' pf-big' : '';
   const toneCls = prefs.tone && prefs.tone !== 'umber' ? ' pf-tone-' + prefs.tone : '';
-  return <Ctx.Provider value={store}><div className={'pf-wrap' + fontCls + toneCls + (undoShown && undoCount > 0 ? ' has-undo' : '')} data-lang={lang}>{children}{undoShown && undoCount > 0 && <div className="pf-undo"><button type="button" onClick={undo}>{lang === 'en' ? `Undo last change (${undoCount})` : `تراجع عن آخر تغيير (${undoCount})`}</button></div>}</div></Ctx.Provider>;
+  const undoUp = undoShown && undoCount > 0 && !gateUp;
+  return <Ctx.Provider value={store}><div className={'pf-wrap' + fontCls + toneCls + (undoUp ? ' has-undo' : '')} data-lang={lang}>{children}{undoUp && <div className="pf-undo" data-testid="undo-pill"><button type="button" onClick={undo}>{lang === 'en' ? `Undo last change (${undoCount})` : `تراجع عن آخر تغيير (${undoCount})`}</button></div>}</div></Ctx.Provider>;
 }
 export const useStore = () => useContext(Ctx)!;
 // Bilingual helper: tx('العربية', 'English'). Falls back to Arabic when no English text is given yet.
