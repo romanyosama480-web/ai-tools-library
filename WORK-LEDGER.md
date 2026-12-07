@@ -477,3 +477,26 @@ LIVE-ASSETS matching this build.
   sw cf439dbb298f. Rollback 333d001a (r80). Live check: LIVE-TOGGLE-PASS, assets matching.
 - CI: english-check went green on GitHub Actions for 201317d
   (actions/runs/47903382872); the run for 9b64564 was in progress at the end of this session.
+
+## The save button was never stuck, and the refusal now has its own sentence (tests only, no deploy)
+
+- Correcting r81's note. Instrumenting the Save button under a real refusal (a rules file that
+  denies writes to meta/theme) shows it settles within a second: the label returns from
+  "Saving…" to "Save theme", it is not left disabled, and the editor shows
+  `[data-testid=theme-save-error]`. My earlier sweep looked for `.theme-msg` / `.theme-err`
+  elements that do not exist and read body lines with an Arabic-only filter, so it saw nothing
+  and I read that as a stuck button. The button was fine; the test was blind.
+- The three outcomes now each have their own sentence and each was observed:
+  saved "Saved. Every visitor now gets this theme."; refused "The server did not accept the
+  theme. Your changes are still on this device. Try saving again, and if it keeps failing send
+  the details."; offline "There is no connection, so the theme was not saved to the server…"
+  (reached when the write sits unresolved past the save's six-second ceiling).
+- Assertions added to tests/english-sweep.mjs so this cannot regress silently: after pressing
+  Save, one of those three sentences must be on screen, the button must not be disabled, and it
+  must not still read "Saving…". A pending button is now a failing test.
+- tests/deny-rules.mjs writes the denying rules file and config from the shipped rules (so it
+  cannot drift), and the english-check CI job runs the sweep twice: once with the shipped rules
+  (save succeeds) and once with meta/theme writes denied (save refused). Both green here:
+  EN-PASS with "Saved. Every visitor now gets this theme." and EN-PASS with "The server did not
+  accept the theme…".
+- No source change since r81, so nothing to deploy: r81 already carries the refusal fix.
