@@ -311,3 +311,14 @@ flags are inline text links, deliberately unpadded).
 - Merge aborted; tree clean at 780f61a. Nothing published.
 - Decision needed from Main: merge the two lines and re-verify everything, or publish the mirror from a separate branch/repo that cannot collide with the nightly line.
 - If the deploy key is removed from the repo, delete /tmp/gh_deploy too.
+
+## Divergence resolved and mirror published (2026-12-07 13:33)
+
+- What the 33 remote-only commits were: 3 nightly link checks, 12 "auth: no access before the email is confirmed", 7 "admin: live accounts summary", 4 "remove stray uploaded duplicate", 7 "settings: personal only, default language moved to Admin", 1 schema commit. All four capabilities already exist here: `isConfirmedIdentity` (src/app/store.tsx:26,195,330) plus `email_verified` twice in firestore.rules; accounts summary at src/pages/admin.tsx:144; default language at src/pages/admin.tsx:180; personal settings at src/pages/personalize.tsx:87 used from src/site/pages/settings.tsx:127.
+- Merge: `git merge -s ours --no-edit FETCH_HEAD` -> c12ad16. Our tree kept as-is; the remote history recorded so the push fast-forwards.
+- `public/tools.json` settled, not copied: its only reader was src/data/library.ts, the pre-port fetch loader that nothing has imported since the site moved to the bundled data modules (docs/03_PARITY_PORT.md:44 says so). `functions/tools.json.ts` answers that path with a deliberate 404 for the edge cache. The loader is deleted, so no code asks for the file any more and a fresh clone cannot hit the trap. Copying the remote's copy would have made a fourth copy of the catalogue, which HANDOVER.md already lists as a drift risk.
+- Slice: the mobile sheet's page links were 42px tall, two under the site's own floor; they now carry `min-height: 44px` with centred text (src/theme.css:910).
+- Proof set after the merge: rules.test.mjs, permissions-roles.mjs, permissions.mjs all pass; claim-off.mjs 2/2; admin-theme-ui.mjs 12/12; admin-theme-ui-2.mjs 9/9; device-matrix.mjs exit 0 with 42 checks, zero overflow, zero clipped at every viewport; production-like build from the merged head boots with zero page errors.
+- The two admin suites pass each on its own but not chained in one emulator session (the second times out after the first leaves a saved theme behind). Run each in its own `emulators:exec`.
+- Pushed e4e0703 (67d1c37..e4e0703) with the deploy key. Pages rebuilt: https://romanyosama480-web.github.io/ai-tools-library/ serves index-BXyDaVIW.js / index-DQREn5GI.css, no gate, no admin link, explore 40 cards of 1180, admin route shows the Arabic "not enabled on this copy" notice, zero 4xx responses.
+- Production r64 deployed from the same tree: index-DrpW2frf.js / index-DQREn5GI.css, sw 0f7ae82910ee, deployment f450fbea, rollback d47de3c0 (r62).
