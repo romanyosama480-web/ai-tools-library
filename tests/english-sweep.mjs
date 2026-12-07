@@ -123,6 +123,16 @@ await wait(1200);
 await hashTo('#/explore');
 await wait(1200);
 const arabicBaseline = await page.evaluate(scan);
+// The same wait the article crawl uses, in Arabic: if these pages read clean at 240ms the
+// crawl is timing them wrong, not finding them clean.
+const arTools = [];
+for (const id of [1, 3, 2, 4, 5]) {
+  await page.evaluate((h) => { window.location.hash = h; }, '#/t/' + id);
+  await wait(240);
+  const s2 = await page.evaluate(scan);
+  arTools.push({ id, count: s2.hits.length, chars: s2.chars });
+}
+console.log('EN-BASELINE-ARTICLES-AR ' + JSON.stringify(arTools));
 console.log('EN-BASELINE-LANG ' + JSON.stringify({ toArabic, dir: await page.evaluate(() => document.documentElement.dir), prefs: await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('ailib.prefs.v1') || '{}').lang || ''; } catch { return ''; } }) }));
 console.log('EN-BASELINE-AR ' + JSON.stringify({ count: arabicBaseline.hits.length, chars: arabicBaseline.chars, elements: arabicBaseline.elements, sample: arabicBaseline.hits.slice(0, 3) }));
 
