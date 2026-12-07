@@ -488,14 +488,25 @@ html[data-theme=light] .pf-wrap.pf-tone-slate { --pf-brown-900: #33302d; --pf-br
 
 /* Undo is a slim bar at the foot of the window, and while it is up the page reserves its
    height, so it can never sit on top of a swatch, a slider or a label. */
+/* The undo toast: a soft-cornered gold card, not a black pill. Every value below is the
+   owner's to change from Admin, so each one is a custom property with the shipped gold as its
+   fallback: a theme nobody has touched paints exactly what is written here. */
 .pf-undo {
-  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  position: fixed; inset-inline: 0; bottom: 14px; z-index: 30;
   display: flex; justify-content: center; align-items: center; gap: 10px;
-  padding: 6px 12px; background: color-mix(in srgb, var(--t-surface, #fff) 94%, transparent);
-  border-top: 1px solid var(--t-line, #e3ddd4); backdrop-filter: blur(6px);
+  width: fit-content; max-width: calc(100% - 28px); margin-inline: auto; padding: 0 6px;
+  background: var(--pf-undo-bg, #F6ECD3); color: var(--pf-undo-fg, #3B2A1F);
+  border: 1px solid var(--pf-undo-edge, #E2CE9C); border-radius: var(--pf-undo-radius, 14px);
+  box-shadow: var(--pf-undo-shadow, 0 6px 20px rgba(122, 90, 6, .16)); opacity: var(--pf-undo-alpha, 1);
 }
-.pf-undo button { font: inherit; font-size: 13px; padding: 6px 16px; border-radius: 999px; border: 0; background: var(--eai-obsidian); color: #fff; cursor: pointer; }
-.pf-wrap.has-undo { padding-bottom: 50px; }
+.pf-undo button {
+  font: inherit; font-family: var(--pf-undo-font, inherit); font-size: var(--pf-undo-size, 13px); font-weight: 600;
+  min-height: 44px; padding: 0 14px; border-radius: calc(var(--pf-undo-radius, 14px) - 2px);
+  border: 0; background: transparent; color: var(--pf-undo-fg, #3B2A1F); cursor: pointer;
+}
+.pf-undo button:hover { background: color-mix(in srgb, var(--pf-undo-fg, #3B2A1F) 10%, transparent); }
+.pf-undo button:focus-visible { outline: 2px solid var(--pf-undo-fg, #3B2A1F); outline-offset: 2px; }
+.pf-wrap.has-undo { padding-bottom: 78px; }
 .pf-views { display: grid; gap: 8px; margin: 8px 0; }
 .pf-view-go { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
 

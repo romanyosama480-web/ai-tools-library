@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, PAGE_IDS, type TokenSpec, currentTheme } from '../theme/engine';
+import { applyTheme, colorOf, DEFAULT_TOKENS, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, PAGE_IDS, type TokenSpec, currentTheme } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -34,6 +34,11 @@ const GROUPS: { ar: string; en: string; keys: TokenKey[] }[] = [
     ar: 'عناصر التحكم',
     en: 'Controls',
     keys: ['ctlSurface', 'ctlLine', 'ctlText', 'ctlHover', 'ctlSelected', 'ctlMark', 'ctlBackdrop'],
+  },
+  {
+    ar: 'شريط التراجع',
+    en: 'Undo toast',
+    keys: ['undoBg', 'undoFg', 'undoEdge'],
   },
 ];
 
@@ -222,6 +227,9 @@ export function ThemeEditor() {
   };
 
   const isTile = active === 'logo1' || active === 'logo2' || active === 'logo3' || active === 'logo4';
+  // The toast's three colours have a shipped value the owner chose, so they get their own way
+  // back to it without hunting for the exact hex.
+  const isToastColor = active === 'undoBg' || active === 'undoFg' || active === 'undoEdge';
 
   return (
     <div className="panel" data-testid="theme-editor">
@@ -379,6 +387,15 @@ export function ThemeEditor() {
               data-testid="theme-hex"
               aria-label={ar ? 'كود اللون' : 'Hex code'}
             />
+            {isToastColor && (
+              <Btn
+                kind="ghost"
+                onClick={() => update({ ...theme, tokens: { ...theme.tokens, [active]: { ...DEFAULT_TOKENS[active] } } })}
+                data-testid="toast-color-reset"
+              >
+                {ar ? 'افتراضي' : 'Default'}
+              </Btn>
+            )}
             {isTile && (
               <Btn kind="ghost" onClick={backToInk} data-testid="tile-follow-ink">
                 {ar ? 'خلّيه يتبع الشعار تاني' : 'Follow the ink again'}
@@ -476,6 +493,44 @@ export function ThemeEditor() {
             <Slider min={0} max={3} step={1} value={theme.shape[key] ?? 0} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
           </label>
         ))}
+        {/* The undo toast, control by control. Every one of these paints the toast and nothing
+            else, and every default is exactly what the site ships, so nothing moves until the
+            owner touches one. */}
+        <div className="theme-toast" data-testid="toast-controls">
+          <p className="theme-group-label">{ar ? 'شريط التراجع' : 'Undo toast'}</p>
+          {([
+            ['undoRadius', 'استدارة شريط التراجع', 'Toast corners', 'toast-radius', 0, 32, 1, 'px', 14],
+            ['undoSize', 'حجم خط شريط التراجع', 'Toast text size', 'toast-size', 11, 20, 1, 'px', 13],
+            ['undoShadow', 'قوة ظل شريط التراجع', 'Toast shadow strength', 'toast-shadow', 0, 3, 0.25, '', 1],
+            ['undoOpacity', 'شفافية شريط التراجع', 'Toast opacity', 'toast-opacity', 40, 100, 5, '%', 100],
+          ] as const).map(([key, arLabel, enLabel, testId, min, max, step, unit, shipped]) => (
+            <label className="field" key={key}>
+              <span>
+                {ar ? arLabel : enLabel} — {(theme.shape as any)[key] ?? shipped}{unit}
+                <button type="button" className="theme-reset" onClick={() => setShape({ [key]: shipped } as any)} data-testid={`${testId}-reset`}>
+                  {ar ? 'افتراضي' : 'Default'}
+                </button>
+              </span>
+              <Slider min={min} max={max} step={step} value={(theme.shape as any)[key] ?? shipped} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
+            </label>
+          ))}
+          <label className="field">
+            <span>{ar ? 'خط شريط التراجع' : 'Toast font'}</span>
+            <span data-testid="toast-font" className="pick-slot">
+              <Pick
+                ariaLabel={ar ? 'خط شريط التراجع' : 'Toast font'}
+                value={String(theme.shape.undoFont ?? 0)}
+                onChange={(v) => setShape({ undoFont: Number(v) } as any)}
+                options={FONT_STACKS.map((f, i) => ({ value: String(i), label: ar ? f.labelAr : f.labelEn }))}
+              />
+            </span>
+          </label>
+          <p className="hint">
+            {ar
+              ? 'الشريط بيظهر لما تغيّر حاجة. الألوان التلاتة في القايمة اللي فوق (شريط التراجع)، والباقي هنا.'
+              : 'The toast appears whenever a change lands. Its three colours are in the list above (Undo toast); the rest are here.'}
+          </p>
+        </div>
         {([
           ['btnH', 'طول الأزرار', 'Button height', 'btn-h'],
           ['fieldH', 'طول حقول الكتابة', 'Field height', 'field-h'],

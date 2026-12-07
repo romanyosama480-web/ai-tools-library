@@ -541,3 +541,31 @@ LIVE-ASSETS matching this build.
   sw a66e46dc5767. Rollback deb6b511 (r82).
 - Noticed, not touched: the English gate card is 26px taller than the Arabic one because the
   English paragraph is longer. Pre-existing, and it is the copy, not the toast.
+
+## r85 — the undo toast is the owner's to style
+
+- Eight controls under Admin → Look: three colours as tokens (undoBg/undoFg/undoEdge) and five
+  shape knobs (corners 0-32px, text size 11-20px, shadow strength 0-3, opacity 40-100%, font).
+  Every default is the shipped gold, so nothing moves until one is touched; every control has a
+  Default button, the three colours included.
+- Proven through the real controls as the owner on the emulator build, measuring the real toast
+  raised by a real change: corners 14→32→14, size 13→20→13, shadow .16/6/20 → .48/18/60 → back,
+  opacity 1→.4→1, surface, text, edge and font each moved and returned. tests/toast-controls.mjs
+  TOAST-CONTROLS-PASS; it fails the run on a control that moves nothing or a reset that misses.
+- Real defect fixed: the shared Btn dropped every extra attribute, so panel hooks written as
+  data-testid never reached the page. It now forwards them.
+- Deploy r85, deployment d10b691f, assets index-Ce0yPBI0.js / index-C82OyHel.css, sw 1de345590002,
+  rollback 6c3974ff (r84).
+
+## r86 — the language switch names the language it switches to
+
+- The Arabic page offers "English"; the English page offers "عربي". The visible text is the
+  accessible name, and the button carries lang="en" / lang="ar" so a screen reader says it in the
+  right language. One component (the top bar), so every page and both languages follow.
+- The English sweep now allows Arabic inside [data-lang-switch] and nothing else: naming the
+  language in its own script is the rule, and the exemption is one element, documented in the test.
+- Live, signed out, fresh worker: AR shows English (lang=en), EN shows عربي (lang=ar), name equals
+  visible text in both, dir follows. tests/live-lang-switch.mjs LANG-SWITCH-PASS. Captures
+  lang-gate-ar.png, lang-gate-en.png.
+- Deploy r86, deployment 23028b9a, assets index-OT1sUDMm.js / index-C82OyHel.css, sw 41f561e868e6,
+  rollback d10b691f (r85).

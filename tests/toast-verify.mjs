@@ -28,14 +28,14 @@ const shot = async (n) => p.screenshot({ path: `/downloads/toast-clean-${n}.png`
 await shot('en-home');
 await p.evaluate(() => { location.hash = '#/t/1'; }); await wait(1100); await stamp('tool page for shot'); await shot('en-tool');
 // a language switch is not a change any more: it must not show the toast (see tests/undo-lang.mjs)
-await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => ['EN', 'Arabic', 'عربي'].includes((y.textContent || '').trim())); if (x) x.click(); });
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => ['EN', 'Arabic', 'عربي', 'English'].includes((y.textContent || '').trim())); if (x) x.click(); });
 await wait(400); await stamp('after a language switch, which is not a change +0.4s');
 await wait(2600); await stamp('+3s after change');
 await wait(4000); await stamp('+7s after change');
 await p.evaluate(() => { location.hash = '#/'; }); await wait(1200); await stamp('arabic home after change cleared');
 await shot('ar-home');
 // back to English, wait for the toast to clear, then my list
-await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => ['EN', 'Arabic', 'عربي'].includes((y.textContent || '').trim())); if (x) x.click(); });
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find((y) => ['EN', 'Arabic', 'عربي', 'English'].includes((y.textContent || '').trim())); if (x) x.click(); });
 await wait(7200);
 await p.evaluate(() => { location.hash = '#/mine'; }); await wait(1200); await stamp('my list for shot'); await shot('en-mine');
 console.log(JSON.stringify(log, null, 1));

@@ -6,15 +6,18 @@ export function Btn({
   kind = 'primary',
   disabled,
   type = 'button',
+  ...rest
 }: {
   children: React.ReactNode;
   onClick?: () => void;
   kind?: 'primary' | 'ghost' | 'danger';
   disabled?: boolean;
   type?: 'button' | 'submit';
-}) {
+} & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled'>) {
+  // Every attribute reaches the button: the panel tags its controls with data-testid so a test
+  // can find the exact control it is proving, and dropping those silently made the hooks dead.
   return (
-    <button type={type} className={`btn btn-${kind}`} onClick={onClick} disabled={disabled}>
+    <button {...rest} type={type} className={`btn btn-${kind}`} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   );

@@ -75,7 +75,19 @@ function TopBar({ lang, onLang, query, setQuery, onSearch, minimal }: {
         </form>
         )}
         <div className="appbar-actions">
-          <button type="button" className="lang" onClick={onLang}>{lang === 'ar' ? 'EN' : 'Arabic'}</button>
+          {/* The switch names the language it takes you to, written in that language: an English
+              page offers "عربي", an Arabic page offers "English". The visible text is the
+              accessible name, and the lang attribute tells a screen reader how to say it. */}
+          <button
+            type="button"
+            className="lang"
+            onClick={onLang}
+            lang={lang === 'ar' ? 'en' : 'ar'}
+            data-lang-switch={lang === 'ar' ? 'en' : 'ar'}
+            data-testid="lang-switch"
+          >
+            {lang === 'ar' ? 'English' : 'عربي'}
+          </button>
         </div>
       </div>
     </header>

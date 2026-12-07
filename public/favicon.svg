@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 78" role="img" aria-label="EAI World">
   <style>
     .t1, .t2, .t3 { fill: #111113; }
-    .t4 { fill: #5C1C14; }
+    .t4 { fill: #173A28; }
     @media (prefers-color-scheme: dark) { .t1, .t2, .t3 { fill: #ECE5DE; } }
   </style>
   <g transform="rotate(45 39 39)">

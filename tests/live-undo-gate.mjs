@@ -30,7 +30,7 @@ const watchPill = async (ms) => {
   return seen;
 };
 const langButton = () => page.evaluate(() => {
-  const b = [...document.querySelectorAll('button')].find((x) => ['EN', 'Arabic', 'عربي'].includes((x.textContent || '').trim()) && x.getBoundingClientRect().width > 0);
+  const b = [...document.querySelectorAll('button')].find((x) => ['EN', 'Arabic', 'عربي', 'English'].includes((x.textContent || '').trim()) && x.getBoundingClientRect().width > 0);
   if (!b) return null;
   b.click();
   return (b.textContent || '').trim();

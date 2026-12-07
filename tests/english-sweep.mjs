@@ -57,6 +57,9 @@ const scan = () => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
     const box = el.getBoundingClientRect();
     if (!box.width && !box.height) continue;
+    // The language switch is the one place Arabic belongs in English mode: it names the language
+    // it takes you to, in that language (owner's rule). Everything else stays English.
+    if (el.closest('[data-lang-switch]')) continue;
     hits.push({ chrome: !!el.closest('header, aside, nav, .rail, .app-header'), tag, cls: String(el.className || '').slice(0, 46), testid: el.getAttribute('data-testid') || '', text: own.slice(0, 70) });
   }
   const text = (document.body.innerText || '');
@@ -151,7 +154,7 @@ await page.waitForSelector('.field, .lib-meta', { timeout: 40000 });
 await wait(600);
 const toArabic = await page.evaluate(() => {
   const opts = [...document.querySelectorAll('button,[role=radio],li,label')]
-    .filter((b) => b.getBoundingClientRect().width > 0 && /العربية|Arabic/i.test(b.textContent || ''));
+    .filter((b) => b.getBoundingClientRect().width > 0 && /العربية|Arabic|عربي/i.test(b.textContent || ''));
   const el = opts[0];
   if (el) { el.click(); return (el.textContent || '').trim().slice(0, 24); }
   return false;

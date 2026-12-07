@@ -43,7 +43,10 @@ export type TokenKey =
   | 'ctlSurface' | 'ctlLine' | 'ctlText' | 'ctlHover' | 'ctlSelected' | 'ctlMark' | 'ctlBackdrop'
   // Area tokens: one surface at a time, so the header can differ from the cards without
   // repainting the whole site to get there.
-  | 'headerBg' | 'railBg' | 'cardBg' | 'fieldBg';
+  | 'headerBg' | 'railBg' | 'cardBg' | 'fieldBg'
+  // The undo toast: its own surface, ink and edge, so the owner can colour it without
+  // repainting anything else. The shipped values are the gold the owner picked.
+  | 'undoBg' | 'undoFg' | 'undoEdge';
 
 // A token is a family+shade pair, or a free hex the owner types, or (for the logo
 // tiles) a promise to follow the logo ink so it flips with the theme.
@@ -76,7 +79,9 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   logo1: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الأول', labelEn: 'Tile one' },
   logo2: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الثاني', labelEn: 'Tile two' },
   logo3: { family: 'black', shade: '900', followInk: true, labelAr: 'المربع الثالث', labelEn: 'Tile three' },
-  logo4: { family: 'red', shade: '800', labelAr: 'المربع الرابع', labelEn: 'Tile four' },
+  // The fourth tile is the site's own green, not a red of its own: the mark carries the same
+  // brand colour as everything else (owner's call, Dec 2026).
+  logo4: { family: 'green', shade: '800', labelAr: 'المربع الرابع', labelEn: 'Tile four' },
   headerBg: { family: 'white', shade: '50', labelAr: 'خلفية الهيدر', labelEn: 'Header surface' },
   railBg: { family: 'white', shade: '50', labelAr: 'خلفية القايمة الجانبية', labelEn: 'Sidebar surface' },
   cardBg: { family: 'white', shade: '50', labelAr: 'خلفية البطاقات واللوحات', labelEn: 'Card surface' },
@@ -88,6 +93,11 @@ export const DEFAULT_TOKENS: Record<TokenKey, TokenSpec> = {
   ctlSelected: { family: 'yellow', shade: '100', labelAr: 'العنصر المختار', labelEn: 'Selected item' },
   ctlMark: { family: 'green', shade: '800', labelAr: 'السهم والعلامة', labelEn: 'Arrow and check' },
   ctlBackdrop: { family: 'black', shade: '900', labelAr: 'خلفية المودال', labelEn: 'Dialog backdrop' },
+  // The toast's shipped gold, exactly as the owner approved it. Kept as free hex values so the
+  // site's own default is the colour he chose and not the nearest shade in a scale.
+  undoBg: { family: 'brown', shade: '100', hex: '#F6ECD3', labelAr: 'خلفية شريط التراجع', labelEn: 'Undo toast surface' },
+  undoFg: { family: 'brown', shade: '900', hex: '#3B2A1F', labelAr: 'نص شريط التراجع', labelEn: 'Undo toast text' },
+  undoEdge: { family: 'brown', shade: '200', hex: '#E2CE9C', labelAr: 'حدود شريط التراجع', labelEn: 'Undo toast edge' },
 };
 
 // Type faces and motion, named in the owner's terms. Every choice resolves to a
@@ -122,10 +132,10 @@ export type PageTokens = Record<string, Partial<Record<TokenKey, TokenSpec>>>;
 // Per-role type. Sizes are percentages of the shipped value (100 is the site as it is);
 // weights and tracking are 0 until the owner sets them, which is why the stylesheet can
 // stay completely inert at rest.
-export type Shape = { pages: PageOverrides; ctlLine: number; fieldLine: number; fieldRadius: number; btnH: number; fieldH: number; cardShadow: number; ctlShadow: number; cardRadius: number; cardLine: number; typeBody: number; typeSmall: number; typeLabel: number; typeButton: number; typeBadge: number; wBody: number; wSmall: number; wLabel: number; wHead: number; wButton: number; wBadge: number; trackHead: number; trackLabel: number; trackBadge: number; spacePage: number; spaceCard: number; spaceRow: number; spaceSection: number; spaceInner: number; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
+export type Shape = { undoRadius: number; undoSize: number; undoShadow: number; undoOpacity: number; undoFont: number; pages: PageOverrides; ctlLine: number; fieldLine: number; fieldRadius: number; btnH: number; fieldH: number; cardShadow: number; ctlShadow: number; cardRadius: number; cardLine: number; typeBody: number; typeSmall: number; typeLabel: number; typeButton: number; typeBadge: number; wBody: number; wSmall: number; wLabel: number; wHead: number; wButton: number; wBadge: number; trackHead: number; trackLabel: number; trackBadge: number; spacePage: number; spaceCard: number; spaceRow: number; spaceSection: number; spaceInner: number; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { ctlLine: 0, fieldLine: 0, fieldRadius: 0, btnH: 0, fieldH: 0, cardShadow: 0, ctlShadow: 0, cardRadius: 0, cardLine: 0, typeBody: 100, typeSmall: 100, typeLabel: 100, typeButton: 100, typeBadge: 100, wBody: 0, wSmall: 0, wLabel: 0, wHead: 0, wButton: 0, wBadge: 0, trackHead: 0, trackLabel: 0, trackBadge: 0, spacePage: 100, spaceCard: 100, spaceRow: 100, spaceSection: 100, spaceInner: 100, radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
+export const DEFAULT_SHAPE: Shape = { undoRadius: 14, undoSize: 13, undoShadow: 1, undoOpacity: 100, undoFont: 0, ctlLine: 0, fieldLine: 0, fieldRadius: 0, btnH: 0, fieldH: 0, cardShadow: 0, ctlShadow: 0, cardRadius: 0, cardLine: 0, typeBody: 100, typeSmall: 100, typeLabel: 100, typeButton: 100, typeBadge: 100, wBody: 0, wSmall: 0, wLabel: 0, wHead: 0, wButton: 0, wBadge: 0, trackHead: 0, trackLabel: 0, trackBadge: 0, spacePage: 100, spaceCard: 100, spaceRow: 100, spaceSection: 100, spaceInner: 100, radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -148,6 +158,7 @@ const VAR: Record<TokenKey, string> = {
   ctlHover: '--t-ctl-hover', ctlSelected: '--t-ctl-selected', ctlMark: '--t-ctl-mark',
   ctlBackdrop: '--t-ctl-backdrop',
   headerBg: '--t-header-bg', railBg: '--t-rail-bg', cardBg: '--t-card-bg', fieldBg: '--t-field-bg',
+  undoBg: '--pf-undo-bg', undoFg: '--pf-undo-fg', undoEdge: '--pf-undo-edge',
 };
 
 // Paint the document. Called on load, and again the moment the owner changes a
@@ -258,6 +269,22 @@ export function applyTheme(theme: Theme, pageId?: string): void {
   root.style.setProperty('--t-space-row', String((t.shape.spaceRow ?? 100) / 100));
   root.style.setProperty('--t-space-section', String((t.shape.spaceSection ?? 100) / 100));
   root.style.setProperty('--t-space-inner', String((t.shape.spaceInner ?? 100) / 100));
+  // The undo toast. These are absolute values whose defaults are exactly what the site ships,
+  // so a theme nobody touched paints the same gold it always did, and each control below moves
+  // only the toast.
+  const undoRadius = num((t.shape as any).undoRadius, DEFAULT_SHAPE.undoRadius);
+  const undoSize = num((t.shape as any).undoSize, DEFAULT_SHAPE.undoSize);
+  const undoShadow = num((t.shape as any).undoShadow, DEFAULT_SHAPE.undoShadow);
+  const undoOpacity = num((t.shape as any).undoOpacity, DEFAULT_SHAPE.undoOpacity);
+  const undoFont = FONT_STACKS[num((t.shape as any).undoFont, DEFAULT_SHAPE.undoFont)] || FONT_STACKS[0];
+  root.style.setProperty('--pf-undo-radius', `${undoRadius}px`);
+  root.style.setProperty('--pf-undo-size', `${undoSize}px`);
+  root.style.setProperty('--pf-undo-alpha', String(Math.max(0, Math.min(1, undoOpacity / 100))));
+  root.style.setProperty('--pf-undo-font', undoFont.text);
+  root.style.setProperty(
+    '--pf-undo-shadow',
+    undoShadow <= 0 ? 'none' : `0 ${Math.round(6 * undoShadow)}px ${Math.round(20 * undoShadow)}px rgba(122, 90, 6, ${Math.min(0.5, 0.16 * undoShadow).toFixed(3)})`,
+  );
   // Page width and shadow depth: two more things the owner decides, not the stylesheet.
   const container = typeof t.shape.container === 'number' ? t.shape.container : DEFAULT_SHAPE.container;
   const shadow = typeof t.shape.shadow === 'number' ? t.shape.shadow : DEFAULT_SHAPE.shadow;
