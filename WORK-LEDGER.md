@@ -322,3 +322,13 @@ flags are inline text links, deliberately unpadded).
 - The two admin suites pass each on its own but not chained in one emulator session (the second times out after the first leaves a saved theme behind). Run each in its own `emulators:exec`.
 - Pushed e4e0703 (67d1c37..e4e0703) with the deploy key. Pages rebuilt: https://romanyosama480-web.github.io/ai-tools-library/ serves index-BXyDaVIW.js / index-DQREn5GI.css, no gate, no admin link, explore 40 cards of 1180, admin route shows the Arabic "not enabled on this copy" notice, zero 4xx responses.
 - Production r64 deployed from the same tree: index-DrpW2frf.js / index-DQREn5GI.css, sw 0f7ae82910ee, deployment f450fbea, rollback d47de3c0 (r62).
+
+## QA account removed, card links given a 44px band (2026-12-07 14:17)
+
+- QA member eaiqa1234@euploading.com deleted from Firebase Auth (project eai-world-82750, uid 1d1Ih0JehLWSNHeudJowIGtKVPN2). A password-reset code read from its own mailbox signed it in, then `accounts:delete`; signing in afterwards fails with INVALID_LOGIN_CREDENTIALS. It had no `members/{uid}` and no `users/{uid}` document, so nothing is left in Firestore. No standing test account remains: each future gate round gets a throwaway account that is deleted when the round ends.
+- public/tools.json stays deleted, by the owner's decision relayed through Main.
+- Card links: at 320, 360 and 768 the flagged items were `a.tcard-name` (24px), `a.lib-name` (24px), `a` inside `.lib-meta` (21px) and `a` inside `.lib-src` (24px). They now carry `padding-block: 12px; margin-block: -12px` below 1100px, so the pressable band is 44px or more while the line box keeps its height.
+  - Before -> after, flagged items per viewport and language: home 36 -> 0, explore 106 -> 0, models 3 -> 0, at 320, 360 and 768.
+  - Page scroll height and every `main ol > li` rectangle are byte-identical before and after at all three widths in both languages (320: 7197/15020/11872 ar, 7755/16043/12516 en; 360: 7142/13633/11346 ar, 7468/15034/12035 en; 768: 3826/7229/9505 ar, 4037/7857/9825 en).
+  - device-matrix.mjs: MATRIX-COUNT 0, the first fully clean run.
+- Pushed 3ce691b. Mirror serves index-NvNkQhGe.js / index-BBAc1qgJ.css. Production r65: index-4ccxEB4X.js / index-BBAc1qgJ.css, sw f14de700a3d1, deployment 382513c8, rollback f450fbea (r64).
