@@ -390,3 +390,15 @@ flags are inline text links, deliberately unpadded).
 - Regression: device-matrix.mjs MATRIX-COUNT 0 on the same tree.
 - Pushed 415aba8. Production r75: index-Bw_u1jGc.js / index-ihdrG_Ey.css, sw c110ea01e415, deployment dc21da43, rollback 37ea9254 (r74). Live check after deploy: gate renders, both email rows toggle, zero page errors.
 - Still owed: the rest of S4 (controls and dividers beyond the three existing controls), the rest of S3 (field height and the chips, once a harness can reach their pages), S5 elevation, then per-page colours.
+
+
+## S5 elevation, and field height proved (2026-12-07 20:56)
+
+- S5: `ظل الكروت` / card elevation and `ظل الأزرار` / control elevation, each 0-3, each "زي ما هو" at 0, each behind the engine's flag so no surface gains a shadow at rest. The tint is the cards' own navy (8,21,46) rather than plain black, so a raised card still looks like this site instead of a generic drop shadow.
+- S3 finished: field height is back, and this time it has a page it can be proved on. The admin content tab renders real `.field input` elements through SchemaBuilder, which is what was missing last run.
+- tests/elevation.mjs: card shadow moves from the shipped two-layer navy shadow to `rgba(8,21,46,0.21) 0 12px 42px` and back exactly; control shadow the same. ELEV-PASS.
+- tests/sizes.mjs now has both rows: a real button 36px -> 64px -> 36px, and a real field `auto` -> 64px -> `auto`. SIZE-PASS.
+- Chips deliberately got no height control: the status chips in my list are buttons, and any height control under 44px would break the site's own tap-target rule.
+- Regression on both trees: device-matrix.mjs MATRIX-COUNT 0.
+- Pushed a19845e (r76) and 4831e4c (r77). Production r76: index-xcjDBEnH.js / index-CLzf_2Ef.css, sw aa85edd54e65, deployment c168a5fd, rollback dc21da43. Production r77: index-DR1UsFR5.js / index-Bm0YkCLQ.css, sw 47bc0cedb5b2, deployment ea7e25ac, rollback c168a5fd (r76). Live check after each deploy: gate renders, both email rows toggle, zero page errors.
+- Left in the sequence: the rest of S4 (border and radius for controls and dividers beyond the three existing controls), then per-page colours.
