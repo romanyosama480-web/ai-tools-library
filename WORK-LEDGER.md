@@ -295,3 +295,11 @@ flags are inline text links, deliberately unpadded).
 - Password: saved in the vault as "EAI World QA member (eaiqa1234@euploading.com)", agent entry, site eai-world.pages.dev. Do not print it.
 - Verification: email verified through the Firebase link from the QA mailbox.
 - The user has not been told it exists yet; Main owns that. If it is removed, remove the vault entry too.
+
+## Mirror push (state at 2026-12-07 13:16)
+
+- Mirror build verified from a clean directory: /tmp/dist-mirror2 (index-BMJ3wR8r.js). No login gate, 40 cards on explore, no admin link, and zero hits for the owner address in the bundle.
+- Push blocked: `git push origin main` fails with "could not read Username for 'https://github.com'". No git credential or PAT on the box; the vault's "GitHub login" entry is a website login, not a push credential.
+- Unblock: a GitHub PAT saved into that vault entry's password field, or Main's go-ahead to mint one in the browser, or the owner pushes. Then: `git push origin main` (79 commits ahead of origin/main = 6a89fc0), watch the deploy-pages workflow, verify https://romanyosama480-web.github.io/ai-tools-library/ serves the new bundle.
+- The Pages workflow rebuilds the mirror from source on every push to main, so the mirror tracks production without a manual step.
+- Production at time of writing: r62, deployment d47de3c0, rollback 691c34c9 (r61).
