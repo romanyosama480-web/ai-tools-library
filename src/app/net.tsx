@@ -275,8 +275,10 @@ export async function guarded<T>(p: Promise<T>, ms = 8000): Promise<T> {
   }
 }
 
-const timeOf = (ts: number) =>
-  new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+// The clock follows the language: Arabic numerals in Arabic, Latin numerals in English.
+// A banner is the one place a stray Arabic-Indic digit would land in an English sentence.
+const timeOf = (ts: number, lang: 'ar' | 'en') =>
+  new Date(ts).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
 
 /** The strip at the top of the app: offline, weak connection, back online, or writes waiting. */
 export function NetBanner({ lang }: { lang: 'ar' | 'en' }) {
@@ -294,8 +296,8 @@ export function NetBanner({ lang }: { lang: 'ar' | 'en' }) {
     tone = 'off';
     text =
       lang === 'ar'
-        ? `مفيش اتصال بالإنترنت. اللي بتشوفه نسخة محفوظة على جهازك${lastOkAt ? ` من ${timeOf(lastOkAt)}` : ''}، وأي تغيير بتعمله بيتحفظ هنا وهيتزامن أول ما الشبكة ترجع.`
-        : `You are offline. You are reading a copy saved on this device${lastOkAt ? ` from ${timeOf(lastOkAt)}` : ''}; changes are kept here and will sync when the connection returns.`;
+        ? `مفيش اتصال بالإنترنت. اللي بتشوفه نسخة محفوظة على جهازك${lastOkAt ? ` من ${timeOf(lastOkAt, lang)}` : ''}، وأي تغيير بتعمله بيتحفظ هنا وهيتزامن أول ما الشبكة ترجع.`
+        : `You are offline. You are reading a copy saved on this device${lastOkAt ? ` from ${timeOf(lastOkAt, lang)}` : ''}; changes are kept here and will sync when the connection returns.`;
   } else if (justBack) {
     tone = 'ok';
     text = lang === 'ar' ? 'رجعت الشبكة. بنحدّث البيانات.' : 'Back online. Refreshing the data.';
