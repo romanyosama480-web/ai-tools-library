@@ -303,3 +303,11 @@ flags are inline text links, deliberately unpadded).
 - Unblock: a GitHub PAT saved into that vault entry's password field, or Main's go-ahead to mint one in the browser, or the owner pushes. Then: `git push origin main` (79 commits ahead of origin/main = 6a89fc0), watch the deploy-pages workflow, verify https://romanyosama480-web.github.io/ai-tools-library/ serves the new bundle.
 - The Pages workflow rebuilds the mirror from source on every push to main, so the mirror tracks production without a manual step.
 - Production at time of writing: r62, deployment d47de3c0, rollback 691c34c9 (r61).
+
+## Mirror push, second attempt (2026-12-07 13:19)
+
+- Credential: an SSH deploy key with write access on romanyosama480-web/ai-tools-library, label "instinct mirror deploy (write)", ed25519, added through the GitHub UI after a sudo email code read from his Gmail. Chosen over a fine-grained PAT because a PAT would have to be read off the screen into my context to reach the vault; the deploy key's private half never leaves this box (/tmp/gh_deploy, sandbox only, not durable).
+- Push now authenticates. It is rejected for divergence, not permission: the remote is 33 commits ahead (nightly link checks plus an auth/rules line: "no access before the email is confirmed", admin accounts summary, personal settings). Merging produces 15 conflicts in firestore.rules, src/app/store.tsx, src/auth/index.ts, src/config/appConfig.ts, src/data/roles.ts, src/i18n.ts, src/pages/account.tsx, src/pages/admin.tsx, src/pages/personalize.tsx, src/site/App.tsx, src/site/data/platform.ts, src/site/pages/settings.tsx, src/styles.css, src/ui/authicons.tsx, tests/rules.test.mjs.
+- Merge aborted; tree clean at 780f61a. Nothing published.
+- Decision needed from Main: merge the two lines and re-verify everything, or publish the mirror from a separate branch/repo that cannot collide with the nightly line.
+- If the deploy key is removed from the repo, delete /tmp/gh_deploy too.
