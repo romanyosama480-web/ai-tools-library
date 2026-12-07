@@ -1377,3 +1377,24 @@ html[data-motion='quiet'] .btn {
 .sld-thumb { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--t-surface); border: 2px solid var(--t-brand); box-shadow: 0 1px 4px rgba(0, 0, 0, .2); transform: translateY(-50%); pointer-events: none; }
 .sld:focus-visible { outline: none; }
 .sld:focus-visible .sld-track { outline: 2px solid var(--t-brand2); outline-offset: 4px; }
+
+/* Owner dashboard blocks: order and visibility, both chosen in the panel. */
+.admin-blocks { display: flex; flex-direction: column; gap: 14px; }
+.admin-blocks > * { margin-block: 0 !important; }
+.admin-blocks > [data-block] { order: var(--t-ord, 0); }
+.admin-blocks > [data-block='counts'] { --t-ord: var(--t-ord-counts, 0); }
+.admin-blocks > [data-block='doors'] { --t-ord: var(--t-ord-doors, 1); }
+.admin-blocks > [data-block='defaults'] { --t-ord: var(--t-ord-defaults, 2); }
+html[data-hide~='counts'] .admin-blocks > [data-block='counts'],
+html[data-hide~='doors'] .admin-blocks > [data-block='doors'],
+html[data-hide~='defaults'] .admin-blocks > [data-block='defaults'] { display: none !important; }
+.theme-layout { margin-top: 16px; }
+.theme-layout h3 { margin: 0 0 4px; font-size: 15px; }
+.theme-layout-rows { display: grid; gap: 8px; margin-top: 10px; }
+.theme-layout-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.theme-layout-row > span { flex: 1 1 140px; font-size: 14px; }
+.theme-layout-row button { min-width: 34px; }
+
+/* The look pane stays mounted so unsaved edits survive a tab switch, but it must be truly
+   out of the page when another tab is open (the hidden attribute is not enough). */
+.look-pane[data-active='no'] { display: none !important; }

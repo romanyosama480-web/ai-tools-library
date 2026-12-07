@@ -104,8 +104,10 @@ export function AdminPage() {
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <Notice tone="error">{err}</Notice>}
 
+      {tab === 'overview' && (
+        <div className="admin-blocks" data-testid="admin-blocks">
       {tab === 'overview' && counts && (
-        <div className="panel counts" data-testid="user-counts">
+        <div className="panel counts" data-testid="user-counts" data-block="counts">
           <h2>{lang === 'ar' ? 'ملخص الحسابات' : 'Accounts summary'}</h2>
           <div className="count-grid">
             <div><strong data-testid="count-total">{counts.total}</strong><span>{lang === 'ar' ? 'إجمالي المسجلين' : 'Total registered'}</span></div>
@@ -118,7 +120,7 @@ export function AdminPage() {
       )}
 
       {tab === 'overview' && (
-        <div className="admin-quick" data-testid="admin-quick">
+        <div className="admin-quick" data-testid="admin-quick" data-block="doors">
           {([
             { id: 'look' as AdminTab, ar: 'الشكل والألوان', en: 'Look and colours',
               arNote: 'ألوان الموقع والشعار والخطوط والمقاسات، وكل حاجة الزوار بيشوفوها.',
@@ -139,7 +141,7 @@ export function AdminPage() {
       )}
 
       {tab === 'overview' && isFullOwner && (
-        <div className="panel" data-testid="site-defaults">
+        <div className="panel" data-testid="site-defaults" data-block="defaults">
           <h2>{lang === 'ar' ? 'إعدادات الموقع (بتأثر على كل الزوار)' : 'Site settings (affect every visitor)'}</h2>
           <Select
             label={t('defaultLanguage')}
@@ -150,7 +152,15 @@ export function AdminPage() {
         </div>
       )}
 
-      {tab === 'look' && isFullOwner && <ThemeEditor />}
+        </div>
+      )}
+
+      {/* Mounted once and kept alive: switching tabs used to throw away unsaved theme edits. */}
+      {isFullOwner && (
+        <div className="look-pane" data-active={tab === 'look' ? 'yes' : 'no'} data-testid="look-pane">
+          <ThemeEditor />
+        </div>
+      )}
 
       {tab === 'content' && (
         <>

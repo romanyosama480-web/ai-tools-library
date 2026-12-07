@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import { applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
+import { applyTheme, colorOf, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -78,6 +78,12 @@ const AREA_GROUPS: { id: string; ar: string; en: string; sets: GroupSet[] }[] = 
 // Admin → theme. The owner picks, for any single thing on the site, any shade of
 // any of the eight families, or any colour at all with the free picker. The whole
 // app repaints live, and one save makes it the theme every visitor gets.
+const LAYOUT_BLOCKS = [
+  { id: 'counts', ar: 'ملخص الحسابات', en: 'Accounts summary' },
+  { id: 'doors', ar: 'كروت الأقسام', en: 'Section cards' },
+  { id: 'defaults', ar: 'إعدادات الموقع', en: 'Site settings' },
+];
+
 export function ThemeEditor() {
   const { lang } = useStore();
   const ar = lang === 'ar';
@@ -464,6 +470,49 @@ export function ThemeEditor() {
           <Switch checked={theme.shape.surfaces !== false}
             onChange={(v) => setShape({ surfaces: v })} label={ar ? 'حركة البطاقات واللوحات' : 'Card and panel motion'} testId="shape-surfaces" />
         </label>
+      </div>
+
+      <div className="theme-layout" data-testid="theme-layout">
+        <h3>{ar ? 'ترتيب الصفحة' : 'Page order'}</h3>
+        <p className="hint">
+          {ar
+            ? 'رتّب بلوكات لوحة المالك زي ما تحب، أو خبّي اللي مش محتاجه دلوقتي. الترتيب بيتحفظ مع التصميم.'
+            : 'Reorder the owner dashboard blocks, or hide the ones you do not need right now. The order saves with the theme.'}
+        </p>
+        <div className="theme-layout-rows">
+          {LAYOUT_BLOCKS.map((b) => {
+            const order = String(theme.shape.order ?? DEFAULT_SHAPE.order).split(',').filter(Boolean);
+            const hidden = String(theme.shape.hidden ?? '').split(',').filter(Boolean);
+            const pos = order.indexOf(b.id);
+            const isHidden = hidden.includes(b.id);
+            return (
+              <div className="theme-layout-row" key={b.id} data-hidden={isHidden ? 'yes' : 'no'}>
+                <span>{ar ? b.ar : b.en}</span>
+                <button type="button" className="btn btn-ghost" disabled={pos <= 0}
+                  onClick={() => {
+                    const next = order.slice();
+                    const j = next.indexOf(b.id);
+                    if (j > 0) { next.splice(j, 1); next.splice(j - 1, 0, b.id); }
+                    setShape({ order: next.join(',') });
+                  }}
+                  data-testid={`lay-up-${b.id}`} aria-label={ar ? 'اطلع' : 'Move up'}>↑</button>
+                <button type="button" className="btn btn-ghost" disabled={pos < 0 || pos >= order.length - 1}
+                  onClick={() => {
+                    const next = order.slice();
+                    const j = next.indexOf(b.id);
+                    if (j >= 0 && j < next.length - 1) { next.splice(j, 1); next.splice(j + 1, 0, b.id); }
+                    setShape({ order: next.join(',') });
+                  }}
+                  data-testid={`lay-down-${b.id}`} aria-label={ar ? 'انزل' : 'Move down'}>↓</button>
+                <button type="button" className="btn btn-ghost"
+                  onClick={() => setShape({ hidden: (isHidden ? hidden.filter((x) => x !== b.id) : [...hidden, b.id]).join(',') })}
+                  data-testid={`lay-hide-${b.id}`} aria-pressed={isHidden}>
+                  {isHidden ? (ar ? 'إظهار' : 'Show') : (ar ? 'إخفاء' : 'Hide')}
+                </button>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <div className="row theme-actions">

@@ -109,10 +109,10 @@ export const LEVELS = [
   { labelAr: 'حيوية', labelEn: 'Lively', m: 1.45 },
 ];
 
-export type Shape = { radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number };
+export type Shape = { radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100 };
+export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '' };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -191,6 +191,11 @@ export function applyTheme(theme: Theme): void {
   root.style.setProperty('--t-move', `${Math.round(8 * mult)}px`);
   root.dataset.motion = theme.shape.surfaces === false ? 'quiet' : 'full';
   root.dataset.motionLevel = String(levelIdx);
+  const orderIds = String(theme.shape.order ?? DEFAULT_SHAPE.order).split(',').map((x) => x.trim()).filter(Boolean);
+  orderIds.forEach((id, i) => root.style.setProperty(`--t-ord-${id}`, String(i)));
+  const hiddenIds = String(theme.shape.hidden ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+  if (hiddenIds.length) root.setAttribute('data-hide', hiddenIds.join(' '));
+  else root.removeAttribute('data-hide');
 }
 
 // Keeps the old --eai-* names working while pages migrate to the --t-* names.

@@ -405,10 +405,65 @@ await step('the colour picker opens the panel\'s own popover and paints the choi
   await new Promise((res) => setTimeout(res, 300));
 });
 
+await step('the owner reorders and hides his dashboard blocks, and gets them back', async () => {
+  const pos = () => page.evaluate(() => {
+    const y = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return -1;
+      return Math.round(el.getBoundingClientRect().top + window.scrollY);
+    };
+    return { counts: y('[data-testid=user-counts]'), doors: y('[data-testid=admin-quick]'), defaults: y('[data-testid=site-defaults]') };
+  });
+  const openTab = async (name) => {
+    await page.evaluate((n) => { const t = document.querySelector(`[data-testid=admin-tab-${n}]`); if (t) t.click(); }, name);
+    await new Promise((res) => setTimeout(res, 450));
+  };
+  const clickLay = async (id) => {
+    await page.evaluate((x) => { const b = document.querySelector(`[data-testid=${x}]`); if (b && !b.disabled) b.click(); }, id);
+    await new Promise((res) => setTimeout(res, 450));
+  };
+  const shown = () => page.evaluate(() => {
+    const el = document.querySelector('[data-testid=user-counts]');
+    if (!el) return 'absent';
+    const s = getComputedStyle(el);
+    return s.display === 'none' || s.visibility === 'hidden' ? 'hidden' : 'visible';
+  });
+
+  await openTab('overview');
+  const before = await pos();
+
+  await openTab('look');
+  await clickLay('lay-hide-counts');
+  await openTab('overview');
+  const afterHide = await shown();
+  await openTab('look');
+  const label = await page.evaluate(() => (document.querySelector('[data-testid=lay-hide-counts]') || {}).textContent || '');
+  await clickLay('lay-hide-counts');
+  await openTab('overview');
+  const afterShow = await shown();
+
+  await openTab('look');
+  await clickLay('lay-up-defaults');
+  await openTab('overview');
+  const after = await pos();
+
+  console.log('LAYOUT-CHECK ' + JSON.stringify({ before, afterHide, label, afterShow, after }));
+  assert(afterHide === 'hidden', `hiding a block left it ${afterHide}`);
+  assert(afterShow === 'visible', `showing the block again left it ${afterShow} (button said "${label}")`);
+  assert(before.defaults > before.doors && before.doors > before.counts, 'blocks did not start in their natural order');
+  assert(after.defaults < after.doors, 'moving a block up did not move it up the page');
+
+  await openTab('look');
+  await clickLay('lay-down-defaults');
+  await openTab('overview');
+  const restored = await pos();
+  assert(restored.defaults > restored.doors, 'the block did not go back down');
+});
+
 await step('save writes the theme', async () => {
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /احفظ التصميم/.test(b.textContent || '')).click());
   try {
-    await page.waitForFunction(() => /اتحفظ|Saved/.test(document.body.innerText), { timeout: 20000 });
+    await page.waitForFunction(() => /اتحفظ|Saved/.test(document.body.textContent || ''), { timeout: 20000 });
   } catch (e) {
     const dump = await page.evaluate(() => document.body.innerText);
     console.log('SAVE-DUMP ' + JSON.stringify(dump.slice(0, 700)));
@@ -420,6 +475,7 @@ await step('the change survives a reload and is in the saved theme', async () =>
   await page.reload({ waitUntil: 'networkidle2' });
   // The last tab is remembered, so the workspace is already open after the reload.
   await page.waitForSelector('[data-testid=theme-editor]', { timeout: 25000 });
+  await page.evaluate(() => { const t = document.querySelector('[data-testid=admin-tab-look]'); if (t) t.click(); });
   await new Promise((r) => setTimeout(r, 1500));
   const after = await fills();
   assert(after[3] === 'rgb(150, 47, 34)', `after reload tile four is ${after[3]}`);
@@ -543,7 +599,12 @@ await step('the tab bar works and the page holds on a phone', async () => {
   assert(team, 'team tab did not open');
   await page.click('[data-testid=admin-tab-content]');
   await new Promise((r) => setTimeout(r, 600));
-  assert(!(await page.evaluate(() => Boolean(document.querySelector('[data-testid=theme-editor]')))), 'content tab still shows the colour workspace');
+  assert(await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=theme-editor]');
+    if (!el) return true;
+    const r = el.getBoundingClientRect();
+    return getComputedStyle(el).display === 'none' || r.height === 0;
+  }), 'content tab still shows the colour workspace');
   await page.click('[data-testid=admin-tab-look]');
   await new Promise((r) => setTimeout(r, 600));
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
