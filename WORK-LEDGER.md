@@ -368,3 +368,14 @@ flags are inline text links, deliberately unpadded).
 - Regression: device-matrix.mjs MATRIX-COUNT 0 on the same tree, so nothing moved at rest across three widths, both languages and both themes.
 - Pushed f31918d. Production r73: index-DU-94Wh0.js / index-eJbuh39G.css, sw b72cf872fdda, deployment 38a48853, rollback b6e64a48 (r72). Live check on the real domain after the deploy: gate renders, both email rows still toggle, zero page errors.
 - Next in the sequence: S4 border and radius, then S3 component sizes, S5 elevation, then per-page colours.
+
+
+## S4 slice: the surfaces' own corners and borders (2026-12-07 20:41)
+
+- Corner radius, control corners and border weight already had controls. What was missing was the surface itself: the cards' corners and the cards' border.
+- Two controls, both absolute pixels, both 0 = "زي ما هو" (the stylesheet's own value), both behind the engine's data flag so no card is repainted until the owner sets one: card corners (`--t-card-radius`, 0-32px, applied to `.tcard`, `.lib-item`, `.file-group`, `.auth-card`) and card border (`--t-card-line`, 0-32px, on `.tcard` and `.lib-item`).
+- The radius and border rules carry `!important` because the card rules they override do.
+- tests/borders.mjs: card corners on `.lib-item` 0px -> 32px -> 0px; card border 1px -> 32px -> 1px. BORDER-PASS.
+- Regression: device-matrix.mjs MATRIX-COUNT 0 on the same tree.
+- Pushed f520b56. Production r74: index-C6EslRiQ.js / index-DxW573Db.css, sw 8a13a196d93b, deployment 37ea9254, rollback 38a48853 (r73). Live check after the deploy: gate renders, both email rows toggle, zero page errors.
+- Still owed in this sequence: S3 component sizes, S5 elevation, then per-page colours. Also still owed from earlier: the addemail panel's inline Arabic strings, and the account page not listing attached addresses.
