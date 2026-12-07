@@ -685,7 +685,7 @@ same source with the gate off.
 
 ## r90 - the double tap on a card body (deployed)
 
-Live: `index-*.js` / `index-*.css` as printed above, sw `df2e65a08e66`, deployment `61175b64`.
+Live: `index-CzNzl9hT.js` / `index-CHYBy_rX.css`, sw `df2e65a08e66`, deployment `61175b64`.
 Rollback: `530adc8a` (r89).
 
 Two taps anywhere on a card body open the tool; one tap does nothing; a drag or a scroll never
