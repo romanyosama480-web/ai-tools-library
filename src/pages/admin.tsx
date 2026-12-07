@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { roles, rosterCounts, type Counts, type Invite, type InviteRole, type Member } from '../data/roles';
 import { useStore } from '../app/store';
+import { appConfig } from '../config/appConfig';
 import { grantableRoles, roleLabels, type Role } from '../roles';
 import { Badge, Btn, ChoiceField, Notice, Pick, Spinner } from '../ui/kit';
 import { RequestsPanel, SchemaBuilder } from './personalize';
@@ -77,6 +78,17 @@ export function AdminPage() {
     reload();
   }, [reload]);
 
+  // A copy built without accounts (the public mirror) has no management at all. Say that
+  // plainly instead of showing a sign-in gate, which would read as a login problem.
+  if (!appConfig.features.accounts) {
+    return (
+      <Notice tone="plain">
+        {lang === 'ar'
+          ? 'الإدارة مش مفعّلة على النسخة دي من الموقع. النسخة العامة بتفتح المكتبة والأدلة بس، ومفيها حسابات ولا إدارة ولا تعديل. لو عايز تغيّر الشكل أو المحتوى، افتح نسخة الموقع الأساسية.'
+          : 'Management is not enabled on this copy of the site. The public copy opens the library and the guides only: no accounts, no admin, no editing. To change the look or the content, open the main site.'}
+      </Notice>
+    );
+  }
   if (!session) return <Notice tone="warn">{t('needAccount')}</Notice>;
   if (!isFullOwner && role !== 'partial_owner') return <Notice tone="warn">{t('needAccount')}</Notice>;
   if (busy) return <Spinner label={t('loading')} />;
