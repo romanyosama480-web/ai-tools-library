@@ -48,6 +48,30 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice
 await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 2 });
 const B = `http://127.0.0.1:${PORT}/`;
 
+// Drive the panel's own slider the way a person does: click the point on the track that
+// corresponds to the value. No native range input exists any more, by design.
+const setSlider = async (testid, value) => {
+  await page.evaluate((sel) => {
+    const el = document.querySelector(`[data-testid=${sel}]`);
+    if (el) el.scrollIntoView({ block: 'center' });
+  }, testid);
+  await new Promise((res) => setTimeout(res, 120));
+  const box = await page.evaluate((sel, val) => {
+    const el = document.querySelector(`[data-testid=${sel}]`);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const min = Number(el.getAttribute('aria-valuemin'));
+    const max = Number(el.getAttribute('aria-valuemax'));
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const frac = Math.min(1, Math.max(0, (val - min) / (max - min)));
+    const x = rtl ? r.right - 2 - frac * (r.width - 4) : r.left + 2 + frac * (r.width - 4);
+    return { x, y: r.top + r.height / 2, min, max };
+  }, testid, value);
+  if (!box) throw new Error(`no slider ${testid}`);
+  await page.mouse.click(box.x, box.y);
+  await new Promise((res) => setTimeout(res, 260));
+};
+
 await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
 await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
 // The email door lives on the create-account tab; the provider buttons are the default view.
@@ -250,12 +274,7 @@ await step('type faces, heading size and motion are real controls', async () => 
     el.remove();
     return out;
   });
-  const setRange = (sel, v) => page.evaluate((s, val) => {
-    const el = document.querySelector(s);
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    setter.call(el, String(val));
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-  }, sel, v);
+  const setRange = (sel, v) => setSlider(sel.replace(/^\[data-testid=/, '').replace(/\]$/, ''), v);
   const setSelect = async (sel, v) => {
     await page.evaluate((s) => { const h = document.querySelector(s); const b = h && h.querySelector('.pick-btn'); if (b) b.click(); }, sel);
     await new Promise((res) => setTimeout(res, 200));
@@ -410,15 +429,82 @@ await step('the change survives a reload and is in the saved theme', async () =>
   await page.screenshot({ path: '/downloads/admin-after-reload.png', clip: { x: 0, y: 0, width: 1440, height: 90 } });
 });
 
-await step('sliders mirror in Arabic and the ramp does not', async () => {
+await step('the slider is the site\'s own, mirrors in Arabic, and the ramp does not', async () => {
   const r = await page.evaluate(() => {
-    const el = document.querySelector('[data-testid=theme-editor] input[type=range]');
+    const el = document.querySelector('[data-testid=theme-editor] .sld');
     const grid = document.querySelector('.theme-matrix');
-    return { slider: getComputedStyle(el).direction, ramp: getComputedStyle(grid).direction, doc: document.documentElement.dir };
+    const native = document.querySelectorAll('[data-testid=theme-editor] input[type=range]').length;
+    const track = el.querySelector('.sld-track').getBoundingClientRect();
+    const fill = el.querySelector('.sld-fill').getBoundingClientRect();
+    return {
+      role: el.getAttribute('role'),
+      tabbable: el.getAttribute('tabindex'),
+      native,
+      slider: getComputedStyle(el).direction,
+      ramp: getComputedStyle(grid).direction,
+      doc: document.documentElement.dir,
+      // in RTL the fill must start at the right edge of the track
+      fillFromRight: Math.abs((track.right - fill.right)) < 2,
+      height: Math.round(el.getBoundingClientRect().height),
+    };
   });
+  console.log('SLIDER-CHECK ' + JSON.stringify(r));
+  assert(r.native === 0, 'a native range input is still in the panel');
+  assert(r.role === 'slider' && r.tabbable === '0', 'the slider is not a focusable slider');
+  assert(r.height >= 44, `the slider touch band is ${r.height}px`);
   assert(r.doc === 'rtl', 'page is not RTL');
   assert(r.slider === 'rtl', `slider direction is ${r.slider}`);
   assert(r.ramp === 'ltr', `ramp direction is ${r.ramp}`);
+  assert(r.fillFromRight, 'the fill does not start from the right edge in Arabic');
+});
+
+await step('the slider answers the keyboard', async () => {
+  const before = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=shape-radius]');
+    el.scrollIntoView({ block: 'center' });
+    el.focus();
+    return Number(el.getAttribute('aria-valuenow'));
+  });
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await new Promise((res) => setTimeout(res, 300));
+  const up = await page.evaluate(() => Number(document.querySelector('[data-testid=shape-radius]').getAttribute('aria-valuenow')));
+  await page.keyboard.press('End');
+  await new Promise((res) => setTimeout(res, 300));
+  const end = await page.evaluate(() => Number(document.querySelector('[data-testid=shape-radius]').getAttribute('aria-valuenow')));
+  await page.keyboard.press('Home');
+  await new Promise((res) => setTimeout(res, 300));
+  const home = await page.evaluate(() => Number(document.querySelector('[data-testid=shape-radius]').getAttribute('aria-valuenow')));
+  console.log('SLIDER-KEYS ' + JSON.stringify({ before, up, end, home }));
+  assert(up === before + 2, `two ArrowUp presses moved ${before} to ${up}`);
+  assert(end === 32, `End did not reach the maximum (${end})`);
+  assert(home === 0, `Home did not reach the minimum (${home})`);
+  await setSlider('shape-radius', 14);
+});
+
+await step('the slider follows a drag', async () => {
+  const box = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=shape-radius]');
+    el.scrollIntoView({ block: 'center' });
+    const r = el.getBoundingClientRect();
+    return { x: r.left, y: r.top + r.height / 2, w: r.width, before: Number(el.getAttribute('aria-valuenow')) };
+  });
+  await page.mouse.move(box.x + box.w * 0.5, box.y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.w * 0.2, box.y, { steps: 8 });
+  await page.mouse.up();
+  await new Promise((res) => setTimeout(res, 350));
+  const after = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid=shape-radius]');
+    const track = el.querySelector('.sld-track').getBoundingClientRect();
+    const fill = el.querySelector('.sld-fill').getBoundingClientRect();
+    return { now: Number(el.getAttribute('aria-valuenow')), fillW: Math.round(fill.width), trackW: Math.round(track.width) };
+  });
+  console.log('SLIDER-DRAG ' + JSON.stringify({ box, after }));
+  assert(after.now !== box.before, 'dragging the slider did not change the value');
+  const expected = Math.round((after.now / 32) * after.trackW);
+  assert(Math.abs(after.fillW - expected) <= 3, `the fill does not track the value (${after.fillW} vs ${expected})`);
+  await setSlider('shape-radius', 14);
 });
 
 await step('every block in the Arabic panel follows the panel alignment', async () => {
@@ -473,23 +559,15 @@ await step('page width and shadow depth reach the page', async () => {
   // the previous step leaves the page at phone width and on another tab; open the panel first
   await page.evaluate(() => { const t = document.querySelector('[data-testid=admin-tab-look]'); if (t) t.click(); });
   await new Promise((res) => setTimeout(res, 450));
-  const r = await page.evaluate(() => {
-    const setRange = (el, v) => {
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-      setter.call(el, String(v));
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    };
-    const c = document.querySelector('[data-testid=shape-container]');
-    const s = document.querySelector('[data-testid=shape-shadow]');
-    if (!c || !s) return { missing: true };
-    setRange(c, 1500); setRange(s, 3);
-    return {
-      containerVar: getComputedStyle(document.documentElement).getPropertyValue('--t-container').trim(),
-      shadowVar: getComputedStyle(document.documentElement).getPropertyValue('--t-shadow').trim(),
-    };
-  });
-  await new Promise((res) => setTimeout(res, 400));
+  const hasBoth = await page.evaluate(() => !!document.querySelector('[data-testid=shape-container]') && !!document.querySelector('[data-testid=shape-shadow]'));
+  assert(hasBoth, 'the new shape controls are not in the panel');
+  await setSlider('shape-container', 1500);
+  await setSlider('shape-shadow', 3);
+  const r = await page.evaluate(() => ({
+    containerVar: getComputedStyle(document.documentElement).getPropertyValue('--t-container').trim(),
+    shadowVar: getComputedStyle(document.documentElement).getPropertyValue('--t-shadow').trim(),
+  }));
+  await new Promise((res) => setTimeout(res, 300));
   const paint = await page.evaluate(() => ({
     pageWidth: getComputedStyle(document.querySelector('.file-card')).maxWidth,
     panelShadow: getComputedStyle(document.querySelector('.panel')).boxShadow,
@@ -500,17 +578,9 @@ await step('page width and shadow depth reach the page', async () => {
   assert(parseFloat(r.pageWidth) > 1200, `page width did not grow past the default (${r.pageWidth})`);
   assert(/12px/.test(r.shadowVar), `shadow var is ${r.shadowVar}`);
   assert(r.panelShadow && r.panelShadow !== 'none', 'the panel has no shadow');
-  const setOk = await page.evaluate(() => {
-    const setRange = (el, v) => {
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-      setter.call(el, String(v));
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    };
-    setRange(document.querySelector('[data-testid=shape-linew]'), 3);
-    setRange(document.querySelector('[data-testid=shape-lh]'), 2);
-    return true;
-  });
+  await setSlider('shape-linew', 3);
+  await setSlider('shape-lh', 2);
+  const setOk = true;
   // The panel repaints on the next React commit, so read the result after it, not in the
   // same synchronous block that set the control.
   await new Promise((res) => setTimeout(res, 500));
@@ -531,18 +601,10 @@ await step('page width and shadow depth reach the page', async () => {
   // Fields keep the control-layer border for now; the cards and panels carry the weight.
   console.log('INPUT-BORDER ' + extra.inputBorder);
   console.log('BORDER-CHECK', JSON.stringify(extra));
-  await page.evaluate(() => {
-    const setRange = (el, v) => {
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-      setter.call(el, String(v));
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    };
-    setRange(document.querySelector('[data-testid=shape-rail]'), 260);
-    setRange(document.querySelector('[data-testid=shape-mark]'), 60);
-    setRange(document.querySelector('[data-testid=shape-header]'), 80);
-  });
-  await new Promise((res) => setTimeout(res, 500));
+  await setSlider('shape-rail', 260);
+  await setSlider('shape-mark', 60);
+  await setSlider('shape-header', 80);
+  await new Promise((res) => setTimeout(res, 400));
   const more = await page.evaluate(() => {
     const rail = document.querySelector('.app-rail');
     const shell = document.querySelector('.app-shell');

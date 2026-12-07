@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Btn, Notice, Pick, Switch } from '../ui/kit';
+import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
 import { applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
@@ -388,58 +388,47 @@ export function ThemeEditor() {
       <div className="theme-shape">
         <label className="field">
           <span>{ar ? 'استدارة الحواف' : 'Corner radius'} — {theme.shape.radius}px</span>
-          <input type="range" min={0} max={32} step={1} value={theme.shape.radius}
-            onChange={(e) => setShape({ radius: Number(e.target.value) })} />
+          <Slider min={0} max={32} step={1} value={theme.shape.radius} onChange={(v: number) => setShape({ radius: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-radius" />
         </label>
         <label className="field">
           <span>{ar ? 'حجم الخط' : 'Text size'} — {theme.shape.scale}%</span>
-          <input type="range" min={85} max={120} step={1} value={theme.shape.scale}
-            onChange={(e) => setShape({ scale: Number(e.target.value) })} />
+          <Slider min={85} max={120} step={1} value={theme.shape.scale} onChange={(v: number) => setShape({ scale: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-scale" />
         </label>
         <label className="field">
           <span>{ar ? 'استدارة القوائم والاختيارات' : 'Control corners'} — {theme.shape.controlRadius}px</span>
-          <input type="range" min={0} max={28} step={1} value={theme.shape.controlRadius}
-            onChange={(e) => setShape({ controlRadius: Number(e.target.value) })} />
+          <Slider min={0} max={28} step={1} value={theme.shape.controlRadius} onChange={(v: number) => setShape({ controlRadius: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-controlRadius" />
         </label>
         <label className="field">
           <span>{ar ? 'الكثافة (المسافات)' : 'Density'} — {theme.shape.density}%</span>
-          <input type="range" min={80} max={130} step={1} value={theme.shape.density}
-            onChange={(e) => setShape({ density: Number(e.target.value) })} />
+          <Slider min={80} max={130} step={1} value={theme.shape.density} onChange={(v: number) => setShape({ density: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-density" />
         </label>
         <label className="field">
           <span>{ar ? 'عرض الصفحة' : 'Page width'} — {theme.shape.container ?? 1200}px</span>
-          <input type="range" min={1100} max={1720} step={20} value={theme.shape.container ?? 1200}
-            onChange={(e) => setShape({ container: Number(e.target.value) })} data-testid="shape-container" />
+          <Slider min={1100} max={1720} step={20} value={theme.shape.container ?? 1200} onChange={(v: number) => setShape({ container: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-container" />
         </label>
         <label className="field">
           <span>{ar ? 'عمق الظل' : 'Shadow depth'} — {theme.shape.shadow ?? 1}</span>
-          <input type="range" min={0} max={3} step={1} value={theme.shape.shadow ?? 1}
-            onChange={(e) => setShape({ shadow: Number(e.target.value) })} data-testid="shape-shadow" />
+          <Slider min={0} max={3} step={1} value={theme.shape.shadow ?? 1} onChange={(v: number) => setShape({ shadow: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-shadow" />
         </label>
         <label className="field">
           <span>{ar ? 'سُمك الحدود' : 'Border weight'} — {theme.shape.lineW ?? 1}px</span>
-          <input type="range" min={0} max={3} step={1} value={theme.shape.lineW ?? 1}
-            onChange={(e) => setShape({ lineW: Number(e.target.value) })} data-testid="shape-linew" />
+          <Slider min={0} max={3} step={1} value={theme.shape.lineW ?? 1} onChange={(v: number) => setShape({ lineW: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-linew" />
         </label>
         <label className="field">
           <span>{ar ? 'تباعد السطور' : 'Line height'} — {(theme.shape.lineHeight ?? 1.7).toFixed(2)}</span>
-          <input type="range" min={1.3} max={2.2} step={0.05} value={theme.shape.lineHeight ?? 1.7}
-            onChange={(e) => setShape({ lineHeight: Number(e.target.value) })} data-testid="shape-lh" />
+          <Slider min={1.3} max={2.2} step={0.05} value={theme.shape.lineHeight ?? 1.7} onChange={(v: number) => setShape({ lineHeight: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-lh" />
         </label>
         <label className="field">
           <span>{ar ? 'عرض القايمة الجانبية' : 'Sidebar width'} — {theme.shape.rail ?? 220}px</span>
-          <input type="range" min={160} max={300} step={5} value={theme.shape.rail ?? 220}
-            onChange={(e) => setShape({ rail: Number(e.target.value) })} data-testid="shape-rail" />
+          <Slider min={160} max={300} step={5} value={theme.shape.rail ?? 220} onChange={(v: number) => setShape({ rail: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-rail" />
         </label>
         <label className="field">
           <span>{ar ? 'حجم الشعار في الهيدر' : 'Mark size in the header'} — {theme.shape.mark ?? 38}px</span>
-          <input type="range" min={24} max={64} step={2} value={theme.shape.mark ?? 38}
-            onChange={(e) => setShape({ mark: Number(e.target.value) })} data-testid="shape-mark" />
+          <Slider min={24} max={64} step={2} value={theme.shape.mark ?? 38} onChange={(v: number) => setShape({ mark: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-mark" />
         </label>
         <label className="field">
           <span>{ar ? 'ارتفاع الهيدر' : 'Header height'} — {theme.shape.header ?? 56}px</span>
-          <input type="range" min={48} max={96} step={2} value={theme.shape.header ?? 56}
-            onChange={(e) => setShape({ header: Number(e.target.value) })} data-testid="shape-header" />
+          <Slider min={48} max={96} step={2} value={theme.shape.header ?? 56} onChange={(v: number) => setShape({ header: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-header" />
         </label>
         <label className="field theme-switch">
           <span>{ar ? 'أيقونة التاب تتبع ألوان الشعار' : 'Tab icon follows the mark colours'}</span>
@@ -456,13 +445,11 @@ export function ThemeEditor() {
         </label>
         <label className="field">
           <span>{ar ? 'حجم العناوين' : 'Heading size'} — {theme.shape.headScale ?? 100}%</span>
-          <input type="range" min={85} max={125} step={5} value={theme.shape.headScale ?? 100}
-            onChange={(e) => setShape({ headScale: Number(e.target.value) })} data-testid="head-scale" />
+          <Slider min={85} max={125} step={5} value={theme.shape.headScale ?? 100} onChange={(v: number) => setShape({ headScale: v })} label={ar ? 'ضبط' : 'Adjust'} testId="head-scale" />
         </label>
         <label className="field">
           <span>{ar ? 'مدة الحركة' : 'Motion length'} — {theme.shape.motion ?? 160}ms</span>
-          <input type="range" min={0} max={600} step={20} value={theme.shape.motion ?? 160}
-            onChange={(e) => setShape({ motion: Number(e.target.value) })} data-testid="shape-motion" />
+          <Slider min={0} max={600} step={20} value={theme.shape.motion ?? 160} onChange={(v: number) => setShape({ motion: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-motion" />
         </label>
         <label className="field">
           <span>{ar ? 'إيقاع الحركة' : 'Motion curve'}</span>

@@ -1368,3 +1368,12 @@ html[data-motion='quiet'] .btn {
 .theme-color-pop-sw { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--t-line); cursor: pointer; padding: 0; }
 .theme-color-pop-sw:focus-visible { outline: 2px solid var(--t-brand2); outline-offset: 2px; }
 .theme-free-pick { position: relative; }
+
+/* The site's own slider: no native range input. 44px touch band, keyboard operation,
+   a visible focus ring, and the fill grows from the start edge in both directions. */
+.sld { position: relative; display: flex; align-items: center; height: 44px; cursor: pointer; touch-action: none; }
+.sld-track { position: relative; display: flex; width: 100%; height: 8px; border-radius: 999px; background: var(--t-line); overflow: hidden; }
+.sld-fill { height: 100%; border-radius: 999px; background: var(--t-brand); transition: width var(--t-motion-ms, 160ms) var(--t-ease, ease); }
+.sld-thumb { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--t-surface); border: 2px solid var(--t-brand); box-shadow: 0 1px 4px rgba(0, 0, 0, .2); transform: translateY(-50%); pointer-events: none; }
+.sld:focus-visible { outline: none; }
+.sld:focus-visible .sld-track { outline: 2px solid var(--t-brand2); outline-offset: 4px; }

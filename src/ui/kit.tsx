@@ -226,3 +226,79 @@ export function Switch({
     </button>
   );
 }
+
+export function Slider({
+  value,
+  min,
+  max,
+  step = 1,
+  onChange,
+  label,
+  testId,
+  suffix,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (v: number) => void;
+  label: string;
+  testId?: string;
+  suffix?: string;
+}) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = React.useState(false);
+  const clamp = (v: number) => Math.min(max, Math.max(min, Math.round((v - min) / step) * step + min));
+  const fromX = (clientX: number) => {
+    const el = ref.current;
+    if (!el) return value;
+    const r = el.getBoundingClientRect();
+    if (!r.width) return value;
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const frac = rtl ? (r.right - clientX) / r.width : (clientX - r.left) / r.width;
+    return clamp(min + Math.min(1, Math.max(0, frac)) * (max - min));
+  };
+  const pct = max === min ? 0 : ((value - min) / (max - min)) * 100;
+  return (
+    <div
+      className="sld"
+      ref={ref}
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={value}
+      aria-valuetext={`${value}${suffix || ''}`}
+      data-testid={testId}
+      onKeyDown={(e) => {
+        const el = ref.current;
+        const rtl = el ? getComputedStyle(el).direction === 'rtl' : false;
+        const dir = rtl ? -1 : 1;
+        let next: number | null = null;
+        if (e.key === 'ArrowRight') next = value + step * dir;
+        else if (e.key === 'ArrowLeft') next = value - step * dir;
+        else if (e.key === 'ArrowUp') next = value + step;
+        else if (e.key === 'ArrowDown') next = value - step;
+        else if (e.key === 'Home') next = min;
+        else if (e.key === 'End') next = max;
+        else if (e.key === 'PageUp') next = value + step * 10;
+        else if (e.key === 'PageDown') next = value - step * 10;
+        if (next === null) return;
+        e.preventDefault();
+        onChange(clamp(next));
+      }}
+      onPointerDown={(e) => {
+        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+        setDragging(true);
+        onChange(fromX(e.clientX));
+      }}
+      onPointerMove={(e) => { if (dragging) onChange(fromX(e.clientX)); }}
+      onPointerUp={() => setDragging(false)}
+      onPointerCancel={() => setDragging(false)}
+    >
+      <span className="sld-track"><span className="sld-fill" style={{ width: `${pct}%` }} /></span>
+      <span className="sld-thumb" style={{ insetInlineStart: `calc(${pct}% - 11px)` }} />
+    </div>
+  );
+}
