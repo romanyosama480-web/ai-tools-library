@@ -117,8 +117,11 @@ await wait(300);
 const swatches = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="sw-"]')].map((el) => ({ id: el.getAttribute('data-testid'), bg: getComputedStyle(el).backgroundColor })));
 if (!swatches.length) throw new Error('no colour swatches on the palette');
 // A saturated shade, so the change is visible in a capture as well as in the value.
-const target = swatches.find((s) => /-(600|700|800)$/.test(s.id) && s.bg !== 'rgba(0, 0, 0, 0)')
-  || swatches.find((s) => s.bg && s.bg !== 'rgba(0, 0, 0, 0)') || swatches[0];
+const rgb = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; };
+const siteRgb = rgb(siteHome.used) || [0, 0, 0];
+const dist = (c) => { const v = rgb(c); return v ? Math.abs(v[0] - siteRgb[0]) + Math.abs(v[1] - siteRgb[1]) + Math.abs(v[2] - siteRgb[2]) : -1; };
+const mid = swatches.filter((s) => /-(600|700|800)$/.test(s.id) && rgb(s.bg));
+const target = (mid.length ? mid : swatches.filter((s) => rgb(s.bg))).sort((a, b) => dist(b.bg) - dist(a.bg))[0] || swatches[0];
 await page.evaluate((id) => document.querySelector(`[data-testid="${id}"]`).click(), target.id);
 await wait(400);
 const afterPick = await brand();
@@ -136,8 +139,11 @@ ok(afterPick.used === siteHome.used,
   `picking a colour for explore also changed the page I was on (${afterPick.used} vs site ${siteHome.used})`);
 
 const pageExplore = await brandOn('explore');
+await wait(400);
+await page.screenshot({ path: '/downloads/page-colour-explore.png' });
 const pageHome = await brandOn('home');
 const pageNews = await brandOn('news');
+await page.screenshot({ path: '/downloads/page-colour-home.png' });
 console.log('PAGECOLOR-ROW ' + JSON.stringify({ swatch: target.id, site: siteHome.used, picked: afterPick.used, explore: pageExplore.used, home: pageHome.used, news: pageNews.used }));
 ok(pickedHex.length === 7, `could not read a colour off ${target.id} (${target.bg})`);
 ok(pageExplore.used.toUpperCase() === pickedHex, `explore shows ${pageExplore.used}, not the colour that was set for it (${pickedHex})`);

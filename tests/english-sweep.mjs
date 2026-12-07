@@ -1,0 +1,182 @@
+// English mode, measured: every visible text node that still carries an Arabic character,
+// per surface, with the element it lives in. This is the number, not an estimate.
+//   npm run build:emulator
+//   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/english-sweep.mjs"
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+import admin from 'firebase-admin';
+
+const FS = 'http://127.0.0.1:8383/v1/projects/eai-app/databases/(default)/documents';
+const OWNER_EMAIL = 'owner@example.com';
+const PASSWORD = 'Passw0rd!123';
+const ROOT = new URL('../dist-emu/', import.meta.url).pathname;
+const PORT = 4177;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = (req.url || '/').split('?')[0];
+    const path = normalize(join(ROOT, url === '/' ? 'index.html' : decodeURIComponent(url)));
+    if (!path.startsWith(ROOT)) throw new Error('outside');
+    const info = await stat(path);
+    const file = info.isDirectory() ? join(path, 'index.html') : path;
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    res.end(await readFile(file));
+  } catch { res.writeHead(404).end('not found'); }
+});
+await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+
+process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9399';
+admin.initializeApp({ projectId: 'eai-app' });
+
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const B = `http://127.0.0.1:${PORT}/`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Every rendered element that carries Arabic in its own text, plus the raw character count
+// over the whole rendered text. Two measures of the same thing, so a broken walk cannot read
+// as a clean page.
+const scan = () => {
+  const re = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  const hits = [];
+  const all = document.querySelectorAll('body *');
+  for (const el of all) {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'script' || tag === 'style' || tag === 'noscript') continue;
+    let own = '';
+    for (const n of el.childNodes) if (n.nodeType === 3) own += n.nodeValue || '';
+    own = own.replace(/\s+/g, ' ').trim();
+    if (!own || !re.test(own)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+    const box = el.getBoundingClientRect();
+    if (!box.width && !box.height) continue;
+    hits.push({ chrome: !!el.closest('header, aside, nav, .rail, .app-header'), tag, cls: String(el.className || '').slice(0, 46), testid: el.getAttribute('data-testid') || '', text: own.slice(0, 70) });
+  }
+  const text = (document.body.innerText || '');
+  const chars = (text.match(new RegExp(re.source, 'g')) || []).length;
+  return { hits, chars, elements: all.length };
+};
+
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
+await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+
+// ---------- a signed-out visitor first: the gate ----------
+await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
+await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
+await wait(800);
+const gateEn = await page.evaluate(() => {
+  const el = [...document.querySelectorAll('button,[role=tab],a')].find((b) => /English|EN\b/.test(b.textContent || ''));
+  if (el) el.click();
+  return !!el;
+});
+await wait(900);
+const gateScan = await page.evaluate(scan);
+console.log('EN-ROW ' + JSON.stringify({ surface: 'gate', englishToggle: gateEn, count: gateScan.hits.length, chars: gateScan.chars, samples: gateScan.hits.slice(0, 6) }));
+
+// ---------- one owner session ----------
+await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
+await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
+await page.evaluate(() => {
+  const tab = [...document.querySelectorAll('[role=tab]')].find((x) => /حساب جديد|Create account|Sign up/i.test(x.textContent || ''));
+  if (tab) tab.click();
+});
+await wait(300);
+await page.evaluate(() => { const b = document.querySelector('[data-testid=opt-google-email]'); if (b) b.click(); });
+await page.waitForSelector('input[type=email]', { timeout: 30000 });
+await page.type('input[type=email]', OWNER_EMAIL);
+await page.type('input[type=password]', PASSWORD);
+await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+await wait(4000);
+const user = await admin.auth().getUserByEmail(OWNER_EMAIL);
+await admin.auth().updateUser(user.uid, { emailVerified: true });
+await fetch(`${FS}/meta/owners`, {
+  method: 'PATCH', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ fields: { owners: { arrayValue: { values: [{ stringValue: user.uid }] } } } }),
+});
+await page.evaluate(() => {
+  const el = [...document.querySelectorAll('button')].find((b) => /أكدت البريد|verified it, refresh|refresh status/i.test(b.textContent || ''));
+  if (el) el.click();
+});
+await page.waitForFunction(() => /تسجيل الخروج|Sign out/.test(document.body.innerText), { timeout: 45000 });
+await wait(1500);
+
+const hashTo = async (h) => { await page.evaluate((x) => { window.location.hash = x; }, h); await wait(400); };
+
+// The scanner's own control: in Arabic mode the same walk must light up, or a zero below
+// would only mean the walk is broken.
+await hashTo('#/settings');
+await page.waitForSelector('.field, .lib-meta', { timeout: 40000 });
+await wait(600);
+const toArabic = await page.evaluate(() => {
+  const opts = [...document.querySelectorAll('button,[role=radio],li,label')]
+    .filter((b) => b.getBoundingClientRect().width > 0 && /العربية|Arabic/i.test(b.textContent || ''));
+  const el = opts[0];
+  if (el) { el.click(); return (el.textContent || '').trim().slice(0, 24); }
+  return false;
+});
+await wait(1200);
+await hashTo('#/explore');
+await wait(1200);
+const arabicBaseline = await page.evaluate(scan);
+console.log('EN-BASELINE-LANG ' + JSON.stringify({ toArabic, dir: await page.evaluate(() => document.documentElement.dir), prefs: await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('ailib.prefs.v1') || '{}').lang || ''; } catch { return ''; } }) }));
+console.log('EN-BASELINE-AR ' + JSON.stringify({ count: arabicBaseline.hits.length, chars: arabicBaseline.chars, elements: arabicBaseline.elements, sample: arabicBaseline.hits.slice(0, 3) }));
+
+// ---------- switch the account to English ----------
+await hashTo('#/settings');
+await page.waitForSelector('.field, .lib-meta', { timeout: 40000 });
+await wait(600);
+const switched = await page.evaluate(() => {
+  const el = [...document.querySelectorAll('button,[role=radio],li,label,span,div')]
+    .filter((b) => (b.textContent || '').trim() === 'English' && b.getBoundingClientRect().width > 0)
+    .pop();
+  if (el) { el.click(); return true; }
+  return false;
+});
+await wait(1200);
+const langNow = await page.evaluate(() => ({ dir: document.documentElement.dir, prefs: (() => { try { return JSON.parse(localStorage.getItem('ailib.prefs.v1') || '{}').lang || ''; } catch { return ''; } })() }));
+console.log('EN-LANG ' + JSON.stringify({ switched, ...langNow }));
+
+const PAGES = ['home', 'search', 'explore', 'surfaces', 'companies', 'tree', 'compare', 'mine', 'models', 'guide', 'news', 'sources', 'about', 'settings', 'account'];
+const rows = [];
+let total = 0;
+for (const p of PAGES) {
+  await hashTo('#/' + p);
+  await wait(900);
+  const s = await page.evaluate(scan);
+  const own = s.hits.filter((h) => !h.chrome);
+  const chrome = s.hits.filter((h) => h.chrome);
+  total += s.hits.length;
+  rows.push({ surface: p, count: s.hits.length, chars: s.chars, page: own.length, chrome: chrome.length, samples: s.hits.slice(0, 8) });
+  console.log('EN-ROW ' + JSON.stringify(rows[rows.length - 1]));
+}
+// The owner dashboard, both tabs: it is where the admin copy lives.
+for (const tab of ['look', 'content']) {
+  await hashTo('#/admin');
+  await page.waitForSelector('[data-testid=admin-tabs]', { timeout: 40000 });
+  await page.evaluate((t) => { const b = document.querySelector(`[data-testid=admin-tab-${t}]`); if (b) b.click(); }, tab);
+  await wait(1200);
+  const s = await page.evaluate(scan);
+  total += s.hits.length;
+  console.log('EN-ROW ' + JSON.stringify({ surface: 'admin-' + tab, count: s.hits.length, chars: s.chars, page: s.hits.filter((h) => !h.chrome).length, chrome: s.hits.filter((h) => h.chrome).length, samples: s.hits.slice(0, 10) }));
+}
+// Every long-form piece, by id from the data the site ships, not by clicking: the guide list
+// navigates on press, so anchors are not a reliable way to enumerate them.
+const GUIDE_IDS = [1, 3, 2, 4, 5, 7, 8, 6, 9, 10, 11, 13, 14, 16, 204, 221, 251, 119, 167, 383, 384, 351, 354, 352, 356, 357, 135, 136, 151, 210, 77, 81, 82, 80, 94, 106, 109, 104, 105, 115, 116, 120, 245, 252, 29, 33, 30, 31, 32, 38, 39, 289, 290, 291, 424, 425, 435, 452, 453, 466, 64, 150, 197, 144, 17, 296, 205, 295, 35, 36, 37, 34, 68, 69, 70, 71, 72, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 815];
+const artRows = [];
+for (const id of GUIDE_IDS) {
+  await page.evaluate((h) => { window.location.hash = h; }, '#/t/' + id);
+  await wait(240);
+  const s2 = await page.evaluate(scan);
+  total += s2.hits.length;
+  if (s2.hits.length) artRows.push({ id, count: s2.hits.length, chars: s2.chars, samples: s2.hits.slice(0, 4) });
+}
+console.log('EN-ARTICLES ' + JSON.stringify({ opened: GUIDE_IDS.length, dirty: artRows.length, dirtyTotal: artRows.reduce((n, r) => n + r.count, 0), rows: artRows.slice(0, 15) }));
+
+console.log('EN-TOTAL ' + JSON.stringify({ signedOutGate: gateScan.hits.length, signedInTotal: total, errors: errors.slice(0, 3) }));
+await browser.close();
+server.close();
