@@ -44,7 +44,7 @@ export function Levels({ id }: { id: number }) {
   if (!pr) return null;
   const items = pr.levels[lv];
   return (
-    <Group nav label={tx('3 مستويات', '3 levels')} heading={tx('اشرحلي حسب مستواي', 'Explain by my level')}>
+    <Group label={tx('3 مستويات', '3 levels')} heading={tx('اشرحلي حسب مستواي', 'Explain by my level')}>
       <ChoiceRow label={tx('مستواك', 'Your level')} value={lv} onChange={(v: string) => setLv(v as 'b' | 'm' | 'p')} options={[{ value: 'b', label: tx('مبتدئ من الصفر', 'Beginner from zero') }, { value: 'm', label: tx('متوسط', 'Intermediate') }, { value: 'p', label: tx('محترف', 'Pro') }]} />
       <ol className="pf-steps">{items.map((x, i) => <li key={i}><T s={x} /></li>)}</ol>
     </Group>
@@ -55,7 +55,7 @@ export function SurfacesPage() {
   const keys: SKey[] = ['web', 'android', 'ios', 'desktop', 'browser', 'office', 'wa', 'msgr', 'ig', 'tg', 'sms', 'x'];
   return (
     <>
-      <Group label={tx('دفعة 1 من 4', 'Batch 1 of 4')} heading={tx('بيشتغل فين؟', 'Where does it run?')}>
+      <Group nav label={tx('دفعة 1 من 4', 'Batch 1 of 4')} heading={tx('بيشتغل فين؟', 'Where does it run?')}>
         <p className="lib-desc">{tx('لكل أداة: موقع، تطبيق موبايل، تطبيق كمبيوتر، إضافة متصفح، وبوتات جوه تطبيقات المراسلة. الجدول ده للأدوات اللي اتوثقت (7 دلوقتي)، وباقي الأدوات بتتضاف على دفعات.', 'For each tool: website, mobile app, desktop app, browser extension, and bots inside messaging apps. This table covers verified tools (7 so far); the rest are added in batches.')}</p>
         <div className="pf-scroll">
           <table className="pf-table pf-matrix">

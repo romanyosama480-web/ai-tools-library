@@ -82,7 +82,7 @@ export function FileCard({ lang, dir, children }: { lang?: string; dir?: 'rtl' |
   );
 }
 
-export function Header({ title, fact, intro }: { title: React.ReactNode; fact?: React.ReactNode; intro?: React.ReactNode }) {
+export function Header({ title, fact, intro, nav }: { title: React.ReactNode; fact?: React.ReactNode; intro?: React.ReactNode; nav?: boolean }) {
   return (
     <header className="file-header">
       <div>
@@ -90,17 +90,19 @@ export function Header({ title, fact, intro }: { title: React.ReactNode; fact?: 
         {fact ? <p className="file-fact">{fact}</p> : null}
       </div>
       {intro ? <p className="file-intro">{intro}</p> : null}
+      {nav ? <SectionsNavHere /> : null}
     </header>
   );
 }
 
-export function Group({ label, heading, nav, children }: { label?: React.ReactNode; heading?: React.ReactNode; nav?: boolean; children?: React.ReactNode }) {
+export function Group({ label, heading, sub, nav, children }: { label?: React.ReactNode; heading?: React.ReactNode; sub?: React.ReactNode; nav?: boolean; children?: React.ReactNode }) {
   return (
     <section className="file-group">
       {label || heading ? (
         <div className="file-group-head">
           {label ? <p className="file-group-label">{label}</p> : null}
           {heading ? <h2 className="file-group-heading">{heading}</h2> : null}
+          {sub ? <div className="file-group-sub">{sub}</div> : null}
         </div>
       ) : null}
       {nav ? <SectionsNavHere /> : null}

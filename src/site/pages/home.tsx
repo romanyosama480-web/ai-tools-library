@@ -8,5 +8,5 @@ export function Home() {
   const store = useStore();
   const tx = useTx();
   const list = store.merged.filter((t) => !store.hidden.includes(t.id));
-  return <Catalogue list={list} title={tx('أدوات الذكاء الاصطناعي', 'AI tools')} />;
+  return <Catalogue nav list={list} title={tx('أدوات الذكاء الاصطناعي', 'AI tools')} />;
 }

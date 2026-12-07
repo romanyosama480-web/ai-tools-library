@@ -8,9 +8,9 @@ import React, { createContext, useContext } from 'react';
 export const NavSlotCtx = createContext<React.ReactNode>(null);
 
 export function SectionsNavHere() {
-  return <>{useContext(NavSlotCtx)}</>;
+  return <div className="rail-sheet-host">{useContext(NavSlotCtx)}</div>;
 }
 
 export function SectionsNavFallback() {
-  return <span className="rail-sheet-fallback">{useContext(NavSlotCtx)}</span>;
+  return <div className="rail-sheet-fallback">{useContext(NavSlotCtx)}</div>;
 }

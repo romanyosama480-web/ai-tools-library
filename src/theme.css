@@ -914,20 +914,20 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
    filters button. It is a quiet strip that sits inside the page's own title block. */
 .rail-sheet-fallback { display: none; }
 @media (max-width: 1099px) {
-  html:not(:has(.file-group .rail-sheet)) .rail-sheet-fallback { display: block; }
-  .file-group .rail-sheet {
+  html:not(:has(.rail-sheet-host)) .rail-sheet-fallback { display: block; }
+  .rail-sheet-host .rail-sheet {
     margin: 10px 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none;
     border-bottom: 1px solid var(--t-line);
   }
-  .file-group .rail-sheet summary {
+  .rail-sheet-host .rail-sheet summary {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     min-height: 44px; padding: 0 2px; font-size: 15px; font-weight: 600; color: var(--t-brand);
   }
-  .file-group .rail-sheet summary::after { content: '▾'; float: none; opacity: .55; font-size: 12px; }
-  .file-group .rail-sheet[open] summary::after { content: '▴'; }
-  .file-group .rail-sheet[open] .rail-sheet-nav { padding: 4px 0 10px; }
-  .file-group .rail-sheet-nav a { padding: 10px 2px; }
-  .file-group .rail-sheet-nav a[aria-current='page'] { background: none; color: var(--t-brand); text-decoration: underline; text-underline-offset: 4px; }
+  .rail-sheet-host .rail-sheet summary::after { content: '▾'; float: none; opacity: .55; font-size: 12px; }
+  .rail-sheet-host .rail-sheet[open] summary::after { content: '▴'; }
+  .rail-sheet-host .rail-sheet[open] .rail-sheet-nav { padding: 4px 0 10px; }
+  .rail-sheet-host .rail-sheet-nav a { padding: 10px 2px; }
+  .rail-sheet-host .rail-sheet-nav a[aria-current='page'] { background: none; color: var(--t-brand); text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* ================= catalogue ================= */

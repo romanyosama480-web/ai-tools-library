@@ -41,18 +41,21 @@ export function ExplorePage() {
   const reset = () => { setQ(''); setCat('All'); setPrice('All'); setArabic('n'); setPlat('All'); setOnly('all'); setSort('id'); setShown(40); };
   // How many filters are doing something, so the folded control can say so on a phone.
   const activeFilters = [q.trim() !== '', cat !== 'All', price !== 'All', arabic !== 'n', plat !== 'All', only !== 'all', sort !== 'id'].filter(Boolean).length;
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  // null follows the rule below; true or false is the visitor having decided for themselves.
+  const [filtersOpen, setFiltersOpen] = useState<boolean | null>(null);
+  const autoOpen = cat !== 'All' || price !== 'All' || arabic !== 'n' || plat !== 'All' || only !== 'all' || sort !== 'id';
+  const open = filtersOpen === null ? autoOpen : filtersOpen;
   const w = (f: (v: string) => void) => (v: string) => { f(v); setShown(40); };
   return (
     <>
       <Group nav label={tx('استكشاف متقدم', 'Advanced explore')} heading={tx('دوّر وفلتر وقارن', 'Search, filter and compare')}>
         <TextField label={tx('ابحث بالاسم أو الاستخدام أو الشركة', 'Search by name, use or company')} value={q} onChange={w(setQ)}
           hint={tx('مثال: كتابة، صور، ترجمة، محادثة', 'e.g. writing, images, translation, chat')} />
-        <button type="button" className="pf-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((v) => !v)} data-testid="filters-toggle">
+        <button type="button" className="pf-filters-toggle" aria-expanded={open} aria-controls="pf-filters-block" onClick={() => setFiltersOpen(!open)} data-testid="filters-toggle">
           {tx('الفلاتر', 'Filters')}{activeFilters ? ` (${activeFilters})` : ''}
-          <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
+          <span aria-hidden="true">{open ? '▲' : '▼'}</span>
         </button>
-        <div className={`pf-filters${filtersOpen ? ' is-open' : ''}`} data-testid="filters-block">
+        <div id="pf-filters-block" className={`pf-filters${open ? ' is-open' : ''}`} data-testid="filters-block">
         <p className="pf-note">{tx('الفلاتر دي مؤقتة، أما قائمتك والمقارنة والعرض فبيتحفظوا على جهازك.', 'These filters are temporary; your list, compare and view settings are saved on your device.')}</p>
         <ChoiceRow label={tx('القسم', 'Category')} value={cat} onChange={w(setCat)} options={[{ value: 'All', label: tx('كل الأقسام', 'All categories') }, ...catMeta.map((c) => ({ value: c.key, label: c.ar }))]} />
         <ChoiceRow label={tx('السعر', 'Price')} value={price} onChange={w(setPrice)} options={['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => ({ value: p, label: p === 'All' ? tx('أي سعر', 'Any price') : P[p] }))} />

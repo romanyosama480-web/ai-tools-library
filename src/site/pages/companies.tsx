@@ -33,7 +33,7 @@ export function CompanyPage({ co }: { co: Co }) {
   const ms = models.find((m) => m.co === co.mk)?.items || [];
   return (
     <>
-      <Group label={tx('شركة', 'Company')} heading={co.n}>
+      <Group nav label={tx('شركة', 'Company')} heading={co.n}>
         <p className="lib-desc">{co.note}</p>
         <div className="pf-links"><LinkBtn href={co.site}>{tx('الموقع الرسمي', 'Official site')}</LinkBtn></div>
       </Group>

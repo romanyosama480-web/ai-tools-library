@@ -122,6 +122,8 @@ export function SettingsPage() {
   const signedIn = !!useSession().session;
   return (
     <>
+      <Group nav label={tx('على جهازك', 'On this device')} heading={tx('الإعدادات', 'Settings')}
+        sub={<p className="lib-desc">{tx('كل الإعدادات دي بتتحفظ على جهازك، وأي تغيير بيسري على الموسوعة كلها.', 'These settings live on your device, and a change applies to the whole library.')}</p>} />
       {signedIn ? <PersonalSettings /> : null}
       <Group label={tx('اللغة', 'Language')} heading={tx('لغة الواجهة', 'Interface language')}>
         <ChoiceRow label={tx('اللغة', 'Language')} value={p.lang || 'ar'} onChange={(v: string) => set({ lang: v as Prefs['lang'] })} options={[{ value: 'ar', label: tx('العربية (مصري)', 'Arabic (Egyptian)') }, { value: 'en', label: 'English' }]} />

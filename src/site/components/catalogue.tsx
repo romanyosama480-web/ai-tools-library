@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from '../../ui/instinct';
+import { SectionsNavHere } from '../../ui/navSlot';
 import { Pick } from '../../ui/kit';
 import { type Tool } from '../data/tools';
 import { A, P, guideById, toolPath } from '../lib/lookup';
@@ -16,7 +17,7 @@ const oneLine = (s: string, max = 120) => {
   return cut;
 };
 
-export function Catalogue({ list, title, sub, initialQuery }: { list: Tool[]; title?: React.ReactNode; sub?: React.ReactNode; initialQuery?: string }) {
+export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[]; title?: React.ReactNode; sub?: React.ReactNode; nav?: boolean; initialQuery?: string }) {
   const store = useStore();
   const tx = useTx();
   const [q, setQ] = useState(initialQuery || '');
@@ -37,6 +38,7 @@ export function Catalogue({ list, title, sub, initialQuery }: { list: Tool[]; ti
   return (
     <section className="cat" data-testid="catalogue">
       {title && <h1 className="cat-title">{title}</h1>}
+      {nav ? <SectionsNavHere /> : null}
       {sub && <div className="cat-sub">{sub}</div>}
 
       <div className="cat-toolbar">
