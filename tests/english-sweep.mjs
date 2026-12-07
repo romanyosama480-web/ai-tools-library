@@ -187,6 +187,37 @@ for (const id of GUIDE_IDS) {
 }
 console.log('EN-ARTICLES ' + JSON.stringify({ opened: GUIDE_IDS.length, dirty: artRows.length, dirtyTotal: artRows.reduce((n, r) => n + r.count, 0), rows: artRows.slice(0, 15) }));
 
+// ---------- states that only show up when something is empty or goes wrong ----------
+const states = [];
+const pushState = async (name) => {
+  const s3 = await page.evaluate(scan);
+  total += s3.hits.length;
+  states.push({ state: name, count: s3.hits.length, chars: s3.chars, samples: s3.hits.slice(0, 6) });
+};
+for (const [name, route] of [['mine-empty', '#/mine'], ['compare-empty', '#/compare'], ['search-empty', '#/search'], ['tree-empty', '#/tree']]) {
+  await page.evaluate((h) => { window.location.hash = h; }, route);
+  await wait(900);
+  await pushState(name);
+}
+// A toast, raised by a real action rather than by a stub.
+await page.evaluate(() => { window.location.hash = '#/explore'; });
+await wait(1300);
+const toastRaised = await page.evaluate(() => {
+  const b = [...document.querySelectorAll('button')].find((x) => /أضف لقائمتي|Add to my list/.test(x.textContent || ''));
+  if (b) { b.click(); return true; }
+  return false;
+});
+await wait(600);
+await pushState('toast-add-to-list');
+// The network banner: offline, then a route that fetches.
+await page.setOfflineMode(true);
+await page.evaluate(() => { window.location.hash = '#/news'; });
+await wait(1600);
+await pushState('offline-banner');
+await page.setOfflineMode(false);
+await wait(400);
+console.log('EN-STATES ' + JSON.stringify({ toastRaised, states }));
+
 console.log('EN-TOTAL ' + JSON.stringify({ signedOutGate: gateScan.hits.length, signedInTotal: total, errors: errors.slice(0, 3) }));
 await browser.close();
 server.close();
