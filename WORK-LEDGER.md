@@ -130,6 +130,30 @@ Each item was read back off the rendered page in the harness, not from source.
 5. Per-page overrides, then the full-control sweep, stress/click sweep, device matrix
    re-run, and the quality track (access proof, debt audit, error capture).
 
+
+## Route 2 groundwork (owner identity at runtime)
+
+Where the baked address enters today:
+
+- `src/config/appConfig.ts:21` — `ownerEmail: (import.meta.env.VITE_OWNER_EMAIL as string) || 'owner@example.com'`
+- `src/app/store.tsx:171` — `isOwnerEmail` while resolving the session role
+- `src/app/store.tsx:319-320` — `ownerEmailMatches`, which drives the bootstrap/claim UI
+- `src/pages/account.tsx:873` and `src/pages/settings.tsx:62` — show the claim hint and the address
+
+So the address is not only a display constant: it is the bootstrap gate. The first owner
+claims the owner role by matching that address. Removing the constant needs a replacement
+rule, or a fresh deployment has no way to create its first owner. Options, cheapest first:
+
+1. Read the owner identity from the owner record (`users/{uid}` where role is owner, or the
+   `meta/owners` guard) at startup; treat a match against that address as the claim path.
+   Before any owner exists, fall back to "the first verified account to claim becomes owner"
+   behind the existing guard. This keeps the address out of the build.
+2. Keep a claim token (a one-time code minted in Firestore) instead of an address match.
+   More work, no address anywhere.
+
+Whatever is chosen must be proven by tests: the owner still opens the admin, a non-owner
+still cannot, and a signed-out visitor sees the wall. Do not deploy this without those three.
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
