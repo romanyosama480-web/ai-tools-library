@@ -154,6 +154,39 @@ await step('saving again once the network is back succeeds', async () => {
   assert(!after.err, 'the error is still on screen after a successful save');
 });
 
+await step('a theme with a missing field is refused without raw text', async () => {
+  await page.evaluate(() => {
+    const box = document.querySelector('[data-testid=theme-io-box]');
+    const det = document.querySelector('[data-testid=theme-io]');
+    if (det) det.open = true;
+    if (box) {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+      setter.call(box, '{"tokens":{}}');
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  await new Promise((r) => setTimeout(r, 400));
+  const clicked = await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button')].find((x) => /^(استورد|Import)$/.test((x.textContent || '').trim()));
+    if (b) b.click();
+    return Boolean(b);
+  });
+  await new Promise((r) => setTimeout(r, 900));
+  const info = await page.evaluate(() => {
+    const details = [...document.querySelectorAll('details')].map((d) => d.textContent || '').join(' ');
+    const visible = (document.body.innerText || '').replace(details, ' ');
+    const box = document.querySelector('[data-testid=theme-save-error]');
+    return {
+      clicked: true, shown: Boolean(box), text: box ? box.innerText.slice(0, 120) : '',
+      bad: [...new Set((visible.match(/Null value|firebase|firestore|permission-denied|unavailable|at L|@ L|Error/gi) || []))],
+    };
+  });
+  console.log('IMPORT-ERROR ' + JSON.stringify({ ...info, clicked }));
+  assert(clicked, 'the import button was not found');
+  assert(info.shown, 'a refused theme showed nothing');
+  assert(info.bad.length === 0, 'raw technical text is visible: ' + info.bad.join(', '));
+});
+
 console.log('page errors', errors.length);
 for (const [s, n] of out) console.log(s, n);
 await browser.close();
