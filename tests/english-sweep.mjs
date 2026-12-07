@@ -78,16 +78,49 @@ await wait(900);
 const gateScan = await page.evaluate(scan);
 console.log('EN-ROW ' + JSON.stringify({ surface: 'gate', englishToggle: gateEn, count: gateScan.hits.length, chars: gateScan.chars, samples: gateScan.hits.slice(0, 6) }));
 
+// A sign-in that fails, in English: the message the visitor actually sees when the password
+// is wrong.
+await page.evaluate(() => { const b = document.querySelector('[data-testid=opt-google-email]'); if (b) b.click(); });
+await wait(500);
+try {
+  await page.waitForSelector('input[type=email]', { timeout: 15000 });
+  await page.type('input[type=email]', 'nobody.here@example.com');
+  await page.type('input[type=password]', 'WrongPass!123');
+  await page.evaluate(() => {
+    const f = document.querySelector('form.auth-form') || document.querySelector('form');
+    const b = f && f.querySelector('button[type=submit]');
+    if (b) b.click();
+  });
+} catch { /* the gate may not offer the email door in this build */ }
+await wait(3500);
+const failedSignin = await page.evaluate(scan);
+console.log('EN-ROW ' + JSON.stringify({ surface: 'gate-failed-signin', count: failedSignin.hits.length, chars: failedSignin.chars, samples: failedSignin.hits.slice(0, 6) }));
+
 // ---------- one owner session ----------
 await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
+await page.evaluate(() => { try { window.sessionStorage.clear(); } catch { /* ignore */ } });
 await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
 await page.evaluate(() => {
   const tab = [...document.querySelectorAll('[role=tab]')].find((x) => /حساب جديد|Create account|Sign up/i.test(x.textContent || ''));
   if (tab) tab.click();
 });
 await wait(300);
-await page.evaluate(() => { const b = document.querySelector('[data-testid=opt-google-email]'); if (b) b.click(); });
+// The door toggles, so a leftover open panel from the failed sign-in above would close on the
+// first press. Press until the field is actually there.
+for (let i = 0; i < 3; i += 1) {
+  if (await page.$('input[type=email]')) break;
+  await page.evaluate(() => { const b = document.querySelector('[data-testid=opt-google-email]'); if (b) b.click(); });
+  await wait(500);
+}
 await page.waitForSelector('input[type=email]', { timeout: 30000 });
+// The gate may prefill the address from the failed attempt above, so both fields are emptied
+// first: typing into a prefilled field would append and create the wrong account.
+await page.evaluate(() => {
+  for (const sel of ['input[type=email]', 'input[type=password]']) {
+    const el = document.querySelector(sel);
+    if (el) { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+});
 await page.type('input[type=email]', OWNER_EMAIL);
 await page.type('input[type=password]', PASSWORD);
 await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
@@ -216,7 +249,31 @@ await wait(1600);
 await pushState('offline-banner');
 await page.setOfflineMode(false);
 await wait(400);
-console.log('EN-STATES ' + JSON.stringify({ toastRaised, states }));
+// A save that fails: Firestore writes are blocked, then Save is pressed for real.
+// The refusal is made by the server, not by cutting the connection: offline, Firestore queues
+// the write and the button stays on "Saving…", which is a different state. This run is started
+// with a rules file that denies writes to meta/theme, so the save is refused for real.
+await page.setOfflineMode(false);
+await wait(400);
+await page.evaluate(() => { window.location.hash = '#/admin'; });
+await wait(1500);
+await page.evaluate(() => { const t = document.querySelector('[data-testid=admin-tab-look]'); if (t) t.click(); });
+await wait(1200);
+const saveTried = await page.evaluate(() => {
+  const b = [...document.querySelectorAll('.theme-actions button')].find((x) => /احفظ التصميم|Save theme/.test(x.textContent || ''));
+  if (b) { b.click(); return true; }
+  return false;
+});
+await wait(3500);
+// What the failed save actually said, so the state is known to have rendered rather than
+// assumed from a zero.
+const saveMessage = await page.evaluate(() => {
+  const all = (document.body.innerText || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  return all.filter((l) => /save|saved|could not|تعذر|حفظ|فشل|error/i.test(l)).slice(0, 6);
+});
+await pushState('save-failed');
+await page.setOfflineMode(false);
+console.log('EN-STATES ' + JSON.stringify({ toastRaised, saveTried, saveMessage, states }));
 
 console.log('EN-TOTAL ' + JSON.stringify({ signedOutGate: gateScan.hits.length, signedInTotal: total, errors: errors.slice(0, 3) }));
 // The gate's own control: with EN_PROVE_FAIL set, one Arabic word is put on the page. The run

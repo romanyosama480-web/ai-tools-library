@@ -461,6 +461,13 @@ export async function saveTheme(theme: Theme): Promise<void> {
     await Promise.race([live, timeout]);
   } catch (e) {
     live.catch(() => undefined);
+    // A refusal is not a missing connection. Rules, a quota or a bad payload come back with
+    // their own code, and telling the owner "no connection" would be a wrong sentence, so the
+    // code is kept and the editor picks the message that matches it.
+    const code = String((e as { code?: string } | null)?.code || '');
+    if (/permission-denied|unauthenticated|invalid-argument|failed-precondition|resource-exhausted/.test(code)) {
+      throw Object.assign(new Error('the server refused the write'), { code });
+    }
     throw notLive();
   }
 }
