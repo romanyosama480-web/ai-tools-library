@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Btn, Notice, Pick, Slider, Switch } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
-import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
+import { applyTheme, colorOf, PAGE_KNOBS, type PageKnob, DEFAULT_SHAPE, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS, type TokenSpec } from '../theme/engine';
 
 const SHADES: Shade[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -112,6 +112,7 @@ export function ThemeEditor() {
   const [importText, setImportText] = React.useState('');
   const [groupArea, setGroupArea] = React.useState<string>('site');
   const [pageSel, setPageSel] = React.useState<string>('home');
+  const [colorTarget, setColorTarget] = React.useState<'site' | 'page'>('site');
 
   const label = (k: TokenKey) => (ar ? DEFAULT_THEME.tokens[k].labelAr : DEFAULT_THEME.tokens[k].labelEn);
   const spec = theme.tokens[active];
@@ -121,20 +122,25 @@ export function ThemeEditor() {
     setTheme(merged);
     applyTheme(merged);
   };
+  // A colour change goes to the site, or to the page the owner picked, never both.
+  const commitToken = (nextSpec: TokenSpec) => {
+    if (colorTarget === 'page') {
+      const pages = theme.shape.pageTokens || {};
+      update({ ...theme, shape: { ...theme.shape, pageTokens: { ...pages, [pageSel]: { ...(pages[pageSel] || {}), [active]: nextSpec } } } });
+    } else {
+      update({ ...theme, tokens: { ...theme.tokens, [active]: nextSpec } });
+    }
+    setMsg('');
+  };
   const pick = (family: Family, shade: Shade) => {
     if (!SCALES[family][shade]) return;
     // Picking a colour is the owner taking over: the tile stops following the ink.
-    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, family, shade, hex: undefined, followInk: false } } });
-    setMsg('');
+    commitToken({ ...spec, family, shade, hex: undefined, followInk: false });
   };
-  const pickHex = (hex: string) => {
-    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, hex, followInk: false } } });
-    setMsg('');
-  };
+  const pickHex = (hex: string) => commitToken({ ...spec, hex, followInk: false });
   const backToInk = () => {
     const def = DEFAULT_THEME.tokens[active];
-    update({ ...theme, tokens: { ...theme.tokens, [active]: { ...spec, hex: undefined, followInk: def.followInk } } });
-    setMsg('');
+    commitToken({ ...spec, hex: undefined, followInk: def.followInk });
   };
   const [colorOpen, setColorOpen] = useState(false);
   const colorRef = React.useRef<HTMLSpanElement>(null);
@@ -540,6 +546,21 @@ export function ThemeEditor() {
             ? 'اختار صفحة وظبط عرضها أو كثافتها أو خطها، من غير ما تتغيّر باقي الصفحات. أي قيمة مش متظبطة هنا بتورث شكل الموقع كله.'
             : 'Pick a page and set its width, density or type face without changing the other pages. Anything you leave alone inherits the site look.'}
         </p>
+        <div className="row theme-page-color" data-testid="page-color-target">
+          <span>{ar ? 'الألوان تتطبق على' : 'Colours apply to'}</span>
+          <button type="button" className="btn btn-ghost" aria-pressed={colorTarget === 'site'}
+            data-testid="page-color-site" onClick={() => setColorTarget('site')}>{ar ? 'الموقع كله' : 'Whole site'}</button>
+          <button type="button" className="btn btn-ghost" aria-pressed={colorTarget === 'page'}
+            data-testid="page-color-page" onClick={() => setColorTarget('page')}>{ar ? 'الصفحة المختارة' : 'Selected page'}</button>
+          <button type="button" className="btn btn-ghost"
+            disabled={!Object.keys((theme.shape.pageTokens || {})[pageSel] || {}).length}
+            data-testid="page-colors-clear"
+            onClick={() => {
+              const pages = { ...(theme.shape.pageTokens || {}) };
+              delete pages[pageSel];
+              setShape({ pageTokens: pages });
+            }}>{ar ? 'امسح ألوان الصفحة' : 'Clear this page\'s colours'}</button>
+        </div>
         <div className="row theme-page-picks">
           {PAGE_LIST.map((pg) => (
             <button key={pg.id} type="button" className="btn btn-ghost" aria-pressed={pageSel === pg.id}

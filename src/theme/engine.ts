@@ -113,10 +113,12 @@ export const LEVELS = [
 export type PageKnob = 'container' | 'density' | 'radius' | 'shadow' | 'headScale' | 'fontText' | 'fontHead';
 export const PAGE_KNOBS: PageKnob[] = ['container', 'density', 'radius', 'shadow', 'headScale', 'fontText', 'fontHead'];
 export type PageOverrides = Record<string, Partial<Record<PageKnob, number>>>;
-export type Shape = { pages: PageOverrides; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
+// A page may also carry its own colours: the same tokens, set for that page only.
+export type PageTokens = Record<string, Partial<Record<TokenKey, TokenSpec>>>;
+export type Shape = { pages: PageOverrides; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {} };
+export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -163,7 +165,8 @@ export function applyTheme(theme: Theme, pageId?: string): void {
   const page = pageId ?? lastPage ?? '';
   const override = (page && pages[page]) || {};
   const shape: Shape = { ...theme.shape, ...override };
-  const t: Theme = { tokens: theme.tokens, shape };
+  const pageTokens = (page && (theme.shape.pageTokens || {})[page]) || {};
+  const t: Theme = { tokens: { ...theme.tokens, ...pageTokens }, shape };
   lastTheme = theme;
   lastPage = page;
   const root = document.documentElement;
