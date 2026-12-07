@@ -13,7 +13,7 @@ export function SearchPage() {
     try { const v = sessionStorage.getItem('eai.q') || ''; sessionStorage.removeItem('eai.q'); return v; } catch { return ''; }
   });
   return (
-    <Group label={tx(`${tools.length} أداة`, `${tools.length} tools`)} heading={tx('بحث في كل الأدوات', 'Search all tools')}>
+    <Group nav label={tx(`${tools.length} أداة`, `${tools.length} tools`)} heading={tx('بحث في كل الأدوات', 'Search all tools')}>
       <Paragraph>{tx('دوّر بالاسم أو بالاستخدام، مثلًا: ترجمة، فيديو، PDF، محاسبة. النتيجة بتظهر القسم تحت كل أداة.', 'Search by name or use, for example: translation, video, PDF, accounting. Results show the category under each tool.')}</Paragraph>
       <Catalogue list={list} initialQuery={iq} />
     </Group>

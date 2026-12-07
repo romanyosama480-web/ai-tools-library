@@ -910,6 +910,25 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
   .rail-sheet-nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--t-text2); }
   .rail-sheet-nav a[aria-current='page'] { background: var(--t-warm); color: var(--t-brand); font-weight: 600; }
 }
+/* Navigation, not a form control: the sections sheet must not read as a second copy of the
+   filters button. It is a quiet strip that sits inside the page's own title block. */
+.rail-sheet-fallback { display: none; }
+@media (max-width: 1099px) {
+  html:not(:has(.file-group .rail-sheet)) .rail-sheet-fallback { display: block; }
+  .file-group .rail-sheet {
+    margin: 10px 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none;
+    border-bottom: 1px solid var(--t-line);
+  }
+  .file-group .rail-sheet summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 44px; padding: 0 2px; font-size: 15px; font-weight: 600; color: var(--t-brand);
+  }
+  .file-group .rail-sheet summary::after { content: '▾'; float: none; opacity: .55; font-size: 12px; }
+  .file-group .rail-sheet[open] summary::after { content: '▴'; }
+  .file-group .rail-sheet[open] .rail-sheet-nav { padding: 4px 0 10px; }
+  .file-group .rail-sheet-nav a { padding: 10px 2px; }
+  .file-group .rail-sheet-nav a[aria-current='page'] { background: none; color: var(--t-brand); text-decoration: underline; text-underline-offset: 4px; }
+}
 
 /* ================= catalogue ================= */
 .cat { display: grid; gap: 12px; }

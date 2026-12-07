@@ -10,7 +10,7 @@ export function GuidePage() {
   const { glossary, picks } = useContent();
   return (
     <>
-      <Group label={tx('الجزء الأول', 'Part one')} heading={tx('ليه الواحد بيحس بالتوهة؟', 'Why does it feel overwhelming?')}>
+      <Group nav label={tx('الجزء الأول', 'Part one')} heading={tx('ليه الواحد بيحس بالتوهة؟', 'Why does it feel overwhelming?')}>
         <Paragraph>{tx('أغلب التوهة سببها إن أربع حاجات مختلفة بتتسمى كلها "ذكاء اصطناعي". لما تفرق بينهم، نص الزحمة بيختفي.', 'Most of the confusion comes from four different things all being called "AI". Once you can tell them apart, half the clutter disappears.')}</Paragraph>
         <Rows>
           <Row number={1} name={tx('الموديل (Model)', 'The model')} detail={tx('العقل نفسه. بيتغير كل شهور.', 'The brain itself. It changes every few months.')} />

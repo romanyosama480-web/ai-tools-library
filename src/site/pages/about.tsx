@@ -7,7 +7,7 @@ export function AboutPage() {
   const tx = useTx();
   return (
     <>
-      <Group label={tx('حكاية الاسم', 'The story of the name')} heading="EAI World">
+      <Group nav label={tx('حكاية الاسم', 'The story of the name')} heading="EAI World">
         <KeySentence>{tx('اسم واحد، فكرة واحدة: كل ذكاء اصطناعي في عالم واحد.', 'One name, one idea: every AI in one world.')}</KeySentence>
         <Paragraph>{tx('كل يوم بتظهر أداة ذكاء اصطناعي جديدة، وموديل جديد، وشركة جديدة. اللي بيدخل المجال بيحس إنه واقف في زحمة من الأسماء من غير خريطة. من هنا جت الفكرة: مكان واحد منظم يلم كل ده، وليه اسم يقول الحكاية من أول نظرة.', 'Every day a new AI tool, a new model and a new company appear. Anyone entering the field feels lost in a crowd of names with no map. That is where the idea came from: one organized place that gathers all of it, with a name that tells the story at first glance.')}</Paragraph>
         <Heading>{tx('الحروف الثلاثة: EAI', 'The three letters: EAI')}</Heading>

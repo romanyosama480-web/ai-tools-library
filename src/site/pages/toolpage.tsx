@@ -56,7 +56,7 @@ export function ToolPage({ id }: { id: number }) {
   if (!g) return null;
   return (
     <>
-      <Group label={g.kind} heading={t.n}>
+      <Group nav label={g.kind} heading={t.n}>
         <p className="lib-desc"><T s={t.d} /></p>
         <p className="lib-meta">{tx('القسم:', 'Category:')} <Link to={`/c/${slugOf(t.c)}`}>{catAr[t.c] || t.c}</Link>{co ? <> · {tx('الشركة:', 'Company:')} <Link to={`/co/${co.id}`}>{co.n}</Link></> : null} · {tx('السعر:', 'Price:')} {P[t.p] || t.p} · {tx('العربي:', 'Arabic:')} {A[t.a] || t.a}</p>
         <Actions id={id} />

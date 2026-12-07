@@ -44,7 +44,7 @@ export function Levels({ id }: { id: number }) {
   if (!pr) return null;
   const items = pr.levels[lv];
   return (
-    <Group label={tx('3 مستويات', '3 levels')} heading={tx('اشرحلي حسب مستواي', 'Explain by my level')}>
+    <Group nav label={tx('3 مستويات', '3 levels')} heading={tx('اشرحلي حسب مستواي', 'Explain by my level')}>
       <ChoiceRow label={tx('مستواك', 'Your level')} value={lv} onChange={(v: string) => setLv(v as 'b' | 'm' | 'p')} options={[{ value: 'b', label: tx('مبتدئ من الصفر', 'Beginner from zero') }, { value: 'm', label: tx('متوسط', 'Intermediate') }, { value: 'p', label: tx('محترف', 'Pro') }]} />
       <ol className="pf-steps">{items.map((x, i) => <li key={i}><T s={x} /></li>)}</ol>
     </Group>

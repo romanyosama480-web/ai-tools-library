@@ -91,7 +91,7 @@ export function MyListPage() {
   return (
     <>
       <Backup />
-      <Group label={tx('على جهازك', 'On your device')} heading={tx('قائمتي', 'My list')}>
+      <Group nav label={tx('على جهازك', 'On your device')} heading={tx('قائمتي', 'My list')}>
         {!s.ready && <p className="lib-meta">{tx('بيتحمل الحفظ...', 'Loading saved data...')}</p>}
         {mine0.length > 0 && mine.length === 0 && <p className="lib-empty">{tx('مفيش أدوات بالحالة دي.', 'No tools with this status.')}</p>}
         {mine0.length === 0 && s.ready && <p className="lib-empty">{tx('لسه فاضية. اضغط "أضف لقائمتي" على أي أداة.', 'Still empty. Tap "Add to my list" on any tool.')}</p>}

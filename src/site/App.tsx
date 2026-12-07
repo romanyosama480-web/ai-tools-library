@@ -31,6 +31,7 @@ import { GlobalErrorToast } from '../app/errors';
 import { BootScreen } from '../app/boot';
 import { readSession } from '../auth/cache';
 import { setAppLang } from './state/lang';
+import { NavSlotCtx, SectionsNavFallback } from '../ui/navSlot';
 
 // App shell + routes only. Pages/components/state live in their own modules.
 export function App() {
@@ -197,15 +198,19 @@ function Shell() {
       {session.role === 'full_owner' || session.role === 'partial_owner' ? <NavLink to="/admin">{tx('الإدارة', 'Admin')}</NavLink> : null}
     </>
   );
+  const sectionsNav = (
+    <details className="rail-sheet">
+      <summary>{tx('الأقسام', 'Sections')}</summary>
+      <nav className="rail-sheet-nav" aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
+    </details>
+  );
   return (
+    <NavSlotCtx.Provider value={sectionsNav}>
     <FileCard lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {bar}
       <NetBanner lang={lang} />
       <GlobalErrorToast lang={lang} />
-      <details className="rail-sheet">
-        <summary>{tx('الأقسام', 'Sections')}</summary>
-        <nav className="rail-sheet-nav" aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
-      </details>
+      <SectionsNavFallback />
       <div className="app-shell">
         <nav className="app-rail" ref={railRef} aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
         <main className="app-main">
@@ -237,5 +242,6 @@ function Shell() {
       {/* The public footer belongs to the library, not to the admin desk. */}
       {!route.startsWith('#/admin') && <Closing>{tx('آخر تحديث 4 ديسمبر 2026. آخر فحص للروابط 4 ديسمبر 2026: 717 سليم من 804 (81 محمي من البوتات، 6 غير واضح). الرابطان اللي كانوا واقفين اتظبطوا: رابط LegalOn اتحدّث، وSkye شغال. راجع الموقع الرسمي قبل أي دفع، والأسعار الأمريكية مش بالضرورة هي أسعار مصر.', 'Last updated December 4, 2026. Last link check December 4, 2026: 717 OK out of 804 (81 bot-protected, 6 unclear). Both dead candidates resolved: LegalOn URL updated, Skye is live. Check the official site before paying; US prices are not necessarily Egypt prices.')}</Closing>}
     </FileCard>
+    </NavSlotCtx.Provider>
   );
 }

@@ -9,7 +9,7 @@ export function NewsPage() {
   const { news, sunsets } = useContent();
   return (
     <>
-      <Group label={tx('حتى 1 ديسمبر 2026', 'Up to December 1, 2026')} heading={tx('إيه اللي جد في نوفمبر 2026؟', 'What happened in November 2026?')}>
+      <Group nav label={tx('حتى 1 ديسمبر 2026', 'Up to December 1, 2026')} heading={tx('إيه اللي جد في نوفمبر 2026؟', 'What happened in November 2026?')}>
         <Paragraph>{tx('خلاصة الإعلانات من ToolChase وRecaply وAI Hypedia وسجل النماذج. التواريخ زي ما الشركات كتبتها حسب المقالات، وأنا مفتحتش صفحات الشركات.', 'A summary of announcements from ToolChase, Recaply, AI Hypedia and the models log. Dates are as the companies wrote them according to those articles; I did not open the companies\' own pages.')}</Paragraph>
         <Rows>{news.map((n, i) => <Row key={n.t} number={i + 1} name={n.t} detail={n.n} value={n.d} />)}</Rows>
       </Group>

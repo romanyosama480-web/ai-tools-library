@@ -20,7 +20,7 @@ export function CategoryPage({ c, i }: { c: CatMeta; i: number }) {
   return (
     <>
       <Catalogue list={list} title={c.ar} />
-      <Group label={tx('رأيي', 'My take')} heading={tx('رأيي في القسم', 'My take on this category')}>
+      <Group nav label={tx('رأيي', 'My take')} heading={tx('رأيي في القسم', 'My take on this category')}>
         <Callout title={tx('رأيي في القسم', 'My take on this category')} tone="note"><T s={c.pick} /></Callout>
       </Group>
       {dd.length > 0 && (

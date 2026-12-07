@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { SectionsNavHere } from './navSlot';
 
 /* Platform shim: the File runtime's router, local state and layout primitives,
    re-implemented with the same exports, class names and DOM shape so the ported
@@ -93,7 +94,7 @@ export function Header({ title, fact, intro }: { title: React.ReactNode; fact?: 
   );
 }
 
-export function Group({ label, heading, children }: { label?: React.ReactNode; heading?: React.ReactNode; children?: React.ReactNode }) {
+export function Group({ label, heading, nav, children }: { label?: React.ReactNode; heading?: React.ReactNode; nav?: boolean; children?: React.ReactNode }) {
   return (
     <section className="file-group">
       {label || heading ? (
@@ -102,6 +103,7 @@ export function Group({ label, heading, children }: { label?: React.ReactNode; h
           {heading ? <h2 className="file-group-heading">{heading}</h2> : null}
         </div>
       ) : null}
+      {nav ? <SectionsNavHere /> : null}
       {children}
     </section>
   );

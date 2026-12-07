@@ -685,3 +685,11 @@ html[data-theme=dark] .pf-selbox input:checked {
   .pf-filters.is-open { display: block; }
 }
 html[data-theme=dark] .pf-filters-toggle { background: #221c18; border-color: #4a3c31; color: #ece5de; }
+
+
+/* The count and the way into selection mode share one row, so nothing sits alone above the list. */
+.lib-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 6px 0 12px; }
+.lib-head .lib-count { margin: 0; }
+.pf-bulk-head { display: flex; margin: 0; }
+.lib-head .pf-bulk { flex: 1 1 100%; margin: 0; }
+.pf-note { margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: var(--t-text2, #6b5d52); }

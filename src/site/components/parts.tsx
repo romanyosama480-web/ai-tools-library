@@ -56,14 +56,26 @@ export function BulkBar({ ids, mode }: { ids: number[]; mode: 'browse' | 'mine' 
   const all = ids.length > 0 && eff.length === ids.length;
   const inList = eff.filter((i) => s.favs.includes(i));
   const act = (a: string) => s.bulk(a, a === 'add' ? eff.filter((i) => !s.favs.includes(i)) : eff);
+  // Selection mode is opt-in: a person says they want to select, then the toolbar appears.
+  // It also opens on its own the moment a card checkbox is ticked, so that path still works.
+  const [on, setOn] = useState(false);
+  const open = on || eff.length > 0;
+  const done = () => { setOn(false); s.setSel(s.sel.filter((i) => !ids.includes(i))); };
+  if (!open) {
+    return (
+      <div className="pf-bulk-head">
+        <button type="button" className="pf-bb" data-testid="select-toggle" aria-expanded={false} onClick={() => setOn(true)}>{tx('تحديد', 'Select')}</button>
+      </div>
+    );
+  }
   return (
     <div className="pf-bulk" role="toolbar" aria-label={tx('تحديد متعدد', 'Multi-select')}>
       <div className="pf-bulk-top">
-        <span className="pf-bulk-n">{eff.length ? tx(`محدد ${eff.length} من ${ids.length}`, `${eff.length} of ${ids.length} selected`) : tx(`${ids.length} أداة. حدّد اللي تحتاجه`, `${ids.length} tools. Select what you need`)}</span>
+        <span className="pf-bulk-n">{tx(`محدد ${eff.length} من ${ids.length}`, `${eff.length} of ${ids.length} selected`)}</span>
         <span className="pf-bulk-sel">
           <button type="button" className="pf-bb" onClick={() => s.setSel(all ? s.sel.filter((i) => !ids.includes(i)) : Array.from(new Set([...s.sel, ...ids])))}>{all ? tx('إلغاء تحديد الكل', 'Deselect all') : tx(`تحديد الكل (${ids.length})`, `Select all (${ids.length})`)}</button>
           <button type="button" className="pf-bb" onClick={() => s.setSel([...s.sel.filter((i) => !ids.includes(i)), ...ids.filter((i) => !s.sel.includes(i))])}>{tx('عكس التحديد', 'Invert selection')}</button>
-          {eff.length > 0 && <button type="button" className="pf-bb" onClick={() => s.setSel(s.sel.filter((i) => !ids.includes(i)))}>{tx('مسح', 'Clear')}</button>}
+          <button type="button" className="pf-bb" data-testid="select-done" onClick={done}>{tx('إنهاء التحديد', 'Done selecting')}</button>
         </span>
       </div>
       {eff.length > 0 && (

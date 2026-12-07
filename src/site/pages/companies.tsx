@@ -12,7 +12,7 @@ import { useTx } from '../state/store';
 export function CompaniesPage() {
   const tx = useTx();
   return (
-    <Group label={tx(`${cos.length} شركة`, `${cos.length} companies`)} heading={tx('الشركات', 'Companies')}>
+    <Group nav label={tx(`${cos.length} شركة`, `${cos.length} companies`)} heading={tx('الشركات', 'Companies')}>
       <p className="lib-desc">{tx('كل شركة وتحتها الموديلات وبعدها التطبيقات. دي الشركات اللي اتأكدنا من منتجاتها، وباقي الأدوات بتظهر في أقسامها.', 'Every company, then its models, then its apps. These are the companies whose products we verified; other tools appear in their categories.')}</p>
       <ul className="lib-cats">
         {cos.map((c) => (

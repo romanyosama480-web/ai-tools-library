@@ -45,7 +45,7 @@ export function ExplorePage() {
   const w = (f: (v: string) => void) => (v: string) => { f(v); setShown(40); };
   return (
     <>
-      <Group label={tx('استكشاف متقدم', 'Advanced explore')} heading={tx('دوّر وفلتر وقارن', 'Search, filter and compare')}>
+      <Group nav label={tx('استكشاف متقدم', 'Advanced explore')} heading={tx('دوّر وفلتر وقارن', 'Search, filter and compare')}>
         <TextField label={tx('ابحث بالاسم أو الاستخدام أو الشركة', 'Search by name, use or company')} value={q} onChange={w(setQ)}
           hint={tx('مثال: كتابة، صور، ترجمة، محادثة', 'e.g. writing, images, translation, chat')} />
         <button type="button" className="pf-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((v) => !v)} data-testid="filters-toggle">
@@ -53,6 +53,7 @@ export function ExplorePage() {
           <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
         </button>
         <div className={`pf-filters${filtersOpen ? ' is-open' : ''}`} data-testid="filters-block">
+        <p className="pf-note">{tx('الفلاتر دي مؤقتة، أما قائمتك والمقارنة والعرض فبيتحفظوا على جهازك.', 'These filters are temporary; your list, compare and view settings are saved on your device.')}</p>
         <ChoiceRow label={tx('القسم', 'Category')} value={cat} onChange={w(setCat)} options={[{ value: 'All', label: tx('كل الأقسام', 'All categories') }, ...catMeta.map((c) => ({ value: c.key, label: c.ar }))]} />
         <ChoiceRow label={tx('السعر', 'Price')} value={price} onChange={w(setPrice)} options={['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => ({ value: p, label: p === 'All' ? tx('أي سعر', 'Any price') : P[p] }))} />
         <ChoiceRow label={tx('العربي', 'Arabic')} value={arabic} onChange={w(setArabic)} options={[{ value: 'n', label: tx('الكل', 'All') }, { value: 'y', label: tx('مدعوم', 'Supported') }]} />
@@ -73,9 +74,11 @@ export function ExplorePage() {
         </div>
         </div>
         {s.msg ? <p className="lib-meta">{s.msg}</p> : null}
-        <p className="lib-count">{tx(`${out.length} من ${s.merged.filter((t) => !s.hidden.includes(t.id)).length}. الفلاتر دي مؤقتة، أما قائمتك والمقارنة والعرض فبيتحفظوا على جهازك.`, `${out.length} of ${s.merged.filter((t) => !s.hidden.includes(t.id)).length}. These filters are temporary; your list, compare and view settings are saved on your device.`)}</p>
+        <div className="lib-head">
+          <p className="lib-count">{tx(`${out.length} من ${s.merged.filter((t) => !s.hidden.includes(t.id)).length} أداة`, `${out.length} of ${s.merged.filter((t) => !s.hidden.includes(t.id)).length} tools`)}</p>
+          <BulkBar ids={out.map((t) => t.id)} mode="browse" />
+        </div>
         {out.length === 0 && <p className="lib-empty">{tx('مفيش نتيجة. جرّب إعادة ضبط الفلاتر.', 'No results. Try resetting the filters.')}</p>}
-        <BulkBar ids={out.map((t) => t.id)} mode="browse" />
         <ol className="lib-list">{out.slice(0, shown).map((t) => <ToolCard key={t.id} t={t} />)}</ol>
         {shown < out.length && <FileButton variant="secondary" onClick={() => setShown(shown + 60)}>{tx(`عرض المزيد (فاضل ${out.length - shown})`, `Show more (${out.length - shown} left)`)}</FileButton>}
       </Group>

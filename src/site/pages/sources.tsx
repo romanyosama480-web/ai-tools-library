@@ -15,7 +15,7 @@ export function SourcesPage() {
   sources.forEach(([s, t, u]) => (bySec[s] = bySec[s] || []).push([t, u]));
   return (
     <>
-      <Group label={tx('الشفافية', 'Transparency')} heading={tx('إزاي اتبنت الموسوعة', 'How the library was built')}>
+      <Group nav label={tx('الشفافية', 'Transparency')} heading={tx('إزاي اتبنت الموسوعة', 'How the library was built')}>
         <Facts items={[
           { label: tx('الأدوات', 'Tools'), value: `${tools.length}` },
           { label: tx('الأقسام', 'Categories'), value: `${catMeta.length}` },

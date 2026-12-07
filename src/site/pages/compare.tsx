@@ -25,7 +25,7 @@ export function ComparePage() {
     [tx('الموديلات', 'Models'), (t) => guideById[t.id]?.models.join(tx('، ', ', ')) || '-'],
   ];
   return (
-    <Group label={tx('حتى 4 أدوات', 'Up to 4 tools')} heading={tx('المقارنة', 'Compare')}>
+    <Group nav label={tx('حتى 4 أدوات', 'Up to 4 tools')} heading={tx('المقارنة', 'Compare')}>
       {list.length === 0 && <p className="lib-empty">{tx('ضيف أدوات بزر قارن من الاستكشاف أو من صفحة أي أداة. الاختيار بيتحفظ على جهازك.', 'Add tools with the Compare button from Explore or any tool page. The selection is saved on your device.')}</p>}
       {list.length > 0 && (
         <div className="pf-scroll">

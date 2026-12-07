@@ -12,7 +12,7 @@ export function ModelsPage() {
   const { hwPicks, licences, models } = useContent();
   return (
     <>
-      <Group label={tx('الفرق المهم', 'The important difference')} heading={tx('الموديل غير المنتج', 'A model is not a product')}>
+      <Group nav label={tx('الفرق المهم', 'The important difference')} heading={tx('الموديل غير المنتج', 'A model is not a product')}>
         <Paragraph>{tx('ChatGPT منتج، وGPT-6.2 موديل جواه. Claude منتج، وClaude Fable 5.2 موديل. الشركة بتغير الموديل في المنتج من غير ما الاسم يتغير، فتعلم المنتجات أنفع من حفظ أسماء الموديلات. وأحيانًا الاسم في الإعلان بيختلف عن اللي بيظهر عندك حسب خطتك وبلدك.', 'ChatGPT is a product, and GPT-6.2 is a model inside it. Claude is a product, and Claude Fable 5.2 is a model. The company swaps the model inside the product without changing the name, so learning products pays off more than memorizing model names. Sometimes the name in an announcement differs from what you see, depending on your plan and country.')}</Paragraph>
         <Callout title={tx('مصادر التواريخ', 'Date sources')} tone="note">{tx('التواريخ من سجل newaimodelstracker.com (22 نوفمبر 2026) ومن ToolChase وRecaply وAI Hypedia، كلها مقالات طرف تالت. موديلات GPT-6.2 وClaude Fable/Mythos 5.2 وGemini 4 Neon ليها رابط مصدر رسمي تحتها (اتفتح وراجعته 3 ديسمبر 2026). الباقي لسه من مقالات طرف تالت.', 'Dates come from the newaimodelstracker.com log (November 22, 2026) and from ToolChase, Recaply and AI Hypedia, all third-party articles. GPT-6.2, Claude Fable/Mythos 5.2 and Gemini 4 Neon each have an official source link below (opened and checked December 3, 2026). The rest still come from third-party articles.')}</Callout>
       </Group>
