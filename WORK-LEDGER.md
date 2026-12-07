@@ -177,6 +177,29 @@ three → production. Rollback named before promoting: the deployment serving pr
 the time of writing is ef381935 (r44, assets index-hyyTXPAu.js + index-BAoBgWwl.css); the
 alias is re-pointed to it in one action.
 
+
+## Native controls (standing rule from the owner, 2026-12-07)
+
+Nothing on the site may render in the browser's or operating system's own style: no native
+select, date picker, checkbox, radio, colour dialog or default file input. Every menu,
+picker and toggle is the site's own component, with its own typography, colours, spacing,
+focus state, keyboard handling and motion, identical in Arabic and English and on phone,
+tablet and desktop. This is a standing rule, not a one-off fix.
+
+Inventory as of this entry (whole `src/` tree):
+
+| Where | Control | State |
+|---|---|---|
+| `src/pages/theme-editor.tsx:407,413,429,435` | 4 native `<select>` (text face, heading face, motion curve, motion strength) | replace with `Pick` from `src/ui/kit.tsx` |
+| `src/pages/theme-editor.tsx:402,441` | 2 native checkboxes (tab icon, card/panel motion) | replace with a site switch |
+| `src/pages/theme-editor.tsx:265` | native `<input type="color">` (OS colour dialog) | needs a decision: build a site picker popover over the existing swatch matrix |
+| `src/site/components/parts.tsx:50` | checkbox inside a styled label | styled already; still a native control underneath |
+| `src/site/pages/mylist.tsx:64` | `display:none` file input behind a styled button | keep: a file chooser cannot be opened any other way, and nothing native is drawn |
+| 13 × `input[type=range]` | sliders (sizes, colour ramp) | styled, but the thumb and focus ring are the browser's on some platforms; a custom slider is its own slice |
+
+`Pick` (kit.tsx) is the existing custom dropdown: use it, do not write a new one. When a
+test hook is needed, remember `Btn`/`Pick` may not forward `data-testid` — check the DOM.
+
 ## Facts worth not rediscovering
 
 - Cloudflare production deployment at the time of writing: `15edfdc6-3f74-403c-b39f-06451d4a7d4a`
