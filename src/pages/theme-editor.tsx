@@ -448,6 +448,20 @@ export function ThemeEditor() {
           <Slider min={0} max={32} step={1} value={theme.shape.radius} onChange={(v: number) => setShape({ radius: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-radius" />
         </label>
         {([
+          ['cardShadow', 'ظل الكروت', 'Card elevation', 'card-shadow'],
+          ['ctlShadow', 'ظل الأزرار', 'Control elevation', 'ctl-shadow'],
+        ] as const).map(([key, arLabel, enLabel, testId]) => (
+          <label className="field" key={key}>
+            <span>
+              {ar ? arLabel : enLabel} — {theme.shape[key] ? theme.shape[key] : ar ? 'زي ما هو' : 'As shipped'}
+              <button type="button" className="theme-reset" onClick={() => setShape({ [key]: 0 } as any)} data-testid={`${testId}-reset`}>
+                {ar ? 'افتراضي' : 'Default'}
+              </button>
+            </span>
+            <Slider min={0} max={3} step={1} value={theme.shape[key] ?? 0} onChange={(v: number) => setShape({ [key]: v } as any)} label={ar ? 'ضبط' : 'Adjust'} testId={testId} />
+          </label>
+        ))}
+        {([
           ['btnH', 'طول الأزرار', 'Button height', 'btn-h'],
         ] as const).map(([key, arLabel, enLabel, testId]) => (
           <label className="field" key={key}>

@@ -122,10 +122,10 @@ export type PageTokens = Record<string, Partial<Record<TokenKey, TokenSpec>>>;
 // Per-role type. Sizes are percentages of the shipped value (100 is the site as it is);
 // weights and tracking are 0 until the owner sets them, which is why the stylesheet can
 // stay completely inert at rest.
-export type Shape = { pages: PageOverrides; btnH: number; cardRadius: number; cardLine: number; typeBody: number; typeSmall: number; typeLabel: number; typeButton: number; typeBadge: number; wBody: number; wSmall: number; wLabel: number; wHead: number; wButton: number; wBadge: number; trackHead: number; trackLabel: number; trackBadge: number; spacePage: number; spaceCard: number; spaceRow: number; spaceSection: number; spaceInner: number; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
+export type Shape = { pages: PageOverrides; btnH: number; cardShadow: number; ctlShadow: number; cardRadius: number; cardLine: number; typeBody: number; typeSmall: number; typeLabel: number; typeButton: number; typeBadge: number; wBody: number; wSmall: number; wLabel: number; wHead: number; wButton: number; wBadge: number; trackHead: number; trackLabel: number; trackBadge: number; spacePage: number; spaceCard: number; spaceRow: number; spaceSection: number; spaceInner: number; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { btnH: 0, cardRadius: 0, cardLine: 0, typeBody: 100, typeSmall: 100, typeLabel: 100, typeButton: 100, typeBadge: 100, wBody: 0, wSmall: 0, wLabel: 0, wHead: 0, wButton: 0, wBadge: 0, trackHead: 0, trackLabel: 0, trackBadge: 0, spacePage: 100, spaceCard: 100, spaceRow: 100, spaceSection: 100, spaceInner: 100, radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
+export const DEFAULT_SHAPE: Shape = { btnH: 0, cardShadow: 0, ctlShadow: 0, cardRadius: 0, cardLine: 0, typeBody: 100, typeSmall: 100, typeLabel: 100, typeButton: 100, typeBadge: 100, wBody: 0, wSmall: 0, wLabel: 0, wHead: 0, wButton: 0, wBadge: 0, trackHead: 0, trackLabel: 0, trackBadge: 0, spacePage: 100, spaceCard: 100, spaceRow: 100, spaceSection: 100, spaceInner: 100, radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -223,6 +223,15 @@ export function applyTheme(theme: Theme, pageId?: string): void {
   const btnH = num((t.shape as any).btnH, 0);
   if (btnH > 0) { root.style.setProperty('--t-btn-h', `${btnH}px`); root.dataset.btnH = '1'; }
   else { root.style.removeProperty('--t-btn-h'); delete root.dataset.btnH; }
+  // Elevation, one surface at a time: the cards and the controls can sit at different depths.
+  // 0 leaves the stylesheet's own shadow alone.
+  const depth = (n: number) => (n <= 0 ? 'none' : `0 ${Math.round(4 * n)}px ${Math.round(14 * n)}px rgba(8,21,46,${0.06 + 0.05 * n})`);
+  const cardShadow = num((t.shape as any).cardShadow, 0);
+  if (cardShadow > 0) { root.style.setProperty('--t-card-shadow', depth(cardShadow)); root.dataset.cardShadow = '1'; }
+  else { root.style.removeProperty('--t-card-shadow'); delete root.dataset.cardShadow; }
+  const ctlShadow = num((t.shape as any).ctlShadow, 0);
+  if (ctlShadow > 0) { root.style.setProperty('--t-ctl-shadow', depth(ctlShadow)); root.dataset.ctlShadow = '1'; }
+  else { root.style.removeProperty('--t-ctl-shadow'); delete root.dataset.ctlShadow; }
   // Borders and corners of the surfaces themselves. Both are absolute and both mean "leave it
   // as the stylesheet has it" at 0, so a theme nobody touched paints nothing new.
   const cardRadius = num((t.shape as any).cardRadius, 0);

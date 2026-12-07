@@ -1525,3 +1525,16 @@ html[data-btn-h] .btn,
 html[data-btn-h] .file-button,
 html[data-btn-h] .oauth-btn,
 html[data-btn-h] .pf-filters-toggle { min-height: var(--t-btn-h, 44px) !important; }
+
+/* ---------- elevation, surface by surface ----------
+   The cards and the controls can sit at their own depths. Both rules wait for the engine's
+   flag, so a theme nobody touched keeps exactly the shadow it has today. */
+html[data-card-shadow] .tcard,
+html[data-card-shadow] .lib-item,
+html[data-card-shadow] .file-group,
+html[data-card-shadow] .auth-card { box-shadow: var(--t-card-shadow, none) !important; }
+html[data-card-shadow] .lib-item:hover { box-shadow: var(--t-card-shadow, none) !important; }
+html[data-ctl-shadow] .btn,
+html[data-ctl-shadow] .pf-bb,
+html[data-ctl-shadow] .file-button,
+html[data-ctl-shadow] .oauth-btn { box-shadow: var(--t-ctl-shadow, none) !important; }
