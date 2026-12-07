@@ -34,6 +34,10 @@ admin.initializeApp({ projectId: 'eai-app' });
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const B = `http://127.0.0.1:${PORT}/`;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Assertions that are not about Arabic characters: the save must always land on a visible
+// result, so a pending button is a failure of this test even when the copy is English.
+const problems = [];
+const ok = (c, m) => { if (!c) problems.push(m); };
 
 // Every rendered element that carries Arabic in its own text, plus the raw character count
 // over the whole rendered text. Two measures of the same thing, so a broken walk cannot read
@@ -249,33 +253,42 @@ await wait(1600);
 await pushState('offline-banner');
 await page.setOfflineMode(false);
 await wait(400);
-// A save that fails: Firestore writes are blocked, then Save is pressed for real.
-// The refusal is made by the server, not by cutting the connection: offline, Firestore queues
-// the write and the button stays on "Saving…", which is a different state. This run is started
-// with a rules file that denies writes to meta/theme, so the save is refused for real.
+// A save the server refuses. The refusal is real: this run is started with a rules file that
+// denies writes to meta/theme, so the write comes back permission-denied.
 await page.setOfflineMode(false);
 await wait(400);
 await page.evaluate(() => { window.location.hash = '#/admin'; });
 await wait(1500);
 await page.evaluate(() => { const t = document.querySelector('[data-testid=admin-tab-look]'); if (t) t.click(); });
 await wait(1200);
-const saveTried = await page.evaluate(() => {
+const saveState = () => page.evaluate(() => {
+  const btn = [...document.querySelectorAll('.theme-actions button')].find((x) => /احفظ التصميم|Save theme|بيحفظ|Saving/.test(x.textContent || ''));
+  const err = document.querySelector('[data-testid=theme-save-error]');
+  // Whichever result the save lands on, it has to be one of the three sentences on screen:
+  // saved, refused, or offline. Nothing else counts as an outcome.
+  const notice = (document.body.innerText || '').split('\n').map((l) => l.trim())
+    .find((l) => /Saved\.|did not accept|no connection|اتحفظ|مارضيش|مفيش اتصال/.test(l)) || '';
+  return {
+    label: btn ? btn.textContent.trim() : 'absent',
+    disabled: btn ? btn.disabled : null,
+    error: err ? (err.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200) : '',
+    notice: notice.slice(0, 200),
+  };
+});
+const beforeSave = await saveState();
+await page.evaluate(() => {
   const b = [...document.querySelectorAll('.theme-actions button')].find((x) => /احفظ التصميم|Save theme/.test(x.textContent || ''));
-  if (b) { b.click(); return true; }
-  return false;
+  if (b) b.click();
 });
-// A refused write can take the SDK a few seconds to give up, so this wait is longer than the
-// others: the point is to catch the message, not to keep the run short.
-await wait(9000);
-// What the failed save actually said, so the state is known to have rendered rather than
-// assumed from a zero.
-const saveMessage = await page.evaluate(() => {
-  const all = (document.body.innerText || '').split('\n').map((l) => l.trim()).filter(Boolean);
-  return all.filter((l) => /save|saved|could not|تعذر|حفظ|فشل|error/i.test(l)).slice(0, 6);
-});
-await pushState('save-failed');
-await page.setOfflineMode(false);
-console.log('EN-STATES ' + JSON.stringify({ toastRaised, saveTried, saveMessage, states }));
+// Long enough for the save's own six-second ceiling to expire, so a pending button would show.
+await wait(8000);
+const afterSave = await saveState();
+await pushState('save-refused');
+console.log('EN-SAVE-REFUSED ' + JSON.stringify({ before: beforeSave, after: afterSave }));
+ok(afterSave.notice.length > 0, `the save left no visible result on screen (button: ${afterSave.label})`);
+ok(afterSave.disabled === false, 'the save left the Save button disabled');
+ok(!/Saving|بيحفظ/.test(afterSave.label), `the save left the button on its pending label (${afterSave.label})`);
+console.log('EN-STATES ' + JSON.stringify({ toastRaised, states }));
 
 console.log('EN-TOTAL ' + JSON.stringify({ signedOutGate: gateScan.hits.length, signedInTotal: total, errors: errors.slice(0, 3) }));
 // The gate's own control: with EN_PROVE_FAIL set, one Arabic word is put on the page. The run
@@ -303,8 +316,8 @@ const offenders = [
 ];
 await browser.close();
 server.close();
-if (offenders.length || errors.length) {
-  console.log('EN-FAIL ' + JSON.stringify({ arabicInEnglishMode: offenders.length, offenders: offenders.slice(0, 20), errors: errors.slice(0, 3) }, null, 1));
+if (offenders.length || errors.length || problems.length) {
+  console.log('EN-FAIL ' + JSON.stringify({ arabicInEnglishMode: offenders.length, offenders: offenders.slice(0, 20), problems, errors: errors.slice(0, 3) }, null, 1));
   process.exit(1);
 }
 console.log('EN-PASS');

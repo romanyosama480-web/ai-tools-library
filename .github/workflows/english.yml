@@ -23,4 +23,9 @@ jobs:
           java-version: '17'
       - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
       - run: npm run build:emulator
+      # Twice: once with the shipped rules, where the save succeeds, and once with meta/theme
+      # writes denied, where the save is refused. The second run is what proves a refusal lands
+      # on a visible result instead of leaving the button pending.
       - run: npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/english-sweep.mjs"
+      - run: node tests/deny-rules.mjs
+      - run: npx firebase emulators:exec --config /tmp/fb-deny.json --only firestore,auth --project eai-app "node tests/english-sweep.mjs"
