@@ -95,6 +95,7 @@ const dict = {
   optMicrosoftEmailUp: { ar: 'إنشاء الحساب ببريد مايكروسوفت الإلكتروني', en: 'Create account with a Microsoft email' },
   optLinkGoogle: { ar: 'الربط بجوجل', en: 'Link with Google' },
   optLinkMicrosoft: { ar: 'الربط بمايكروسوفت', en: 'Link with Microsoft' },
+  addSecondEmail: { ar: 'أضف بريدًا ثانيًا', en: 'Add a second email' },
   optPhoneTelegram: { ar: 'الربط بالرقم من خلال تيليجرام', en: 'Link a number through Telegram' },
   msSoon: { ar: 'سيتوفر قريباً', en: 'Coming soon' },
   msPendingDetail: {

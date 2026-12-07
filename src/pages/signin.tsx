@@ -8,6 +8,7 @@ import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '..
 import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net';
 
 import { AccountPanel, LinkTelegramCard } from './account-panel';
+import { AddSecondEmail } from './addemail';
 import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount } from './accountShared';
 
 export function SignInPage() {
@@ -50,6 +51,8 @@ export function SignInPage() {
   const [tgBusy, setTgBusy] = useState(false);
   const [tgNoKey, setTgNoKey] = useState(false);
   const [msNote, setMsNote] = useState(false);
+  // The second-address panel on the gate: both addresses prove themselves by code.
+  const [addOpen, setAddOpen] = useState(false);
 
   const resetTg = () => {
     setTgMode(null);
@@ -498,19 +501,38 @@ export function SignInPage() {
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('optLinkGoogle')}</span>
         </button>
-        {/* 4: Microsoft, no password. Always visible, with its state written beside it. */}
-        <button
-          type="button"
-          className="oauth-btn"
-          aria-describedby="ms-link-note"
-          aria-expanded={msNote}
-          onClick={() => setMsNote((v) => !v)}
-          data-testid="opt-microsoft-link"
-        >
-          <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
-          <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
-        </button>
-        {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
+        {/* 4: a second address on the account you already have. Real: each address gets its own
+            code, and the server attaches them only after both come back right. */}
+        {appConfig.features.otpCodes && (
+          <button
+            type="button"
+            className={`oauth-btn gate-opt${addOpen ? ' on' : ''}`}
+            aria-expanded={addOpen}
+            aria-controls="add-email-panel"
+            onClick={() => setAddOpen((v) => !v)}
+            data-testid="opt-add-email"
+          >
+            <MailIcon /> <span>{t('addSecondEmail')}</span>
+          </button>
+        )}
+        {appConfig.features.otpCodes && addOpen && <AddSecondEmail lang={lang} onClose={() => setAddOpen(false)} />}
+        {/* 5: the Microsoft link. Kept behind its flag until a tenant exists, and it never shows
+            a badge: while the flag is off the row is simply not there. */}
+        {appConfig.features.microsoftSignIn && (
+          <>
+            <button
+              type="button"
+              className="oauth-btn"
+              aria-describedby="ms-link-note"
+              aria-expanded={msNote}
+              onClick={() => setMsNote((v) => !v)}
+              data-testid="opt-microsoft-link"
+            >
+              <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
+            </button>
+            {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
+          </>
+        )}
         {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
         {tgMode === 'phone' && tgStage !== 'off' ? tgPanel : (
           <button type="button" className="oauth-btn" disabled={tgBusy} onClick={() => startTg('phone')} data-testid="phone-option">

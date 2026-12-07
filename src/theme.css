@@ -1461,3 +1461,11 @@ html[data-hide~='defaults'] .admin-blocks > [data-block='defaults'] { display: n
 /* In a right-to-left row the first pill sits on the right, so "earlier" points right. The
    chevrons mirror with the interface; the aria-labels already say it in words. */
 html[dir=rtl] .admin-taborder-list li button { transform: scaleX(-1); }
+
+/* The second-address panel on the gate: one column, the site's own field and button. */
+.addemail { display: grid; gap: 10px; padding: 14px; margin-top: 8px; border: 1px solid var(--t-line); border-radius: var(--t-radius); background: var(--t-surface2); }
+.addemail-intro { margin: 0; font-size: 13px; line-height: 1.75; color: var(--t-text2); }
+.addemail-field { display: grid; gap: 6px; font-size: 12.5px; color: var(--t-text2); }
+.addemail-field input { font: inherit; font-size: 14px; padding: 11px 14px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line); background: var(--t-surface); color: var(--t-text); }
+.addemail-btn { font: inherit; font-size: 14px; padding: 11px 16px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-brand); background: var(--t-brand); color: var(--t-brandInk); cursor: pointer; justify-self: start; }
+.addemail-btn:disabled { opacity: .5; cursor: default; }

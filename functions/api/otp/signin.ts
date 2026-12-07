@@ -191,7 +191,11 @@ export const onRequestPost = async (context: any) => {
     return json({ ok: false, error: 'not_configured' }, 503);
   }
 
-  const found = await lookupUser(sa.project_id, email, sa.client_email, sa.private_key);
+  // A second address attached to an existing account: /api/alt/link wrote this record only
+  // after codes mailed to both addresses checked out, so the uid here is as trustworthy as
+  // Firebase's own record for a primary address.
+  const mapped = await env.OTP_CODES.get(`altmap:${email}`);
+  const found = mapped ? { uid: mapped, hasPassword: false } : await lookupUser(sa.project_id, email, sa.client_email, sa.private_key);
   let uid = found.uid;
   let hasPassword = found.hasPassword;
   if (!uid && create) {
@@ -206,6 +210,7 @@ export const onRequestPost = async (context: any) => {
   // The session says whether this address has a password, so the account page can name the way
   // in truthfully instead of claiming a password the account does not have.
   const claims: Record<string, unknown> = { email, email_verified: true };
+  if (mapped) claims.linked_email = true;
   if (!hasPassword) claims.code_only = true;
   const customToken = await signJwt(sa.client_email, sa.private_key, uid, claims);
 
