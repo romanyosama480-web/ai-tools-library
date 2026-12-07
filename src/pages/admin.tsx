@@ -17,6 +17,12 @@ const TABS: { id: AdminTab; ar: string; en: string }[] = [
   { id: 'team', ar: 'الفريق', en: 'Team' },
 ];
 
+// The order the owner sees first. He can move any tab with the two arrows in the tab-order
+// strip; the order he picks is saved on his own user document, so it is the same on every
+// device and survives a reload. A tab that is missing from the saved order is appended, and
+// an unknown id in it is dropped, so a future tab can never disappear for him.
+const DEFAULT_TAB_ORDER: AdminTab[] = TABS.map((x) => x.id);
+
 export function AdminPage() {
   const { t, lang, isFullOwner, session, role, defaultLang, setDefaultLang } = useStore();
   const [owners, setOwners] = useState<string[]>([]);
@@ -25,6 +31,8 @@ export function AdminPage() {
   const [invEmail, setInvEmail] = useState('');
   const [invRole, setInvRole] = useState<InviteRole>('full_owner');
   const [busy, setBusy] = useState(true);
+  const [tabOrder, setTabOrder] = useState<AdminTab[]>(DEFAULT_TAB_ORDER);
+  const [orderOpen, setOrderOpen] = useState(false);
   const [err, setErr] = useState('');
   const [errDetail, setErrDetail] = useState('');
   // What the owner reads is a sentence he can act on; the server's own wording is kept
@@ -78,6 +86,35 @@ export function AdminPage() {
     reload();
   }, [reload]);
 
+  const uid = session?.uid || '';
+  useEffect(() => {
+    if (!uid) return;
+    let alive = true;
+    roles
+      .getPrefs(uid)
+      .then((prefs) => {
+        if (!alive) return;
+        const raw = prefs && prefs.adminTabs;
+        if (typeof raw !== 'string' || !raw) return;
+        const saved = raw.split(',').filter((id) => (DEFAULT_TAB_ORDER as string[]).includes(id)) as AdminTab[];
+        const full = [...saved, ...DEFAULT_TAB_ORDER.filter((id) => !saved.includes(id))];
+        if (full.length === DEFAULT_TAB_ORDER.length) setTabOrder(full);
+      })
+      .catch(() => undefined);
+    return () => { alive = false; };
+  }, [uid]);
+
+  const moveTab = (id: AdminTab, dir: -1 | 1) => {
+    const i = tabOrder.indexOf(id);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= tabOrder.length) return;
+    const next = [...tabOrder];
+    next.splice(j, 0, next.splice(i, 1)[0]);
+    setTabOrder(next);
+    if (uid) roles.setPref(uid, 'adminTabs', next.join(',')).catch(() => undefined);
+  };
+  const orderedTabs = tabOrder.map((id) => TABS.find((x) => x.id === id)!).filter(Boolean);
+
   // A copy built without accounts (the public mirror) has no management at all. Say that
   // plainly instead of showing a sign-in gate, which would read as a login problem.
   if (!appConfig.features.accounts) {
@@ -113,7 +150,7 @@ export function AdminPage() {
       <div className="admin-head">
         <h1>{t('admin')}</h1>
         <div className="admin-tabs" role="tablist" data-testid="admin-tabs">
-          {TABS.map((x) => (
+          {orderedTabs.map((x) => (
             <button
               key={x.id}
               type="button"
@@ -127,6 +164,47 @@ export function AdminPage() {
             </button>
           ))}
         </div>
+        {isFullOwner && (
+          <div className="admin-taborder" data-testid="admin-taborder">
+            <button
+              type="button"
+              className="admin-taborder-toggle"
+              aria-expanded={orderOpen}
+              aria-controls="admin-taborder-list"
+              onClick={() => setOrderOpen((v) => !v)}
+              data-testid="admin-taborder-toggle"
+            >
+              {lang === 'ar' ? 'ترتيب التبويبات' : 'Tab order'}
+            </button>
+            {orderOpen && (
+              <ul id="admin-taborder-list" className="admin-taborder-list" data-testid="admin-taborder-list">
+                {orderedTabs.map((x, i) => (
+                  <li key={x.id}>
+                    <bdi>{lang === 'ar' ? x.ar : x.en}</bdi>
+                    <button
+                      type="button"
+                      disabled={i === 0}
+                      aria-label={lang === 'ar' ? `حرّك ${x.ar} لقدام` : `Move ${x.en} earlier`}
+                      onClick={() => moveTab(x.id, -1)}
+                      data-testid={`admin-tab-up-${x.id}`}
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      disabled={i === orderedTabs.length - 1}
+                      aria-label={lang === 'ar' ? `حرّك ${x.ar} لورا` : `Move ${x.en} later`}
+                      onClick={() => moveTab(x.id, 1)}
+                      data-testid={`admin-tab-down-${x.id}`}
+                    >
+                      ›
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
       {ok && <Notice tone="plain">{ok}</Notice>}
       {err && <span data-testid="admin-error"><Notice tone="error">{err}</Notice></span>}

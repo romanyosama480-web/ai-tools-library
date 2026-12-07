@@ -1448,3 +1448,13 @@ html[data-hide~='defaults'] .admin-blocks > [data-block='defaults'] { display: n
   .theme-page-row { grid-template-columns: minmax(0, 1fr) auto; }
   .theme-page-row > :nth-child(2) { grid-column: 1 / -1; }
 }
+
+/* Tab order: the owner decides which admin tab he lands on first. Two arrows per row, the
+   site's own buttons, and the choice is saved on his user document so it follows him. */
+.admin-taborder { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.admin-taborder-toggle { font: inherit; font-size: 12.5px; padding: 8px 12px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text2); cursor: pointer; }
+.admin-taborder-toggle[aria-expanded='true'] { background: var(--t-warm); color: var(--t-brand); border-color: var(--t-warmLine); }
+.admin-taborder-list { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.admin-taborder-list li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border: 1px solid var(--t-line); border-radius: var(--t-radius-pill); background: var(--t-surface); color: var(--t-text2); font-size: 12.5px; }
+.admin-taborder-list button { font: inherit; line-height: 1; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text); cursor: pointer; }
+.admin-taborder-list button:disabled { opacity: .4; cursor: default; }
