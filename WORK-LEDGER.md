@@ -346,3 +346,9 @@ flags are inline text links, deliberately unpadded).
 - Regression on the same tree: device-matrix.mjs MATRIX-COUNT 0, spacing.mjs SPACING-PASS (vars 1 -> 0.7 -> 1, page 16px -> 22.4px), selbox.mjs unchanged at three widths and two languages.
 - Pushed 33b7104. Production r72: index-BC6WmIq7.js / index-CiEN1CdK.css (CSS untouched by this change), sw 1dac09be4896, deployment b6e64a48, rollback 336afd99 (r71).
 - Live proof, signed out, 390x844 against the real domain: both email rows open on the first tap and close on the second, `aria-expanded` true then false, page errors 0. Captures: /downloads/live-toggle-open.png, /downloads/live-toggle-closed.png. Reproduce with `node tests/live-toggle.mjs`.
+
+## The leftover address mapping is gone (2026-12-07 20:19)
+
+- `altmap:eaialt7011@euploading.com` in the `eai-world-otp` KV namespace (bb38273d64b8431aa896fec1efc2d641) was the last trace of the second-address QA round. Its value was `CgwJIHqgxOf1I3WlHU6NwA18MbN2`, a throwaway account, not the owner's uid.
+- Deleted through the Cloudflare API. `keys?prefix=altmap:` now returns an empty list, so no address resolves to an account through `/api/otp/signin` any more.
+- A wrong-password attempt against that address answers INVALID_LOGIN_CREDENTIALS, which Firebase returns for both a wrong password and a missing user, so it does not settle whether the Auth user is still there. Nothing points at it now; deleting the Auth user itself needs either its mailbox or a service account, neither of which is here.
