@@ -216,7 +216,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    if (isOwnerEmail && !owners.includes(s.uid)) {
+    if (isOwnerEmail && !owners.includes(s.uid) && appConfig.features.ownerClaim) {
       if (owners.length === 0) {
         // First run: the configured owner email claims the owners register. Security Rules only
         // allow this for that address, only while the register is empty, and only once the

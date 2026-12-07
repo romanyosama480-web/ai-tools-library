@@ -669,3 +669,19 @@ html[data-theme=dark] .pf-selbox input:checked {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2 4.3 8.5 11 1.6' fill='none' stroke='%231c1a18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 }
+
+/* On a phone the filter block folds behind one control that says how many filters are on,
+   so the page opens on the thing the visitor came for. Desktop stays open as it was. */
+.pf-filters-toggle { display: none; }
+@media (max-width: 640px) {
+  .pf-filters-toggle {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; min-height: 44px; padding: 0 14px; margin: 4px 0 10px;
+    border: 1px solid var(--pf-brown-300); border-radius: 10px; background: #fff;
+    font: inherit; color: var(--pf-brown-700); cursor: pointer;
+  }
+  .pf-filters-toggle:focus-visible { outline: 3px solid var(--t-brand, var(--pf-blue)); outline-offset: 2px; }
+  .pf-filters { display: none; }
+  .pf-filters.is-open { display: block; }
+}
+html[data-theme=dark] .pf-filters-toggle { background: #221c18; border-color: #4a3c31; color: #ece5de; }

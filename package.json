@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:emulator": "VITE_EMULATOR=1 vite build --outDir dist-emu",
+    "build:emulator": "VITE_EMULATOR=1 VITE_OWNER_CLAIM=1 vite build --outDir dist-emu",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "rules:test": "firebase emulators:exec --only firestore,auth --project eai-app \"node tests/rules.test.mjs\"",

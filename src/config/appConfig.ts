@@ -53,6 +53,10 @@ export const appConfig = {
   },
 
   features: {
+    // Claiming the owners register by the first verified account. Off unless a build asks for
+    // it, so a copy anyone can open can never be claimed by a stranger; the build fails loudly
+    // if this is asked for without accounts (see vite.config.ts).
+    ownerClaim: (import.meta.env.VITE_OWNER_CLAIM || '0') === '1',
     // Accounts are off in the static profile (no Firebase project needed at all).
     accounts: (import.meta.env.VITE_ACCOUNTS || '1') === '1' && accountsConfigured,
     accountsConfigured,

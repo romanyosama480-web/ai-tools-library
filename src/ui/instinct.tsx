@@ -216,11 +216,11 @@ export function FileButton({ variant, onClick, children, ...rest }: { variant?: 
   );
 }
 
-export function TextField({ label, value, onChange }: { label: React.ReactNode; value: string; onChange: (v: string) => void }) {
+export function TextField({ label, value, onChange, hint }: { label: React.ReactNode; value: string; onChange: (v: string) => void; hint?: string }) {
   return (
     <label className="file-control">
       <span className="file-control-label">{label}</span>
-      <input className="file-field" type="text" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input className="file-field" type="text" value={value} placeholder={hint} onChange={(e) => onChange(e.target.value)} />
     </label>
   );
 }
