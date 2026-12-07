@@ -459,6 +459,34 @@ export function ThemeEditor() {
           <span>{ar ? 'الكثافة (المسافات)' : 'Density'} — {theme.shape.density}%</span>
           <Slider min={80} max={130} step={1} value={theme.shape.density} onChange={(v: number) => setShape({ density: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-density" />
         </label>
+        {([
+          ['spaceCard', 'حشو الكروت', 'Card padding', 'shape-spacecard'],
+          ['spaceRow', 'مسافة صفوف القوائم', 'List row padding', 'shape-spacerow'],
+          ['spaceInner', 'مسافة جوه الكارت', 'Inside a card', 'shape-spaceinner'],
+        ] as const).map(([key, arLabel, enLabel, testId]) => (
+          <label className="field" key={key}>
+            <span>
+              {ar ? arLabel : enLabel} — {theme.shape[key] ?? 100}%
+              <button
+                type="button"
+                className="theme-reset"
+                onClick={() => setShape({ [key]: 100 } as any)}
+                data-testid={`${testId}-reset`}
+              >
+                {ar ? 'افتراضي' : 'Default'}
+              </button>
+            </span>
+            <Slider
+              min={60}
+              max={160}
+              step={5}
+              value={theme.shape[key] ?? 100}
+              onChange={(v: number) => setShape({ [key]: v } as any)}
+              label={ar ? 'ضبط' : 'Adjust'}
+              testId={testId}
+            />
+          </label>
+        ))}
         <label className="field">
           <span>{ar ? 'عرض الصفحة' : 'Page width'} — {theme.shape.container ?? 1200}px</span>
           <Slider min={1100} max={1720} step={20} value={theme.shape.container ?? 1200} onChange={(v: number) => setShape({ container: v })} label={ar ? 'ضبط' : 'Adjust'} testId="shape-container" />

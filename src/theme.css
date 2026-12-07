@@ -135,8 +135,8 @@ html, body {
 }
 .file-card {
   max-width: 1200px !important;
-  padding: 22px clamp(14px, 3vw, 34px) 56px !important;
-  gap: 34px !important;
+  padding: calc(22px * var(--t-space-page, 1)) clamp(14px, 3vw, 34px) calc(56px * var(--t-space-page, 1)) !important;
+  gap: calc(34px * var(--t-space-section, 1)) !important;
   background: transparent !important;
   font-family: var(--eai-font-text);
   font-size: 15px;
@@ -297,7 +297,7 @@ html, body {
 .lib-cat-name { color: var(--t-brand) !important; font-weight: 700; font-size: 16px; }
 .lib-cat-n { color: color-mix(in srgb, var(--t-accent) 50%, var(--t-text)) !important; font-weight: 600; }
 .lib-cat-d { color: var(--eai-muted) !important; line-height: 1.7; }
-.lib-item { padding: 16px 18px !important; }
+.lib-item { padding: calc(16px * var(--t-space-row, 1)) calc(18px * var(--t-space-row, 1)) !important; }
 .lib-name { color: var(--t-brand); font-weight: 600; }
 .lib-num { color: var(--t-accent); font-weight: 700; }
 .lib-lab { color: color-mix(in srgb, var(--t-accent) 50%, var(--t-text)) !important; letter-spacing: .04em; }
@@ -711,7 +711,7 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
 }
 
 /* ---------- home dashboard ---------- */
-.dash { display: grid; gap: 16px; margin: 4px 0 8px; }
+.dash { display: grid; gap: calc(16px * var(--t-space-section, 1)); margin: 4px 0 8px; }
 .dash-stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)); }
 @media (min-width: 700px) { .dash-stats { grid-template-columns: repeat(5, minmax(0,1fr)); } }
 .dash-stats li {
@@ -966,7 +966,7 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
 .tgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .tgrid.is-list { grid-template-columns: 1fr; }
 .tcard {
-  display: flex; flex-direction: column; gap: 6px; padding: 14px; height: 100%;
+  display: flex; flex-direction: column; gap: calc(6px * var(--t-space-inner, 1)); padding: calc(14px * var(--t-space-card, 1)); height: 100%;
   background: var(--t-surface); border: 1px solid var(--t-line);
   border-radius: var(--t-radius); box-shadow: var(--eai-shadow-sm);
 }
@@ -1469,3 +1469,5 @@ html[dir=rtl] .admin-taborder-list li button { transform: scaleX(-1); }
 .addemail-field input { font: inherit; font-size: 14px; padding: 11px 14px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line); background: var(--t-surface); color: var(--t-text); }
 .addemail-btn { font: inherit; font-size: 14px; padding: 11px 16px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-brand); background: var(--t-brand); color: var(--t-brandInk); cursor: pointer; justify-self: start; }
 .addemail-btn:disabled { opacity: .5; cursor: default; }
+/* The reset beside a spacing control: back to the value the site ships with. */
+.theme-reset { font: inherit; font-size: 11.5px; margin-inline-start: 8px; padding: 3px 9px; border-radius: var(--t-radius-pill); border: 1px solid var(--t-line); background: var(--t-surface2); color: var(--t-text2); cursor: pointer; }

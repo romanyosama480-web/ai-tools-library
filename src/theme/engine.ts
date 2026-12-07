@@ -119,10 +119,10 @@ export type PageId = (typeof PAGE_IDS)[number];
 export type PageOverrides = Record<string, Partial<Record<PageKnob, number>>>;
 // A page may also carry its own colours: the same tokens, set for that page only.
 export type PageTokens = Record<string, Partial<Record<TokenKey, TokenSpec>>>;
-export type Shape = { pages: PageOverrides; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
+export type Shape = { pages: PageOverrides; spacePage: number; spaceCard: number; spaceRow: number; spaceSection: number; spaceInner: number; pageTokens: PageTokens; radius: number; scale: number; density: number; controlRadius: number; container: number; shadow: number; lineW: number; lineHeight: number; rail: number; mark: number; header: number; favicon: boolean; motion: number; ease: number; level: number; surfaces: boolean; fontText: number; fontHead: number; headScale: number; order: string; hidden: string };
 export type Theme = { tokens: Record<TokenKey, TokenSpec>; shape: Shape };
 
-export const DEFAULT_SHAPE: Shape = { radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
+export const DEFAULT_SHAPE: Shape = { spacePage: 100, spaceCard: 100, spaceRow: 100, spaceSection: 100, spaceInner: 100, radius: 14, scale: 97, density: 90, controlRadius: 10, container: 1200, shadow: 1, lineW: 1, lineHeight: 1.7, rail: 220, mark: 38, header: 56, favicon: true, motion: 160, ease: 0, level: 1, surfaces: true, fontText: 0, fontHead: 0, headScale: 100, order: 'counts,doors,defaults', hidden: '', pages: {}, pageTokens: {} };
 export const DEFAULT_THEME: Theme = { tokens: DEFAULT_TOKENS, shape: DEFAULT_SHAPE };
 
 // The tiles follow the logo ink when they are flagged for it and still sit on the plain
@@ -191,6 +191,13 @@ export function applyTheme(theme: Theme, pageId?: string): void {
   root.style.setProperty('--t-radius-pill', '999px');
   root.style.setProperty('--t-font', `${(15 * scale) / 100}px`);
   root.style.setProperty('--t-space', `${density / 100}`);
+  // Spacing, one surface at a time. Each is a multiplier over the shipped value, so 100% is
+  // exactly what the site looks like today and nothing has to be re-measured to stay put.
+  root.style.setProperty('--t-space-page', String((t.shape.spacePage ?? 100) / 100));
+  root.style.setProperty('--t-space-card', String((t.shape.spaceCard ?? 100) / 100));
+  root.style.setProperty('--t-space-row', String((t.shape.spaceRow ?? 100) / 100));
+  root.style.setProperty('--t-space-section', String((t.shape.spaceSection ?? 100) / 100));
+  root.style.setProperty('--t-space-inner', String((t.shape.spaceInner ?? 100) / 100));
   // Page width and shadow depth: two more things the owner decides, not the stylesheet.
   const container = typeof t.shape.container === 'number' ? t.shape.container : DEFAULT_SHAPE.container;
   const shadow = typeof t.shape.shadow === 'number' ? t.shape.shadow : DEFAULT_SHAPE.shadow;
