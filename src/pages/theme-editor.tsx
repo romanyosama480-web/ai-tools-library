@@ -1,5 +1,5 @@
 import React from 'react';
-import { Btn, Notice } from '../ui/kit';
+import { Btn, Notice, Pick } from '../ui/kit';
 import { useStore } from '../app/store';
 import { LogoMark } from '../site/assets/LogoB';
 import { applyTheme, colorOf, DEFAULT_THEME, FAMILIES, followsInk, mergeWithDefault, PRESETS, readLocalTheme, saveTheme, SCALES, type Family, type Shade, type Shape, type Theme, type TokenKey, FONT_STACKS, EASES, LEVELS } from '../theme/engine';
@@ -404,15 +404,11 @@ export function ThemeEditor() {
         </label>
         <label className="field">
           <span>{ar ? 'خط النصوص' : 'Text face'}</span>
-          <select value={theme.shape.fontText ?? 0} onChange={(e) => setShape({ fontText: Number(e.target.value) })} data-testid="font-text">
-            {FONT_STACKS.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
-          </select>
+          <span data-testid="font-text" className="pick-slot"><Pick ariaLabel={ar ? 'خط النصوص' : 'Text face'} value={String(theme.shape.fontText ?? 0)} onChange={(v) => setShape({ fontText: Number(v) })} options={FONT_STACKS.map((f, i) => ({ value: String(i), label: ar ? f.labelAr : f.labelEn }))} /></span>
         </label>
         <label className="field">
           <span>{ar ? 'خط العناوين' : 'Heading face'}</span>
-          <select value={theme.shape.fontHead ?? 0} onChange={(e) => setShape({ fontHead: Number(e.target.value) })} data-testid="font-head">
-            {FONT_STACKS.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
-          </select>
+          <span data-testid="font-head" className="pick-slot"><Pick ariaLabel={ar ? 'خط العناوين' : 'Heading face'} value={String(theme.shape.fontHead ?? 0)} onChange={(v) => setShape({ fontHead: Number(v) })} options={FONT_STACKS.map((f, i) => ({ value: String(i), label: ar ? f.labelAr : f.labelEn }))} /></span>
         </label>
         <label className="field">
           <span>{ar ? 'حجم العناوين' : 'Heading size'} — {theme.shape.headScale ?? 100}%</span>
@@ -426,15 +422,11 @@ export function ThemeEditor() {
         </label>
         <label className="field">
           <span>{ar ? 'إيقاع الحركة' : 'Motion curve'}</span>
-          <select value={theme.shape.ease ?? 0} onChange={(e) => setShape({ ease: Number(e.target.value) })} data-testid="shape-ease">
-            {EASES.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
-          </select>
+          <span data-testid="shape-ease" className="pick-slot"><Pick ariaLabel={ar ? 'إيقاع الحركة' : 'Motion curve'} value={String(theme.shape.ease ?? 0)} onChange={(v) => setShape({ ease: Number(v) })} options={EASES.map((f, i) => ({ value: String(i), label: ar ? f.labelAr : f.labelEn }))} /></span>
         </label>
         <label className="field">
           <span>{ar ? 'قوة الحركة' : 'Motion strength'}</span>
-          <select value={theme.shape.level ?? 1} onChange={(e) => setShape({ level: Number(e.target.value) })} data-testid="shape-level">
-            {LEVELS.map((f, i) => <option key={i} value={i}>{ar ? f.labelAr : f.labelEn}</option>)}
-          </select>
+          <span data-testid="shape-level" className="pick-slot"><Pick ariaLabel={ar ? 'قوة الحركة' : 'Motion strength'} value={String(theme.shape.level ?? 1)} onChange={(v) => setShape({ level: Number(v) })} options={LEVELS.map((f, i) => ({ value: String(i), label: ar ? f.labelAr : f.labelEn }))} /></span>
         </label>
         <label className="field theme-switch">
           <span>{ar ? 'حركة البطاقات واللوحات' : 'Card and panel motion'}</span>

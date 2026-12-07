@@ -256,12 +256,17 @@ await step('type faces, heading size and motion are real controls', async () => 
     setter.call(el, String(val));
     el.dispatchEvent(new Event('input', { bubbles: true }));
   }, sel, v);
-  const setSelect = (sel, v) => page.evaluate((s, val) => {
-    const el = document.querySelector(s);
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set;
-    setter.call(el, String(val));
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  }, sel, v);
+  const setSelect = async (sel, v) => {
+    await page.evaluate((s) => { const h = document.querySelector(s); const b = h && h.querySelector('.pick-btn'); if (b) b.click(); }, sel);
+    await new Promise((res) => setTimeout(res, 200));
+    await page.evaluate((s, val) => {
+      const h = document.querySelector(s);
+      const items = h ? h.querySelectorAll('.pick-item') : [];
+      const t = items[Number(val)];
+      if (t) t.click();
+    }, sel, v);
+    await new Promise((res) => setTimeout(res, 250));
+  };
   const toggle = (sel, want) => page.evaluate((s, w) => {
     const el = document.querySelector(s);
     if (el.checked !== w) el.click();
