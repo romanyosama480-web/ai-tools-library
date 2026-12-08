@@ -581,7 +581,7 @@ export function SignInPage() {
             is never mistaken for the way in for an address and a site password. */}
         <p className="gate-section">{t('gateOldGoogleTitle')}</p>
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
-          <GoogleIcon /> <span>{t('optLinkGoogle')}</span>
+          <GoogleIcon /> <span>{t('gateGoogleRow')}</span>
         </button>
         {/* 4: Microsoft, no password. Always visible, with its state written beside it. */}
         <button
@@ -592,7 +592,7 @@ export function SignInPage() {
           onClick={() => setMsNote((v) => !v)}
           data-testid="opt-microsoft-link"
         >
-          <MicrosoftIcon /> <span>{t('optLinkMicrosoft')}</span>
+          <MicrosoftIcon /> <span>{t('gateMsRow')}</span>
           <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
         </button>
         {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}

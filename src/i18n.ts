@@ -176,6 +176,8 @@ const dict = {
   gateErrTooMany: { ar: 'جرّبت كتير. استنى شوية وجرّب تاني.', en: 'Too many attempts. Wait a moment and try again.' },
   gateOldGoogleTitle: { ar: 'عندك حساب قديم بجوجل؟', en: 'Have an older Google account?' },
   gateOldGoogleBtn: { ar: 'ادخل بجوجل', en: 'Sign in with Google' },
+  gateGoogleRow: { ar: 'الدخول بجوجل', en: 'Sign in with Google' },
+  gateMsRow: { ar: 'الدخول بمايكروسوفت', en: 'Sign in with Microsoft' },
   gateOldMsNote: { ar: 'الدخول بمايكروسوفت لسه مش متاح. استخدم بريدك والرمز.', en: 'Microsoft sign-in is not available yet. Use your email and a code.' },
   recentAccounts: { ar: 'حسابات دخلت بيها قبل كده', en: 'Accounts you used before' },
   forget: { ar: 'امسح', en: 'Forget' },
