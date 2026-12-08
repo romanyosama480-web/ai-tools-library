@@ -42,7 +42,9 @@ const GuidePage = React.lazy(() => import('./pages/guide').then((m) => ({ defaul
 const NewsPage = React.lazy(() => import('./pages/news').then((m) => ({ default: m.NewsPage })));
 const SourcesPage = React.lazy(() => import('./pages/sources').then((m) => ({ default: m.SourcesPage })));
 const AboutPage = React.lazy(() => import('./pages/about').then((m) => ({ default: m.AboutPage })));
-import { AdminPage } from '../pages/admin';
+// Owner-only page, behind its own route: lazy so the admin desk, the settings pieces it borrows and the
+// whole catalog they import stay out of the entry the gate downloads.
+const AdminPage = React.lazy(() => import('../pages/admin').then((m) => ({ default: m.AdminPage })));
 import { useStore as useSession } from '../app/store';
 import { PrefsProvider } from '../pages/personalize';
 import { appConfig } from '../config/appConfig';
