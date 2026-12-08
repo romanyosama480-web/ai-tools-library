@@ -815,3 +815,18 @@ Next: decide whether the site presets should touch the toast and card-button tok
 are the owner's own picks, not part of the site palette), or whether the preset should carry the
 free hex for them. Then fix, prove with this same test (it already reports "did not return"), and
 ship with before/after.
+
+## Item 4, batch 4: the controls outside the customisation section (no code change, 2026-12-08 02:35)
+
+Test: `tests/library-controls.mjs <origin>` on the gate-off build (no emulator needed). Four controls, each asserted to move something real, not just to be clickable.
+
+| control | before | after | verdict |
+| --- | --- | --- | --- |
+| search field, typing "chat" | 1180 tools | 69 tools, first card ChatGPT | works |
+| price picker, "مجاني" | any price | every visible card shows مجاني | works |
+| sort picker, "الترتيب: الاسم" | first card Meta AI | first card Ada Health | works |
+| grid/list switch | `tgrid` | `tgrid is-list` | works |
+
+Harness false alarms on the way (three, all mine, no site defect): the first pass typed into the appbar search instead of the catalogue field, because the page carries two `input[type=search]` elements (App.tsx:72 and catalogue.tsx:93), so the count never moved; the second pass read every open `.pick-list` instead of the list belonging to the picker it opened, and both lists can be open at once because the popup closes on `mousedown` and a programmatic `.click()` never fires one; the third pass had the picker indices backwards (price is the first `.pick-btn` in the toolbar, sort the second), so it asserted that a sort change had filtered prices. Fixed the selectors, then green.
+
+Observation, not a defect: the price picker also offers "بالاستخدام", "مفتوح المصدر" and "للمؤسسات", so it is a general facet picker labelled by its first option ("أي سعر") rather than a price-only filter. Worth naming it as a filter, not a price band, if that reads oddly in Arabic.
