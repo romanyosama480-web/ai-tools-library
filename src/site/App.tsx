@@ -4,24 +4,44 @@ import { Closing, FileCard, Link, NavLink, Route, Routes } from '../ui/instinct'
 import { LogoB } from './assets/LogoB';
 import { catMeta } from './data/meta';
 import { cos, guides } from './data/platform';
-import { slugOf } from './lib/lookup';
+// Kept here rather than imported: the lookup module carries the whole catalog, and the entry
+// bundle must not.
+const slugOf = (k: string) => k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 import { Provider, useStore, useTx } from './state/store';
-import { ExplorePage } from './pages/explore';
-import { SurfacesPage } from './pages/surfaces';
-import { ToolPage } from './pages/toolpage';
-import { CompaniesPage, CompanyPage, TreePage } from './pages/companies';
-import { ComparePage } from './pages/compare';
-import { MyListPage } from './pages/mylist';
-import { SettingsPage } from './pages/settings';
-import { Home } from './pages/home';
-import { CategoryPage, CustomCatPage } from './pages/category';
-import { SearchPage } from './pages/search';
-import { ModelsPage } from './pages/models';
-import { GuidePage } from './pages/guide';
-import { NewsPage } from './pages/news';
-import { SourcesPage } from './pages/sources';
-import { AboutPage } from './pages/about';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { AccountPage, SignInPage, VerifyEmailWall } from '../pages/account';
+const ExplorePage = React.lazy(() => import('./pages/explore').then((m) => ({ default: m.ExplorePage })));
+const SurfacesPage = React.lazy(() => import('./pages/surfaces').then((m) => ({ default: m.SurfacesPage })));
+const ToolPage = React.lazy(() => import('./pages/toolpage').then((m) => ({ default: m.ToolPage })));
+const CompaniesPage = React.lazy(() => import('./pages/companies').then((m) => ({ default: m.CompaniesPage })));
+const CompanyPage = React.lazy(() => import('./pages/companies').then((m) => ({ default: m.CompanyPage })));
+const TreePage = React.lazy(() => import('./pages/companies').then((m) => ({ default: m.TreePage })));
+const ComparePage = React.lazy(() => import('./pages/compare').then((m) => ({ default: m.ComparePage })));
+const MyListPage = React.lazy(() => import('./pages/mylist').then((m) => ({ default: m.MyListPage })));
+const SettingsPage = React.lazy(() => import('./pages/settings').then((m) => ({ default: m.SettingsPage })));
+const Home = React.lazy(() => import('./pages/home').then((m) => ({ default: m.Home })));
+const CategoryPage = React.lazy(() => import('./pages/category').then((m) => ({ default: m.CategoryPage })));
+const CustomCatPage = React.lazy(() => import('./pages/category').then((m) => ({ default: m.CustomCatPage })));
+const SearchPage = React.lazy(() => import('./pages/search').then((m) => ({ default: m.SearchPage })));
+const ModelsPage = React.lazy(() => import('./pages/models').then((m) => ({ default: m.ModelsPage })));
+const GuidePage = React.lazy(() => import('./pages/guide').then((m) => ({ default: m.GuidePage })));
+const NewsPage = React.lazy(() => import('./pages/news').then((m) => ({ default: m.NewsPage })));
+const SourcesPage = React.lazy(() => import('./pages/sources').then((m) => ({ default: m.SourcesPage })));
+const AboutPage = React.lazy(() => import('./pages/about').then((m) => ({ default: m.AboutPage })));
 import { AdminPage } from '../pages/admin';
 import { useStore as useSession } from '../app/store';
 import { PrefsProvider } from '../pages/personalize';
@@ -256,6 +276,7 @@ function Shell() {
       <div className="app-shell">
         <nav className="app-rail" ref={railRef} aria-label={tx('صفحات الموسوعة', 'Library pages')}>{links}</nav>
         <main className="app-main">
+          <React.Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<SearchPage />} />
@@ -279,6 +300,7 @@ function Shell() {
             {catMeta.map((c, i) => <Route key={c.key} path={`/c/${slugOf(c.key)}`} element={<CategoryPage c={c} i={i} />} />)}
             {store.ccats.map((c) => <Route key={c.key} path={`/c/${slugOf(c.key)}`} element={<CustomCatPage c={c} />} />)}
           </Routes>
+          </React.Suspense>
         </main>
       </div>
       {/* The public footer belongs to the library, not to the admin desk. */}

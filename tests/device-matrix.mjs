@@ -24,6 +24,13 @@ const SHOTS = process.env.MATRIX_SHOTS === '1';
 const server = createServer(async (req, res) => {
   try {
     const url = (req.url || '/').split('?')[0];
+    // The app talks to its own Functions for the Telegram door. The matrix only needs them to
+    // answer honestly rather than 404, which the browser reports as a console error.
+    if (url.startsWith('/api/')) {
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+      res.end(JSON.stringify({ ok: false, error: 'none' }));
+      return;
+    }
     const path = normalize(join(ROOT, url === '/' ? 'index.html' : decodeURIComponent(url)));
     if (!path.startsWith(ROOT)) throw new Error('outside');
     const info = await stat(path);
@@ -118,7 +125,16 @@ const runOne = async ({ route, width, lang, theme }) => {
   }, lang, theme);
   try {
     await p.goto(`${B}#${route}`, { waitUntil: 'networkidle2', timeout: 30000 });
-    await new Promise((r) => setTimeout(r, 500));
+    // The route chunk and the catalog arrive after the shell, so wait for the page to settle
+    // instead of a fixed delay: two readings 150ms apart with the same height, then a beat.
+    await p.waitForFunction(() => {
+      const h = () => document.querySelector('main')?.getBoundingClientRect().height || 0;
+      const now = h();
+      const prev = window.__settleH;
+      window.__settleH = now;
+      return now > 0 && prev !== undefined && Math.abs(now - prev) < 1;
+    }, { timeout: 12000, polling: 150 }).catch(() => {});
+    await new Promise((r) => setTimeout(r, 200));
     const m = await p.evaluate(measure);
     const key = `${route} @${width} ${lang} ${theme}`;
     if (m.overflow > 1) defects.push({ key, kind: 'overflow', detail: `${m.overflow}px` });

@@ -880,7 +880,7 @@ html[dir=rtl] .theme-matrix .theme-fam { direction: rtl; text-align: right; }
   padding: 8px clamp(12px, 2.6vw, 32px);
 }
 .appbar-inner { display: flex; align-items: center; gap: clamp(8px, 1.4vw, 18px); max-width: 1720px; margin-inline: auto; }
-.appbar-brand { display: inline-flex; text-decoration: none; color: var(--t-logo-ink); flex: none; }
+.appbar-brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--t-logo-ink); flex: none; }
 .appbar-search { display: flex; flex: 1 1 auto; min-width: 0; gap: 6px; }
 .appbar-search input {
   flex: 1 1 auto; min-width: 0; height: 40px; padding-inline: 14px;

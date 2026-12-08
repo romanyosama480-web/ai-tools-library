@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocalState } from '../../ui/instinct';
-import { tools, type Tool } from '../data/tools';
-import { toolById } from '../lib/lookup';
+import type { Tool } from '../data/tools';
+
 import { useAppLang } from './lang';
 import { setDataLang } from '../lib/l10n';
 import { useGateUp } from './gate';
@@ -28,6 +28,17 @@ export function Provider({ children }: { children: React.ReactNode }) {
   const [notes, setNotes, s11] = useLocalState<Record<number, string>>('ailib.notes.v1', {});
   const [views, setViews, s12] = useLocalState<SavedView[]>('ailib.views.v1', []);
   const [sel, setSelR] = useState<number[]>([]);
+  // The catalog is data, not code the gate needs. It arrives as its own chunk once the page is up,
+  // so the sign-in form never waits for the library.
+  const [tools, setTools] = useState<Tool[]>([]);
+  useEffect(() => {
+    let live = true;
+    const load = () => { void import('../data/tools').then((m) => { if (live) setTools(m.tools); }).catch(() => undefined); };
+    const idle = (window as any).requestIdleCallback;
+    if (typeof idle === 'function') idle(load, { timeout: 800 }); else setTimeout(load, 0);
+    return () => { live = false; };
+  }, []);
+  const catalogById = useMemo(() => Object.fromEntries(tools.map((t) => [t.id, t])) as Record<number, Tool>, [tools]);
   const ready = s1.ready && s2.ready && s3.ready && s4.ready && s5.ready && s6.ready && s7.ready && s8.ready && s9.ready && s10.ready && s11.ready && s12.ready;
   // The visitor's own choice wins; until they make one, the account layer's language decides,
   // so an English visitor never gets an Arabic shell around an English page.
@@ -103,7 +114,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
     clearCmp: () => { if (ready) setCmp([]); },
     setPrefs: (p) => { if (ready) setPrefs(p); },
     custom, hidden, ccats, hcats, merged,
-    byId: (id) => toolById[id] || customById[id],
+    byId: (id) => catalogById[id] || customById[id],
     addCustom: (t) => { if (!ready) return; const id = custom.length ? Math.max(...custom.map((x) => x.id)) + 1 : 900001; setCustom([...custom, { ...t, id: Math.max(id, 900001) } as Tool]); },
     updateCustom: (id, patch) => { if (!ready) return; setCustom(custom.map((t) => (t.id === id ? { ...t, ...patch, id } : t))); },
     delCustom: (id) => { if (!ready) return; setCustom(custom.filter((t) => t.id !== id)); setFavs(favs.filter((x) => x !== id)); setCmp(cmp.filter((x) => x !== id)); const ni = { ...inst }; delete ni[id]; setInstR(ni); const no2 = { ...ord }; Object.keys(no2).forEach((k) => { no2[k] = no2[k].filter((x) => x !== id); }); setOrd(no2); },
