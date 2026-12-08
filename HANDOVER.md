@@ -165,3 +165,7 @@ npm run test:ui      # headless Chrome: refusal is visible in AR and EN, then ve
 
 **تشغيل محلي:** `npm install` ثم `npm run build` بالمتغيرات الموضحة بالأعلى، وبعدها قدّم `dist/` بأي سيرفر ثابت.
 NOTE: Firebase accounts are disabled in this mirror. If you enable them, set your own owner email in src/config/appConfig.ts AND firestore.rules.
+
+## Tests
+
+`tests/` = the 22 suites CI runs, `tests/archive/` = old one-off probes, never run. Details and the build each suite needs: [docs/TESTS.md](docs/TESTS.md).
