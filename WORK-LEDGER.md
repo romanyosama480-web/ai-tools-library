@@ -901,3 +901,25 @@ Then the language switch: the word "ai" stays in the field, the filter button be
 Then a reload: the language stays English, but the search word, the filter, the sort and the view all reset to default (1180 tools). The catalogue's own state is component state; only the language is stored. Reporting this as a question rather than a defect: a reload starting from a clean library is a defensible choice, but if the owner expects his filter to be remembered it is a real gap.
 
 Also measured: the same query returns 4 tools in Arabic and 10 in English, because the search matches the text of the language on screen. Correct behaviour, but it means a count changes when the language does.
+
+## r94: search is language-blind (2026-12-08 02:47)
+
+Owner's call via main: the same query must return the same tools whichever language is on screen. Before this, "ai" returned 4 tools in Arabic and 10 in English, because the haystack was the text of the language on screen and the English copy of auto-drafted entries is rebuilt, not translated (data/en/tools.json carries d/pro/con only; `autoEnglish` in lib/l10n.ts regenerates the rest with English words like "photo and video" and "Open-source project on GitHub").
+
+Fix in `src/site/components/catalogue.tsx`: the haystack is now built once at module load for every tool in both languages, using the same localizer the pages use (`localizeTool` with the data language flipped to ar then en, restored afterwards), and cached in `SEARCH_TEXT`. Cards still render in the visitor's language; only the matching is language-blind. Custom tools fall back to their own text.
+
+Proved with `tests/search-parity.mjs <origin>`: five queries, typed in Arabic mode then read again in English mode, the full result list expanded each time, comparing count and the exact set of tools.
+
+| query | Arabic mode | English mode | set |
+| --- | --- | --- | --- |
+| ai | 606 | 606 | identical |
+| photo | 78 | 78 | identical |
+| كتابة | 22 | 22 | identical |
+| video | 123 | 123 | identical |
+| مونتاج | 6 | 6 | identical |
+
+Before the fix the same harness read 4 vs 10 for "ai", 43 vs 78 for "photo", 97 vs 123 for "video".
+
+No regressions: `tests/library-controls.mjs` passes, `tests/combo-library.mjs` passes and now reports the same 10 tools in both languages with filter, search, sort and list view all applied, and `tests/combo-cards.mjs` passes (buttons invert without navigating, card body opens the tool, fast scroll opens nothing, in both views).
+
+Deployed: `index-CgeKCeA9.js`, sw `05dc30264f1a`, deployment `52e41adc`, main domain served the new filename on the first check. Rollback `28a19728` (r93).

@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link } from '../../ui/instinct';
 import { SectionsNavHere } from '../../ui/navSlot';
 import { Pick } from '../../ui/kit';
-import { type Tool } from '../data/tools';
+import { type Tool, toolsAr } from '../data/tools';
+import { dataLang, localizeTool, setDataLang } from '../lib/l10n';
 import { A, P, guideById, toolPath } from '../lib/lookup';
 import { platformsOf } from './parts';
 import { useStore, useTx } from '../state/store';
@@ -10,6 +11,22 @@ import { useStore, useTx } from '../state/store';
 // The catalogue: a toolbar (count, sort, price filter, view) and a responsive grid
 // of tool cards. This is the main area of the home page and of every category page.
 const PAGE = 36;
+
+// Search must find the same tools whichever language is on screen, so the haystack carries the
+// tool's text in both languages: what the card shows now, the Arabic copy it ships with, and the
+// English copy from data/en/tools.json. The card itself still renders in the visitor's language.
+const SEARCH_TEXT = new Map<number, string>();
+{
+  const was = dataLang();
+  for (const t of toolsAr) {
+    setDataLang('ar'); const ar = localizeTool(t);
+    setDataLang('en'); const en = localizeTool(t);
+    SEARCH_TEXT.set(t.id, [ar.n, ar.d, ar.pro, ar.con, ar.who, en.n, en.d, en.pro, en.con, en.who]
+      .filter(Boolean).join(' ').toLowerCase());
+  }
+  setDataLang(was);
+}
+const searchText = (t: Tool) => SEARCH_TEXT.get(t.id) || [t.n, t.d, t.pro, t.con, t.who].filter(Boolean).join(' ').toLowerCase();
 
 const oneLine = (s: string, max = 120) => {
   const first = (s || '').split(/(?<=\.)\s/)[0] || '';
@@ -74,7 +91,7 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
   const out = useMemo(() => {
     const s = q.trim().toLowerCase();
     let r = list.filter((t) => (price === 'All' || t.p === price)
-      && (!s || (t.n + ' ' + t.d + ' ' + t.pro + ' ' + t.con + ' ' + t.who).toLowerCase().includes(s)));
+      && (!s || searchText(t).includes(s)));
     if (sort === 'name') r = [...r].sort((x, y) => x.n.localeCompare(y.n));
     if (sort === 'price') r = [...r].sort((x, y) => String(x.p).localeCompare(String(y.p)));
     return r;
