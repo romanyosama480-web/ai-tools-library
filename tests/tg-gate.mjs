@@ -240,6 +240,79 @@ await check('a dead session is cleared instead of being retried for ever', async
   await p.close();
 });
 
+// 6 + 7 + 8. the bot's button: the token arrives in the address and the site finishes by itself
+await check('the bot button: a confirmed token in the address signs the person in with no press', async () => {
+  const token = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
+  sessions.set(token, { mode: 'identity', status: 'identity_confirmed', tgId: TG_ID, tgUsername: 'probe_user' });
+  const p = await newPage();
+  await p.goto(`${B}?tg=${token}`, { waitUntil: 'domcontentloaded' });
+  // The gate is also missing while the app is still booting, so wait for it first: it has to be
+  // there before its disappearance can mean the person is signed in.
+  await p.waitForSelector('[data-testid=login-gate]', { timeout: 30000 });
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 35000 });
+  const url = await p.evaluate(() => window.location.href);
+  assert(!/[?&]tg=/.test(url), `the token was left in the address: ${url}`);
+  assert((await pending(p)) === null, 'the finished session was left on the device');
+  await p.screenshot({ path: '/tmp/tg-handoff-in-ar-390.png' });
+  await p.close();
+});
+
+await check('the bot button: an unconfirmed token lands on the waiting panel for that token', async () => {
+  const token = '00112233445566778899aabbccddeeff';
+  sessions.set(token, { mode: 'identity', status: 'awaiting_chat' });
+  const p = await newPage();
+  await p.goto(`${B}?tg=${token}`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 35000 });
+  const saved = await pending(p);
+  assert(saved?.token === token, `the panel is not for the token in the address: ${JSON.stringify(saved)}`);
+  assert(saved.mode === 'identity', `wrong mode adopted: ${saved.mode}`);
+  const url = await p.evaluate(() => window.location.href);
+  assert(!/[?&]tg=/.test(url), `the token was left in the address: ${url}`);
+  await p.screenshot({ path: '/tmp/tg-handoff-wait-ar-390.png' });
+  await p.close();
+});
+
+await check('the bot button: a token the server does not know fails honestly instead of hanging', async () => {
+  const p = await newPage();
+  await p.goto(`${B}?tg=deadbeefdeadbeefdeadbeefdeadbeef`, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => /انتهت الجلسة|expired/i.test(document.body.innerText), { timeout: 30000 });
+  assert((await pending(p)) === null, 'a dead token was left on the device');
+  const url = await p.evaluate(() => window.location.href);
+  assert(!/[?&]tg=/.test(url), `the token was left in the address: ${url}`);
+  await p.screenshot({ path: '/tmp/tg-handoff-dead-ar-390.png' });
+  await p.close();
+});
+
+await check('the bot button while signed in: the token attaches the handle with no press', async () => {
+  const email = 'tg-handoff@example.com';
+  await admin.auth().createUser({ email, password: 'Passw0rd!123', emailVerified: true }).catch(() => undefined);
+  const token = 'ffeeddccbbaa99887766554433221100';
+  // Its own Telegram id: the handle used by the earlier check is already attached to another
+  // account, and one Telegram account belongs to one site account.
+  const TG_ID_2 = '777002';
+  sessions.set(token, { mode: 'identity', status: 'identity_confirmed', tgId: TG_ID_2, tgUsername: 'probe_two' });
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('input[type=email]', { timeout: 25000 });
+  await set(p, 'input[type=email]', email);
+  await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+  await p.waitForSelector('form.auth-form input[type=password]', { timeout: 20000 });
+  await set(p, 'form.auth-form input[type=password]', 'Passw0rd!123');
+  await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
+  // the button arrives while the person is already signed in: this is an attach, not a sign-in
+  await p.goto(`${B}?tg=${token}`, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => /#\/account/.test(window.location.href), { timeout: 35000 });
+  await p.waitForSelector('[data-testid=tg-link-card]', { timeout: 25000 });
+  const url = await p.evaluate(() => window.location.href);
+  assert(!/[?&]tg=/.test(url), `the token was left in the address: ${url}`);
+  const uid = (await admin.auth().getUserByEmail(email)).uid;
+  const doc = await admin.firestore().doc(`users/${uid}`).get();
+  assert(doc.data()?.telegram?.id === TG_ID_2, `the handle was not attached: ${JSON.stringify(doc.data())}`);
+  await p.screenshot({ path: '/tmp/tg-handoff-linked-ar-390.png' });
+  await p.close();
+});
+
 await browser.close();
 server.close();
 console.log(`\n${passed}/${passed + fails.length} passed`);

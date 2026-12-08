@@ -9,11 +9,16 @@ import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net'
 
 import { AccountPanel, LinkTelegramCard } from './account-panel';
 import { clearPendingTg, readPendingTg, savePendingTg } from './tgPending';
+import { takeHandoffToken } from './tgHandoff';
 import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount, noteVerifyMail } from './accountShared';
 
 // The provider domains each door speaks for, so a switch can drop the address the other door left.
 const GOOGLE_DOMAINS = ['gmail.com', 'googlemail.com'];
 const OTHER_PROVIDER_DOMAINS = ['outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'outlook.sa'];
+
+// One Telegram door on the gate. The phone-share door keeps all of its code and its endpoints;
+// this flag is the only thing keeping its row off the screen, so it can come back in one line.
+const PHONE_DOOR_ON_GATE = false;
 
 export function SignInPage() {
   const { t, session, lang } = useStore();
@@ -222,6 +227,24 @@ export function SignInPage() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tgStage, tgToken]);
+
+  // The bot's button lands here with the session token in the address. Adopt it before the
+  // visitor does anything: drop any older pending session, show this one waiting, read the status
+  // straight away, and let the poll above finish the sign-in without a press.
+  useEffect(() => {
+    const token = takeHandoffToken();
+    if (!token) return;
+    clearPendingTg();
+    savePendingTg({ token, mode: 'identity', link: '', at: Date.now() });
+    setTgMode('identity');
+    setTgToken(token);
+    setTgLink('');
+    setTgErr('');
+    setTgNote('');
+    setTgStage('waiting');
+    void checkTg(token).catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (session) {
     return (
@@ -549,18 +572,21 @@ export function SignInPage() {
           <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
         </button>
         {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
-        {/* The two Telegram doors, each with its own panel in place of its button. */}
-        <button
-          type="button"
-          className={`oauth-btn gate-opt${phoneDoorOpen ? ' on' : ''}`}
-          aria-expanded={phoneDoorOpen}
-          aria-controls="gate-phone-panel"
-          onClick={() => { if (phoneDoorOpen) resetTg(); else void startTg('phone'); }}
-          data-testid="phone-option"
-        >
-          <span className="oauth-main"><PhoneIcon /> <span>{t('optPhoneTelegram')}</span></span>
-        </button>
-        {phoneDoorOpen && tgPanel}
+        {/* One Telegram door, with its panel in place of its button. The number door is kept in
+            the code behind PHONE_DOOR_ON_GATE and off the gate. */}
+        {PHONE_DOOR_ON_GATE && (
+          <button
+            type="button"
+            className={`oauth-btn gate-opt${phoneDoorOpen ? ' on' : ''}`}
+            aria-expanded={phoneDoorOpen}
+            aria-controls="gate-phone-panel"
+            onClick={() => { if (phoneDoorOpen) resetTg(); else void startTg('phone'); }}
+            data-testid="phone-option"
+          >
+            <span className="oauth-main"><PhoneIcon /> <span>{t('optPhoneTelegram')}</span></span>
+          </button>
+        )}
+        {PHONE_DOOR_ON_GATE && phoneDoorOpen && tgPanel}
         <button
           type="button"
           className={`oauth-btn gate-opt${tgDoorOpen ? ' on' : ''}`}

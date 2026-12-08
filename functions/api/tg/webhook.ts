@@ -90,8 +90,8 @@ export const onRequestPost = async (context: any) => {
       });
       // One message, one button. Tapping it opens the site with the token in the URL, and the site
       // finishes the sign-in on load, so nothing depends on a browser tab still watching a timer.
-      await send(env, chatId, 'تم التأكيد. اضغط الزرار ده وهتدخل على طول.\nConfirmed. Tap the button and you are in.', {
-        inline_keyboard: [[{ text: 'ادخل على EAI World / Open the site', url: `${siteUrl(env)}/?tg=${token}` }]],
+      await send(env, chatId, 'تم التأكيد. تحت زرار واحد، اضغطه وهتدخل.\nConfirmed. One button below: tap it and you are in.', {
+        inline_keyboard: [[{ text: 'ادخل على EAI World', url: `${siteUrl(env)}/?tg=${token}` }]],
       });
       return json({ ok: true });
     }

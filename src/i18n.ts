@@ -96,18 +96,18 @@ const dict = {
     ar: 'الربط بمايكروسوفت سيتوفر في أقرب وقت ممكن. يرجى التحلي بالصبر، شكراً لتفهمك.',
     en: 'Microsoft linking will be available as soon as possible. Thank you for your patience.',
   },
-  tgIdentityOption: { ar: 'الدخول بحساب تيليجرام', en: 'Sign in with a Telegram account' },
+  tgIdentityOption: { ar: 'الدخول بتيليجرام', en: 'Sign in with Telegram' },
   // U+2066 LRI / U+2069 PDI isolate the Latin word together with its full stop, so in the
   // Arabic line the stop stays after the word instead of landing at the far edge.
-  tgIdentityWaitLead: { ar: 'افتح الروبوت على تيليجرام واضغط \u2066Start.\u2069', en: 'Open the bot in Telegram and press Start.' },
+  tgIdentityWaitLead: { ar: 'افتح تيليجرام واضغط \u2066Start\u2069 عند الروبوت. هيوصلك زرار واحد، اضغطه وهتدخل.', en: 'Open Telegram and press Start in the bot. It sends you one button: tap it and you are in.' },
   tgIdentityWaitHint: {
-    ar: 'من غير رمز ومن غير كلمة مرور: تيليجرام نفسه بيقولنا إن الحساب بتاعك. الصفحة بتتحدّث لوحدها.',
-    en: 'No code and no password: Telegram itself tells us the account is yours. This page updates by itself.',
+    ar: 'مش محتاج رمز ولا كلمة مرور. الزرار اللي هيوصلك بيفتح الصفحة دي ويكمّلها لوحده.',
+    en: 'No code and no password. The button the bot sends opens this page and finishes on its own.',
   },
   tgIdentityDone: { ar: 'تيليجرام اتأكد', en: 'Telegram confirmed' },
   tgIdentityNote: { ar: 'اتأكدنا من حساب تيليجرام بتاعك.', en: 'Your Telegram account is confirmed.' },
   tgResumeBtn: { ar: 'رجعت من تيليجرام، كمّل', en: 'I am back from Telegram, continue' },
-  tgResumeHint: { ar: 'رجعت ومفيش حاجة حصلت؟ اضغط الزرار اللي تحت، مش محتاج تستنى.', en: 'Back and nothing happened? Press the button below, you do not have to wait.' },
+  tgResumeHint: { ar: 'لسه مستنية؟ اضغط الزرار اللي تحت.', en: 'Still waiting? Press the button below.' },
   tgStillWaiting: { ar: 'تيليجرام لسه ما أكدش الجلسة دي. افتح الروبوت واضغط Start، وبعدها ارجع واضغط الزرار تاني.', en: 'Telegram has not confirmed this session yet. Open the bot, press Start, then come back and press the button again.' },
   tgLinkLead: { ar: 'اربط حساب تيليجرام بالحساب ده من غير ما تعمل حساب جديد.', en: 'Attach a Telegram account to this account, without opening a new one.' },
   openTelegram: { ar: 'افتح تيليجرام', en: 'Open Telegram' },

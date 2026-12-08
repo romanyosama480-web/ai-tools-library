@@ -26,10 +26,12 @@ import { AdminPage } from '../pages/admin';
 import { useStore as useSession } from '../app/store';
 import { PrefsProvider } from '../pages/personalize';
 import { appConfig } from '../config/appConfig';
-import { NetBanner, useNet } from '../app/net';
+import { NetBanner, netFetch, useNet } from '../app/net';
 import { GlobalErrorToast } from '../app/errors';
 import { BootScreen } from '../app/boot';
 import { readSession } from '../auth/cache';
+import { auth } from '../auth';
+import { takeHandoffToken } from '../pages/tgHandoff';
 import { setAppLang } from './state/lang';
 import { setGateUp } from './state/gate';
 import { NavSlotCtx, SectionsNavFallback } from '../ui/navSlot';
@@ -103,6 +105,26 @@ function Shell() {
   React.useEffect(() => {
     setAppLang(lang);
   }, [lang]);
+  // The bot's button can land on a visitor who is already signed in: that finishes an attach, not
+  // a sign-in, so it happens here rather than on the gate. The token leaves the address either way.
+  React.useEffect(() => {
+    if (!session.ready || !session.session) return;
+    const token = takeHandoffToken();
+    if (!token) return;
+    void (async () => {
+      try {
+        const idToken = await auth.idToken();
+        await netFetch('/api/tg/link', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', authorization: `Bearer ${idToken}` },
+          body: JSON.stringify({ token }),
+        });
+      } catch {
+        /* the account card reads the attach state from the server when it opens */
+      }
+      window.location.hash = '#/account';
+    })();
+  }, [session.ready, session.session]);
   // The rail scrolls on short screens, and the page you are on can sit below its fold.
   // Bring it into view inside the rail itself, never by moving the page.
   const railRef = React.useRef<HTMLElement | null>(null);
