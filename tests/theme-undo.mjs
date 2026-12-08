@@ -77,6 +77,10 @@ const setSlider = async (testid, value) => {
   await new Promise((res) => setTimeout(res, 260));
 };
 
+// Create the owner before the gate opens, so the suite works whether it runs first or tenth.
+// The form is then signed into, never signed up through, which is what removes the order dependence.
+try { await admin.auth().createUser({ email: OWNER_EMAIL, password: PASSWORD, emailVerified: true }); }
+catch (e) { if (e.code !== 'auth/email-already-exists') throw e; }
 await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
 await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
 // The email door lives on the create-account tab; the provider buttons are the default view.

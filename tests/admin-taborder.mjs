@@ -53,6 +53,10 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice
 await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 2 });
 const B = `http://127.0.0.1:${PORT}/`;
 
+// Create the owner before the gate opens, so the suite works whether it runs first or tenth.
+// The form is then signed into, never signed up through, which is what removes the order dependence.
+try { await admin.auth().createUser({ email: OWNER_EMAIL, password: PASSWORD, emailVerified: true }); }
+catch (e) { if (e.code !== 'auth/email-already-exists') throw e; }
 await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
 await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
 // The email door lives on the create-account tab; the provider buttons are the default view.
