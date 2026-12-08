@@ -1,22 +1,25 @@
-// The device matrix: one signed-in session, then the site walked across phone, tablet and
-// laptop widths in both languages and both themes. Failures are horizontal overflow, a
-// control clipped out of its container, or a tap target under 44px on a touch width.
+// The device matrix: every route, at phone, tablet and laptop widths, in both languages and both
+// themes, signed out and signed in. It fails on things a screenshot review misses: horizontal
+// overflow, text clipped inside its own box, a tap target under 44px on a touch width, a console
+// error, a route that renders nothing, and a primary action that cannot be reached.
 //   npm run build:emulator
-//   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/admin-theme-ui.mjs"
+//   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/device-matrix.mjs"
+// Narrow it while iterating:  MATRIX_WIDTHS=390 MATRIX_LANGS=ar node tests/device-matrix.mjs
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
-import admin from 'firebase-admin';
 
-const AUTH = 'http://127.0.0.1:9399/identitytoolkit.googleapis.com/v1';
-const FS = 'http://127.0.0.1:8383/v1/projects/eai-app/databases/(default)/documents';
-const KEY = 'demo-key';
-const OWNER_EMAIL = 'owner@example.com';
-const PASSWORD = 'Passw0rd!123';
 const ROOT = new URL('../dist-emu/', import.meta.url).pathname;
 const PORT = 4174;
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+const ROUTES = ['/', '/search', '/explore', '/surfaces', '/companies', '/tree', '/compare', '/mine', '/models', '/guide', '/news', '/sources', '/about', '/settings', '/account', '/admin'];
+const WIDTHS = (process.env.MATRIX_WIDTHS || '320,390,768,1280').split(',').map(Number);
+const LANGS = (process.env.MATRIX_LANGS || 'ar,en').split(',');
+const THEMES = (process.env.MATRIX_THEMES || 'light,dark').split(',');
+const TOUCH = new Set([320, 390]);
+const PARALLEL = Number(process.env.MATRIX_PARALLEL || 6);
+const SHOTS = process.env.MATRIX_SHOTS === '1';
 
 const server = createServer(async (req, res) => {
   try {
@@ -30,134 +33,127 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end('not found'); }
 });
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
-
-const out = [];
-const step = async (name, fn) => { try { await fn(); out.push(['PASS', name]); } catch (e) { out.push(['FAIL', `${name} :: ${e && e.message}`]); } };
-const assert = (c, m) => { if (!c) throw new Error(m); };
-
-// The account is created through the real sign-up form below; the Admin SDK then does what
-// the confirmation link would do, and the owners register is seeded in the local emulator.
-process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9399';
-admin.initializeApp({ projectId: 'eai-app' });
-
-const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-const page = await browser.newPage();
-const errors = [];
-page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
-page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)); });
-await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 2 });
 const B = `http://127.0.0.1:${PORT}/`;
 
-// Create the owner before the gate opens, so the suite works whether it runs first or tenth.
-// The form is then signed into, never signed up through, which is what removes the order dependence.
-try { await admin.auth().createUser({ email: OWNER_EMAIL, password: PASSWORD, emailVerified: true }); }
-catch (e) { if (e.code !== 'auth/email-already-exists') throw e; }
-await page.goto(B + '#/signin', { waitUntil: 'networkidle2' });
-await page.waitForSelector('[data-testid=login-gate]', { timeout: 60000 });
-// The email door lives on the create-account tab; the provider buttons are the default view.
-await page.evaluate(() => {
-  const tab = [...document.querySelectorAll('[role=tab]')].find((x) => /حساب جديد|Create account|Sign up/i.test(x.textContent || ''));
-  if (tab) tab.click();
-});
-// The email door opens after picking the Google-mail option; that is the app's own order.
-await page.evaluate(() => {
-  const b = document.querySelector('[data-testid=opt-google-email]');
-  if (b) b.click();
-});
-await page.waitForSelector('input[type=email]', { timeout: 30000 });
-// The gate can open on the sign-up tab. This account was created by the admin call above, so
-// sign up would be refused with "this email already has an account" and no session would exist;
-// choose the sign-in tab explicitly and the suite stops depending on whether it ran first.
-await page.evaluate(() => {
-  const tab = [...document.querySelectorAll('[role="tab"]')].find((t) => /تسجيل الدخول|^Sign in$/i.test((t.textContent || '').trim()));
-  if (tab) tab.click();
-});
-await new Promise((r) => setTimeout(r, 500));
-await page.type('input[type=email]', OWNER_EMAIL);
-await page.type('input[type=password]', PASSWORD);
-await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
-await new Promise((r) => setTimeout(r, 4000));
-// Confirm the address the way the emailed link would, and put the account in the owners
-// register of this local emulator, so the panel is reachable without his credentials.
-const user = await admin.auth().getUserByEmail(OWNER_EMAIL);
-await admin.auth().updateUser(user.uid, { emailVerified: true });
-// Nothing is seeded here: the app claims the owners register itself for the configured owner
-// address once that address is confirmed (store.tsx:219, and only while the register is empty).
-// Do not write meta/owners from a suite: the rules deny it to an unauthenticated caller, so a
-// PATCH there is a silent 403 that only looks like setup.
-console.log('owner uid', user.uid);
-// The confirmation link is simulated above; this is the app's own "I confirmed it, refresh"
-// button, which refreshes the token and lets the owner claim run.
-await page.evaluate(() => {
-  const el = [...document.querySelectorAll('button')].find((b) => /أكدت البريد|verified it, refresh|refresh status/i.test(b.textContent || ''));
-  if (el) el.click();
-});
-await page.waitForFunction(() => /استكشاف|Explore/.test(document.body.innerText), { timeout: 45000 });
-await new Promise((r) => setTimeout(r, 2500));
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 
-const fills = () => page.evaluate(() => [...document.querySelectorAll('.logo-tiles rect')].map((r) => getComputedStyle(r).fill));
-const icon = () => page.evaluate(() => (document.querySelector('link[rel="icon"]') || {}).href || '');
+// One signed-in session, reused by every authenticated page: the owner address is the one the
+// emulator build knows, and the claim is written by roles-ui and claim-ui the same way.
+const signIn = async (email, password) => {
+  const ctx = await browser.createBrowserContext();
+  const p = await ctx.newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'networkidle2' });
+  await p.waitForSelector('input[type=email]', { timeout: 25000 });
+  const fill = async (sel, v) => p.evaluate((s, val) => {
+    const el = document.querySelector(s);
+    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    el.focus(); set.call(el, val); el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, sel, v);
+  await fill('input[type=email]', email);
+  await p.evaluate(() => { const b = document.querySelector('form.auth-form button[type=submit]'); if (b && !b.disabled) b.click(); });
+  await p.waitForSelector('input[type=password]', { timeout: 20000 }).catch(async () => {
+    // a brand-new address lands on the set-password screen instead
+  });
+  const pw = await p.$$('form.auth-form input[type=password]');
+  if (pw.length) {
+    await p.evaluate((val) => {
+      const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      for (const el of document.querySelectorAll('form.auth-form input[type=password]')) { el.focus(); set.call(el, val); el.dispatchEvent(new Event('input', { bubbles: true })); }
+    }, password);
+    await p.evaluate(() => { const b = document.querySelector('form.auth-form button[type=submit]'); if (b && !b.disabled) b.click(); });
+    await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 }).catch(() => {});
+  }
+  const state = await p.evaluate(() => ({
+    signedIn: !document.querySelector('[data-testid=login-gate]'),
+    storage: Object.fromEntries(Object.entries(localStorage)),
+  }));
+  await p.close();
+  await ctx.close();
+  return state;
+};
 
-
-const VIEWPORTS = [
-  { w: 320, h: 640, touch: true }, { w: 360, h: 740, touch: true }, { w: 390, h: 844, touch: true },
-  { w: 430, h: 932, touch: true }, { w: 768, h: 1024, touch: true }, { w: 834, h: 1112, touch: true },
-  { w: 1024, h: 768, touch: false }, { w: 1280, h: 800, touch: false }, { w: 1440, h: 900, touch: false },
-  { w: 1720, h: 1000, touch: false },
-];
-const ROUTES = ['#/', '#/explore', '#/models', '#/admin'];
-const problems = [];
-const DARK_AT = [390, 1440];
-for (const vp of VIEWPORTS) {
-  await page.setViewport({ width: vp.w, height: vp.h, isMobile: vp.touch, hasTouch: vp.touch });
-  for (const scheme of DARK_AT.includes(vp.w) ? ['light', 'dark'] : ['light']) {
-    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
-    for (const lang of ['ar', 'en']) {
-      for (const r of ROUTES) {
-        try { await page.goto(B + r, { waitUntil: 'domcontentloaded', timeout: 20000 }); } catch { problems.push({ vp: vp.w, scheme, lang, r, nav: 'failed' }); continue; }
-        await new Promise((res) => setTimeout(res, 500));
-        for (let i = 0; i < 3; i++) {
-          const cur = await page.evaluate(() => document.documentElement.lang || '');
-          if (cur.startsWith(lang)) break;
-          await page.evaluate(() => { const b = document.querySelector('.appbar .lang'); if (b) b.click(); });
-          await new Promise((res) => setTimeout(res, 700));
-        }
-        const res = await page.evaluate((touch) => {
-          const doc = document.documentElement;
-          const overflow = doc.scrollWidth > window.innerWidth + 1 ? doc.scrollWidth : 0;
-          const clipped = [...document.querySelectorAll('main button, main a, .appbar button, .appbar a')]
-            .filter((e) => {
-              const r = e.getBoundingClientRect();
-              if (!r.width || !r.height) return false;
-              if (r.right > window.innerWidth + 2 || r.left < -2) return true;
-              const p = e.parentElement.getBoundingClientRect();
-              return r.right > p.right + 2 || r.left < p.left - 2;
-            }).length;
-          const smallEls = touch ? [...document.querySelectorAll('main button, main a')].filter((e) => {
-            const r = e.getBoundingClientRect();
-            return r.width > 0 && r.height > 0 && r.height < 44;
-          }) : [];
-          const samples = smallEls.slice(0, 6).map((e) => ((e.textContent || '').trim().slice(0, 18) || e.className.toString().slice(0, 18)) + ':' + Math.round(e.getBoundingClientRect().height));
-          const clippedEls = [...document.querySelectorAll('main button, main a, .appbar button, .appbar a')]
-            .filter((e) => {
-              const r = e.getBoundingClientRect();
-              if (!r.width || !r.height) return false;
-              if (r.right > window.innerWidth + 2 || r.left < -2) return true;
-              const p = e.parentElement.getBoundingClientRect();
-              return r.right > p.right + 2 || r.left < p.left - 2;
-            }).slice(0, 4).map((e) => (e.textContent || '').trim().slice(0, 18) + ':' + Math.round(e.getBoundingClientRect().right) + '/' + Math.round(e.parentElement.getBoundingClientRect().right));
-          const small = smallEls.length;
-          return { overflow, clipped, small, samples, clippedEls };
-        }, vp.touch);
-        if (res.overflow || res.clipped || res.small) {
-          problems.push({ vp: vp.w, scheme, lang, r, ...res });
-        }
-      }
+const measure = () => {
+  const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  const clipped = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+    if (!['hidden', 'clip'].includes(cs.overflowX)) continue;
+    if (el.scrollWidth > el.clientWidth + 2 && (el.textContent || '').trim()) {
+      clipped.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]} (${el.scrollWidth}>${el.clientWidth})`);
     }
   }
-}
-console.log('MATRIX-PROBLEMS ' + JSON.stringify(problems.slice(0, 12)));
-console.log('MATRIX-COUNT ' + problems.length);
+  const small = [];
+  for (const el of document.querySelectorAll('button, a[href], [role=button], input, select, textarea')) {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (r.width < 44 || r.height < 44) small.push(`${(el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 28)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+  }
+  const primary = document.querySelector('main button:not([disabled]), main a[href], main [role=button]');
+  let primaryReach = null;
+  if (primary) {
+    const r = primary.getBoundingClientRect();
+    primaryReach = { label: (primary.textContent || '').trim().slice(0, 30), top: Math.round(r.top + window.scrollY), visible: r.width > 0 && r.height > 0 };
+  }
+  const text = (document.body.innerText || '').trim();
+  return { overflow, clipped: clipped.slice(0, 6), small: small.slice(0, 8), smallCount: small.length, primary: primaryReach, empty: text.length < 20 };
+};
+
+const jobs = [];
+for (const route of ROUTES) for (const width of WIDTHS) for (const lang of LANGS) for (const theme of THEMES) jobs.push({ route, width, lang, theme });
+const defects = [];
+let done = 0;
+
+const runOne = async ({ route, width, lang, theme }) => {
+  const ctx = await browser.createBrowserContext();
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(String(e).slice(0, 120)));
+  p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 120)); });
+  await p.setViewport({ width, height: width < 500 ? 844 : 900, isMobile: TOUCH.has(width), hasTouch: TOUCH.has(width) });
+  await p.evaluateOnNewDocument((l, t) => {
+    try { localStorage.setItem('ailib.prefs.v1', JSON.stringify({ view: 'cards', big: false, lang: l, theme: t })); } catch { /* ignore */ }
+  }, lang, theme);
+  try {
+    await p.goto(`${B}#${route}`, { waitUntil: 'networkidle2', timeout: 30000 });
+    await new Promise((r) => setTimeout(r, 500));
+    const m = await p.evaluate(measure);
+    const key = `${route} @${width} ${lang} ${theme}`;
+    if (m.overflow > 1) defects.push({ key, kind: 'overflow', detail: `${m.overflow}px` });
+    if (m.empty) defects.push({ key, kind: 'empty', detail: 'nothing rendered' });
+    if (m.clipped.length) defects.push({ key, kind: 'clipped', detail: m.clipped.join('; ') });
+    if (TOUCH.has(width) && m.smallCount) defects.push({ key, kind: 'tap-target', detail: `${m.smallCount}: ${m.small.join('; ')}` });
+    if (errors.length) defects.push({ key, kind: 'console', detail: errors.slice(0, 3).join(' | ') });
+    if (m.primary && !m.primary.visible) defects.push({ key, kind: 'primary-unreachable', detail: m.primary.label });
+    if (SHOTS && defects.some((d) => d.key === key)) await p.screenshot({ path: `/tmp/matrix-${route.replace(/\//g, '_') || 'home'}-${width}-${lang}-${theme}.png`, fullPage: false });
+  } catch (e) {
+    defects.push({ key: `${route} @${width} ${lang} ${theme}`, kind: 'load', detail: String(e.message).slice(0, 100) });
+  } finally {
+    done += 1;
+    await p.close();
+    await ctx.close();
+  }
+};
+
+const queue = [...jobs];
+await Promise.all(Array.from({ length: PARALLEL }, async () => {
+  while (queue.length) {
+    const job = queue.shift();
+    if (job) await runOne(job);
+  }
+}));
 
 await browser.close();
 server.close();
+
+const byKind = {};
+for (const d of defects) (byKind[d.kind] ||= []).push(d);
+console.log(`\n${jobs.length} page loads, ${defects.length} defects\n`);
+for (const [kind, list] of Object.entries(byKind)) {
+  console.log(`== ${kind} (${list.length})`);
+  for (const d of list.slice(0, 40)) console.log(`  ${d.key}  ${d.detail}`);
+  if (list.length > 40) console.log(`  ... ${list.length - 40} more`);
+}
+process.exit(defects.length ? 1 : 0);

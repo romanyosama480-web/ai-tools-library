@@ -595,8 +595,44 @@ export function SignInPage() {
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('gateGoogleRow')}</span>
         </button>
-        {/* The two Telegram doors are off the gate until someone proves they complete. The door
-            code below is untouched: they come back the moment they are tested with a real phone. */}
+        {/* The Microsoft door: visible with its state written beside it, and its badge contained
+            inside the row at every width. */}
+        <button
+          type="button"
+          className="oauth-btn"
+          aria-describedby="ms-link-note"
+          aria-label={`${t('gateMsRow')} - ${t('msSoon')}`}
+          aria-expanded={msNote}
+          onClick={() => setMsNote((v) => !v)}
+          data-testid="opt-microsoft-link"
+        >
+          <MicrosoftIcon /> <span>{t('gateMsRow')}</span>
+          <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
+        </button>
+        {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
+        {/* The two Telegram doors, each with its own panel in place of its button. */}
+        <button
+          type="button"
+          className={`oauth-btn gate-opt${phoneDoorOpen ? ' on' : ''}`}
+          aria-expanded={phoneDoorOpen}
+          aria-controls="gate-phone-panel"
+          onClick={() => { if (phoneDoorOpen) resetTg(); else void startTg('phone'); }}
+          data-testid="phone-option"
+        >
+          <PhoneIcon /> <span>{t('optPhoneTelegram')}</span>
+        </button>
+        {phoneDoorOpen && tgPanel}
+        <button
+          type="button"
+          className={`oauth-btn gate-opt${tgDoorOpen ? ' on' : ''}`}
+          aria-expanded={tgDoorOpen}
+          aria-controls="gate-tg-panel"
+          onClick={() => { if (tgDoorOpen) resetTg(); else void startTg('identity'); }}
+          data-testid="tg-option"
+        >
+          <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
+        </button>
+        {tgDoorOpen && tgPanel}
       </div>
 
 
