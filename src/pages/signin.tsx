@@ -495,12 +495,6 @@ export function SignInPage() {
           {/* Both panels keep only the instruction and the way into Telegram, by the owner's
               word: the page polls and finishes by itself, so the helper lines and the "I am back"
               button are gone from both. */}
-          {tgInApp && (
-            <>
-              <p className="hint" data-testid="tg-inapp">{t('tgInAppLine')}</p>
-              <p className="hint" dir="ltr"><bdi>{tgShareUrl}</bdi></p>
-            </>
-          )}
           {tgNote && <Notice tone="plain">{tgNote}</Notice>}
           <button type="button" className="linkish" onClick={resetTg}>{t('phoneCancel')}</button>
         </>
@@ -536,6 +530,14 @@ export function SignInPage() {
       {tgStage === 'expired' && (
         <>
           <p className="phone-lead">{t('phoneExpired')}</p>
+          {/* Only after a real failure inside Telegram's own browser: the flow usually works
+              there, and a user agent alone is not evidence that it did not. */}
+          {tgInApp && (
+            <>
+              <p className="hint" data-testid="tg-inapp">{t('tgInAppLine')}</p>
+              <p className="hint" dir="ltr"><bdi>{tgShareUrl}</bdi></p>
+            </>
+          )}
           <Btn type="button" disabled={tgBusy} onClick={() => startTg(tgMode || 'phone')}>{t('phoneRestart')}</Btn>
         </>
       )}

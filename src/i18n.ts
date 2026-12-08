@@ -119,8 +119,8 @@ const dict = {
     en: 'This session has already been used. Go back to Telegram and tap the button it sent you again.',
   },
   tgInAppLine: {
-    ar: 'إنت فاتح الصفحة دي من جوه تيليجرام. انسخ الرابط اللي تحت وافتحه في متصفح الموبايل العادي، وهتدخل هناك.',
-    en: 'You opened this page inside Telegram. Copy the link below and open it in your normal phone browser; the sign-in finishes there.',
+    ar: 'الدخول ماقدرش يكمّل هنا لأن الصفحة دي جوه متصفح تيليجرام. انسخ الرابط اللي تحت وافتحه في متصفح الموبايل العادي.',
+    en: 'The sign-in could not finish here because this page is inside Telegram\u2019s own browser. Copy the link below and open it in your normal phone browser.',
   },
   tgNoKey: {
     ar: 'تم التأكيد. الدخول التلقائي بيتشغّل أول ما مفتاح الخادم يتضاف.',
