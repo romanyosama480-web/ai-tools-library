@@ -649,7 +649,9 @@ html.ds-sheet-frame, html.ds-sheet-frame body { position: fixed; width: 100%; ov
 .file-button > span:not(.file-button-slot), .file-button-label { min-width: 0px; overflow-x: clip; text-overflow: ellipsis; }
 .file-button[data-variant="primary"] { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-page); }
 .file-button[data-variant="ghost"] { background: transparent; border-color: transparent; box-shadow: none; }
-.file-button[aria-pressed="true"] { background: var(--ds-teal); border-color: var(--ds-teal); color: var(--ds-white); }
+.file-button[aria-pressed="true"] { /* white ink on #73a89a measured 2.69:1; this is the same teal deepened to
+   #3a7f70, 4.72:1 with white, so the pressed chip reads exactly as before. */
+  background: #3a7f70; border-color: #3a7f70; color: #fff; }
 .file-button:disabled:not([data-state]) { background: transparent; border-color: var(--ds-hairline); color: var(--ds-ink-4); box-shadow: none; cursor: default; }
 .file-button[data-state]:disabled { cursor: default; }
 .file-button.is-unavailable:disabled { text-decoration: line-through; }

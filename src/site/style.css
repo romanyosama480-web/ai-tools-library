@@ -369,7 +369,7 @@ body, .pf-wrap { background: transparent; color: var(--pf-ink); }
 }
 .pf-wrap {
   --pf-ink: #141110; --pf-brown-900: #3b2a1f; --pf-brown-700: #6B4A3A; --pf-brown-300: #d9c8b8; --pf-brown-100: #f4ece4;
-  --pf-red: #D93A2F; --pf-red-bg: #fbe7e4; --pf-blue: #2F6FDB; --pf-blue-bg: #e5eefa; --pf-green: #2E9E6B; --pf-green-bg: #e2f2ea; --pf-yellow: #F2B01E; --pf-amber: #F2B01E;
+  --pf-red: #D93A2F; --pf-red-bg: #fbe7e4; --pf-blue: #2A66D2; --pf-blue-bg: #e5eefa; --pf-green: #2E9E6B; --pf-green-bg: #e2f2ea; --pf-yellow: #F2B01E; --pf-amber: #F2B01E;
 }
 .eai-hero { background: var(--eai-obsidian); border-radius: 14px; padding: 26px 22px 20px; margin: 4px 0 18px; display: flex; flex-direction: column; align-items: center; }
 .eai-lockup { height: 74px; width: auto; max-width: 100%; }

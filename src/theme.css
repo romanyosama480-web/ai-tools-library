@@ -1330,7 +1330,9 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--t-accent) 55%, transparent);
   background: color-mix(in srgb, var(--t-accent) 14%, transparent);
-  color: color-mix(in srgb, var(--t-accent) 35%, var(--eai-ink));
+  /* the tint behind this badge is gold in both themes, so the ink must not follow the
+     theme ink: in dark it flipped to cream on gold and measured 1.17:1. Fixed amber-brown, 6.5:1 on the gold. */
+  color: #4a3a12;
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.6;
