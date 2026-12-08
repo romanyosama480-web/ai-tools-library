@@ -236,4 +236,16 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
 }
 
 /* The badge sits beside the row's own words, never glued to them for a screen reader. */
-.gate-soon { margin-inline-start: 6px; font-size: 0.78rem; font-weight: 600; opacity: 0.8; }
+.gate-soon {
+  margin-inline-start: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.8;
+  /* A badge never widens its row: it shrinks inside it, whatever the label length or width. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

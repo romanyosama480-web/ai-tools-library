@@ -583,20 +583,6 @@ export function SignInPage() {
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('gateGoogleRow')}</span>
         </button>
-        {/* 4: Microsoft, no password. Always visible, with its state written beside it. */}
-        <button
-          type="button"
-          className="oauth-btn"
-          aria-describedby="ms-link-note"
-          aria-label={`${t('gateMsRow')} - ${t('msSoon')}`}
-          aria-expanded={msNote}
-          onClick={() => setMsNote((v) => !v)}
-          data-testid="opt-microsoft-link"
-        >
-          <MicrosoftIcon /> <span>{t('gateMsRow')}</span>
-          <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
-        </button>
-        {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
         {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
         <button
           type="button"

@@ -96,13 +96,13 @@ const dict = {
   optLinkGoogle: { ar: 'الربط بجوجل', en: 'Link with Google' },
   optLinkMicrosoft: { ar: 'الربط بمايكروسوفت', en: 'Link with Microsoft' },
   addSecondEmail: { ar: 'أضف بريدًا ثانيًا', en: 'Add a second email' },
-  optPhoneTelegram: { ar: 'الربط بالرقم من خلال تيليجرام', en: 'Link a number through Telegram' },
+  optPhoneTelegram: { ar: 'الدخول برقم موبايل عن طريق تيليجرام', en: 'Sign in with a phone number through Telegram' },
   msSoon: { ar: 'سيتوفر قريباً', en: 'Coming soon' },
   msPendingDetail: {
     ar: 'الربط بمايكروسوفت سيتوفر في أقرب وقت ممكن. يرجى التحلي بالصبر، شكراً لتفهمك.',
     en: 'Microsoft linking will be available as soon as possible. Thank you for your patience.',
   },
-  tgIdentityOption: { ar: 'الربط بتيليجرام', en: 'Link with Telegram' },
+  tgIdentityOption: { ar: 'الدخول بحساب تيليجرام', en: 'Sign in with a Telegram account' },
   // U+2066 LRI / U+2069 PDI isolate the Latin word together with its full stop, so in the
   // Arabic line the stop stays after the word instead of landing at the far edge.
   tgIdentityWaitLead: { ar: 'افتح الروبوت على تيليجرام واضغط \u2066Start.\u2069', en: 'Open the bot in Telegram and press Start.' },

@@ -109,7 +109,12 @@ await check('wall: a signed-out visitor sees only the sign-in gate, not the libr
   await page.waitForSelector('[data-testid=login-gate]', { timeout: 15000 });
   const text = await bodyText();
   assert(!(await hasLibraryNav()), 'library navigation is visible while signed out');
-  assert(text.includes('جوجل') && text.includes('مايكروسوفت'), 'Google/Microsoft buttons missing');
+  // The gate offers one way in with an address, plus the Google door for older accounts. The
+  // Microsoft door is deliberately gone until the OAuth app exists, so it must not come back as
+  // a row that does nothing.
+  assert(text.includes('جوجل'), 'the Google door is missing from the gate');
+  assert(text.includes('البريد الإلكتروني'), 'the email field is missing from the gate');
+  assert(!text.includes('مايكروسوفت'), 'the gate still offers a Microsoft door');
   await page.goto(`http://127.0.0.1:${PORT}/#/c/anything`, { waitUntil: 'networkidle2' });
   await page.waitForSelector('[data-testid=login-gate]', { timeout: 15000 });
   await page.goto(`http://127.0.0.1:${PORT}/#/signin`, { waitUntil: 'networkidle2' });
