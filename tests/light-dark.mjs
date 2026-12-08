@@ -4,7 +4,8 @@ import puppeteer from 'puppeteer-core';
 const ORIGIN = process.argv[2];
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'] });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const lum = (rgb) => { const [r, g, bb] = (rgb.match(/\d+/g) || [0, 0, 0]).map(Number); return (0.2126 * r + 0.7152 * g + 0.0722 * bb) / 255; };
+const chan = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+const lum = (rgb) => { const [r, g, bb] = (rgb.match(/[\d.]+/g) || [0, 0, 0]).map(Number); return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(bb); };
 const ratio = (a, c) => { const la = lum(a), lc = lum(c); const hi = Math.max(la, lc), lo = Math.min(la, lc); return ((hi + 0.05) / (lo + 0.05)).toFixed(2); };
 
 const out = {};

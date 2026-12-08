@@ -1020,3 +1020,32 @@ Measured with `tests/light-dark.mjs`:
 | light card and text | unchanged | unchanged (4.32:1) |
 
 Deployed: `index-Ckaz48nM.js`, `index-kt9wjze4.css`, sw `c1a3e0af81f9`, deployment `8fae590b`, served on the second check. Rollback `6d8544ed` (r95). Capture after: /downloads/card-dark-after.png.
+
+## Correction: the contrast metric was not gamma-corrected (2026-12-08 03:35)
+
+The numbers I reported for the card button and the dark card were computed on raw sRGB values without linearisation, which compresses ratios. Corrected figures, same elements, `tests/light-dark.mjs` after the fix to the metric:
+
+| | reported earlier | true |
+| --- | --- | --- |
+| light card name | 4.32:1 | 12.56:1 |
+| card button label (both modes) | 4.33:1 | 11.62:1 |
+| card button against the card, light | 1.07:1 | 1.18:1 |
+| dark card name, before the r96 fix | 1.52:1 | 2.48:1 |
+| dark card name, after the r96 fix | 4.67:1 | 7.10:1 |
+| dark button against the card, after | 6.62:1 | 14.96:1 |
+
+The defect and the fix stand: the dark card's own name was at 2.48:1 before and 7.10:1 after.
+
+## Dark sweep across the site, and r97 (2026-12-08 03:35)
+
+`tests/dark-sweep.mjs <origin> [light|dark]` walks home, explore, a tool page, settings, my list and compare, and measures every visible text element against the colour actually behind it, with the correct metric.
+
+Two harness faults found and fixed on the way, both mine: the ratio was not gamma-corrected, and colours emitted as `color(srgb 0.93 0.85 0.52)` or percentages were read as 0-255, which produced 201 phantom failures in dark mode that were really one yellow accent on a dark surface at 10.9:1.
+
+Real result after both fixes:
+- dark: 1 failure, `button.pf-filters-toggle` on explore at 2.36:1. Its base rule pins `background: #fff` with `color: var(--pf-brown-700)`, and the dark override only exists for `html[data-theme=dark]`; with the attribute at `auto` under a dark device it never applies.
+- light: 31 failures, mostly `p.file-group-label` in yellow rgb(239,200,26) on #F7F7F5 at 1.51:1 (tool pages and settings), one `button.file-button is-compact` white on teal at 2.69:1, and blue links at 4.43:1, which is marginal rather than broken.
+
+r97 fixes the filters toggle: it now takes `background: var(--t-surface)` and `color: var(--t-text)`, so it follows the theme on both dark paths instead of staying white. Dark sweep after the fix: 0 failures on all six pages. Light is unchanged at 31, and those are design decisions (a yellow section label) so they are reported, not changed.
+
+Deployed: `index-DSVvlzty.css`, sw `65bf5e00cca2`, deployment `663409af`, served on the first check. Rollback `8fae590b` (r96).

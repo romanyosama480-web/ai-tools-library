@@ -697,8 +697,11 @@ html[data-theme=dark] .pf-selbox input:checked {
 .pf-filters-toggle {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
   min-height: 44px; padding: 0 14px; margin: 4px 0 10px;
-  border: 1px solid var(--pf-brown-300); border-radius: 10px; background: #fff;
-  font: inherit; color: var(--pf-brown-700); cursor: pointer;
+  border: 1px solid var(--pf-brown-300); border-radius: 10px;
+  /* the theme's own surface and ink, so the button flips with dark mode on both paths
+     (an explicit dark choice and auto under a dark device) instead of staying white */
+  background: var(--t-surface, #fff);
+  font: inherit; color: var(--t-text, var(--pf-brown-700)); cursor: pointer;
 }
 .pf-filters-toggle:focus-visible { outline: 3px solid var(--t-brand, var(--pf-blue)); outline-offset: 2px; }
 .pf-filters { display: none; }
