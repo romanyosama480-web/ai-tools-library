@@ -42,3 +42,21 @@ Fixing them is a decision for him, with this list in hand.
   That check needs an sr-only exclusion before its count means anything.
 - The wordmark link (`.appbar-brand`) was 91x38 and now carries `min-height: 44px` with the logo centered in
   the same 56px bar, so nothing moves on screen.
+
+## Perf split, production measurement
+
+Deploy `71c3d48b` (commit `63d524b`), 390x844, 150ms RTT, 1.6 Mbps down, 4x CPU throttle, cache disabled,
+three runs. Baseline is deploy `a36a3d27` on the same profile.
+
+| measure | baseline a36a3d27 | split 71c3d48b |
+| --- | --- | --- |
+| first paint | 868ms | 888 / 908 / 896ms |
+| gate usable | 4220ms | 4039 / 4261 / 4344ms |
+| JS over the wire | 486 KB | 412 KB |
+| worst long task | 216ms | 232 / 233 / 278ms |
+| heap | 9 MB | 7 MB |
+
+Verdict: 74 KB less JavaScript and 2 MB less heap, gate time unchanged inside noise. The gate is still
+waiting on a large first download, and the catalog chunk is still fetched for signed-out visitors in an idle
+callback, where it competes with the gate's own chunk. Deferring the catalog until the gate comes down is
+the next fix; a first attempt at it timed out one route in the emulator, so it was reverted and not deployed.
