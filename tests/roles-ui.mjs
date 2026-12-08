@@ -153,18 +153,18 @@ await check('matrix: a partial owner sees Admin, the settings builder and reques
 await check('requests: a partial owner asks to become full owner and to add a partial owner', async () => {
   await openTab(partial, 'content');
   await click(partial, 'اطلب تبقى مالك كامل');
-  // The partial owner sees their own request row ("الطلب ترقية لمالك كامل" + منتظر); the wording
-  // the full owner sees is on the owner's page, not here.
-  try {
-    await waitText(partial, 'الطلب ترقية لمالك كامل');
-  } catch (e) {
-    const dump = await partial.evaluate(() => { const rp = document.querySelector('[data-testid=requests-panel]'); return (rp ? rp.innerText : 'NO-PANEL').replace(/\s+/g, ' ').slice(0, 300); });
-    const stored = (await fs.collection('requests').get()).docs.map((d) => ({ id: d.id, ...d.data() }));
-    throw new Error(`no request row on the partial owner's panel :: ${dump} :: stored=${JSON.stringify(stored).slice(0, 200)}`);
-  }
-  await typeByLabel(partial, 'إيميل مالك جزئي جديد', 'newpartial@outlook.com');
+  // Prove the row is on the page the visitor sees: present in the DOM is not enough, it has to be
+  // rendered (offsetParent) and carry the pending state and the requester.
+  await partial.waitForFunction(() => {
+    const r = document.querySelector('li.req-row[data-request=promote_self][data-status=pending]');
+    return !!r && !!r.offsetParent && r.innerText.includes('partial@example.com');
+  }, { timeout: 40000 });
+  await typeByLabel(partial, 'بريد مالك جزئي جديد', 'newpartial@outlook.com');
   await click(partial, 'اطلب إضافته');
-  await waitText(partial, 'newpartial@outlook.com');
+  await partial.waitForFunction(() => {
+    const r = document.querySelector('li.req-row[data-request=add_partial]');
+    return !!r && !!r.offsetParent && r.innerText.includes('newpartial@outlook.com');
+  }, { timeout: 40000 });
   const r = await docs('requests');
   assert(r.length === 2 && r.every((x) => x.status === 'pending'), 'requests not stored pending: ' + JSON.stringify(r));
   const owners = (await fs.doc('meta/owners').get()).data().owners;
@@ -236,17 +236,21 @@ await check('matrix: a full owner sees the add-person box and the pending reques
   await openTab(owner, 'team');
   assert(await owner.$('.invite-box'), 'invite box missing for a full owner');
   await openTab(owner, 'content');
-  const t = await text(owner);
-  assert(t.includes('partial@example.com عايز يبقى مالك كامل') && t.includes('newpartial@outlook.com'), 'requests missing');
+  await owner.waitForFunction(() => {
+    const promote = document.querySelector('li.req-row[data-request=promote_self]');
+    const add = document.querySelector('li.req-row[data-request=add_partial]');
+    return !!promote && !!promote.offsetParent && promote.innerText.includes('partial@example.com')
+      && !!add && !!add.offsetParent && add.innerText.includes('newpartial@outlook.com');
+  }, { timeout: 40000 });
 });
 await check('requests: approving add_partial creates an invite; approving promote_self makes the partial owner a full owner', async () => {
   await openTab(owner, 'content');
-  await owner.waitForSelector('[data-request=add_partial]', { timeout: 40000 });
+  await owner.waitForFunction(() => { const r = document.querySelector('li.req-row[data-request=add_partial][data-status=pending]'); return !!r && !!r.offsetParent; }, { timeout: 40000 });
   await owner.waitForFunction(() => { const li = document.querySelector('[data-request=add_partial]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.includes('قبول')); if (!b) return false; b.click(); return true; }, { timeout: 15000 });
-  await waitText(owner, 'اتقبل الطلب');
+  await owner.waitForFunction(() => { const r = document.querySelector('li.req-row[data-request=add_partial][data-status=approved]'); return !!r && !!r.offsetParent; }, { timeout: 40000 });
   const inv = await docs('invites');
   assert(inv.some((i) => i.id === 'newpartial@outlook.com' && i.role === 'partial_owner'), 'invite missing');
-  await owner.waitForSelector('[data-request=promote_self]', { timeout: 40000 });
+  await owner.waitForFunction(() => { const r = document.querySelector('li.req-row[data-request=promote_self][data-status=pending]'); return !!r && !!r.offsetParent; }, { timeout: 40000 });
   await owner.waitForFunction(() => { const li = document.querySelector('[data-request=promote_self]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.includes('قبول')); if (!b) return false; b.click(); return true; }, { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 2000));
   const owners = (await fs.doc('meta/owners').get()).data().owners;
