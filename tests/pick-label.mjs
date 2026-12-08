@@ -36,6 +36,15 @@ const listLabels = () => p.evaluate(() => {
   const list = document.querySelectorAll('.cat-toolbar .pick-list')[0];
   return list ? [...list.querySelectorAll('[role=option]')].map((o) => o.textContent.replace('✓', '').trim()) : [];
 });
+const listRows = () => p.evaluate(() => {
+  const list = document.querySelectorAll('.cat-toolbar .pick-list')[0];
+  if (!list) return null;
+  return [...list.querySelectorAll('[role=option]')].map((o) => ({
+    text: o.textContent.replace('✓', '').trim(),
+    active: o.className.includes('is-active'),
+    on: o.className.includes('is-on') || o.getAttribute('aria-selected') === 'true',
+  }));
+});
 const choose = (label) => p.evaluate((want) => {
   const list = document.querySelectorAll('.cat-toolbar .pick-list')[0];
   const hit = list && [...list.querySelectorAll('[role=option]')].find((o) => o.textContent.replace('✓', '').trim() === want);
@@ -49,7 +58,7 @@ for (const lang of ['ar', 'en']) {
   await wait(800);
   if (lang === 'en') {
     const isAr = await p.evaluate(() => (document.querySelector('.pf-wrap') || {}).getAttribute ? document.querySelector('.pf-wrap').getAttribute('data-lang') : 'ar');
-    if (isAr !== 'en') { await p.evaluate(() => document.querySelector('[data-testid=lang-switch]').click()); await wait(700); }
+    if (isAr !== 'en') { await p.evaluate(() => document.querySelector('[data-testid="lang-switch"]').click()); await wait(700); }
   }
   // put the filter back to its first option so "default" really is the default
   await openList();
@@ -69,6 +78,9 @@ for (const lang of ['ar', 'en']) {
   await wait(500);
   out[lang + 'Selected'] = await read();
   await shot(lang + '-selected');
+  await openList();
+  out[lang + 'Reopened'] = await listRows();
+  await shot(lang + '-reopened');
 }
 console.log(JSON.stringify(out, null, 1));
 await b.close();

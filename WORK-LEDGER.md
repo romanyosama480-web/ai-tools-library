@@ -855,3 +855,21 @@ Deployed: `index-DSgEc1D3.js` (css unchanged, `index-CHYBy_rX.css`), sw `513ebc3
 Captures in /downloads/: pick-before-{ar,en}-{default,open,selected}.png and pick-after-{ar,en}-{default,open,selected}.png.
 
 Open question left with the owner: with a filter chosen the button reads "مدفوع" / "Paid" on its own, while the sort button next to it reads "الترتيب: افتراضي". Prefixing the chosen value ("فلتر: مدفوع") would match the sort button's shape; not done because he asked for the options to stay exactly as they are.
+
+## r93: the chosen filter reads with its own name, and choosing one no longer reopens the list (2026-12-08 02:42)
+
+Two things from the owner via main, both real.
+
+1. Prefix the chosen value. `Pick` gained an optional `buttonLabel`, and the filter passes "فلتر" / "Filter" when nothing is chosen and "فلتر: <value>" / "Filter: <value>" otherwise. The list's own option labels are untouched, so the dropdown still reads "فلتر، مجاني، مجاني بحدود، مدفوع، بالاستخدام، مفتوح المصدر، للمؤسسات".
+
+2. The highlighted row in the owner's capture was a real state fault, not focus. Cause: each picker sat inside a `<label className="cat-field">`. A label forwards a click anywhere inside it to its own control, so clicking an option committed the value and then the forwarded click landed on the picker's button, which reopened the list and reset the keyboard highlight to the first row. Measured before the fix: after choosing "مدفوع" the list stayed open (`aria-expanded=true`) with `is-active` on "فلتر" and `is-on` only on "مدفوع", so a keyboard user pressing Enter would have cleared the filter instead of keeping it. Fix: the two pickers now sit in a `<div className="cat-field">`; the search field keeps its real `<label>`. The sort picker had the same fault and is fixed by the same change.
+
+Measured after (r93 source):
+- after choosing: `aria-expanded=false`, list closed, button "فلتر: مدفوع" / "Filter: Paid".
+- reopening: `is-active` and `is-on` both on "مدفوع" / "Paid", no other row marked.
+- keyboard: ArrowDown from the chosen row moves to the next row, Enter commits it ("فلتر: بالاستخدام").
+- `tests/library-controls.mjs` still passes: search 1180 -> 69, "مجاني" leaves only مجاني, sort by name moves the first card Meta AI -> Ada Health, view switch toggles `is-list`.
+
+Deployed: `index-DJLdHw8J.js`, css unchanged, sw `3768a1ec30b0`, deployment `28a19728`, main domain served the new filename on the first check. Rollback `6b66cfc0` (r92).
+
+Captures: pick-after3-{ar,en}-{default,open,selected,reopened}.png (r93 source) and pick-r93-{ar,en}-list.png (the open list itself, chosen row carrying both the mark and the highlight).

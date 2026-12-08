@@ -93,10 +93,11 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
           <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }}
             placeholder={tx('فلتر بالاسم أو الاستخدام', 'Filter by name or use')} />
         </label>
-        <label className="cat-field">
+        <div className="cat-field">
           <span className="cat-sr">{tx('فلتر', 'Filter')}</span>
           <Pick
             ariaLabel={tx('فلتر', 'Filter')}
+            buttonLabel={price === 'All' ? tx('فلتر', 'Filter') : `${tx('فلتر', 'Filter')}: ${P[price] || price}`}
             value={price}
             onChange={(v) => { setPrice(v); setShown(PAGE); }}
             options={['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => ({
@@ -104,8 +105,8 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
               label: p === 'All' ? tx('فلتر', 'Filter') : (P[p] || p),
             }))}
           />
-        </label>
-        <label className="cat-field">
+        </div>
+        <div className="cat-field">
           <span className="cat-sr">{tx('الترتيب', 'Sort')}</span>
           <Pick
             ariaLabel={tx('الترتيب', 'Sort')}
@@ -117,7 +118,7 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
               { value: 'price', label: tx('الترتيب: السعر', 'Sort: price') },
             ]}
           />
-        </label>
+        </div>
         <div className="cat-view" role="group" aria-label={tx('طريقة العرض', 'View')}>
           <button type="button" className={view === 'grid' ? 'is-on' : ''} onClick={() => setView('grid')} aria-pressed={view === 'grid'}>{tx('شبكة', 'Grid')}</button>
           <button type="button" className={view === 'list' ? 'is-on' : ''} onClick={() => setView('list')} aria-pressed={view === 'list'}>{tx('قائمة', 'List')}</button>

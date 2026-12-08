@@ -62,6 +62,7 @@ export function Pick({
   options,
   ariaLabel,
   compact,
+  buttonLabel,
 }: {
   label?: string;
   value: string;
@@ -69,6 +70,7 @@ export function Pick({
   options: { value: string; label: string }[];
   ariaLabel?: string;
   compact?: boolean;
+  buttonLabel?: string;
 }) {
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState(0);
@@ -143,7 +145,7 @@ export function Pick({
           setOpen((o) => !o);
         }}
       >
-        <span className="pick-value">{current ? current.label : ''}</span>
+        <span className="pick-value">{buttonLabel ?? (current ? current.label : '')}</span>
         <span className="pick-caret" aria-hidden="true" />
       </button>
       {open && (
