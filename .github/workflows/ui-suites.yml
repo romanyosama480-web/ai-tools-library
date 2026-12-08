@@ -1,0 +1,46 @@
+# The two suites that guard the theme work: the visitor's light/dark/auto switch and the theme
+# editor's own undo and redo. Both are browser suites, so each job builds what it needs, serves
+# it, and fails the run if a check fails.
+#   theme-switch  gate-off build (VITE_ACCOUNTS=0): no account needed to reach Settings.
+#   theme-undo    emulator build: the editor only opens for an owner, and the owner account is
+#                 created inside the local emulator by the suite itself, never a real one.
+name: ui-suites
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  theme-switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: VITE_ACCOUNTS=0 npx vite build --outDir dist-gateoff
+      - name: serve the gate-off build and run the switch suite
+        run: |
+          npx vite preview --outDir dist-gateoff --port 4600 --strictPort &
+          SERVER=$!
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:4600/ && break; sleep 1; done
+          node tests/theme-switch.mjs http://127.0.0.1:4600
+          STATUS=$?
+          kill $SERVER
+          exit $STATUS
+  theme-undo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: npm run build:emulator
+      - run: npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/theme-undo.mjs"
