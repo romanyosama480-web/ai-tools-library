@@ -124,7 +124,10 @@ const runOne = async ({ route, width, lang, theme }) => {
     try { localStorage.setItem('ailib.prefs.v1', JSON.stringify({ view: 'cards', big: false, lang: l, theme: t })); } catch { /* ignore */ }
   }, lang, theme);
   try {
-    await p.goto(`${B}#${route}`, { waitUntil: 'networkidle2', timeout: 30000 });
+    // Not networkidle2: the app keeps a Firestore channel open by design, so an idle network is not a
+    // state this page reaches and one route per run used to time out on it at random. Readiness is the
+    // settle wait below, which is what the check actually needs.
+    await p.goto(`${B}#${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     // The route chunk and the catalog arrive after the shell, so wait for the page to settle
     // instead of a fixed delay: two readings 150ms apart with the same height, then a beat.
     await p.waitForFunction(() => {
