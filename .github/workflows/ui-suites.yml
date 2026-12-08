@@ -59,7 +59,7 @@ jobs:
       - name: one tap opens a tool
         run: node tests/single-tap.mjs http://127.0.0.1:4600
       - name: grid/list switch inside its toolbar
-        run: node tests/view-switch.mjs http://127.0.0.1:4600
+        run: node tests/view-switch.mjs view http://127.0.0.1:4600
 
   theme-guards:
     runs-on: ubuntu-latest
