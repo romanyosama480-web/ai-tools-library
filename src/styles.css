@@ -129,7 +129,9 @@ main { flex: 1; width: min(1080px, 100%); margin: 0 auto; padding: 22px; }
 .auth-tabs button { font: inherit; border: 0; background: transparent; border-radius: 9px; padding: 9px 8px; cursor: pointer; color: var(--ash); min-height: 44px; }
 .auth-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
 .oauth { display: flex; flex-direction: column; gap: 10px; }
-.oauth-btn { display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; min-height: 48px; background: #fff; border: 1px solid #cfc7bb; border-radius: 12px; cursor: pointer; color: var(--ink); padding: 0 14px; }
+.oauth-btn {
+  /* A row with a badge beside its label wraps instead of pushing the badge out of the row. */
+  flex-wrap: wrap; display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; min-height: 48px; background: #fff; border: 1px solid #cfc7bb; border-radius: 12px; cursor: pointer; color: var(--ink); padding: 0 14px; }
 .oauth-btn:hover:not(:disabled) { border-color: var(--umber); background: #fbf9f5; }
 .oauth-btn:disabled { opacity: .5; cursor: not-allowed; }
 .divider { display: flex; align-items: center; gap: 10px; color: var(--ash); font-size: 13px; }
