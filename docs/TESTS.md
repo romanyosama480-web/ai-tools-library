@@ -24,3 +24,40 @@ admin-guards) plus `english.yml`, which runs the English sweep and the denied-ru
 When you add a suite, put it in `tests/`, wire it into the workflow as its own step, and say in
 its first comment which build it needs and how to run it by hand. A suite that only runs when
 someone remembers is not a guard.
+
+## The order dependence, and how it was found (December 8, 2026)
+
+CI went red on `theme-guards` and `admin-guards` while the same suites passed on a developer box. The
+failing line was the same in both jobs:
+
+    await page.waitForFunction(() => /استكشاف|Explore/.test(document.body.innerText), { timeout: 45000 })
+
+It waits for the signed-in home page after the suite clicks the app's own "I verified my email" refresh
+button. It timed out in whichever suite ran SECOND in a job, never in the first.
+
+What it actually was, from a temporary dump inside `theme-undo.mjs` run in that second position:
+
+    PROBE wait TIMEOUT
+    PROBE url http://127.0.0.1:4174/#/signin
+    PROBE role null
+    PROBE keys eai.site-lang,eai.signin.draft.v1
+
+The page was the SIGN-UP form, and the app said the address already had an account and to press sign-in.
+Each of these suites used to create its owner account by signing up through the gate and then reading it
+back with `getUserByEmail`. The first suite in a session could do that; every later suite landed on
+sign-up for an account that already existed, sign-up was refused, no session was created, and the 45-second
+wait for the signed-in home could never resolve.
+
+The fix, in `theme-undo`, `admin-taborder`, `admin-theme-ui` and `device-matrix`: create the owner with the
+admin SDK before the gate opens, and choose the sign-in tab explicitly, so the gate is only ever signed into.
+No timeout was raised and no chain was merged. Proven both ways on a fresh emulator: `theme-undo` alone
+(8/8, 41s) and `preset-undo && theme-undo` (8/8, 53s); `admin-theme-ui && admin-taborder` (12 checks,
+TABORDER-PASS, 77s).
+
+Two related defects were found on the way. Every one of these suites also PATCHed `meta/owners` as an
+unauthenticated REST call, which the rules deny (403 on read, write and delete), so those lines were silent
+403s and were removed. And the comment claiming the suites depend on that write was wrong and is corrected
+in place.
+
+If you write a new emulator suite: create the accounts it needs with the admin SDK, sign in through the
+sign-in tab, and never assume it runs first.

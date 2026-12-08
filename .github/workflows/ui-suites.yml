@@ -98,3 +98,22 @@ jobs:
       - name: admin theme workspace, tab order, device matrix
         run: |
           npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/admin-theme-ui.mjs && node tests/admin-taborder.mjs && node tests/device-matrix.mjs"
+
+  account-guards:
+    # claim-ui creates the accounts roles-ui signs in with, so the two share one emulator session and
+    # run in this order. roles-ui cannot run alone.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: npm run build:emulator
+      - name: "login wall and owner claim, then the account page roles (claim-ui first, because roles-ui signs in as the account it creates)"
+        run: npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/claim-ui.mjs && node tests/roles-ui.mjs"
