@@ -48,7 +48,16 @@ for (const lang of ['ar', 'en']) {
   await page.goto(ORIGIN + '/#/', { waitUntil: 'networkidle2', timeout: 60000 });
   await page.waitForSelector('[data-testid=appbar]', { timeout: 60000 });
   await wait(2000);
-  const m = await page.evaluate(measure);
+  // Fonts change the segment widths, and on a cold runner the Arabic face can land after the fixed
+  // wait. Wait for the font set, then for two identical measurements, before asserting anything.
+  await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve())).catch(() => {});
+  let m = await page.evaluate(measure);
+  for (let i = 0; i < 20; i++) {
+    await wait(250);
+    const again = await page.evaluate(measure);
+    if (JSON.stringify(again) === JSON.stringify(m)) break;
+    m = again;
+  }
   console.log(`${PREFIX}-${lang.toUpperCase()} ` + JSON.stringify(m));
   ok(!m.missing, `the ${m.missing} is not on the page in ${lang}`);
   if (!m.missing) {
