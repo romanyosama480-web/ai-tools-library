@@ -94,14 +94,14 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
             placeholder={tx('فلتر بالاسم أو الاستخدام', 'Filter by name or use')} />
         </label>
         <label className="cat-field">
-          <span className="cat-sr">{tx('السعر', 'Price')}</span>
+          <span className="cat-sr">{tx('فلتر', 'Filter')}</span>
           <Pick
-            ariaLabel={tx('السعر', 'Price')}
+            ariaLabel={tx('فلتر', 'Filter')}
             value={price}
             onChange={(v) => { setPrice(v); setShown(PAGE); }}
             options={['All', 'Free', 'Freemium', 'Paid', 'Usage-based', 'Open source', 'Enterprise'].map((p) => ({
               value: p,
-              label: p === 'All' ? tx('أي سعر', 'Any price') : (P[p] || p),
+              label: p === 'All' ? tx('فلتر', 'Filter') : (P[p] || p),
             }))}
           />
         </label>

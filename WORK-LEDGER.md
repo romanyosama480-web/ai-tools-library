@@ -830,3 +830,28 @@ Test: `tests/library-controls.mjs <origin>` on the gate-off build (no emulator n
 Harness false alarms on the way (three, all mine, no site defect): the first pass typed into the appbar search instead of the catalogue field, because the page carries two `input[type=search]` elements (App.tsx:72 and catalogue.tsx:93), so the count never moved; the second pass read every open `.pick-list` instead of the list belonging to the picker it opened, and both lists can be open at once because the popup closes on `mousedown` and a programmatic `.click()` never fires one; the third pass had the picker indices backwards (price is the first `.pick-btn` in the toolbar, sort the second), so it asserted that a sort change had filtered prices. Fixed the selectors, then green.
 
 Observation, not a defect: the price picker also offers "بالاستخدام", "مفتوح المصدر" and "للمؤسسات", so it is a general facet picker labelled by its first option ("أي سعر") rather than a price-only filter. Worth naming it as a filter, not a price band, if that reads oddly in Arabic.
+
+## r92: the facet picker is named for what it is (2026-12-08 02:39)
+
+Owner's call via main: the picker carries "بالاستخدام", "مفتوح المصدر" and "للمؤسسات" as well as price bands, so "أي سعر" was the wrong name for it.
+
+Changed in `src/site/components/catalogue.tsx`, three strings and nothing else: the visible default option label, the button's `aria-label`, and the screen-reader field label all now read "فلتر" / "Filter". Every option in the list is untouched, and the sort picker is untouched.
+
+Measured with `tests/pick-label.mjs <origin> <tag>`, before (r91 source) and after (r92 source), both languages:
+
+| | before | after |
+| --- | --- | --- |
+| Arabic default: shown / aria / field | أي سعر / السعر / السعر | فلتر / فلتر / فلتر |
+| Arabic with "مدفوع" chosen | مدفوع (260 tools) | مدفوع (260 tools) |
+| English default: shown / aria / field | Any price / Price / Price | Filter / Filter / Filter |
+| English with "Paid" chosen | Paid | Paid |
+| options offered, ar | أي سعر، مجاني، مجاني بحدود، مدفوع، بالاستخدام، مفتوح المصدر، للمؤسسات | same list, first entry now فلتر |
+| options offered, en | Any price، Free، Freemium، Paid، Usage-based، Open source، Enterprise | same list, first entry now Filter |
+
+`tests/library-controls.mjs` still passes on r92 (search 1180 -> 69, filter "مجاني" leaves only مجاني, sort by name moves the first card Meta AI -> Ada Health, view switch toggles `is-list`).
+
+Deployed: `index-DSgEc1D3.js` (css unchanged, `index-CHYBy_rX.css`), sw `513ebc3010ae`, deployment `6b66cfc0`. Main domain served the new filename on the first check. Rollback target `e2e3592e` (r91).
+
+Captures in /downloads/: pick-before-{ar,en}-{default,open,selected}.png and pick-after-{ar,en}-{default,open,selected}.png.
+
+Open question left with the owner: with a filter chosen the button reads "مدفوع" / "Paid" on its own, while the sort button next to it reads "الترتيب: افتراضي". Prefixing the chosen value ("فلتر: مدفوع") would match the sort button's shape; not done because he asked for the options to stay exactly as they are.
