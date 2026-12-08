@@ -9,6 +9,54 @@ import { A, AEN, P, PEN, catAr, toolById } from '../lib/lookup';
 import { Prefs, useStore , useTx } from '../state/store';
 import { PersonalSettings } from '../../pages/personalize';
 
+// ---------- The visitor's theme: a real three-way choice, not three pressed buttons
+const THEME_OPTIONS = [
+  { value: 'auto', ar: 'حسب الجهاز', en: 'Follow device' },
+  { value: 'light', ar: 'فاتح دايمًا', en: 'Always light' },
+  { value: 'dark', ar: 'غامق دايمًا', en: 'Always dark' },
+] as const;
+
+export function ThemeChoice({ value, onChange, tx }: { value: string; onChange: (v: 'auto' | 'light' | 'dark') => void; tx: (ar: string, en: string) => string }) {
+  const refs = React.useRef<Array<HTMLButtonElement | null>>([]);
+  const idx = Math.max(0, THEME_OPTIONS.findIndex((o) => o.value === value));
+  const move = (to: number) => {
+    const next = (to + THEME_OPTIONS.length) % THEME_OPTIONS.length;
+    onChange(THEME_OPTIONS[next].value);
+    refs.current[next]?.focus();
+  };
+  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
+    const rtl = document.documentElement.dir === 'rtl';
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(rtl ? i - 1 : i + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(rtl ? i + 1 : i - 1); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); move(i + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); move(0); }
+    else if (e.key === 'End') { e.preventDefault(); move(THEME_OPTIONS.length - 1); }
+  };
+  return (
+    <div className="file-control">
+      <span className="file-control-label" id="eai-theme-label">{tx('المظهر', 'Theme')}</span>
+      <div className="file-choice-row" role="radiogroup" aria-labelledby="eai-theme-label">
+        {THEME_OPTIONS.map((o, i) => (
+          <button
+            key={o.value}
+            ref={(el) => { refs.current[i] = el; }}
+            type="button"
+            role="radio"
+            aria-checked={o.value === value}
+            tabIndex={i === idx ? 0 : -1}
+            className="file-button is-compact"
+            onClick={() => onChange(o.value)}
+            onKeyDown={(e) => onKeyDown(e, i)}
+          >
+            {tx(o.ar, o.en)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ---------- Custom tools & categories management (Stage 1)
 export function CustomTools() {
   const s = useStore();
@@ -129,12 +177,12 @@ export function SettingsPage() {
         <ChoiceRow label={tx('اللغة', 'Language')} value={p.lang || 'ar'} onChange={(v: string) => set({ lang: v as Prefs['lang'] })} options={[{ value: 'ar', label: tx('العربية (مصري)', 'Arabic (Egyptian)') }, { value: 'en', label: 'English' }]} />
         <p className="lib-meta">{tx('العربية هي الافتراضية. الإنجليزية بتنقل الواجهة كلها من اليمين للشمال. ترجمة المحتوى الطويل (الأدلة والتحليلات) بتتضاف على مراحل، وأسماء الأدوات إنجليزي في اللغتين. اللغة الافتراضية لكل الزوار هتتحدد من حساب المالك في مرحلة الحسابات.', 'Arabic is the default. English flips the whole interface left-to-right. Long-form content (guides and deep dives) is being translated in stages; tool names stay English in both. The site-wide default for all visitors will be owner-controlled in the accounts stage.')}</p>
       </Group>
+      <Group label={tx('المظهر', 'Appearance')} heading={tx('الإعدادات', 'Settings')}>
+        <ThemeChoice value={p.theme || 'auto'} onChange={(v) => set({ theme: v })} tx={tx} />
+        <p className="lib-meta">{tx('المظهر بيسري على الصفحة كلها وبيتحفظ على جهازك ده. "حسب الجهاز" بيمشي مع إعداد جهازك وبيتغيّر معاه لوحده.', 'The theme applies to the whole page and stays saved on this device. "Follow device" tracks your device setting and changes with it.')}</p>
+      </Group>
       {signedIn ? null : (
         <>
-      <Group label={tx('المظهر', 'Appearance')} heading={tx('الإعدادات', 'Settings')}>
-        <ChoiceRow label={tx('الثيم', 'Theme')} value={p.theme || 'auto'} onChange={(v: string) => set({ theme: v as Prefs['theme'] })} options={[{ value: 'auto', label: tx('حسب الجهاز', 'Follow device') }, { value: 'light', label: tx('فاتح دايمًا', 'Always light') }, { value: 'dark', label: tx('غامق دايمًا', 'Always dark') }]} />
-        <p className="lib-meta">{tx('الثيم بيغيّر محتوى الموسوعة كلها (الخلفيات والخطوط والجداول). الشريط الخارجي للصفحة بيفضل تابع لإعداد جهازك.', 'The theme changes the whole library content (backgrounds, fonts, tables). The outer page bar still follows your device setting.')}</p>
-      </Group>
       <Group label={tx('القراءة', 'Reading')} heading={tx('العرض', 'Display')}>
         <ChoiceRow label={tx('حجم الخط', 'Font size')} value={p.font || (p.big ? 'b' : 'n')} onChange={(v: string) => set({ font: v as Prefs['font'] })} options={[{ value: 'n', label: tx('عادي', 'Normal') }, { value: 'b', label: tx('كبير', 'Large') }, { value: 'xl', label: tx('أكبر', 'Largest') }]} />
         <ChoiceRow label={tx('تفاصيل الأدوات', 'Tool cards')} value={p.view} onChange={(v: string) => set({ view: v as Prefs['view'] })} options={[{ value: 'cards', label: tx('مفصلة', 'Detailed') }, { value: 'compact', label: tx('مضغوطة', 'Compact') }]} />

@@ -64,13 +64,22 @@ let total = 0;
 // forced path - a green auto number said nothing about it.
 for (const vp of VIEWPORTS) {
   await p.setViewport(vp);
-  // Only the auto path: nothing in the app sets data-theme, so a forced pass would guard a
-  // state no visitor can reach and could only produce false alarms.
-  for (const variant of ['auto']) {
+  // Both theme paths a visitor can be in: auto (device) and the explicit choice from Settings,
+  // which sets data-theme from the stored pref. Both are reachable, so both are swept.
+  for (const variant of ['auto', 'forced']) {
   for (const route of pages) {
     await p.goto(ORIGIN + '/' + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
     // Wait for the app to actually paint. A fixed 1800ms was shorter than the cold boot, so
     // the sweep was measuring half-rendered pages - which is why a 3.61:1 chip read as clean.
+    if (variant === 'forced') {
+      await p.evaluate((t) => {
+        let prefs = {};
+        try { prefs = JSON.parse(localStorage.getItem('ailib.prefs.v1') || '{}') || {}; } catch (e) { prefs = {}; }
+        prefs.theme = t;
+        localStorage.setItem('ailib.prefs.v1', JSON.stringify(prefs));
+      }, MODE);
+      await p.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+    }
     let painted = 0;
     for (let i = 0; i < 40; i++) {
       painted = await p.evaluate(() => (document.body.innerText || '').trim().length);

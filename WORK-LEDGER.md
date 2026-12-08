@@ -1102,3 +1102,15 @@ Restored the rule, nothing else in the change. Measured by driving the real cont
 - forced light label: 4.68:1 unchanged
 - forced dark chip: 11.69:1 unchanged; forced light chip 4.72:1 unchanged
 Four sweep lines on r102: gate-off light 0, gate-off dark 0, production light 0, production dark 0. Those lines still only exercise the auto path; the forced path is measured directly here and joins the sweep in the next entry.
+
+## r103 - the visitor theme switch, done properly (deployment a9a67a65, index-DLOzC9GP.js / index-rxmgol6.css, sw 3dabdf267444, rollback edcec7eb = r102)
+The switch already existed as three aria-pressed chips driven by a React effect. Four gaps closed:
+1. Pre-paint: an inline script at the top of index.html reads ailib.prefs.v1.theme and sets data-theme on <html> before any stylesheet is parsed. Proven at the first requestAnimationFrame (which runs before the first paint): attribute already "dark", painted body rgb(23,19,16).
+2. Semantics: role="radiogroup" with aria-labelledby, role="radio" + aria-checked, roving tabindex (one tab stop), Arrow keys (RTL-aware), Home/End, focus follows selection. Target height 36px, same as every other chip on the site.
+3. Reachable signed in: the Appearance group moved out of the signed-out-only block.
+4. The whole page follows the choice, not the device: in forced dark the header paints rgb(23,19,16) with cream ink; in forced light rgb(255,255,255) with dark ink. The old copy claiming the outer bar follows the device is gone, and "الثيم" became "المظهر" (no transliterated English noun).
+Owner tokens untouched: the mode is the document attribute only.
+Sweep: the forced pass returns, driven by writing the real stored pref and reloading, so it is a state a visitor can reach. Both paths now run in every line.
+Fail-then-pass for the label: r101 build, dark: `p.file-group-label "مساعد محادثة" 3.68:1 rgb(138,107,0) on rgb(23,19,16)`. r103 build, dark: PASS.
+Four lines on r103: gate-off light 0, gate-off dark 0, production light 0, production dark 0.
+Coverage limit, stated: production is behind a sign-in wall, so the switch UI cannot be reached anonymously there. The suite (tests/theme-switch.mjs, 16 checks) and the captures are on the gate-off build; production shows the sign-in page with data-theme already applied before paint.

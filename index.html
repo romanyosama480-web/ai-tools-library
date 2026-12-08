@@ -3,6 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      /* The visitor's theme, applied before the first paint. It runs ahead of the stylesheets so
+         the first frame is already in the chosen mode; the app keeps it in sync afterwards.
+         Default is auto, which resolves through the prefers-color-scheme media query. */
+      (function () {
+        var mode = 'auto';
+        try {
+          var raw = localStorage.getItem('ailib.prefs.v1');
+          var saved = raw ? JSON.parse(raw) : null;
+          if (saved && (saved.theme === 'light' || saved.theme === 'dark' || saved.theme === 'auto')) mode = saved.theme;
+        } catch (e) { /* storage blocked: auto */ }
+        document.documentElement.setAttribute('data-theme', mode);
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet" />
