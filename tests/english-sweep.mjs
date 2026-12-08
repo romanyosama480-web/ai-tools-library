@@ -11,6 +11,8 @@ import admin from 'firebase-admin';
 const FS = 'http://127.0.0.1:8383/v1/projects/eai-app/databases/(default)/documents';
 const OWNER_EMAIL = 'owner@example.com';
 const PASSWORD = 'Passw0rd!123';
+import { submitGate, typeInGate } from './lib/gate.mjs';
+
 const ROOT = new URL('../dist-emu/', import.meta.url).pathname;
 const PORT = 4177;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
@@ -137,8 +139,14 @@ await page.evaluate(() => {
   }
 });
 await page.type('input[type=email]', OWNER_EMAIL);
-await page.type('input[type=password]', PASSWORD);
-await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+// The gate asks for the address first; the password comes on the next screen, twice for a new
+// account, so the sweep advances the form the way a visitor does.
+await page.evaluate(() => { const b = document.querySelector('form.auth-form button[type=submit]'); if (b && !b.disabled) b.click(); });
+await page.waitForSelector('input[type=password]', { timeout: 15000 });
+// Filled through the shared helper, which sets both password fields the way React expects and
+// then submits the form the visitor can see.
+await typeInGate(page, 'input[type=password]', PASSWORD);
+await submitGate(page);
 await wait(4000);
 const user = await admin.auth().getUserByEmail(OWNER_EMAIL);
 await admin.auth().updateUser(user.uid, { emailVerified: true });
