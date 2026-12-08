@@ -352,9 +352,7 @@ export function SignInPage() {
       <form className="auth-form" id={emailKind === 'microsoft' ? 'gate-microsoft-email-panel' : 'gate-google-email-panel'} onSubmit={submit} data-testid="email-form">
         {stage === 'code' ? (
           <>
-            <p className="otp-lead">
-              {t('gateCodeSub')} <bdi>{email}</bdi>
-            </p>
+            <p className="otp-lead" dir="ltr"><bdi>{email}</bdi></p>
             <label className="af"><span>{t('gateCodeLabel')}</span>
               <input
                 type="text"
@@ -367,6 +365,7 @@ export function SignInPage() {
               />
             </label>
             <Btn type="submit" disabled={busy || code.length !== 6}>{t('gateCodeVerify')}</Btn>
+            {err && <Notice tone="error">{err}</Notice>}
             <button type="button" className="linkish" data-testid="otp-resend" disabled={busy || resendIn > 0} onClick={() => run(async () => { await postOtp('send'); setResendIn(30); }, t('otpSent'))}>
               {resendIn > 0 ? `${t('gateCodeWait')} ${resendIn}` : t('gateCodeResend')}
             </button>
@@ -390,6 +389,7 @@ export function SignInPage() {
               <small>{t('gateEmailHint')}</small>
             </label>
             <Btn type="submit" disabled={busy || !email.trim()}>{t('gateContinue')}</Btn>
+            {err && <Notice tone="error">{err}</Notice>}
           </>
         ) : step === 'password' ? (
           <>
@@ -401,6 +401,7 @@ export function SignInPage() {
               </span>
             </label>
             <Btn type="submit" disabled={busy || !password}>{t('gateSignInBtn')}</Btn>
+            {err && <Notice tone="error">{err}</Notice>}
             <button type="button" className="linkish" data-testid="code-instead" disabled={busy} onClick={() => run(async () => { setCodeOnly(true); await postOtp('send'); setStage('code'); setResendIn(30); }, t('otpSent'))}>
               {t('gateForgot')}
             </button>
@@ -424,12 +425,12 @@ export function SignInPage() {
             {/* The button stays available once both fields have something in them, so a mismatch
                 is explained in words beside the fields instead of leaving a dead button. */}
             <Btn type="submit" disabled={busy || password.length < 8 || pw2.length < 8}>{t('gateCreateBtn')}</Btn>
+            {err && <Notice tone="error">{err}</Notice>}
             <button type="button" className="linkish" disabled={busy} onClick={() => { setStep('email'); setPassword(''); setPw2(''); setMsg(''); setErr(''); }}>
               {t('gateBack')}
             </button>
           </>
         )}
-        {err && <Notice tone="error">{err}</Notice>}
       </form>
   );
   const startTg = async (mode: 'phone' | 'identity') => {
@@ -594,29 +595,8 @@ export function SignInPage() {
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('gateGoogleRow')}</span>
         </button>
-        {/* 5 and 6: the two Telegram doors, each with its own panel in place of its button. */}
-        <button
-          type="button"
-          className={`oauth-btn gate-opt${phoneDoorOpen ? ' on' : ''}`}
-          aria-expanded={phoneDoorOpen}
-          aria-controls="gate-phone-panel"
-          onClick={() => { if (phoneDoorOpen) resetTg(); else void startTg('phone'); }}
-          data-testid="phone-option"
-        >
-          <PhoneIcon /> <span>{t('optPhoneTelegram')}</span>
-        </button>
-        {phoneDoorOpen && tgPanel}
-        <button
-          type="button"
-          className={`oauth-btn gate-opt${tgDoorOpen ? ' on' : ''}`}
-          aria-expanded={tgDoorOpen}
-          aria-controls="gate-tg-panel"
-          onClick={() => { if (tgDoorOpen) resetTg(); else void startTg('identity'); }}
-          data-testid="tg-option"
-        >
-          <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
-        </button>
-        {tgDoorOpen && tgPanel}
+        {/* The two Telegram doors are off the gate until someone proves they complete. The door
+            code below is untouched: they come back the moment they are tested with a real phone. */}
       </div>
 
 
