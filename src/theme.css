@@ -310,6 +310,7 @@ html, body {
 .card-cat { color: color-mix(in srgb, var(--t-accent) 50%, var(--t-text)); }
 
 @media (prefers-color-scheme: dark) { html[data-theme=auto] .file-group-label { color: var(--t-accent) !important; } }
+html[data-theme=dark] .file-group-label { color: var(--t-accent) !important; }
 
 /* ---------- buttons ---------- */
 .file-button,

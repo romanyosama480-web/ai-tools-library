@@ -1094,3 +1094,11 @@ Kept deliberately: `@media (prefers-color-scheme: dark) { html[data-theme=auto] 
 Measurements after the strip, four lines on r101: gate-off light 0, gate-off dark 0, production light 0, production dark 0. No line moved off zero. The one number that did move is the pressed chip in dark, 4.72 -> 11.69, because removing the auto rule returned it to its dark fill; both clear 4.5.
 The sweep still fails the r98 build in light on that chip (2.69:1, named in its output) and passes r101.
 Reachability of dark, from the code: nothing in the app sets `data-theme`; the only `prefers-color-scheme` reference outside CSS is an SVG fill in theme/engine.ts. There is no visitor-facing light/dark switch, and the owner theme editor sets brand/accent/status colours, not the mode. The system preference is the only way into dark.
+
+## r102 - the dark label override comes back (deployment edcec7eb, index-DfptRZcw.js / index-C9z-2xTb.css, sw 583b0e1e2c07, rollback e52ca0fe = r101)
+r101 stripped `html[data-theme=dark] .file-group-label` on my claim that no code sets data-theme. That claim was wrong: store.tsx:132 sets it from the stored pref (`document.documentElement.dataset.theme`), and the built bundle contains `dataset.theme`, not the literal string I grepped for. A visitor choosing "غامق دايمًا" in Settings is in that state.
+Restored the rule, nothing else in the change. Measured by driving the real control in Settings and reading the element afterwards:
+- forced dark label: r101 3.68:1 (#8A6B00 on rgb(23,19,16)) -> r102 11.39:1 (accent gold on the same surface)
+- forced light label: 4.68:1 unchanged
+- forced dark chip: 11.69:1 unchanged; forced light chip 4.72:1 unchanged
+Four sweep lines on r102: gate-off light 0, gate-off dark 0, production light 0, production dark 0. Those lines still only exercise the auto path; the forced path is measured directly here and joins the sweep in the next entry.
