@@ -18,7 +18,7 @@ const OTHER_PROVIDER_DOMAINS = ['outlook.com', 'hotmail.com', 'live.com', 'msn.c
 
 // One Telegram door on the gate. The phone-share door keeps all of its code and its endpoints;
 // this flag is the only thing keeping its row off the screen, so it can come back in one line.
-const PHONE_DOOR_ON_GATE = false;
+const PHONE_DOOR_ON_GATE = true;
 
 export function SignInPage() {
   const { t, session, lang } = useStore();
@@ -183,6 +183,12 @@ export function SignInPage() {
     if (j.status === 'code_sent') {
       setTgShown(j.phone || '');
       setTgStage('code');
+      return;
+    }
+    if (j.status === 'too_many') {
+      clearPendingTg();
+      setTgErr(t('phoneTooMany'));
+      setTgStage('expired');
       return;
     }
     if (j.status === 'expired' || j.status === 'minted' || j.status === 'linked') {

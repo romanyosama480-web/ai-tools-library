@@ -36,13 +36,38 @@ const server = createServer(async (req, res) => {
   if (path === '/api/tg/status') {
     const s = sessions.get(url.searchParams.get('token') || '');
     if (!s) { json(res, 200, { ok: true, status: 'expired' }); return; }
-    json(res, 200, { ok: true, status: s.status, mode: s.mode, phone: null, verifiedBy: null });
+    const masked = s.phone ? `+20\u2022\u2022\u2022002` : null;
+    json(res, 200, { ok: true, status: s.status, mode: s.mode, phone: s.phone ? masked : null, verifiedBy: s.status === 'verified' ? 'telegram' : null });
+    return;
+  }
+  if (path === '/api/tg/verify') {
+    const { token, code } = await readBody(req);
+    const s = sessions.get(token || '');
+    if (!s) { json(res, 400, { ok: false, error: 'expired' }); return; }
+    if (s.status !== 'code_sent') { json(res, 400, { ok: false, error: 'no_code' }); return; }
+    if (String(code) !== s.code) { json(res, 400, { ok: false, error: 'wrong' }); return; }
+    s.status = 'verified';
+    json(res, 200, { ok: true, phone: s.phone, verifiedBy: 'telegram' });
+    return;
+  }
+  // the synthetic contact share: this is what the webhook writes when the person shares a number
+  if (path === '/__contact') {
+    const s = sessions.get(url.searchParams.get('token') || '');
+    if (s) { s.status = 'code_sent'; s.code = '654321'; s.phone = '+201000000002'; }
+    json(res, 200, { ok: Boolean(s) });
     return;
   }
   if (path === '/api/tg/session') {
     const { token } = await readBody(req);
     const s = sessions.get(token || '');
     if (!s) { json(res, 400, { ok: false, error: 'expired' }); return; }
+    if (s.status === 'verified') {
+      const uid = `phone_${String(s.phone).replace(/[^0-9]/g, '')}`;
+      const customToken = await admin.auth().createCustomToken(uid, { phone_verified: true, phone: s.phone });
+      s.status = 'minted';
+      json(res, 200, { ok: true, customToken, uid, mode: s.mode, shown: s.phone });
+      return;
+    }
     if (s.status !== 'identity_confirmed') { json(res, 403, { ok: false, error: 'not_verified' }); return; }
     const uid = `tg_${s.tgId}`;
     const customToken = await admin.auth().createCustomToken(uid, { telegram_id: s.tgId, telegram_verified: true });
@@ -310,6 +335,64 @@ await check('the bot button while signed in: the token attaches the handle with 
   const doc = await admin.firestore().doc(`users/${uid}`).get();
   assert(doc.data()?.telegram?.id === TG_ID_2, `the handle was not attached: ${JSON.stringify(doc.data())}`);
   await p.screenshot({ path: '/tmp/tg-handoff-linked-ar-390.png' });
+  await p.close();
+});
+
+// 10. the number door is on the gate next to the Telegram one, and survives a reload too
+await check('phone door: the row is on the gate, opens its own session, and survives a reload', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=phone-option]', { timeout: 25000 });
+  const both = await p.evaluate(() => !!document.querySelector('[data-testid=phone-option]') && !!document.querySelector('[data-testid=tg-option]'));
+  assert(both, 'the gate does not show both Telegram rows');
+  await p.evaluate(() => document.querySelector('[data-testid=phone-option]').click());
+  await p.waitForSelector('[data-testid=phone-panel]', { timeout: 25000 });
+  const saved = await pending(p);
+  assert(saved?.mode === 'phone', `the number door did not open a phone session: ${JSON.stringify(saved)}`);
+  await p.screenshot({ path: '/tmp/tg-phone-wait-ar-390.png' });
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=phone-panel]', { timeout: 25000 });
+  const after = await pending(p);
+  assert(after?.token === saved.token, `the reloaded tab lost the number session: ${JSON.stringify(after)}`);
+  await p.close();
+});
+
+// 11. the code: the masked number, a wrong code said plainly, the right one signs the person in
+await check('phone door: masked number, wrong code refused, right code signs in and the account shows it', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=phone-option]', { timeout: 25000 });
+  await p.evaluate(() => document.querySelector('[data-testid=phone-option]').click());
+  await p.waitForSelector('[data-testid=phone-panel]', { timeout: 25000 });
+  const saved = await pending(p);
+  // the person shares the number in Telegram, then comes back and presses the one button
+  await fetch(`${B}__contact?token=${saved.token}`);
+  await p.evaluate(() => document.querySelector('[data-testid=tg-resume]').click());
+  try {
+    await p.waitForSelector('[data-testid=phone-panel] input[autocomplete=one-time-code]', { timeout: 25000 });
+  } catch (e) {
+    const dump = await p.evaluate(() => ({
+      panel: document.querySelector('[data-testid=phone-panel]')?.innerText.replace(/\s+/g, ' ').slice(0, 260) || '(no panel)',
+      resume: !!document.querySelector('[data-testid=tg-resume]'),
+      inputs: [...document.querySelectorAll('input')].map((i) => i.getAttribute('autocomplete') || i.type).join(','),
+    }));
+    const st = await (await fetch(`${B}api/tg/status?token=${saved.token}`)).text();
+    throw new Error(`no code step: ${JSON.stringify(dump)} status=${st}`);
+  }
+  const lead = await p.evaluate(() => document.querySelector('[data-testid=phone-panel]').innerText.replace(/\s+/g, ' '));
+  assert(/\u2022/.test(lead) && /002/.test(lead), `the panel does not show the masked number: ${lead}`);
+  await set(p, '[data-testid=phone-panel] input[autocomplete=one-time-code]', '000000');
+  await p.evaluate(() => document.querySelector('[data-testid=phone-panel] .btn').click());
+  await p.waitForFunction(() => /الرمز غلط|code is wrong/i.test(document.body.innerText), { timeout: 20000 });
+  assert(!!(await p.$('[data-testid=phone-panel] input[autocomplete=one-time-code]')), 'a wrong code closed the code step');
+  await set(p, '[data-testid=phone-panel] input[autocomplete=one-time-code]', '654321');
+  await p.evaluate(() => document.querySelector('[data-testid=phone-panel] .btn').click());
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
+  await p.goto(`${B}#/account`, { waitUntil: 'domcontentloaded' });
+  // The card names the confirmed number and carries the "موثّق" badge; the label is the part that
+  // only exists for a phone-verified account.
+  await p.waitForFunction(() => /002/.test(document.body.innerText) && /الرقم المؤكَّد|Confirmed number/.test(document.body.innerText), { timeout: 25000 });
+  await p.screenshot({ path: '/tmp/tg-phone-account-ar-390.png' });
   await p.close();
 });
 
