@@ -2,6 +2,14 @@
 // password fields after one of the email routes is chosen. A suite that waits for the field on
 // arrival is waiting for a page that no longer exists, so every suite opens the route through here.
 export const openEmailForm = async (page, timeout = 25000) => {
+  // A freshly loaded page can still be hydrating: neither the routes nor the field exist yet, so
+  // deciding "already present" here would fall through to a wait for a page that never appears.
+  await page.waitForFunction(
+    () => !!document.querySelector('input[type=email]') ||
+      [...document.querySelectorAll('button, [role="tab"]')]
+        .some((x) => /بريد (جوجل|مايكروسوفت)|Google email|Microsoft email/i.test(x.textContent || '')),
+    { timeout },
+  );
   if (await page.$('input[type=email]')) return 'present';
   const hit = await page.evaluate(() => {
     const route = /بريد (جوجل|مايكروسوفت)|Google email|Microsoft email/i;
@@ -60,5 +68,16 @@ export const chooseSignUpTab = async (page) => {
     return true;
   });
   if (!hit) throw new Error('the sign-up tab was not found');
+  await new Promise((r) => setTimeout(r, 600));
+};
+export const chooseSignInTab = async (page) => {
+  const hit = await page.evaluate(() => {
+    const tab = [...document.querySelectorAll('[role="tab"], button')]
+      .find((x) => /^(تسجيل الدخول|Sign in)$/i.test((x.textContent || '').trim()));
+    if (!tab) return false;
+    tab.click();
+    return true;
+  });
+  if (!hit) throw new Error('the sign-in tab was not found');
   await new Promise((r) => setTimeout(r, 600));
 };

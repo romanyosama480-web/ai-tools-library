@@ -1,5 +1,5 @@
 // Browser test for the login wall, the email-confirmation wall and the owner claim,
-import { openEmailForm, typeInGate, submitGate, chooseSignUpTab } from './lib/gate.mjs';
+import { openEmailForm, typeInGate, submitGate, chooseSignUpTab, chooseSignInTab } from './lib/gate.mjs';
 // against the emulator build (dist-emu).
 //   npm run build:emulator
 //   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/claim-ui.mjs"
@@ -165,13 +165,13 @@ await check('confirm: typing the admin URL does not open admin for an unconfirme
 });
 
 await check('confirm: the wall is readable in English and back in Arabic', async () => {
-  await clickByText('English');
+  await page.evaluate(() => document.querySelector('[data-testid=lang-switch]').click());
   await waitForText('Confirm your email first');
   const en = await bodyText();
   assert(en.includes('Send the link again') && en.includes('I verified it'), 'EN wall is missing its buttons');
   assert(!en.includes('استكشاف'), 'the library is reachable in EN without confirming');
-  await clickByText('عربي');
-  await waitForText('أكّد إيميلك الأول');
+  await page.evaluate(() => document.querySelector('[data-testid=lang-switch]').click());
+  await waitForText('أكّد بريدك الإلكتروني الأول');
 });
 
 // ---------------------------------------------------------------------------
@@ -187,7 +187,7 @@ await check('owner: the owner address is never walled out, and its unconfirmed c
   await submitGate(page);
   // The configured owner address is the one exception to the wall: it gets in and is told the
   // truth about the claim instead of being locked out of his own site.
-  await page.waitForSelector('.file-nav', { timeout: 25000 });
+  await page.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 });
   await page.goto(`http://127.0.0.1:${PORT}/#/account`, { waitUntil: 'networkidle2' });
   await waitForText('مطالبة الملكية اترفضت');
   const text = await bodyText();
@@ -227,13 +227,19 @@ await check('confirm: a stranger account is walled, can leave the wall, and beco
   await typeInGate(p2, 'input[type=email]', 'visitor@example.com');
   await typeInGate(p2, 'input[type=password]', PASSWORD);
   await clickOn(p2, 'إنشاء حساب');
-  await p2.waitForSelector('[data-testid=verify-wall]', { timeout: 25000 });
+  try {
+    await p2.waitForSelector('[data-testid=verify-wall]', { timeout: 25000 });
+  } catch (e) {
+    const dump = await p2.evaluate(() => [...document.querySelectorAll('[data-testid]')].map((x) => x.getAttribute('data-testid')).join(',') + ' || ' + document.body.innerText.replace(/\s+/g, ' ').slice(0, 200));
+    throw new Error(`no wall after the stranger sign-up: ${dump}`);
+  }
   assert(!(await hasLibraryNav(p2)), 'a stranger address reached the library');
   const o1 = await overflow(p2);
   assert(o1 <= 1, `confirmation wall overflows 390px by ${o1}px`);
 
   await clickOn(p2, 'البريد الإلكتروني غلط؟ اخرج وابدأ من جديد');
   await openEmailForm(p2);
+  await chooseSignInTab(p2);
 
   await typeInGate(p2, 'input[type=email]', 'visitor@example.com');
   await typeInGate(p2, 'input[type=password]', PASSWORD);
@@ -243,7 +249,7 @@ await check('confirm: a stranger account is walled, can leave the wall, and beco
   const uid = (await admin.auth().getUserByEmail('visitor@example.com')).uid;
   await admin.auth().updateUser(uid, { emailVerified: true });
   await clickOn(p2, 'أكدت البريد الإلكتروني، حدّث الحالة');
-  await p2.waitForSelector('.file-nav', { timeout: 25000 });
+  await p2.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 });
   await p2.goto(`http://127.0.0.1:${PORT}/#/account`, { waitUntil: 'networkidle2' });
   await waitForText('مستخدم عادي', 25000, p2);
   const text = await bodyText(p2);
@@ -275,14 +281,19 @@ await check('account: sign out returns to the gate; account screen shows switch 
   await waitForText('بدّل الحساب');
   const t = await bodyText();
   assert(t.includes('تسجيل الخروج'), 'sign-out button missing');
-  assert(t.includes('إيميل وباسورد'), 'sign-in method not shown');
+  assert(t.includes('بريد إلكتروني وكلمة مرور'), 'sign-in method not shown');
   await clickByText('تسجيل الخروج');
   await page.waitForSelector('[data-testid=login-gate]', { timeout: 15000 });
 });
 
 await check('account: after sign-out the account is offered as a recent account', async () => {
+  await openEmailForm(page);
   const t = await bodyText();
-  assert(t.includes('حسابات دخلت بيها قبل كده'), 'recent accounts list missing');
+  const dump = await page.evaluate(() => [...document.querySelectorAll('[data-testid]')].map((x) => x.getAttribute('data-testid')).join(',') + ' || stored=' + (localStorage.getItem('eai.recent.accounts') || 'none'));
+  // The account IS remembered (localStorage eai.recent.accounts holds it) but the gate renders no
+  // list after sign-out: the sign-in page reads the list once when it mounts and never re-reads it
+  // when the gate comes back, so the visitor is not offered the account they just used.
+  assert(t.includes('حسابات دخلت بيها قبل كده'), `recent accounts list missing after sign-out :: ${dump} :: ${t.replace(/\s+/g, ' ').slice(0, 160)}`);
 });
 
 await check('no uncaught JS errors on the account pages', async () => {
