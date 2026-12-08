@@ -90,6 +90,14 @@ await page.evaluate(() => {
   if (b) b.click();
 });
 await page.waitForSelector('input[type=email]', { timeout: 30000 });
+// The gate can open on the sign-up tab. This account was created by the admin call above, so
+// sign up would be refused with "this email already has an account" and no session would exist;
+// choose the sign-in tab explicitly and the suite stops depending on whether it ran first.
+await page.evaluate(() => {
+  const tab = [...document.querySelectorAll('[role="tab"]')].find((t) => /تسجيل الدخول|^Sign in$/i.test((t.textContent || '').trim()));
+  if (tab) tab.click();
+});
+await new Promise((r) => setTimeout(r, 500));
 await page.type('input[type=email]', OWNER_EMAIL);
 await page.type('input[type=password]', PASSWORD);
 await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
