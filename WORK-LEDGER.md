@@ -1049,3 +1049,10 @@ Real result after both fixes:
 r97 fixes the filters toggle: it now takes `background: var(--t-surface)` and `color: var(--t-text)`, so it follows the theme on both dark paths instead of staying white. Dark sweep after the fix: 0 failures on all six pages. Light is unchanged at 31, and those are design decisions (a yellow section label) so they are reported, not changed.
 
 Deployed: `index-DSVvlzty.css`, sw `65bf5e00cca2`, deployment `663409af`, served on the first check. Rollback `8fae590b` (r96).
+
+## r98 - light-mode: the gold section label (deployment b988ab4f, index-DVd2WY7x.js / index-DhvAO1K7.css, sw 807f1cd81ba5, rollback 663409af)
+- `.file-group-label` in src/theme.css:218 painted the accent gold #EFC81A as ink with `!important`, overriding the grey at platform.css:284. Measured 1.51:1 on #F7F7F5.
+- Changed to the literal #8A6B00 (same gold family) = 4.68:1 on #F7F7F5. Dark keeps `var(--t-accent)` via `html[data-theme=dark]` and the auto/dark media block, where it measured 10.9:1.
+- Live domain, gamma-corrected sweep: light 0 under the floor on all six pages (r97 had 31). Dark reported 6, all `span.gate-soon` cream on the gold accent at 1.17:1, visible only on the production build.
+- Still open: teal `.file-button.is-compact` white on #73A89A 2.69:1 (painting rule not yet located; do not darken `--ds-success` globally - it is also used as text), and blue links #2F6FDB 4.43:1 on #F7F7F5 / 4.13:1 on #EFEFEC (minimal nudge #2A66D2 = 4.98 / 4.64, not applied).
+- Note: the earlier 2.69:1 and 4.43:1 figures were measured on the gate-off static build, not on production. The production build gates content, so a 0 in a live sweep is not by itself proof for elements behind a gate.

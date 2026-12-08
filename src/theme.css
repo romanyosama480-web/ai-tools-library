@@ -216,7 +216,10 @@ html, body {
 .file-group { gap: 16px !important; }
 .file-group-head { display: flex; flex-direction: column; gap: 4px; }
 .file-group-label {
-  color: var(--t-accent) !important;
+  /* the accent is a fill colour, not an ink: at full strength on a light page it measured
+     1.51:1. This is the same gold family darkened to #8A6B00, 4.68:1 on the page surface.
+     Dark mode keeps the bright accent, where it already measures 10.9:1. */
+  color: #8A6B00 !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: .16em;
@@ -305,6 +308,9 @@ html, body {
 .card-name { color: var(--t-brand); font-weight: 700; }
 .card-desc { color: var(--eai-muted); line-height: 1.75; }
 .card-cat { color: color-mix(in srgb, var(--t-accent) 50%, var(--t-text)); }
+
+html[data-theme=dark] .file-group-label { color: var(--t-accent) !important; }
+@media (prefers-color-scheme: dark) { html[data-theme=auto] .file-group-label { color: var(--t-accent) !important; } }
 
 /* ---------- buttons ---------- */
 .file-button,
