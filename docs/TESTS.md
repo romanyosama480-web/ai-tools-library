@@ -9,7 +9,8 @@ account page or the owner claim. `tests/archive/` holds one-off debug probes fro
 sessions (110 files) - kept for reference, not run anywhere, and not a signal of anything.
 
 CI is `.github/workflows/ui-suites.yml` (jobs: theme-switch, site-guards, theme-guards,
-admin-guards) plus `english.yml`, which runs the English sweep and the denied-rules pass.
+admin-guards, account-guards) plus `english.yml`, which runs the English sweep and the denied-rules
+pass.
 
 - Gate-off suites (built with `VITE_ACCOUNTS=0`, served on 4600): `theme-switch`, `dark-sweep`
   (light and dark), `library-controls`, `toolpage`, `search-parity`, `combo-library`,
