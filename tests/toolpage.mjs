@@ -18,7 +18,8 @@ await wait(800);
 // 1. tapping a card opens that tool's own page
 const cardName = await p.evaluate(() => { const e = document.querySelector('.tcard .tcard-name'); return e ? e.textContent.trim() : null; });
 await p.evaluate(() => { const e = document.querySelector('.tcard .tcard-name'); e.click(); });
-await wait(900);
+await p.waitForSelector('.pf-acts', { timeout: 20000 });
+await wait(200);
 const hash = await p.evaluate(() => location.hash);
 ok(/^#\/t\/\d+/.test(hash), `tapping a card did not open a tool page (${hash})`);
 const h = await heads();
@@ -43,14 +44,16 @@ const after = await acts();
 ok(!!addLabel && /★/.test(after.find((x) => /قائمتي|my list/.test(x)) || ''), `the add-to-list button did not change state (${JSON.stringify(before)} -> ${JSON.stringify(after)})`);
 console.log(`add to list: "${addLabel}" -> "${after.find((x) => /قائمتي|my list/.test(x))}"`);
 await p.goto(ORIGIN + '/#/mine', { waitUntil: 'domcontentloaded' });
-await wait(900);
+await p.waitForFunction((n) => (document.body.innerText || '').includes(n), { timeout: 20000 }, cardName).catch(() => {});
+await wait(200);
 const mineHas = await p.evaluate((n) => (document.body.innerText || '').includes(n), cardName);
 ok(mineHas, `"${cardName}" is not in my list after adding it`);
 console.log(`my list contains "${cardName}": ${mineHas}`);
 
 // 4. compare button changes state too
 await p.goto(ORIGIN + '/#/t/' + hash.split('/').pop(), { waitUntil: 'domcontentloaded' });
-await wait(800);
+await p.waitForSelector('.pf-acts', { timeout: 20000 });
+await wait(200);
 const beforeC = await acts();
 await p.evaluate(() => { const btn = [...document.querySelectorAll('.pf-acts button')].find((x) => /قارن|Compare/.test(x.textContent)); if (btn) btn.click(); });
 await wait(500);
@@ -60,13 +63,21 @@ console.log(`compare: ${JSON.stringify(beforeC)} -> ${JSON.stringify(afterC)}`);
 
 // 5. the choice survives a reload
 await p.reload({ waitUntil: 'domcontentloaded' });
-await wait(900);
+await p.waitForSelector('.pf-acts', { timeout: 20000 });
+await wait(200);
 const reloaded = await acts();
 ok(reloaded.some((x) => /في المقارنة|In compare/.test(x)) && reloaded.some((x) => /★/.test(x)), `the list and compare choices did not survive a reload (${JSON.stringify(reloaded)})`);
 console.log(`after reload: ${JSON.stringify(reloaded)}`);
 
 // 6. a related-tool chip leads to another tool page
-const chip = await p.evaluate(() => { const a = document.querySelector('.pf-chip'); return a ? { name: a.textContent.trim(), href: a.getAttribute('href') } : null; });
+let chip = await p.evaluate(() => { const a = document.querySelector('.pf-chip'); return a ? { name: a.textContent.trim(), href: a.getAttribute('href') } : null; });
+if (!chip) {
+  await p.goto(ORIGIN + '/#/t/30', { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.pf-acts', { timeout: 20000 });
+  await wait(300);
+  chip = await p.evaluate(() => { const a = document.querySelector('.pf-chip'); return a ? { name: a.textContent.trim(), href: a.getAttribute('href') } : null; });
+  console.log('first card had no related chips; using the GitHub Copilot page instead');
+}
 if (chip) {
   await p.evaluate(() => document.querySelector('.pf-chip').click());
   await wait(900);

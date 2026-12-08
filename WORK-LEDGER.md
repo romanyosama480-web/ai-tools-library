@@ -873,3 +873,19 @@ Measured after (r93 source):
 Deployed: `index-DJLdHw8J.js`, css unchanged, sw `3768a1ec30b0`, deployment `28a19728`, main domain served the new filename on the first check. Rollback `6b66cfc0` (r92).
 
 Captures: pick-after3-{ar,en}-{default,open,selected,reopened}.png (r93 source) and pick-r93-{ar,en}-list.png (the open list itself, chosen row carrying both the mark and the highlight).
+
+## Item 4, batch 5: the tool page's own actions (no code change, 2026-12-08 02:43)
+
+Test: `tests/toolpage.mjs <origin>` on the gate-off build. All green:
+
+- Tapping the first card opens that tool's own page: `#/t/1`, heading "ChatGPT".
+- The page carries 10 outbound links, every one `https://` with a real host; the official-site button resolves to `https://chatgpt.com`.
+- "☆ أضف لقائمتي" flips to "★ في قائمتي" and the tool is on the my-list page afterwards.
+- "⇄ قارن" flips to "✓ في المقارنة", and both choices survive a reload.
+- A related-tool chip opens its own page: "Claude" -> `#/t/3`, heading "Claude".
+
+Both red lines from the first run were my harness, proven before calling them anything:
+- "the choices did not survive a reload" was a 900ms wait. A fresh page needs about 2.7-2.9s to leave the boot screen in this environment (`tests/probe-boot.mjs` measured `#/t/1` 2790ms, `#/t/30` 2701ms, `#/` 2921ms, `#/explore` 2719ms). With a proper wait the same page came back with both buttons still set.
+- "no related-tool chip" was the same wait: ChatGPT's page does carry chips once it has rendered.
+
+Observation for a later pass, not a defect claim yet: a cold deep link sits on the boot screen for roughly three seconds here. Worth measuring on the real domain after sign-in before deciding whether the first paint needs work.
