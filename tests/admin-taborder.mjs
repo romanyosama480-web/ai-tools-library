@@ -74,12 +74,10 @@ await new Promise((r) => setTimeout(r, 4000));
 // register of this local emulator, so the panel is reachable without his credentials.
 const user = await admin.auth().getUserByEmail(OWNER_EMAIL);
 await admin.auth().updateUser(user.uid, { emailVerified: true });
-await fetch(`${FS}/meta/owners`, {
-  method: 'PATCH', headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ fields: { owners: { arrayValue: { values: [{ stringValue: user.uid }] } } } }),
-});
-// Nothing is seeded: the app claims the owners register itself for the configured owner
-// address once that address is confirmed, which is the product's own path.
+// Nothing is seeded here: the app claims the owners register itself for the configured owner
+// address once that address is confirmed (store.tsx:219, and only while the register is empty).
+// Do not write meta/owners from a suite: the rules deny it to an unauthenticated caller, so a
+// PATCH there is a silent 403 that only looks like setup.
 console.log('owner uid', user.uid);
 // The confirmation link is simulated above; this is the app's own "I confirmed it, refresh"
 // button, which refreshes the token and lets the owner claim run.
