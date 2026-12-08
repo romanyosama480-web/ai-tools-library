@@ -889,3 +889,15 @@ Both red lines from the first run were my harness, proven before calling them an
 - "no related-tool chip" was the same wait: ChatGPT's page does carry chips once it has rendered.
 
 Observation for a later pass, not a defect claim yet: a cold deep link sits on the boot screen for roughly three seconds here. Worth measuring on the real domain after sign-in before deciding whether the first paint needs work.
+
+## Combination check 1: the four library controls together (2026-12-08 02:45)
+
+Test: `tests/combo-library.mjs <origin>`, gate-off build.
+
+All four at once in Arabic: filter "مجاني" + search "ai" + sort by name + list view. Count 4, all four cards show مجاني, cards are in name order (Meta AI, Duck.ai, Google AI Mode, fast.ai is the default order and the sort fixed it), the grid carries `is-list`.
+
+Then the language switch: the word "ai" stays in the field, the filter button becomes "Filter: Free", the sort becomes "Sort: name", the list view stays on. Nothing is lost.
+
+Then a reload: the language stays English, but the search word, the filter, the sort and the view all reset to default (1180 tools). The catalogue's own state is component state; only the language is stored. Reporting this as a question rather than a defect: a reload starting from a clean library is a defensible choice, but if the owner expects his filter to be remembered it is a real gap.
+
+Also measured: the same query returns 4 tools in Arabic and 10 in English, because the search matches the text of the language on screen. Correct behaviour, but it means a count changes when the language does.
