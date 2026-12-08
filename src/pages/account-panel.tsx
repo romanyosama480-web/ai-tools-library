@@ -25,6 +25,12 @@ export function LinkTelegramCard() {
   // The same device-held session as the gate: the tab that comes back from Telegram resumes the
   // session it opened instead of offering to start another one.
   const [pending] = useState(() => readPendingTg());
+  // Coming back to a reloaded account page: show the open door instead of leaving it below the fold.
+  useEffect(() => {
+    if (!pending) return;
+    requestAnimationFrame(() => document.querySelector('[data-testid=tg-link-card]')?.scrollIntoView({ block: 'center' }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [stage, setStage] = useState<'idle' | 'waiting' | 'done' | 'expired'>(pending ? 'waiting' : 'idle');
   const [link, setLink] = useState(pending ? pending.link : '');
   const [token, setToken] = useState(pending ? pending.token : '');

@@ -51,6 +51,13 @@ export function SignInPage() {
 
   // Two Telegram doors share one state machine: a confirmed number (the fifth option) and a
   // confirmed Telegram account (the sixth option). Both end at the same server-minted session.
+  // A restored door is brought into view: on a phone the panel sits under the email form, and a
+  // person who comes back should see that the door is still open without hunting for it.
+  useEffect(() => {
+    if (!tgRestored) return;
+    requestAnimationFrame(() => document.querySelector('[data-testid=tg-panel]')?.scrollIntoView({ block: 'center' }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // A session that is still open is restored from the device: a visitor who went to Telegram and
   // came back to a reloaded tab finds the door open and still listening, instead of a dead screen.
   const [tgRestored] = useState(() => readPendingTg());
