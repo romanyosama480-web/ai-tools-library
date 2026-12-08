@@ -1083,3 +1083,14 @@ Deployed: `index-DSVvlzty.css`, sw `65bf5e00cca2`, deployment `663409af`, served
 - r100 four lines: gate-off light 0, gate-off dark 0, production light 0, production dark 0.
 - Finding that changes the story: the app never sets `data-theme`. No JavaScript in the built bundle contains the string; only the CSS reads it. So `html[data-theme=dark]` is unreachable by a visitor. The 3.61:1 dark chip figure came from that unreachable state; on the real dark path (system preference, auto) the chip is 11.69:1 on the r99 build and was never broken.
 - Consequences: the r100 forced-dark chip rule and the r98 `html[data-theme=dark]` label overrides are dead CSS, not fixes. The sweep's forced pass tests a state that cannot occur and can only produce false alarms. Asked Main to choose between stripping them and labelling them; my recommendation is strip.
+
+## r101 - strip the unreachable dark path (deployment e52ca0fe, index-Doyhy2dG.js / index-DwHVmkZ7.css, sw bbf2d8e618b, rollback 31507ad4 = r100)
+Removed, and why, so nobody rebuilds it by accident:
+- `html[data-theme=dark] .file-group-label` (r98) - no code in the app ever sets `data-theme`, so this rule could not fire for a visitor.
+- `html[data-theme=dark] .file-button[aria-pressed="true"]` (r100) - same reason.
+- `html[data-theme=auto] .file-button[aria-pressed="true"]` inside the system-dark block (r100) - reachable, but it changed the pressed chip's dark appearance from its dark fill to teal for no defect; removed to keep dark exactly as it was.
+- The sweep's forced-theme pass - it could only fire on a state no visitor can reach.
+Kept deliberately: `@media (prefers-color-scheme: dark) { html[data-theme=auto] .file-group-label { color: var(--t-accent) !important } }`. It is on the auto path, which is the only dark a visitor gets; without it the light-mode amber #8A6B00 would paint the label on dark surfaces.
+Measurements after the strip, four lines on r101: gate-off light 0, gate-off dark 0, production light 0, production dark 0. No line moved off zero. The one number that did move is the pressed chip in dark, 4.72 -> 11.69, because removing the auto rule returned it to its dark fill; both clear 4.5.
+The sweep still fails the r98 build in light on that chip (2.69:1, named in its output) and passes r101.
+Reachability of dark, from the code: nothing in the app sets `data-theme`; the only `prefers-color-scheme` reference outside CSS is an SVG fill in theme/engine.ts. There is no visitor-facing light/dark switch, and the owner theme editor sets brand/accent/status colours, not the mode. The system preference is the only way into dark.

@@ -64,17 +64,13 @@ let total = 0;
 // forced path - a green auto number said nothing about it.
 for (const vp of VIEWPORTS) {
   await p.setViewport(vp);
-  for (const variant of ['auto', 'forced']) {
+  // Only the auto path: nothing in the app sets data-theme, so a forced pass would guard a
+  // state no visitor can reach and could only produce false alarms.
+  for (const variant of ['auto']) {
   for (const route of pages) {
     await p.goto(ORIGIN + '/' + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
     // Wait for the app to actually paint. A fixed 1800ms was shorter than the cold boot, so
     // the sweep was measuring half-rendered pages - which is why a 3.61:1 chip read as clean.
-    if (variant === 'forced') {
-      // write the stored choice, then reload so the app boots into it: setting data-theme
-      // after load is overwritten by the app's own theme state.
-      await p.evaluate((t) => localStorage.setItem('eai-theme', t), MODE);
-      await p.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
-    }
     let painted = 0;
     for (let i = 0; i < 40; i++) {
       painted = await p.evaluate(() => (document.body.innerText || '').trim().length);
@@ -82,10 +78,6 @@ for (const vp of VIEWPORTS) {
       await wait(250);
     }
     await wait(600);
-    if (variant === 'forced') {
-      await p.evaluate((t) => { localStorage.setItem('eai-theme', t); document.documentElement.setAttribute('data-theme', t); }, MODE);
-      await wait(700);
-    }
     const bad = await measure();
     total += bad.length;
     console.log(`${route} (${MODE}/${variant}/${vp.label}): ${bad.length} text elements under the contrast floor`);
