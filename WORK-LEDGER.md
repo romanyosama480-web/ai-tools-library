@@ -951,3 +951,7 @@ Owner's answer via main: a preset repaints everything including the toast and ca
 What the code says: `colorOf` in `src/theme/engine.ts` already prefers an explicit `spec.hex` over family+shade, and the two tokens do carry the shipped hex in `DEFAULT_TOKENS` (`undoFg` '#3B2A1F', `tactEdge` '#E2CE9C'). `Reset to default` calls `update(DEFAULT_THEME)`. So the shipped default should already come back, which means the stale shade arrives from another layer that Default does not clear (a group or site override written by the preset) rather than from the default table.
 
 Next: read every token's value before a preset, after the preset, and after preset-then-Default, and diff the three lists. That names the layer that keeps the stale value before anything is changed.
+
+### Follow-up on the diff attempt (02:51)
+
+Second attempt, this time on the group tabs (`group-area-site` then its four presets): still "the preset moved 0 properties", so nothing was applied and the "0 differences after Default" line proves nothing. `tests/theme-groups.mjs` from batch 3 did apply groups and did catch the defect, so the next pass copies its exact interaction rather than guessing at it. No code changed.
