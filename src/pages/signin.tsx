@@ -285,7 +285,7 @@ export function SignInPage() {
       run(async () => {
         await postOtp('verify');
         setStage('form');
-        setCode('');
+        // The code is kept until the account exists: it is what creates the address as verified.
         setPassword('');
         setPw2('');
         setStep('setpw');
@@ -332,7 +332,15 @@ export function SignInPage() {
       return;
     }
     run(async () => {
-      await auth.signUpEmail(email, password);
+      if (appConfig.features.otpCodes && code) {
+        // The code already proved the address. The server creates the account with that address
+        // verified and signs the person in, and the password is then set on that account, so
+        // nobody is asked to prove an address they just proved.
+        await signInWithCode(true);
+        await auth.setPassword(password);
+      } else {
+        await auth.signUpEmail(email, password);
+      }
       setStage('form');
       setStep('email');
       setCode('');
@@ -413,7 +421,9 @@ export function SignInPage() {
             <label className="af"><span>{t('gatePwConfirm')}</span>
               <input type={show ? 'text' : 'password'} required minLength={8} dir="ltr" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
             </label>
-            <Btn type="submit" disabled={busy || password.length < 8 || password !== pw2}>{t('gateCreateBtn')}</Btn>
+            {/* The button stays available once both fields have something in them, so a mismatch
+                is explained in words beside the fields instead of leaving a dead button. */}
+            <Btn type="submit" disabled={busy || password.length < 8 || pw2.length < 8}>{t('gateCreateBtn')}</Btn>
             <button type="button" className="linkish" disabled={busy} onClick={() => { setStep('email'); setPassword(''); setPw2(''); setMsg(''); setErr(''); }}>
               {t('gateBack')}
             </button>

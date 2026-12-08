@@ -1,0 +1,180 @@
+{
+"builtAt": "2026-12-04",
+"cats": [
+{
+"key": "Assistants",
+"ar": "المساعدين والشات",
+"en": "Assistants"
+},
+{
+"key": "Search",
+"ar": "البحث والبحث العلمي",
+"en": "Search"
+},
+{
+"key": "Education",
+"ar": "التعليم والمذاكرة",
+"en": "Education"
+},
+{
+"key": "Writing",
+"ar": "الكتابة والتحرير",
+"en": "Writing"
+},
+{
+"key": "Detectors and humanizers",
+"ar": "كواشف ومعيدي صياغة النص",
+"en": "Detectors and humanizers"
+},
+{
+"key": "Image",
+"ar": "توليد وتحرير الصور",
+"en": "Image"
+},
+{
+"key": "Video",
+"ar": "الفيديو والأفاتار",
+"en": "Video"
+},
+{
+"key": "Audio",
+"ar": "الصوت والموسيقى",
+"en": "Audio"
+},
+{
+"key": "Presentations",
+"ar": "العروض التقديمية",
+"en": "Presentations"
+},
+{
+"key": "Design",
+"ar": "التصميم والمواقع",
+"en": "Design"
+},
+{
+"key": "3D and game",
+"ar": "المجسمات والألعاب",
+"en": "3D and game"
+},
+{
+"key": "Productivity",
+"ar": "الإنتاجية والتنظيم",
+"en": "Productivity"
+},
+{
+"key": "Notes and meetings",
+"ar": "الاجتماعات والملاحظات",
+"en": "Notes and meetings"
+},
+{
+"key": "Email",
+"ar": "البريد والرسائل",
+"en": "Email"
+},
+{
+"key": "Data",
+"ar": "البيانات والتحليل",
+"en": "Data"
+},
+{
+"key": "Coding",
+"ar": "البرمجة والتطوير",
+"en": "Coding"
+},
+{
+"key": "Agents and automation",
+"ar": "الوكلاء والأتمتة",
+"en": "Agents and automation"
+},
+{
+"key": "Customer support",
+"ar": "خدمة العملاء",
+"en": "Customer support"
+},
+{
+"key": "Sales and marketing",
+"ar": "البيع والتسويق",
+"en": "Sales and marketing"
+},
+{
+"key": "Translation",
+"ar": "الترجمة",
+"en": "Translation"
+},
+{
+"key": "Health and medical",
+"ar": "الطب والصحة",
+"en": "Health and medical"
+},
+{
+"key": "Legal",
+"ar": "القانون",
+"en": "Legal"
+},
+{
+"key": "Finance",
+"ar": "المال والمحاسبة",
+"en": "Finance"
+},
+{
+"key": "HR and recruiting",
+"ar": "الموارد البشرية والتوظيف",
+"en": "HR and recruiting"
+},
+{
+"key": "Real estate",
+"ar": "العقارات",
+"en": "Real estate"
+},
+{
+"key": "Science",
+"ar": "العلوم والبحث",
+"en": "Science"
+},
+{
+"key": "Robotics and humanoids",
+"ar": "الروبوتات",
+"en": "Robotics and humanoids"
+},
+{
+"key": "Hardware and chips",
+"ar": "العتاد والرقائق",
+"en": "Hardware and chips"
+},
+{
+"key": "AI security",
+"ar": "أمن الذكاء الاصطناعي",
+"en": "AI security"
+},
+{
+"key": "LLM ops and evaluation",
+"ar": "مراقبة وتقييم الموديلات",
+"en": "LLM ops and evaluation"
+},
+{
+"key": "Open source and self-hosted",
+"ar": "مفتوحة المصدر وعلى جهازك",
+"en": "Open source and self-hosted"
+},
+{
+"key": "Model providers and APIs",
+"ar": "موديلات وAPIs للمطورين",
+"en": "Model providers and APIs"
+},
+{
+"key": "Arabic-first",
+"ar": "أدوات عربية أولًا",
+"en": "Arabic-first"
+},
+{
+"key": "Vibe coding",
+"ar": "بناء التطبيقات بالوصف (Vibe coding)",
+"en": "Vibe coding"
+},
+{
+"key": "Personal AI assistants",
+"ar": "مساعدين شخصيين (منافسو Instinct)",
+"en": "Personal AI assistants"
+}
+]
+}

@@ -5,6 +5,7 @@ import {
   onAuthStateChanged,
   reload as reloadUser,
   sendEmailVerification,
+  updatePassword,
   sendPasswordResetEmail,
   signInWithCustomToken,
   signInWithEmailAndPassword,
@@ -51,6 +52,8 @@ export interface AuthAdapter {
   ready(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   sendVerificationEmail(): Promise<void>;
+  // Set the site password on the account that is already signed in (the code proved the address).
+  setPassword(password: string): Promise<void>;
   // The signed-in person's Firebase ID token, for endpoints that must know who is asking.
   idToken(): Promise<string>;
   reload(): Promise<void>;
@@ -149,6 +152,11 @@ function firebaseAuth(): AuthAdapter {
     signInEmail: async (email, password) => {
       await signInWithEmailAndPassword(auth, email, password);
     },
+    setPassword: async (password) => {
+      const u = auth.currentUser;
+      if (!u) throw new Error('auth/no-current-user');
+      await updatePassword(u, password);
+    },
     signInGoogle: async () => {
       if (!appConfig.features.googleSignIn) throw new Error('Google sign-in is switched off in config.');
       const g = new GoogleAuthProvider();
@@ -215,6 +223,7 @@ function localAuth(): AuthAdapter {
       return () => subs.delete(cb);
     },
     signUpEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
+    setPassword: async () => undefined,
     signInEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
     signInGoogle: async () => set({ uid: 'demo-google', email: 'demo@google.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),
     signInMicrosoft: async () => set({ uid: 'demo-microsoft', email: 'demo@microsoft.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),
@@ -243,6 +252,7 @@ function supabaseAuth(): AuthAdapter {
       return () => undefined;
     },
     signUpEmail: fail,
+    setPassword: fail,
     signInEmail: fail,
     signInGoogle: fail,
     signInMicrosoft: fail,
