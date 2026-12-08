@@ -137,6 +137,35 @@ await check('collision: wrong password gets a clear message', async () => {
   await openEmailForm(page);
 });
 
+await check('gate: the show/hide control never sits on top of the password value (AR and EN, 390 and 320)', async () => {
+  // The owner reported the value running under the إظهار button in Arabic. The control is a flex
+  // item now, so the only acceptable result is a gap: measured, with a 29-character value.
+  for (const lang of ['ar', 'en']) {
+    for (const width of [390, 320]) {
+      const p = await browser.newPage();
+      await p.setViewport({ width, height: 780 });
+      await p.evaluateOnNewDocument((l) => {
+        try { localStorage.setItem('ailib.prefs.v1', JSON.stringify({ view: 'cards', big: false, lang: l })); } catch { /* ignore */ }
+      }, lang);
+      await p.goto(`http://127.0.0.1:${PORT}/#/signin`, { waitUntil: 'networkidle2' });
+      await openEmailForm(p);
+      await typeInGate(p, 'input[type=password]', 'Abcdefghij1234567890Klmnopqrs');
+      const m = await p.evaluate(() => {
+        const inp = document.querySelector('input[type=password]');
+        const tog = document.querySelector('.pw-toggle');
+        const r = inp.getBoundingClientRect();
+        const t = tog.getBoundingClientRect();
+        const overlap = Math.min(r.right, t.right) - Math.max(r.left, t.left);
+        return { overlap: Math.round(overlap), gap: Math.round(overlap < 0 ? -overlap : -overlap), value: inp.value.length, w: Math.round(r.width) };
+      });
+      assert(m.value === 29, `${lang} ${width}: the field did not take the value (${m.value})`);
+      assert(m.overlap <= 0, `${lang} ${width}: the button overlaps the field by ${m.overlap}px`);
+      assert(m.w > 120, `${lang} ${width}: the field is only ${m.w}px wide`);
+      await p.close();
+    }
+  }
+});
+
 // ---------------------------------------------------------------------------
 // 1. the hole the owner reported: any typed address used to get in
 // ---------------------------------------------------------------------------
@@ -190,6 +219,9 @@ await check('owner: the owner address is never walled out, and its unconfirmed c
   await page.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 });
   await page.goto(`http://127.0.0.1:${PORT}/#/account`, { waitUntil: 'networkidle2' });
   await waitForText('مطالبة الملكية اترفضت');
+  // The refusal arrives with the claim answer; the role line comes from the role read that runs
+  // beside it, so wait for it instead of reading the page the instant the first line lands.
+  await waitForText('مستخدم عادي');
   const text = await bodyText();
   assert(text.includes('permission-denied'), 'the refusal does not show the real code');
   assert(text.includes('مستخدم عادي'), 'the role line is missing');
