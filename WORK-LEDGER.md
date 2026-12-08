@@ -1064,3 +1064,8 @@ Deployed: `index-DSVvlzty.css`, sw `65bf5e00cca2`, deployment `663409af`, served
 - Sweeps, gamma-corrected, each build and theme named: gate-off build (VITE_ACCOUNTS=0) light 0 / dark 0; production build (live domain) light 0 / dark 0.
 - Harness fix: the old metric read a translucent badge background (`color(srgb ... / 0.14)`) as opaque, which is where the earlier "gate-soon 1.17:1" came from. Backgrounds are now composited through every ancestor with alpha applied. The real before value was 2.48:1, not 1.17:1.
 - Captures: /downloads/shots/{prod-before,prod-after,gateoff-before,gateoff-after,gateoff-final}-{light,dark}-*.png, element-level, same state each time.
+
+## r100 - pressed chip in the forced dark path (deployment 31507ad4, index-2i1cYaPe.js / index-4-tSy0BI.css, sw 0a23a288bf64, rollback b05f1da5 = r99)
+- `style.css:450` `html[data-theme=dark] .file-button` outranked the pressed state on ink, so the chip kept cream text on the pressed teal: 3.61:1. Added `html[data-theme=dark] .file-button[aria-pressed="true"]` (teal #3a7f70, ink #fff) and the same for the auto path. Measured 4.72:1 in light and in forced dark on the gate-off build.
+- Sweep blind spots found, in order: (1) the fixed 1800ms wait was shorter than the cold boot, so pages were measured half-painted - replaced with a readiness poll on painted text; (2) the sweep only ever ran the auto path and never the explicit theme choice, where the defect actually lived; (3) setting `data-theme` after load does not hold, the app re-applies its own theme from storage, so a forced pass has to reload after writing `eai-theme`.
+- Still open: the sweep does not yet fail on the old build for this chip. The chip fix itself is proven by direct element measurement; the harness proof is not.

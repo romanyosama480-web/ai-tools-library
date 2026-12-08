@@ -6,7 +6,10 @@ const ORIGIN = process.argv[2];
 const MODE = process.argv[3] || 'dark';
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'] });
 const p = await b.newPage();
-await p.setViewport({ width: 430, height: 932, deviceScaleFactor: 2 });
+// Two widths: controls that only exist on the desktop layout (the pressed option chips among
+// them) are invisible to a phone-width pass, which is how a 3.61:1 chip stayed hidden.
+const VIEWPORTS = [{ width: 430, height: 932, deviceScaleFactor: 2, label: 'phone' }, { width: 1280, height: 900, deviceScaleFactor: 1, label: 'desktop' }];
+await p.setViewport(VIEWPORTS[0]);
 await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: MODE }]);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -56,13 +59,33 @@ const measure = () => p.evaluate(() => {
 
 const pages = ['#/', '#/explore', '#/t/1', '#/settings', '#/mine', '#/compare'];
 let total = 0;
-for (const route of pages) {
-  await p.goto(ORIGIN + '/' + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await wait(1800);
-  const bad = await measure();
-  total += bad.length;
-  console.log(`${route} (${MODE}): ${bad.length} text elements under the contrast floor`);
-  for (const x of bad.slice(0, 400)) console.log(`   ${x.ratio}:1 (needs ${x.need}) ${x.tag}.${x.cls} "${x.text}" ${x.fg} on ${x.bg}`);
+// Both ways a visitor can be in dark: the auto path (system preference) and the explicit
+// theme choice. The sweep only ever tested auto, and the pressed-chip defect lived in the
+// forced path - a green auto number said nothing about it.
+for (const vp of VIEWPORTS) {
+  await p.setViewport(vp);
+  for (const variant of ['auto', 'forced']) {
+  for (const route of pages) {
+    await p.goto(ORIGIN + '/' + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // Wait for the app to actually paint. A fixed 1800ms was shorter than the cold boot, so
+    // the sweep was measuring half-rendered pages - which is why a 3.61:1 chip read as clean.
+    let painted = 0;
+    for (let i = 0; i < 40; i++) {
+      painted = await p.evaluate(() => (document.body.innerText || '').trim().length);
+      if (painted > 400) break;
+      await wait(250);
+    }
+    await wait(600);
+    if (variant === 'forced') {
+      await p.evaluate((t) => { localStorage.setItem('eai-theme', t); document.documentElement.setAttribute('data-theme', t); }, MODE);
+      await wait(700);
+    }
+    const bad = await measure();
+    total += bad.length;
+    console.log(`${route} (${MODE}/${variant}/${vp.label}): ${bad.length} text elements under the contrast floor`);
+    for (const x of bad.slice(0, 400)) console.log(`   ${x.ratio}:1 (needs ${x.need}) ${x.tag}.${x.cls} "${x.text}" ${x.fg} on ${x.bg}`);
+  }
+  }
 }
 console.log(total === 0 ? `DARK-SWEEP-PASS nothing under the floor in ${MODE}` : `DARK-SWEEP ${total} elements under the floor in ${MODE}`);
 await b.close();

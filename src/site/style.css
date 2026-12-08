@@ -331,6 +331,8 @@ body, .pf-wrap { background: transparent; color: var(--pf-ink); }
   html[data-theme=auto] .pf-ba-yes { background: #5cb385; color: #10231a; }
   html[data-theme=auto] .pf-ba-wip { background: #d9a832; color: #1c1a18; }
   html[data-theme=auto] .pf-ba-no { background: #c9a184; color: #1c1a18; }
+  /* same pressed-chip fix for the auto path: the ink follows the theme, the tint does not. */
+  html[data-theme=auto] .file-button[aria-pressed="true"] { background: #3a7f70; border-color: #3a7f70; color: #fff; }
   html[data-theme=auto] .pf-t-yes { background: #1c2f24; color: #5cb385; }
   html[data-theme=auto] .pf-t-wip { background: #332a12; color: #e0b64a; }
   html[data-theme=auto] .pf-t-no, html[data-theme=auto] .pf-t-un { background: #2b2420; color: #c9a184; }
@@ -449,6 +451,9 @@ html[data-theme=dark] .file-card { background: #1d1815; color: #d8cec4; border-c
   html[data-theme=dark] .file-intro, html[data-theme=dark] .file-group-label, html[data-theme=dark] .file-closing { color: #a89c91; }
   html[data-theme=dark] .file-button { background: #2b2420; color: #e8e0d8; border-color: #4a3c31; }
   html[data-theme=dark] .file-button[data-variant="secondary"] { background: #221c18; color: #d8cec4; border-color: #4a3c31; }
+  /* the dark .file-button rule above outranks the pressed state on ink, leaving cream text
+     on the pressed teal: 3.61:1. Same teal as light, white ink, 4.72:1. */
+  html[data-theme=dark] .file-button[aria-pressed="true"] { background: #3a7f70; border-color: #3a7f70; color: #fff; }
   html[data-theme=dark] .file-callout { background: #241f1b; color: #ded4ca; border-color: #3d352e; }
   html[data-theme=dark] .file-row, html[data-theme=dark] .file-rows { border-color: #3d352e; }
   html[data-theme=dark] .file-card input, html[data-theme=dark] .file-card select, html[data-theme=dark] .file-card textarea { background: #221c18; color: #ece5de; border-color: #4a3c31; }
