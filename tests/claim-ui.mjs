@@ -1,4 +1,5 @@
 // Browser test for the login wall, the email-confirmation wall and the owner claim,
+import { openEmailForm } from './lib/gate.mjs';
 // against the emulator build (dist-emu).
 //   npm run build:emulator
 //   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/claim-ui.mjs"
@@ -112,7 +113,7 @@ await check('wall: a signed-out visitor sees only the sign-in gate, not the libr
   await page.goto(`http://127.0.0.1:${PORT}/#/c/anything`, { waitUntil: 'networkidle2' });
   await page.waitForSelector('[data-testid=login-gate]', { timeout: 15000 });
   await page.goto(`http://127.0.0.1:${PORT}/#/signin`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input[type=email]', { timeout: 15000 });
+  await openEmailForm(page);
 });
 
 await check('wall: sign-in gate fits a 390px phone', async () => {
@@ -126,13 +127,14 @@ await check('wall: sign-in gate fits a 390px phone', async () => {
 });
 
 await check('collision: wrong password gets a clear message', async () => {
+  await openEmailForm(page);
   await page.type('input[type=email]', 'nobody@example.com');
   await page.type('input[type=password]', 'wrongpass1');
   await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
-  await waitForText('الإيميل أو الباسورد غلط');
+  await waitForText('البريد الإلكتروني أو كلمة المرور غلط');
   await page.evaluate(() => { document.querySelectorAll('input').forEach((i) => { i.value = ''; }); });
   await page.reload({ waitUntil: 'networkidle2' });
-  await page.waitForSelector('input[type=email]');
+  await openEmailForm(page);
 });
 
 // ---------------------------------------------------------------------------
@@ -142,12 +144,17 @@ await check('confirm: a sign-up with an unconfirmed address sees ONLY the confir
   await clickByText('حساب جديد');
   await page.type('input[type=email]', STRANGER_EMAIL);
   await page.type('input[type=password]', PASSWORD);
-  await clickByText('إنشاء حساب');
+  // The gate carries more than one button whose label starts with the sign-up words, so press the
+  // form's own submit the way a visitor does, not the first button that mentions it.
+  await page.evaluate(() => {
+    const form = [...document.querySelectorAll('form.auth-form')].find((f) => f.offsetParent !== null) || document.querySelector('form.auth-form');
+    form.querySelector('button[type=submit]').click();
+  });
   await page.waitForSelector('[data-testid=verify-wall]', { timeout: 25000 });
   const text = await bodyText();
   assert(!(await hasLibraryNav()), 'the library is reachable without confirming the address');
   assert(text.includes(STRANGER_EMAIL), 'the wall does not show the address it wrote to');
-  assert(text.includes('ابعت اللينك تاني'), 'the resend button is missing');
+  assert(text.includes('ابعت الرابط تاني'), 'the resend button is missing');
   assert(text.includes('أكدت الإيميل'), 'the refresh button is missing');
   assert(!text.includes('مطالبة الملكية اترفضت'), 'the claim ran for an unconfirmed address');
 });
@@ -161,7 +168,7 @@ await check('confirm: typing the admin URL does not open admin for an unconfirme
 });
 
 await check('confirm: the wall is readable in English and back in Arabic', async () => {
-  await clickByText('EN');
+  await clickByText('English');
   await waitForText('Confirm your email first');
   const en = await bodyText();
   assert(en.includes('Send the link again') && en.includes('I verified it'), 'EN wall is missing its buttons');
@@ -175,8 +182,8 @@ await check('confirm: the wall is readable in English and back in Arabic', async
 // ---------------------------------------------------------------------------
 let idToken = null;
 await check('owner: the owner address is never walled out, and its unconfirmed claim is refused with the real reason', async () => {
-  await clickByText('الإيميل غلط؟ اخرج وابدأ من جديد');
-  await page.waitForSelector('[data-testid=login-gate] input[type=email]', { timeout: 20000 });
+  await clickByText('البريد الإلكتروني غلط؟ اخرج وابدأ من جديد');
+  await openEmailForm(page);
   await clickByText('حساب جديد');
   await page.type('input[type=email]', OWNER_EMAIL);
   await page.type('input[type=password]', PASSWORD);
@@ -218,7 +225,7 @@ await check('confirm: a stranger account is walled, can leave the wall, and beco
   const p2 = await ctx2.newPage();
   await p2.setViewport({ width: 390, height: 844 });
   await p2.goto(`http://127.0.0.1:${PORT}/#/signin`, { waitUntil: 'networkidle2' });
-  await p2.waitForSelector('input[type=email]');
+  await openEmailForm(p2);
   await clickOn(p2, 'حساب جديد');
   await p2.type('input[type=email]', 'visitor@example.com');
   await p2.type('input[type=password]', PASSWORD);
@@ -228,8 +235,8 @@ await check('confirm: a stranger account is walled, can leave the wall, and beco
   const o1 = await overflow(p2);
   assert(o1 <= 1, `confirmation wall overflows 390px by ${o1}px`);
 
-  await clickOn(p2, 'الإيميل غلط؟ اخرج وابدأ من جديد');
-  await p2.waitForSelector('[data-testid=login-gate] input[type=email]', { timeout: 20000 });
+  await clickOn(p2, 'البريد الإلكتروني غلط؟ اخرج وابدأ من جديد');
+  await openEmailForm(p2);
 
   await p2.type('input[type=email]', 'visitor@example.com');
   await p2.type('input[type=password]', PASSWORD);
@@ -256,7 +263,7 @@ await check('collision: the same email cannot create a second account (clear mes
   const ctx3 = await browser.createBrowserContext();
   const p3 = await ctx3.newPage();
   await p3.goto(`http://127.0.0.1:${PORT}/#/signin`, { waitUntil: 'networkidle2' });
-  await p3.waitForSelector('input[type=email]');
+  await openEmailForm(p3);
   await clickOn(p3, 'حساب جديد');
   await p3.type('input[type=email]', 'visitor@example.com');
   await p3.type('input[type=password]', PASSWORD);
