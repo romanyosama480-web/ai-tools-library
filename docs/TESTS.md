@@ -1,10 +1,12 @@
 # Tests: what lives where, and what CI runs
 
-`tests/` holds the suites that guard the site: 22 files. CI runs 20 of them; `claim-ui.mjs` and
-`roles-ui.mjs` are the two that only run by hand (`npm run test:ui`), because each takes several
-minutes of real browser work. Run those two before any change to the login wall, the account page
-or the owner claim. `tests/archive/` holds one-off probes from past debugging sessions (110
-files) - kept for reference, not run anywhere, and not a signal of anything.
+`tests/` holds the suites that guard the site: 22 files, and CI runs all 22 - `ui-suites` covers 20
+of them across five jobs, `english.yml` runs `english-sweep` and `deny-rules`. `claim-ui.mjs` and
+`roles-ui.mjs` share one emulator session in `account-guards`, `claim-ui` first, because `roles-ui`
+signs in as the account it creates; both are slow, minutes of real browser work each. Those two are
+also the ones worth running by hand with `npm run test:ui` before touching the login wall, the
+account page or the owner claim. `tests/archive/` holds one-off debug probes from past debugging
+sessions (110 files) - kept for reference, not run anywhere, and not a signal of anything.
 
 CI is `.github/workflows/ui-suites.yml` (jobs: theme-switch, site-guards, theme-guards,
 admin-guards) plus `english.yml`, which runs the English sweep and the denied-rules pass.
