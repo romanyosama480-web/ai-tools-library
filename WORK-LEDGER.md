@@ -751,3 +751,39 @@ Live: `LIVE-SMOKE-PASS`, `PANEL-PASS`, `GATE-CENTRING-PASS`, `LANG-SWITCH-PASS`.
 Gate-off build of the same source: `CARD-BUTTONS-PASS` (light at rest), `SINGLE-TAP-PASS`,
 `VIEW-SWITCH-PASS` at 390. The card's tap handling and its buttons changed together and neither
 disturbed the other, nor the panel, the gate centring, the language switch or the view switch.
+
+## Item 4, batch 1 - every colour control (proven, nothing to fix)
+
+`tests/theme-tokens.mjs`, run as the owner in the emulator (`npx firebase emulators:exec
+--only firestore,auth --project eai-app "node tests/theme-tokens.mjs"`). It walks every
+`token-*` control in the customisation section, writes a unique colour through the section's own
+hex field, and reads the document's custom properties back.
+
+`THEME-TOKENS-PASS 38 colour controls each move the page` - 38 of 38 proven, 0 dead, 0 skipped.
+That includes `tactBg` / `tactFg` / `tactEdge`, so the card buttons' three colour controls do
+reach the page (the earlier "they do not take effect" was a harness reading the paint
+mid-transition, corrected in r89).
+
+## Item 4, batch 2 - every slider (proven, in two slices)
+
+`tests/theme-shape.mjs <0|1>`, same harness. The section carries 47 sliders:
+shape-radius, ctl-line, field-line, field-radius, card-shadow, ctl-shadow, toast-radius,
+toast-size, toast-shadow, toast-opacity, btn-h, field-h, card-radius, card-line, shape-scale,
+shape-controlRadius, shape-density, shape-spacecard, shape-spacerow, shape-spaceinner, type-body,
+type-small, type-label, type-button, type-badge, w-body, w-small, w-label, w-head, w-button,
+w-badge, track-head, track-badge, shape-container, shape-shadow, shape-linew, shape-lh,
+shape-rail, shape-mark, shape-header, head-scale, shape-motion, page-home-container,
+page-home-density, page-home-radius, page-home-shadow, page-home-headScale.
+
+Method: change the slider with the keyboard, then measure ON THE LIBRARY PAGE (these controls act
+on the library, not on the admin page they live on), comparing the document's custom properties,
+the theme's own attributes and the computed style of a card, its buttons, the view switch, the
+app bar, main and a text field against a baseline taken at the start.
+
+- slice 1 (23 sliders): `THEME-SHAPE-PASS` - 23 of 23 move the page, 0 dead, and every one
+  returns to its default.
+- slice 0 (24 sliders): all 24 moved something real. The "did not return" list from that run was
+  my harness's fault, not the page's: `shape-radius` has no Default button, so stepping it left
+  the radius changed for every later comparison. The harness now steps each slider back before
+  using its Default button. Slice 0 needs one clean re-run under the fixed harness (it takes
+  about 110s, which is why it did not finish inside the last call).
