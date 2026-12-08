@@ -34,14 +34,14 @@ a { color: inherit; }
   background: #fff;
 }
 
-.brand { text-decoration: none; display: flex; flex-direction: column; }
+.brand { text-decoration: none; display: flex; flex-direction: column; min-height: 44px; justify-content: center; }
 .brand-name { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
 .brand-tag { font-size: 12px; color: var(--ash); letter-spacing: 0.08em; text-transform: uppercase; }
 
 .nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 14px; }
 .nav a { text-decoration: none; color: var(--umber); padding-bottom: 2px; border-bottom: 1px solid transparent; }
 .nav a:hover { border-bottom-color: var(--umber); }
-.lang { border: 1px solid var(--mist); background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; cursor: pointer; }
+.lang { border: 1px solid var(--mist); background: #fff; border-radius: 999px; padding: 4px 12px; font: inherit; cursor: pointer; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
 main { flex: 1; width: min(1080px, 100%); margin: 0 auto; padding: 22px; }
 
@@ -160,9 +160,11 @@ main { flex: 1; width: min(1080px, 100%); margin: 0 auto; padding: 22px; }
 .recent-row { display: flex; align-items: center; border: 1px solid var(--mist); border-radius: 12px; background: #fff; }
 .recent-main { flex: 1; display: flex; align-items: center; gap: 10px; font: inherit; background: none; border: 0; cursor: pointer; padding: 8px 10px; text-align: start; color: var(--ink); min-width: 0; }
 .recent-text { display: flex; flex-direction: column; min-width: 0; }
-.recent-text bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The remembered address is never clipped: it wraps instead, so the whole address is readable
+   at 320 with nothing hidden behind an ellipsis. */
+.recent-text bdi { white-space: normal; overflow-wrap: anywhere; }
 .recent-text small { color: var(--ash); }
-.recent-x { border: 0; background: none; font-size: 20px; color: var(--ash); cursor: pointer; padding: 6px 12px; }
+.recent-x { border: 0; background: none; font-size: 20px; color: var(--ash); cursor: pointer; padding: 6px 12px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--umber); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; flex: none; object-fit: cover; }
 .avatar-big { width: 64px; height: 64px; font-size: 26px; }
 .account-card { display: flex; flex-direction: column; gap: 14px; max-width: 560px; border: 1px solid var(--mist); border-radius: 16px; padding: 18px; background: #fff; }
