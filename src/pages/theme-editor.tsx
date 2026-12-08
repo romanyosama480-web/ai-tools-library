@@ -137,11 +137,50 @@ export function ThemeEditor() {
   const label = (k: TokenKey) => (ar ? DEFAULT_THEME.tokens[k].labelAr : DEFAULT_THEME.tokens[k].labelEn);
   const spec = theme.tokens[active];
 
+  // The editor's own history. Every change the editor makes goes through update(), so this is
+  // the one place a step is recorded - swatches, groups, presets, page knobs, import and the
+  // Default button included. Depth 50; saving clears it (see save()).
+  const HISTORY = 50;
+  const [past, setPast] = React.useState<Theme[]>([]);
+  const [future, setFuture] = React.useState<Theme[]>([]);
   const update = (next: Theme) => {
     const merged = mergeWithDefault(next);
+    if (JSON.stringify(merged) !== JSON.stringify(theme)) {
+      setPast((p) => [...p, theme].slice(-HISTORY));
+      setFuture([]);
+    }
     setTheme(merged);
     applyTheme(merged);
   };
+  const undo = () => {
+    if (!past.length) return;
+    const prev = past[past.length - 1];
+    setPast(past.slice(0, -1));
+    setFuture((f) => [theme, ...f].slice(0, HISTORY));
+    setTheme(prev); applyTheme(prev);
+    setMsg(ar ? 'رجعت خطوة لورا.' : 'Undone one step.');
+  };
+  const redo = () => {
+    if (!future.length) return;
+    const next = future[0];
+    setFuture(future.slice(1));
+    setPast((p) => [...p, theme].slice(-HISTORY));
+    setTheme(next); applyTheme(next);
+    setMsg(ar ? 'رجعت خطوة لقدام.' : 'Redone one step.');
+  };
+  // Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z while the editor is open. Text fields keep their own undo.
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      if (!(e.metaKey || e.ctrlKey)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+      else if ((k === 'z' && e.shiftKey) || k === 'y') { e.preventDefault(); redo(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [past, future, theme]);
   // A colour change goes to the site, or to the page the owner picked, never both.
   const commitToken = (nextSpec: TokenSpec) => {
     if (colorTarget === 'page') {
@@ -198,6 +237,9 @@ export function ThemeEditor() {
     setBusy(true); setErr(''); setMsg(''); setErrDetail('');
     try {
       await saveTheme(theme);
+      // Saving makes what is stored the new baseline: an undo after a save would change the
+      // editor without changing what visitors get, and the two would disagree until the next save.
+      setPast([]); setFuture([]);
       setMsg(ar ? 'اتحفظ. أي زائر هيفتح الموقع هيلاقي الشكل ده.' : 'Saved. Every visitor now gets this theme.');
     } catch (e: any) {
       // The owner gets a sentence he can act on; the technical text is kept behind a
@@ -829,6 +871,12 @@ export function ThemeEditor() {
       </div>
 
       <div className="row theme-actions">
+        <Btn kind="ghost" onClick={undo} disabled={!past.length} data-testid="theme-undo">
+          {ar ? 'تراجع' : 'Undo'}
+        </Btn>
+        <Btn kind="ghost" onClick={redo} disabled={!future.length} data-testid="theme-redo">
+          {ar ? 'إعادة' : 'Redo'}
+        </Btn>
         <Btn onClick={save} disabled={busy}>{ar ? (busy ? 'بيحفظ…' : 'احفظ التصميم') : (busy ? 'Saving…' : 'Save theme')}</Btn>
         <Btn kind="ghost" onClick={() => { update(DEFAULT_THEME); setMsg(''); }}>
           {ar ? 'رجّع الافتراضي' : 'Reset to default'}
