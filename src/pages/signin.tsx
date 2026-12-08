@@ -467,12 +467,10 @@ export function SignInPage() {
       {tgStage === 'waiting' && (
         <>
           <p className="phone-lead">{tgMode === 'identity' ? t('tgIdentityWaitLead') : t('phoneWaitLead')}</p>
-          <a className="btn phone-open" href={tgLink} target="_blank" rel="noreferrer">{t('phoneOpenTelegram')}</a>
-          <p className="hint">{tgMode === 'identity' ? t('tgIdentityWaitHint') : t('phoneWaitHint')}</p>
-          <p className="hint" data-testid="tg-resume-hint">{t('tgResumeHint')}</p>
-          <Btn type="button" disabled={tgBusy} onClick={resumeTg} data-testid="tg-resume">
-            {t('tgResumeBtn')}
-          </Btn>
+          {tgLink ? <a className="btn phone-open" href={tgLink} target="_blank" rel="noreferrer">{t('phoneOpenTelegram')}</a> : null}
+          {/* Both panels keep only the instruction and the way into Telegram, by the owner's
+              word: the page polls and finishes by itself, so the helper lines and the "I am back"
+              button are gone from both. */}
           {tgNote && <Notice tone="plain">{tgNote}</Notice>}
           <button type="button" className="linkish" onClick={resetTg}>{t('phoneCancel')}</button>
         </>

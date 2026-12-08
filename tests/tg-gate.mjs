@@ -166,7 +166,7 @@ await check('signed out: the Telegram row opens a session that survives a reload
   p.on('pageerror', (e) => console.log('      pageerror:', String(e).slice(0, 200)));
   await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
   try {
-    await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+    await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
   } catch (e) {
     const dump = await p.evaluate(() => ({
       text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300),
@@ -184,31 +184,26 @@ await check('signed out: the Telegram row opens a session that survives a reload
   assert(saved.mode === 'identity', `the session was opened in the wrong mode: ${saved.mode}`);
   gateToken = saved.token;
   await p.reload({ waitUntil: 'domcontentloaded' });
-  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
   const after = await pending(p);
   assert(after?.token === gateToken, `the reloaded tab lost the session: ${JSON.stringify(after)}`);
-  const resume = await p.$('[data-testid=tg-resume]');
-  assert(!!resume, 'the reloaded panel has no "I am back" button');
   await p.screenshot({ path: '/tmp/tg-resumed-ar-390.png' });
   await p.close();
 });
 
 // 3. the "I am back" button finishes without waiting for a timer
-await check('signed out: pressing "I am back" after the bot confirmed signs the person in', async () => {
+await check('signed out: a reloaded tab finishes by itself once the bot confirmed', async () => {
   const p = await newPage();
   await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
   await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
-  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
   const saved = await pending(p);
-  // the visitor is in Telegram; the bot confirms; the tab comes back reloaded
-  const before = await p.evaluate(() => localStorage.getItem('eai.tg.pending.v1'));
-  await fetch(`${B}__confirm?token=${saved.token}`);
+  // the visitor is in Telegram and the tab comes back reloaded; the bot confirms while it is back
   await p.reload({ waitUntil: 'domcontentloaded' });
-  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
-  const stillSaved = await p.evaluate(() => localStorage.getItem('eai.tg.pending.v1'));
-  assert(before === stillSaved, 'the session did not survive the reload');
-  await p.evaluate(() => document.querySelector('[data-testid=tg-resume]').click());
+  await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
+  await fetch(`${B}__confirm?token=${saved.token}`);
+  // nothing to press: the page polls and finishes on its own
   await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
   await p.screenshot({ path: '/tmp/tg-signed-in-ar-390.png' });
   const user = await admin.auth().getUser(`tg_${TG_ID}`).catch(() => null);
@@ -256,10 +251,9 @@ await check('a dead session is cleared instead of being retried for ever', async
   await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
   await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
-  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
   const saved = await pending(p);
   sessions.delete(saved.token); // the server forgot it (expired)
-  await p.evaluate(() => document.querySelector('[data-testid=tg-resume]').click());
   await p.waitForFunction(() => /انتهت الجلسة|expired/i.test(document.body.innerText), { timeout: 20000 });
   assert((await pending(p)) === null, 'a dead session was left on the device');
   await p.close();
@@ -287,7 +281,9 @@ await check('the bot button: an unconfirmed token lands on the waiting panel for
   sessions.set(token, { mode: 'identity', status: 'awaiting_chat' });
   const p = await newPage();
   await p.goto(`${B}?tg=${token}`, { waitUntil: 'domcontentloaded' });
-  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 35000 });
+  // A token from the bot carries no bot link, so the panel is its instruction line and the way
+  // out; the poll does the finishing.
+  await p.waitForSelector('[data-testid=tg-panel]', { timeout: 35000 });
   const saved = await pending(p);
   assert(saved?.token === token, `the panel is not for the token in the address: ${JSON.stringify(saved)}`);
   assert(saved.mode === 'identity', `wrong mode adopted: ${saved.mode}`);
@@ -367,7 +363,8 @@ await check('phone door: masked number, wrong code refused, right code signs in 
   const saved = await pending(p);
   // the person shares the number in Telegram, then comes back and presses the one button
   await fetch(`${B}__contact?token=${saved.token}`);
-  await p.evaluate(() => document.querySelector('[data-testid=tg-resume]').click());
+  // The number panel has no "I am back" button by the owner's instruction: the page polls and the
+  // code step appears on its own, so the check waits for it instead of pressing anything.
   try {
     await p.waitForSelector('[data-testid=phone-panel] input[autocomplete=one-time-code]', { timeout: 25000 });
   } catch (e) {
