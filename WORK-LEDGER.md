@@ -1076,3 +1076,10 @@ Deployed: `index-DSVvlzty.css`, sw `65bf5e00cca2`, deployment `663409af`, served
 - Cause: the 3.61 reading came from a hybrid state - data-theme=dark set on the document while the app itself still ran its own theme state, so the forced-dark ink rule applied over light-path tokens. A visitor never holds that state. The 3.61 figure was an artifact, like the 1.17 before it.
 - The light chip (white on #73a89a = 2.69:1) is real and fixed in r99. But the sweep still reports 0 in light on the r99 build while a direct measurement of the same element reads 2.69. That silence is unexplained and is the next thing to instrument: dump what measure() returns for that element rather than guessing.
 - Nothing about r100 beyond the chip measurements is claimed.
+
+## Sweep proof at r100 (no deploy in this entry)
+- Fail-then-pass, light, gate-off build, same sweep and same element: r98 build reports 2.69:1 white on rgb(115,168,154) for `button.file-button is-compact` (52 elements under the floor); r100 build reports PASS.
+- The two-width pass raised the r98 light count from 31 to 52: a phone-width-only sweep was under-reporting.
+- r100 four lines: gate-off light 0, gate-off dark 0, production light 0, production dark 0.
+- Finding that changes the story: the app never sets `data-theme`. No JavaScript in the built bundle contains the string; only the CSS reads it. So `html[data-theme=dark]` is unreachable by a visitor. The 3.61:1 dark chip figure came from that unreachable state; on the real dark path (system preference, auto) the chip is 11.69:1 on the r99 build and was never broken.
+- Consequences: the r100 forced-dark chip rule and the r98 `html[data-theme=dark]` label overrides are dead CSS, not fixes. The sweep's forced pass tests a state that cannot occur and can only produce false alarms. Asked Main to choose between stripping them and labelling them; my recommendation is strip.
