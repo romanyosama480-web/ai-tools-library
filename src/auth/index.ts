@@ -10,6 +10,8 @@ import {
   signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut as fbSignOut,
   updateProfile,
   type ActionCodeSettings,
@@ -38,6 +40,12 @@ export type Session = {
   phone?: string | null;
   telegramId?: string | null;
 };
+
+// True on a phone or tablet, where a provider popup cannot be seen or used.
+const touchOnly = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 export interface AuthAdapter {
   readonly name: string;
@@ -161,6 +169,12 @@ function firebaseAuth(): AuthAdapter {
       if (!appConfig.features.googleSignIn) throw new Error('Google sign-in is switched off in config.');
       const g = new GoogleAuthProvider();
       g.setCustomParameters({ prompt: 'select_account' });
+      // A phone cannot hold a popup: the provider window opens behind the browser and the promise
+      // comes back as auth/internal-error. Touch devices leave the page and come back instead.
+      if (touchOnly()) {
+        await signInWithRedirect(auth, g);
+        return;
+      }
       await signInWithPopup(auth, g);
     },
     signInMicrosoft: async () => {
@@ -173,6 +187,8 @@ function firebaseAuth(): AuthAdapter {
       await signInWithCustomToken(auth, customToken);
     },
     ready: async () => {
+      // Coming back from the Google redirect: finish that sign-in before anything reads a session.
+      await getRedirectResult(auth).catch(() => undefined);
       await auth.authStateReady();
     },
     resetPassword: async (email) => {
