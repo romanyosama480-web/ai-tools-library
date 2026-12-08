@@ -103,6 +103,9 @@ await page.evaluate(() => {
 });
 await new Promise((r) => setTimeout(r, 500));
 await page.type('input[type=email]', OWNER_EMAIL);
+// The gate takes the address on its own step and asks for the password on the next one.
+await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+await page.waitForSelector('input[type=password]', { timeout: 30000 });
 await page.type('input[type=password]', PASSWORD);
 await page.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
 await new Promise((r) => setTimeout(r, 4000));
