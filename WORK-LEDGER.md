@@ -1121,3 +1121,22 @@ Depth 50 steps. Saving clears the history: after a save, an undo would change th
 Not the same thing as the site-level undo pill: that one reverts library actions (add, hide, delete) across the site and shows a toast; the editor's undo only moves the theme's own working copy and lives inside the editor.
 Proof, emulator build, same suite both sides: on the previous build all 8 checks fail (no controls exist: "No element found for selector: [data-testid=theme-undo]"); on this build all 8 pass - disabled at start, a change enables undo and leaves redo empty, undo restores exactly, redo re-applies, Default is a step and can be undone, keyboard both directions, English labels, and save clears the history.
 Captures: /downloads/undo-empty-ar.png, /downloads/undo-populated-ar.png, /downloads/undo-populated-en.png.
+
+## r105 - the guards wired, and the wiring itself checked
+- `ui-suites.yml` now runs 20 of the 22 suites in `tests/`: `theme-switch`, `site-guards`
+  (nine gate-off guards, one step each), `theme-guards` (five emulator suites), `admin-guards`
+  (admin theme, tab order, device matrix, and now the rules + role model). `english.yml` runs
+  `english-sweep` twice (shipped rules, then denied writes) and `deny-rules`.
+- The wiring found a real defect in `view-switch.mjs`: it takes a screenshot prefix before the
+  origin, so the workflow's call was `node tests/view-switch.mjs http://...` and would have run
+  with the origin as the prefix and no origin at all. Fixed to pass `view` first; VIEW-PASS.
+- Verified by hand against a gate-off preview (port 4604): `toolpage`, `single-tap`,
+  `combo-cards`, `combo-library` all PASS with just the origin, which is what CI passes them.
+- `rules.test.mjs` re-run: 88/88 passed, so it went into `admin-guards` as its own step.
+- Two repo defects fixed while documenting: `npm run e2e` pointed at `tests/e2e.mjs`, which does
+  not exist (removed); `npm run test:theme-switch` built the gate-off build and then ran the suite
+  with no origin and no server (now builds, serves through `scripts/with-preview.mjs`, runs).
+  The helper itself has not been watched pass end to end yet - the box filled with leftover Chrome
+  processes from the timed-out emulator runs and every browser step slowed to minutes.
+- `claim-ui.mjs` and `roles-ui.mjs` stay hand-run: each takes longer than the two minutes a single
+  local command gets here, and neither was re-verified this run, so neither was wired on faith.
