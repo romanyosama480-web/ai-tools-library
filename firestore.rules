@@ -58,6 +58,13 @@ service cloud.firestore {
     function confirmed() {
       return verifiedMail() || phoneVerified() || telegramVerified() || isFullOwner();
     }
+    // Verification is no longer a wall. An email/password account that has not confirmed its
+    // address is a signed-in person for READING, so the app works the moment they sign in.
+    // Anything that claims an identity keeps the verified requirement: the owners bootstrap,
+    // accepting an invite, creating a request, and every role change.
+    function readable() {
+      return signedIn();
+    }
     function myInviteRole() {
       return verifiedMail() && exists(inviteRef()) ? get(inviteRef()).data.role : null;
     }
@@ -67,7 +74,7 @@ service cloud.firestore {
 
     // ---- the owners register (full owners only)
     match /meta/owners {
-      allow read: if confirmed();
+      allow read: if readable();
       // Bootstrap: only this address may claim the first full-owner record, and only as itself,
       // and only once the address is verified. Change the address together with appConfig.ownerEmail.
       // An unverified email/password account is refused here even when the address is the owner's:
@@ -104,9 +111,9 @@ service cloud.firestore {
     match /members/{uid} {
       // Own record, or owners (full and partial) who see the roster and the live counts.
       // A normal user cannot list other people's emails.
-      allow read: if confirmed() && (request.auth.uid == uid || isFullOwner() || isPartialOwner());
+      allow read: if readable() && (request.auth.uid == uid || isFullOwner() || isPartialOwner());
       // A person with a CONFIRMED address creates their own record, as a normal user only.
-      allow create: if confirmed()
+      allow create: if readable()
         && request.auth.uid == uid
         && request.resource.data.role == 'user'
         && ((request.auth.token.email != null && request.resource.data.email == request.auth.token.email)
@@ -137,7 +144,7 @@ service cloud.firestore {
 
     // ---- settings schema: which personal settings exist (full and partial owners edit it)
     match /settingsSchema/{key} {
-      allow read: if confirmed();
+      allow read: if readable();
       allow create, update: if canEditLibrary()
         && key.matches('[a-z][a-z0-9_]{1,39}')
         && request.resource.data.type in ['toggle', 'choice', 'number']
@@ -152,7 +159,7 @@ service cloud.firestore {
     // ---- requests from partial owners: promote me to full owner, or add another partial owner.
     // Nothing changes until a full owner approves; approving is done by a full owner's own writes.
     match /requests/{id} {
-      allow read: if isFullOwner() || (confirmed() && resource.data.requesterUid == request.auth.uid);
+      allow read: if isFullOwner() || (readable() && resource.data.requesterUid == request.auth.uid);
       allow create: if isPartialOwner() && verifiedMail()
         && request.resource.data.requesterUid == request.auth.uid
         && request.resource.data.requesterEmail == myEmail()
@@ -169,12 +176,12 @@ service cloud.firestore {
 
     // ---- per-user preferences
     match /users/{uid} {
-      allow read, write: if confirmed() && request.auth.uid == uid;
+      allow read, write: if readable() && request.auth.uid == uid;
     }
 
     // ---- library data (signed-in only: the login wall; editable by owners when it moves to Firestore)
     match /tools/{id} {
-      allow read: if confirmed();
+      allow read: if readable();
       allow write: if canEditLibrary();
     }
   }

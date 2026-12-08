@@ -1352,8 +1352,14 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 }
 .gate-list .auth-form .af { display: flex; flex-direction: column; gap: 6px; }
 .gate-list .auth-form .pw { display: flex; gap: 8px; align-items: center; }
-.gate-list .auth-form .pw input { flex: 1 1 auto; min-width: 0; }
+/* The show/hide control is a flex item here, not an overlay: an absolutely positioned button sat
+   on top of the field and the typed value ran underneath it, worst in Arabic where the button is
+   on the left and the Latin dots start there too. In flow it can never overlap at any width. */
+.gate-list .auth-form .pw input { flex: 1 1 auto; min-width: 0; padding-inline-end: 14px; }
 .gate-list .auth-form .pw-toggle {
+  position: static;
+  transform: none;
+  inset: auto;
   flex: none;
   border: 1px solid var(--eai-line);
   border-radius: 10px;
