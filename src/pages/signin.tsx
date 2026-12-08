@@ -558,7 +558,8 @@ export function SignInPage() {
       {tgStage === 'code' && (
         <>
           <p className="phone-lead">
-            {t('phoneCodeLead')} <bdi dir="ltr">{tgShown}</bdi>
+            {tgMode === 'identity' ? t('tgCodeLead') : t('phoneCodeLead')}
+            {tgMode === 'identity' ? null : <> <bdi dir="ltr">{tgShown}</bdi></>}
           </p>
           <label className="af"><span>{t('otpLabel')}</span>
             <input

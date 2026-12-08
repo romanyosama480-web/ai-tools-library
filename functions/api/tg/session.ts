@@ -137,7 +137,7 @@ export const onRequestPost = async (context: any) => {
   const minted = session.status === 'minted';
 
   if (session.mode === 'identity') {
-    if ((session.status !== 'identity_confirmed' && !minted) || !session.tgUserId) {
+    if ((session.status !== 'identity_confirmed' && session.status !== 'verified' && !minted) || !session.tgUserId) {
       return json({ ok: false, error: 'not_verified' }, 403);
     }
     const tgId = String(session.tgUserId).replace(/[^0-9]/g, '');

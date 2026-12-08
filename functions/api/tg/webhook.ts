@@ -80,17 +80,23 @@ export const onRequestPost = async (context: any) => {
     // Telegram identity: opening the link from that account is the whole proof. No code,
     // no contact request, one line back so the person knows to return to the site.
     if (session.mode === 'identity') {
+      // The Telegram identity is confirmed here, and the person gets six digits to type on the
+      // site. Nothing has to survive in their browser or in a URL for the sign-in to finish.
+      const code = sixDigits();
       await writeSession(env, token, {
         ...session,
-        status: 'identity_confirmed',
+        status: 'code_sent',
         chatId,
         tgUserId: String(fromId),
         tgUsername: message.from?.username || null,
         confirmedAt: Date.now(),
+        hash: await sha256(code),
+        attempts: 0,
+        sentAt: Date.now(),
       });
       // One message, one button. Tapping it opens the site with the token in the URL, and the site
       // finishes the sign-in on load, so nothing depends on a browser tab still watching a timer.
-      await send(env, chatId, 'تم التأكيد. تحت زرار واحد، اضغطه وهتدخل.\nConfirmed. One button below: tap it and you are in.', {
+      await send(env, chatId, `تم التأكيد. اكتب الأرقام دي في الموقع وهتدخل: ${code}\nConfirmed. Type these digits on the site to get in: ${code}`, {
         inline_keyboard: [[{ text: 'ادخل على EAI World', url: `${siteUrl(env)}/?tg=${token}` }]],
       });
       return json({ ok: true });

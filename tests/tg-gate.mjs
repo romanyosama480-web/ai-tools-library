@@ -73,14 +73,15 @@ const server = createServer(async (req, res) => {
     const { token } = await readBody(req);
     const s = sessions.get(token || '');
     if (!s) { json(res, 400, { ok: false, error: 'expired' }); return; }
-    if (s.status === 'verified') {
+    // the mode decides which door this is, exactly as the real endpoint does
+    if (s.mode !== 'identity' && s.status === 'verified') {
       const uid = `phone_${String(s.phone).replace(/[^0-9]/g, '')}`;
       const customToken = await admin.auth().createCustomToken(uid, { phone_verified: true, phone: s.phone });
       s.status = 'minted';
       json(res, 200, { ok: true, customToken, uid, mode: s.mode, shown: s.phone });
       return;
     }
-    if (s.status !== 'identity_confirmed') { json(res, 403, { ok: false, error: 'not_verified' }); return; }
+    if (s.status !== 'identity_confirmed' && s.status !== 'verified') { json(res, 403, { ok: false, error: 'not_verified' }); return; }
     const uid = `tg_${s.tgId}`;
     const customToken = await admin.auth().createCustomToken(uid, { telegram_id: s.tgId, telegram_verified: true });
     s.status = 'minted';
@@ -110,6 +111,12 @@ const server = createServer(async (req, res) => {
     await db.doc(`users/${uid}`).set({ telegram: { id: s.tgId, username: s.tgUsername || '', at: new Date() } }, { merge: true });
     s.status = 'linked';
     json(res, 200, { ok: true, telegram: { id: s.tgId, username: s.tgUsername || '', shown: s.tgUsername ? `@${s.tgUsername}` : s.tgId } });
+    return;
+  }
+  if (path === '/__code') {
+    const s = sessions.get(url.searchParams.get('token') || '');
+    if (s) { s.status = 'code_sent'; s.code = '654321'; s.tgId = TG_ID; s.tgUsername = 'probe_user'; }
+    json(res, 200, { ok: Boolean(s), code: '654321' });
     return;
   }
   // the synthetic Telegram: this is the one line the webhook writes
@@ -211,11 +218,14 @@ await check('signed out: a reloaded tab finishes by itself once the bot confirme
   await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
   await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
   const saved = await pending(p);
-  // the visitor is in Telegram and the tab comes back reloaded; the bot confirms while it is back
+  // the visitor is in Telegram and the tab comes back reloaded; the bot sends the digits while it
+  // is back, and the page picks them up without anything being pressed
   await p.reload({ waitUntil: 'domcontentloaded' });
   await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
-  await fetch(`${B}__confirm?token=${saved.token}`);
-  // nothing to press: the page polls and finishes on its own
+  await fetch(`${B}__code?token=${saved.token}`);
+  await p.waitForSelector('[data-testid=tg-panel] input[autocomplete=one-time-code]', { timeout: 25000 });
+  await set(p, '[data-testid=tg-panel] input[autocomplete=one-time-code]', '654321');
+  await p.evaluate(() => document.querySelector('[data-testid=tg-panel] .btn').click());
   await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
   await p.screenshot({ path: '/tmp/tg-signed-in-ar-390.png' });
   const user = await admin.auth().getUser(`tg_${TG_ID}`).catch(() => null);
@@ -423,6 +433,32 @@ await check('the device claim: a confirmed session finishes from a page with not
   await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
   assert((await pending(p)) === null, 'the claim left a pending session behind');
   await p.screenshot({ path: '/tmp/tg-claim-in-ar-390.png' });
+  await p.close();
+});
+
+await check('identity door: six digits from the bot sign the person in, with no storage and no URL', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
+  await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
+  await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
+  const saved = await pending(p);
+  await fetch(`${B}__code?token=${saved.token}`);
+  // the saved session is dropped on purpose: the page finds it again by the device id it keeps,
+  // and the digits are what finishes the sign-in
+  await p.evaluate(() => localStorage.removeItem('eai.tg.pending.v1'));
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
+  await p.waitForSelector('[data-testid=tg-panel] input[autocomplete=one-time-code]', { timeout: 25000 });
+  const lead = await p.evaluate(() => document.querySelector('[data-testid=tg-panel]').innerText.replace(/\s+/g, ' '));
+  assert(/ستة أرقام|six digits/i.test(lead), `the panel does not ask for the digits: ${lead}`);
+  await set(p, '[data-testid=tg-panel] input[autocomplete=one-time-code]', '000000');
+  await p.evaluate(() => document.querySelector('[data-testid=tg-panel] .btn').click());
+  await p.waitForFunction(() => /الرمز غلط|code is wrong/i.test(document.body.innerText), { timeout: 20000 });
+  await set(p, '[data-testid=tg-panel] input[autocomplete=one-time-code]', '654321');
+  await p.evaluate(() => document.querySelector('[data-testid=tg-panel] .btn').click());
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
+  await p.screenshot({ path: '/tmp/tg-code-in-ar-390.png' });
   await p.close();
 });
 

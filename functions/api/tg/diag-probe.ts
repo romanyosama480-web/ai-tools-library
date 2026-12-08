@@ -17,10 +17,28 @@ export const onRequestPost = async ({ request, env }: any) => {
   if (!readSa(env)) return json({ ok: false, error: 'not_configured' }, 503);
   const body = await request.json().catch(() => ({}) as any);
   const token = String((body as any)?.token || '');
+  const code = String((body as any)?.code || '');
   if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: false, error: 'bad_token' }, 400);
   const session = await readSession(env, token).catch(() => null);
   if (!session) return json({ ok: false, error: 'expired' }, 400);
   const now = Date.now();
+  if (/^[0-9]{6}$/.test(code)) {
+    // The same state the webhook writes: six digits sent, only the hash kept.
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+    const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const wroteCode = await writeSession(env, token, {
+      ...session,
+      status: 'code_sent',
+      tgUserId: PROBE_TG_ID,
+      tgUsername: 'probe_diag',
+      confirmedAt: now,
+      hash,
+      attempts: 0,
+      sentAt: now,
+      updatedAt: now,
+    });
+    return json({ ok: true, wrote: wroteCode, status: 'code_sent', code, uid: `tg_${PROBE_TG_ID}` });
+  }
   const wrote = await writeSession(env, token, {
     ...session,
     status: 'identity_confirmed',

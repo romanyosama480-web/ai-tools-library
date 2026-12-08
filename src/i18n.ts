@@ -69,6 +69,7 @@ const dict = {
   phoneWaitHint: { ar: 'مستنيين تأكيد تليجرام. الصفحة دي بتتحدّث لوحدها.', en: 'Waiting for Telegram. This page updates by itself.' },
   phoneCancel: { ar: 'إلغاء', en: 'Cancel' },
   phoneCodeLead: { ar: 'اكتب الرمز اللي وصلك على تليجرام للرقم', en: 'Enter the code Telegram sent you for' },
+  tgCodeLead: { ar: 'اكتب الستة أرقام اللي وصلك من الروبوت على تيليجرام', en: 'Type the six digits the bot sent you on Telegram' },
   phoneConfirmed: { ar: 'الرقم متأكد من تليجرام', en: 'Number confirmed by Telegram' },
   phoneConfirmedNote: {
     ar: 'تليجرام هو اللي أكّد الرقم، مش كتابة من عندك.',
@@ -99,7 +100,7 @@ const dict = {
   tgIdentityOption: { ar: 'الدخول بتيليجرام', en: 'Sign in with Telegram' },
   // U+2066 LRI / U+2069 PDI isolate the Latin word together with its full stop, so in the
   // Arabic line the stop stays after the word instead of landing at the far edge.
-  tgIdentityWaitLead: { ar: 'افتح تيليجرام واضغط \u2066Start\u2069 عند الروبوت. هيوصلك زرار واحد، اضغطه وهتدخل.', en: 'Open Telegram and press Start in the bot. It sends you one button: tap it and you are in.' },
+  tgIdentityWaitLead: { ar: 'افتح تيليجرام واضغط \u2066Start\u2069 عند الروبوت. هيوصلك ستة أرقام، اكتبهم هنا وهتدخل.', en: 'Open Telegram and press Start in the bot. It sends you six digits: type them here and you are in.' },
   tgIdentityWaitHint: {
     ar: 'مش محتاج رمز ولا كلمة مرور. الزرار اللي هيوصلك بيفتح الصفحة دي ويكمّلها لوحده.',
     en: 'No code and no password. The button the bot sends opens this page and finishes on its own.',
