@@ -5,6 +5,23 @@
 export type PendingTg = { token: string; mode: 'phone' | 'identity'; link: string; at: number };
 
 const KEY = 'eai.tg.pending.v1';
+const DEVICE_KEY = 'eai.tg.device.v1';
+
+// A random id for this browser, kept on the device. The Telegram session is claimed back with it,
+// so finishing never depends on a token surviving in a URL.
+export function readDeviceId(): string {
+  try {
+    const kept = localStorage.getItem(DEVICE_KEY) || '';
+    if (/^[0-9a-f]{32}$/.test(kept)) return kept;
+    const bytes = new Uint8Array(16);
+    (window.crypto || (window as any).msCrypto).getRandomValues(bytes);
+    const made = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem(DEVICE_KEY, made);
+    return made;
+  } catch {
+    return '';
+  }
+}
 // The server keeps a session for 15 minutes; anything older cannot be finished anyway.
 export const TG_TTL_MS = 15 * 60 * 1000;
 

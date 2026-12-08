@@ -27,6 +27,7 @@ export type TgSession = {
   attempts?: number;
   sentAt?: number;
   confirmedAt?: number;
+  deviceId?: string;
 };
 
 export const TTL_MS = 15 * 60 * 1000;
@@ -165,3 +166,6 @@ export const writeSession = async (env: any, token: string, session: TgSession):
   setDoc(env, key(token), { ...session, updatedAt: Date.now() });
 
 export const chatIndex = (chatId: number | string) => `tgChats/${chatId}`;
+// A device is what ties a confirmed session back to the browser that started it, so the site never
+// depends on a token surviving in a URL. One device points at its newest session.
+export const deviceIndex = (deviceId: string) => `tgDevices/${deviceId}`;

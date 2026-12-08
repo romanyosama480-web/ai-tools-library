@@ -37,3 +37,14 @@ export const onRequestPost = async ({ request, env }: any) => {
     uid: `tg_${PROBE_TG_ID}`,
   });
 };
+
+// Read one session back by token, for diagnosing what the browser and the bot each saw.
+export const onRequestGet = async ({ request, env }: any) => {
+  const secret = String(request.headers.get('x-probe-secret') || '');
+  if (!env?.TG_PROBE_SECRET || !secret || secret !== env.TG_PROBE_SECRET) return json({ ok: false }, 401);
+  const token = new URL(request.url).searchParams.get('token') || '';
+  if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: false, error: 'bad_token' }, 400);
+  const session = await readSession(env, token).catch(() => null);
+  if (!session) return json({ ok: false, error: 'expired' }, 200);
+  return json({ ok: true, session: { ...session, hash: session.hash ? 'set' : null } });
+};

@@ -8,7 +8,7 @@ import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '..
 import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net';
 
 import { AccountPanel, LinkTelegramCard } from './account-panel';
-import { clearPendingTg, readPendingTg, savePendingTg } from './tgPending';
+import { clearPendingTg, readDeviceId, readPendingTg, savePendingTg } from './tgPending';
 import { takeHandoffToken } from './tgHandoff';
 import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount, noteVerifyMail } from './accountShared';
 
@@ -80,6 +80,8 @@ export function SignInPage() {
   // with the link to copy, is kinder than a sign-in that silently does nothing.
   const [tgInApp, setTgInApp] = useState(false);
   const [tgShareUrl, setTgShareUrl] = useState('');
+  // The first characters of the session the page tried, so one screenshot names the leg that broke.
+  const [tgRef, setTgRef] = useState('');
   const [msNote, setMsNote] = useState(false);
 
   const resetTg = () => {
@@ -132,6 +134,7 @@ export function SignInPage() {
         });
         const lj = (await lr.json().catch(() => ({}))) as { ok?: boolean; error?: string; telegram?: { shown?: string } };
         if (!lr.ok || !lj.ok) {
+          setTgRef(token.slice(0, 8));
           setTgErr(
             t(
               lj.error === 'already_linked'
@@ -160,6 +163,7 @@ export function SignInPage() {
       });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; customToken?: string; error?: string };
       if (!r.ok || !j.ok || !j.customToken) {
+        setTgRef(token.slice(0, 8));
         if (j.error === 'not_configured' || r.status === 503) {
           setTgNoKey(true);
           setTgStage('done');
@@ -191,11 +195,46 @@ export function SignInPage() {
   // One read of what the server knows about this session. The poll calls it, and so does the
   // "I am back from Telegram" button, so nobody is ever stuck waiting on a timer that stopped.
   const checkTg = async (tok: string, quiet = false): Promise<void> => {
-    if (!tok) return;
-    const r = await netFetch(`/api/tg/status?token=${tok}`, {}, { timeout: 8000 });
+    // The device, not the address, is what a confirmed session is claimed with: ask for this
+    // browser's newest session first, then read its state. A page opened from the bot with no
+    // token at all therefore finishes on its own.
+    let work = tok;
+    try {
+      const cr = await netFetch(
+        '/api/tg/claim',
+        { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ deviceId: readDeviceId() }) },
+        { timeout: 8000 },
+      );
+      const cj = (await cr.json().catch(() => ({}))) as { ok?: boolean; token?: string; status?: string; mode?: string; phone?: string };
+      if (cj.token) {
+        const mode = cj.mode === 'phone' ? 'phone' : 'identity';
+        // Only a session that is still waiting is written back to the device: a claim that lands
+        // after the sign-in finished must not put a spent session back in storage.
+        const waiting = cj.status === 'awaiting_chat' || cj.status === 'awaiting_contact' || cj.status === 'code_sent';
+        if (cj.token !== tok && waiting) {
+          setTgToken(cj.token);
+          setTgMode(mode);
+          savePendingTg({ token: cj.token, mode, link: tgLink, at: Date.now() });
+        }
+        if (cj.ok) {
+          await finishTg(cj.token);
+          return;
+        }
+        if (cj.status === 'code_sent') {
+          setTgShown(String(cj.phone || ''));
+          setTgStage('code');
+          return;
+        }
+        work = cj.token;
+      }
+    } catch {
+      /* the token path below still works without the claim */
+    }
+    if (!work) return;
+    const r = await netFetch(`/api/tg/status?token=${work}`, {}, { timeout: 8000 });
     const j = (await r.json().catch(() => ({}))) as { status?: string; phone?: string };
     if (j.status === 'identity_confirmed') {
-      await finishTg(tok);
+      await finishTg(work);
       return;
     }
     if (j.status === 'code_sent') {
@@ -206,11 +245,13 @@ export function SignInPage() {
     if (j.status === 'too_many') {
       clearPendingTg();
       setTgErr(t('phoneTooMany'));
+      setTgRef(work.slice(0, 8));
       setTgStage('expired');
       return;
     }
     if (j.status === 'expired' || j.status === 'minted' || j.status === 'linked') {
       clearPendingTg();
+      setTgRef(work.slice(0, 8));
       setTgStage('expired');
       return;
     }
@@ -251,6 +292,22 @@ export function SignInPage() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tgStage, tgToken]);
+
+  // Nothing in the address is needed any more: a page opened from the bot, or a tab that came
+  // back, asks for this device's newest session on load and again whenever it regains focus.
+  useEffect(() => {
+    if (tgStage === 'off' && !tgToken) void checkTg('', true).catch(() => undefined);
+    const on = () => {
+      if (tgStage === 'waiting') void checkTg(tgToken, true).catch(() => undefined);
+    };
+    window.addEventListener('focus', on);
+    document.addEventListener('visibilitychange', on);
+    return () => {
+      window.removeEventListener('focus', on);
+      document.removeEventListener('visibilitychange', on);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // The bot's button lands here with the session token in the address. Adopt it before the
   // visitor does anything: drop any older pending session, show this one waiting, read the status
@@ -429,7 +486,7 @@ export function SignInPage() {
       const r = await netFetch('/api/tg/start', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ mode }),
+        body: JSON.stringify({ mode, deviceId: readDeviceId() }),
       });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; token?: string; link?: string };
       if (!r.ok || !j.ok || !j.token || !j.link) throw new Error('start_failed');
@@ -496,7 +553,6 @@ export function SignInPage() {
               word: the page polls and finishes by itself, so the helper lines and the "I am back"
               button are gone from both. */}
           {tgNote && <Notice tone="plain">{tgNote}</Notice>}
-          <button type="button" className="linkish" onClick={resetTg}>{t('phoneCancel')}</button>
         </>
       )}
       {tgStage === 'code' && (
@@ -530,6 +586,7 @@ export function SignInPage() {
       {tgStage === 'expired' && (
         <>
           <p className="phone-lead">{t('phoneExpired')}</p>
+          {tgRef && <p className="hint" data-testid="tg-ref" dir="ltr">#{tgRef}</p>}
           {/* Only after a real failure inside Telegram's own browser: the flow usually works
               there, and a user agent alone is not evidence that it did not. */}
           {tgInApp && (

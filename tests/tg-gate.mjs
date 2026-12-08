@@ -18,6 +18,7 @@ const PORT = 4189;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 const sessions = new Map(); // token -> { mode, status, tgId, tgUsername }
+const devices = new Map(); // deviceId -> token, as the server keeps it
 const TG_ID = '777001';
 const json = (res, status, body) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
 const readBody = async (req) => { let raw = ''; for await (const c of req) raw += c; try { return JSON.parse(raw || '{}'); } catch { return {}; } };
@@ -30,6 +31,7 @@ const server = createServer(async (req, res) => {
     const token = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     const mode = body.mode === 'identity' ? 'identity' : 'phone';
     sessions.set(token, { mode, status: 'awaiting_chat' });
+    if (typeof body.deviceId === 'string' && /^[0-9a-f]{32}$/.test(body.deviceId)) devices.set(body.deviceId, token);
     json(res, 200, { ok: true, mode, token, link: `https://t.me/eaiworld_verify_bot?start=${token}`, bot: 'eaiworld_verify_bot', expiresIn: 900 });
     return;
   }
@@ -38,6 +40,16 @@ const server = createServer(async (req, res) => {
     if (!s) { json(res, 200, { ok: true, status: 'expired' }); return; }
     const masked = s.phone ? `+20\u2022\u2022\u2022002` : null;
     json(res, 200, { ok: true, status: s.status, mode: s.mode, phone: s.phone ? masked : null, verifiedBy: s.status === 'verified' ? 'telegram' : null });
+    return;
+  }
+  if (path === '/api/tg/claim') {
+    const { deviceId } = await readBody(req);
+    const token = devices.get(String(deviceId || ''));
+    if (!token) { json(res, 200, { ok: false, error: 'none' }); return; }
+    const s = sessions.get(token);
+    if (!s) { json(res, 200, { ok: false, error: 'expired' }); return; }
+    const done = s.status === 'identity_confirmed' || s.status === 'verified' || s.status === 'minted' || s.status === 'linked';
+    json(res, 200, { ok: done, token, status: s.status, mode: s.mode, phone: s.phone ? '+20\u2022\u2022\u2022002' : null });
     return;
   }
   if (path === '/api/tg/verify') {
@@ -390,6 +402,27 @@ await check('phone door: masked number, wrong code refused, right code signs in 
   // only exists for a phone-verified account.
   await p.waitForFunction(() => /002/.test(document.body.innerText) && /الرقم المؤكَّد|Confirmed number/.test(document.body.innerText), { timeout: 25000 });
   await p.screenshot({ path: '/tmp/tg-phone-account-ar-390.png' });
+  await p.close();
+});
+
+await check('the device claim: a confirmed session finishes from a page with nothing in the address', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
+  await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
+  await p.waitForSelector('[data-testid=tg-panel] a[href*="t.me"]', { timeout: 25000 });
+  const saved = await pending(p);
+  const deviceId = await p.evaluate(() => localStorage.getItem('eai.tg.device.v1'));
+  assert(/^[0-9a-f]{32}$/.test(String(deviceId)), `no device id was kept: ${deviceId}`);
+  assert(devices.get(deviceId) === saved.token, 'the server does not know this device');
+  // the bot confirms, the saved session is thrown away, and the site is opened with no token at all
+  await fetch(`${B}__confirm?token=${saved.token}`);
+  await p.evaluate(() => localStorage.removeItem('eai.tg.pending.v1'));
+  await p.goto(B, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=login-gate]', { timeout: 30000 });
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
+  assert((await pending(p)) === null, 'the claim left a pending session behind');
+  await p.screenshot({ path: '/tmp/tg-claim-in-ar-390.png' });
   await p.close();
 });
 

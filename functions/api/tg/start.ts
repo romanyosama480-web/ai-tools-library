@@ -12,7 +12,7 @@
 //   TG_BOT_USERNAME    the bot's username without the @ (defaults to eaiworld_verify_bot)
 //   TG_SITE_URL        where the bot's button sends the visitor (defaults to https://eai-world.pages.dev)
 
-import { readSa, TTL_MS, writeSession } from './_store';
+import { deviceIndex, readSa, setDoc, TTL_MS, writeSession } from './_store';
 
 const TTL_SECONDS = TTL_MS / 1000;
 
@@ -31,9 +31,13 @@ const token = () => {
 export const onRequestPost = async (context: any) => {
   const { request, env } = context;
   let mode = 'phone';
+  let deviceId = '';
   try {
     const body = await request.json();
     if (body?.mode === 'identity') mode = 'identity';
+    // The browser's own random id. It is what a confirmed session is claimed with, so nothing has
+    // to survive in a URL.
+    if (typeof body?.deviceId === 'string' && /^[0-9a-f]{32}$/.test(body.deviceId)) deviceId = body.deviceId;
   } catch {
     /* no body: the phone mode */
   }
@@ -42,7 +46,8 @@ export const onRequestPost = async (context: any) => {
   const bot = String(env.TG_BOT_USERNAME || 'eaiworld_verify_bot').replace(/^@/, '');
   const id = token();
   const now = Date.now();
-  const written = await writeSession(env, id, { mode, status: 'awaiting_chat', createdAt: now, updatedAt: now });
+  const written = await writeSession(env, id, { mode, status: 'awaiting_chat', createdAt: now, updatedAt: now, ...(deviceId ? { deviceId } : {}) });
+  if (written && deviceId) await setDoc(env, deviceIndex(deviceId), { token: id, at: now });
   if (!written) return json({ ok: false, error: 'not_configured' }, 503);
 
   return json({
