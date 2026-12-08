@@ -2,6 +2,11 @@
 // switch's own surface, at phone width in both languages. Measured, not eyeballed.
 //   node tests/view-switch.mjs <prefix> <origin>
 import puppeteer from 'puppeteer-core';
+import { mkdirSync } from 'node:fs';
+// Screenshots go to SHOT_DIR (default ./shots) so CI and this box both have a real
+// place to write; /downloads exists only on the user's own machine.
+const SHOTS = process.env.SHOT_DIR || 'shots';
+mkdirSync(SHOTS, { recursive: true });
 
 const PREFIX = process.argv[2] || 'view';
 const ORIGIN = process.argv[3] || 'http://localhost:4410';
@@ -57,7 +62,7 @@ for (const lang of ['ar', 'en']) {
   const box = el && (await el.boundingBox());
   if (box) {
     await page.screenshot({
-      path: `/downloads/${PREFIX}-${lang}.png`,
+      path: `${SHOTS}/${PREFIX}-${lang}.png`,
       clip: { x: 0, y: Math.max(0, box.y - 70), width: 390, height: Math.min(260, box.height + 110) },
     });
   }

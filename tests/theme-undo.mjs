@@ -7,6 +7,11 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
+import { mkdirSync } from 'node:fs';
+// Screenshots go to SHOT_DIR (default ./shots) so CI and this box both have a real
+// place to write; /downloads exists only on the user's own machine.
+const SHOTS = process.env.SHOT_DIR || 'shots';
+mkdirSync(SHOTS, { recursive: true });
 import admin from 'firebase-admin';
 
 const AUTH = 'http://127.0.0.1:9399/identitytoolkit.googleapis.com/v1';
@@ -121,10 +126,10 @@ console.log('admin tabs', tabCount);
 // A clean set: clear the undo bar first so the capture shows the page as it opens.
 await page.evaluate(() => { const b = document.querySelector('.pf-undo button'); if (b) b.click(); });
 await new Promise((r) => setTimeout(r, 900));
-await page.screenshot({ path: '/downloads/admin-overview-ar.png' });
+await page.screenshot({ path: `${SHOTS}/admin-overview-ar.png` });
 await page.click('.appbar .lang');
 await new Promise((r) => setTimeout(r, 1200));
-await page.screenshot({ path: '/downloads/admin-overview-en.png' });
+await page.screenshot({ path: `${SHOTS}/admin-overview-en.png` });
 await page.click('.appbar .lang');
 await new Promise((r) => setTimeout(r, 1200));
 await page.click('[data-testid=admin-tab-look]');
@@ -146,7 +151,7 @@ const clickText = (re) => page.evaluate((r) => { const b = [...document.querySel
 await step('both controls start disabled with nothing to undo', async () => {
   assert((await dis(undoBtn)) === true, 'undo is not disabled at the start');
   assert((await dis(redoBtn)) === true, 'redo is not disabled at the start');
-  await (await page.$('.theme-actions')).screenshot({ path: '/downloads/undo-empty-ar.png' });
+  await (await page.$('.theme-actions')).screenshot({ path: `${SHOTS}/undo-empty-ar.png` });
 });
 
 const before = await tiles();
@@ -160,7 +165,7 @@ await step('a change enables undo and still leaves redo empty', async () => {
   assert(JSON.stringify(changed) !== JSON.stringify(before), 'the group press changed nothing');
   assert((await dis(undoBtn)) === false, 'undo stayed disabled after a change');
   assert((await dis(redoBtn)) === true, 'redo should still be disabled');
-  await (await page.$('.theme-actions')).screenshot({ path: '/downloads/undo-populated-ar.png' });
+  await (await page.$('.theme-actions')).screenshot({ path: `${SHOTS}/undo-populated-ar.png` });
 });
 
 await step('undo puts the previous look back exactly', async () => {
@@ -207,7 +212,7 @@ await step('the controls are labelled in English too', async () => {
   await new Promise((r) => setTimeout(r, 1400));
   const labels = await page.evaluate(() => [...document.querySelectorAll('[data-testid=theme-undo],[data-testid=theme-redo]')].map((b) => (b.textContent || '').trim()));
   assert(labels.some((x) => /Undo/i.test(x)) && labels.some((x) => /Redo/i.test(x)), `labels are ${JSON.stringify(labels)}`);
-  await (await page.$('.theme-actions')).screenshot({ path: '/downloads/undo-populated-en.png' });
+  await (await page.$('.theme-actions')).screenshot({ path: `${SHOTS}/undo-populated-en.png` });
   await page.click('.appbar .lang');
   await new Promise((r) => setTimeout(r, 1200));
 });

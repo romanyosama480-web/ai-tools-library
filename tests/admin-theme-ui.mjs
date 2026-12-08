@@ -7,6 +7,11 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
+import { mkdirSync } from 'node:fs';
+// Screenshots go to SHOT_DIR (default ./shots) so CI and this box both have a real
+// place to write; /downloads exists only on the user's own machine.
+const SHOTS = process.env.SHOT_DIR || 'shots';
+mkdirSync(SHOTS, { recursive: true });
 import admin from 'firebase-admin';
 
 const AUTH = 'http://127.0.0.1:9399/identitytoolkit.googleapis.com/v1';
@@ -121,10 +126,10 @@ console.log('admin tabs', tabCount);
 // A clean set: clear the undo bar first so the capture shows the page as it opens.
 await page.evaluate(() => { const b = document.querySelector('.pf-undo button'); if (b) b.click(); });
 await new Promise((r) => setTimeout(r, 900));
-await page.screenshot({ path: '/downloads/admin-overview-ar.png' });
+await page.screenshot({ path: `${SHOTS}/admin-overview-ar.png` });
 await page.click('.appbar .lang');
 await new Promise((r) => setTimeout(r, 1200));
-await page.screenshot({ path: '/downloads/admin-overview-en.png' });
+await page.screenshot({ path: `${SHOTS}/admin-overview-en.png` });
 await page.click('.appbar .lang');
 await new Promise((r) => setTimeout(r, 1200));
 await page.click('[data-testid=admin-tab-look]');
@@ -142,7 +147,7 @@ await step('the panel opens for an owner and shows the colour workspace', async 
   assert(t.includes('المربع الأول') && t.includes('المربع الرابع'), 'the four tile entries are missing');
   assert(await page.$('[data-testid=theme-mark-preview]'), 'mark preview missing');
   assert(await page.$('[data-testid=theme-presets]'), 'presets missing');
-  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: '/downloads/admin-editor-ar.png' });
+  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: `${SHOTS}/admin-editor-ar.png` });
 });
 
 await step('a ready group changes many things and shows up in the fine controls', async () => {
@@ -176,7 +181,7 @@ await step('the groups layer works in English and in dark', async () => {
   await new Promise((r) => setTimeout(r, 1200));
   await page.evaluate(() => window.scrollTo(0, 0));
   await new Promise((r) => setTimeout(r, 400));
-  await page.screenshot({ path: '/downloads/admin-groups-en-dark.png' });
+  await page.screenshot({ path: `${SHOTS}/admin-groups-en-dark.png` });
   const before = await page.evaluate(() => document.documentElement.style.getPropertyValue('--t-bg').trim());
   await page.click('[data-testid=group-area-surfaces]');
   await new Promise((r) => setTimeout(r, 400));
@@ -191,7 +196,7 @@ await step('the groups layer works in English and in dark', async () => {
   assert(after.label, 'no confirmation in English');
   assert(!after.ov, 'the panel overflows in dark English');
   console.log('GROUP-EN-DARK ' + JSON.stringify({ before, ...after }));
-  await page.screenshot({ path: '/downloads/admin-groups-en-dark-applied.png' });
+  await page.screenshot({ path: `${SHOTS}/admin-groups-en-dark-applied.png` });
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
   // back to Arabic for the steps that follow, whatever the toggle did
   for (let i = 0; i < 4; i++) {
@@ -254,7 +259,7 @@ await step('changing one tile repaints the mark and the tab icon live', async ()
   assert(after[3] === 'rgb(150, 47, 34)', `tile four is ${after[3]}, expected red 600`);
   const ic = await icon();
   assert(ic.includes(encodeURIComponent('#962F22')) || ic.toLowerCase().includes('%23962f22'), 'the tab icon did not follow the tile');
-  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: '/downloads/admin-editor-picked.png' });
+  await (await page.$('[data-testid=theme-editor]')).screenshot({ path: `${SHOTS}/admin-editor-picked.png` });
 });
 
 await step('type faces, heading size and motion are real controls', async () => {
@@ -482,7 +487,7 @@ await step('the change survives a reload and is in the saved theme', async () =>
   const doc = await fetch(`${FS}/meta/theme?key=${KEY}`).then((r) => r.json());
   const saved = doc?.fields?.tokens?.mapValue?.fields?.logo4?.mapValue?.fields;
   assert(saved && saved.shade.stringValue === '600' && saved.family.stringValue === 'red', 'saved theme does not carry tile four as red 600');
-  await page.screenshot({ path: '/downloads/admin-after-reload.png', clip: { x: 0, y: 0, width: 1440, height: 90 } });
+  await page.screenshot({ path: `${SHOTS}/admin-after-reload.png`, clip: { x: 0, y: 0, width: 1440, height: 90 } });
 });
 
 

@@ -135,11 +135,13 @@ await applyGroup();
 const afterGroup = await tokensNow();
 
 // a site change, then the site's own undo, must leave the owner's theme alone
+const beforeSite = await tokensNow();
+// The visitor's theme control lives in Settings (a radiogroup since r103), not on the home page
+// the read above navigates to, so go back before driving it.
 await page.evaluate(() => { location.hash = '#/settings'; });
 await wait(1200);
-const beforeSite = await tokensNow();
 const clicked = await page.evaluate(() => {
-  const b = [...document.querySelectorAll('button')].find((x) => /غامق دايمًا|Always dark/.test(x.textContent || ''));
+  const b = [...document.querySelectorAll('[role="radio"]')].find((x) => /غامق دايمًا|Always dark/.test(x.textContent || ''));
   if (!b) return false;
   b.click();
   return true;

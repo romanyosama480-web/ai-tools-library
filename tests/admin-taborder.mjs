@@ -7,6 +7,11 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
+import { mkdirSync } from 'node:fs';
+// Screenshots go to SHOT_DIR (default ./shots) so CI and this box both have a real
+// place to write; /downloads exists only on the user's own machine.
+const SHOTS = process.env.SHOT_DIR || 'shots';
+mkdirSync(SHOTS, { recursive: true });
 import admin from 'firebase-admin';
 
 const AUTH = 'http://127.0.0.1:9399/identitytoolkit.googleapis.com/v1';
@@ -124,10 +129,10 @@ console.log('ORDER-AFTER-RELOAD', JSON.stringify(after));
 ok(JSON.stringify(after) === JSON.stringify(moved), 'the order did not survive the reload');
 await page.evaluate(() => { const t = document.querySelector('[data-testid=admin-taborder-toggle]'); if (t && t.getAttribute('aria-expanded') !== 'true') t.click(); });
 await new Promise((r) => setTimeout(r, 500));
-await page.screenshot({ path: '/downloads/admin-taborder-1440.png', clip: { x: 0, y: 0, width: 1440, height: 340 } });
+await page.screenshot({ path: `${SHOTS}/admin-taborder-1440.png`, clip: { x: 0, y: 0, width: 1440, height: 340 } });
 await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
 await new Promise((r) => setTimeout(r, 600));
-await page.screenshot({ path: '/downloads/admin-taborder-390.png' });
+await page.screenshot({ path: `${SHOTS}/admin-taborder-390.png` });
 console.log(fail.length ? 'TABORDER-FAIL ' + JSON.stringify(fail) : 'TABORDER-PASS');
 await browser.close();
 server.close();
