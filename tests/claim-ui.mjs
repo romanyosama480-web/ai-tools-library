@@ -288,6 +288,9 @@ await check('account: sign out returns to the gate; account screen shows switch 
 
 await check('account: after sign-out the account is offered as a recent account', async () => {
   await openEmailForm(page);
+  // The list of accounts you used before is a sign-in convenience: the gate renders it on the
+  // sign-in tab, so the gate has to be on that tab for the check to mean anything.
+  await chooseSignInTab(page);
   const t = await bodyText();
   const dump = await page.evaluate(() => [...document.querySelectorAll('[data-testid]')].map((x) => x.getAttribute('data-testid')).join(',') + ' || stored=' + (localStorage.getItem('eai.recent.accounts') || 'none'));
   // The account IS remembered (localStorage eai.recent.accounts holds it) but the gate renders no
