@@ -33,6 +33,17 @@ export function SignInPage() {
   // Set when the visitor took the code door instead of typing a password. Sign-up then makes
   // the account from the code alone, so there is no password to ask for.
   const [codeOnly, setCodeOnly] = useState(Boolean(draft.codeOnly));
+  // One decision per screen: the address first, then either the password or the code, and for a
+  // new account the password is chosen only after the code has proved the address.
+  const [step, setStep] = useState<'email' | 'password' | 'setpw'>('email');
+  const [pw2, setPw2] = useState('');
+  // The code screen says when a new code can be asked for, so nobody sits tapping a dead button.
+  const [resendIn, setResendIn] = useState(0);
+  useEffect(() => {
+    if (stage !== 'code' || resendIn <= 0) return;
+    const id = window.setTimeout(() => setResendIn((n) => n - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [stage, resendIn]);
   // Whatever step the person reached is written down, so a reload does not start them over.
   useEffect(() => {
     try {
@@ -266,39 +277,67 @@ export function SignInPage() {
   };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (mode === 'in') {
-      if (stage === 'code') {
+    if (stage === 'code') {
+      if (mode === 'in') {
         run(() => signInWithCode(false));
+        return;
+      }
+      run(async () => {
+        await postOtp('verify');
+        setStage('form');
+        setCode('');
+        setPassword('');
+        setPw2('');
+        setStep('setpw');
+      });
+      return;
+    }
+    if (step === 'email') {
+      if (!email.trim()) {
+        setErr(t('gateErrEmail'));
+        return;
+      }
+      if (mode === 'in') {
+        setErr('');
+        setMsg('');
+        setStep('password');
+        return;
+      }
+      if (!appConfig.features.otpCodes) {
+        setStep('setpw');
+        return;
+      }
+      run(async () => {
+        setCodeOnly(false);
+        await postOtp('send');
+        setStage('code');
+        setResendIn(30);
+      }, t('otpSent'));
+      return;
+    }
+    if (step === 'password') {
+      if (!password) {
+        setErr(t('gateErrWrongPw'));
         return;
       }
       run(() => auth.signInEmail(email, password));
       return;
     }
-    if (!appConfig.features.otpCodes) {
-      // No code sender configured: the address is proven with Firebase's own verification email.
-      run(() => auth.signUpEmail(email, password));
+    if (password.length < 8) {
+      setErr(t('gateErrPwShort'));
       return;
     }
-    if (stage === 'form') {
-      run(async () => {
-        setCodeOnly(false);
-        await postOtp('send');
-        setStage('code');
-      }, t('otpSent'));
-      return;
-    }
-    if (codeOnly) {
-      run(async () => {
-        await signInWithCode(true);
-        setCodeOnly(false);
-      });
+    if (password !== pw2) {
+      setErr(t('gateErrPwMismatch'));
       return;
     }
     run(async () => {
-      await postOtp('verify');
       await auth.signUpEmail(email, password);
       setStage('form');
+      setStep('email');
       setCode('');
+      setPassword('');
+      setPw2('');
     });
   };
   const emailForm = (
@@ -306,9 +345,9 @@ export function SignInPage() {
         {stage === 'code' ? (
           <>
             <p className="otp-lead">
-              {t('otpLead')} <bdi>{email}</bdi>
+              {t('gateCodeSub')} <bdi>{email}</bdi>
             </p>
-            <label className="af"><span>{t('otpLabel')}</span>
+            <label className="af"><span>{t('gateCodeLabel')}</span>
               <input
                 type="text"
                 inputMode="numeric"
@@ -319,17 +358,17 @@ export function SignInPage() {
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
               />
             </label>
-            <Btn type="submit" disabled={busy || code.length !== 6}>{t('otpVerifyBtn')}</Btn>
-            <button type="button" className="linkish" disabled={busy} onClick={() => run(async () => { await postOtp('send'); }, t('otpSent'))}>
-              {t('otpResend')}
+            <Btn type="submit" disabled={busy || code.length !== 6}>{t('gateCodeVerify')}</Btn>
+            <button type="button" className="linkish" data-testid="otp-resend" disabled={busy || resendIn > 0} onClick={() => run(async () => { await postOtp('send'); setResendIn(30); }, t('otpSent'))}>
+              {resendIn > 0 ? `${t('gateCodeWait')} ${resendIn}` : t('gateCodeResend')}
             </button>
-            <button type="button" className="linkish" disabled={busy} onClick={() => { setStage('form'); setCodeOnly(false); setCode(''); setMsg(''); setErr(''); }}>
-              {t('otpBack')}
+            <button type="button" className="linkish" data-testid="otp-back" disabled={busy} onClick={() => { setStage('form'); setStep('email'); setCodeOnly(false); setCode(''); setMsg(''); setErr(''); }}>
+              {t('gateBack')}
             </button>
           </>
-        ) : (
+        ) : step === 'email' ? (
           <>
-            <label className="af"><span>{t('email')}</span>
+            <label className="af"><span>{t('gateEmailLabel')}</span>
               <input
                 type="email"
                 required
@@ -340,23 +379,44 @@ export function SignInPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
+              <small>{t('gateEmailHint')}</small>
             </label>
-            <label className="af"><span>{t('password')}</span>
+            <Btn type="submit" disabled={busy || !email.trim()}>{t('gateContinue')}</Btn>
+          </>
+        ) : step === 'password' ? (
+          <>
+            <p className="otp-lead" dir="ltr"><bdi>{email}</bdi></p>
+            <label className="af"><span>{t('gatePwLabel')}</span>
               <span className="pw">
-                <input type={show ? 'text' : 'password'} required minLength={mode === 'up' ? 8 : undefined} dir="ltr" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+                <input type={show ? 'text' : 'password'} required dir="ltr" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
               </span>
-              {mode === 'up' && <small>{t('passwordHint')}</small>}
             </label>
-            <button type="button" className="linkish" data-testid="code-instead" disabled={busy || !email} onClick={() => run(async () => { setCodeOnly(true); await postOtp('send'); setStage('code'); }, t('otpSent'))}>
-              {t('codeInstead')}
+            <Btn type="submit" disabled={busy || !password}>{t('gateSignInBtn')}</Btn>
+            <button type="button" className="linkish" data-testid="code-instead" disabled={busy} onClick={() => run(async () => { setCodeOnly(true); await postOtp('send'); setStage('code'); setResendIn(30); }, t('otpSent'))}>
+              {t('gateForgot')}
             </button>
-            <Btn type="submit" disabled={busy}>{mode === 'in' ? t('signIn') : t('createAccount')}</Btn>
-            {mode === 'in' && (
-              <button type="button" className="linkish" disabled={busy || !email} onClick={() => run(() => auth.resetPassword(email), t('resetSent'))}>
-                {t('resetPassword')}
-              </button>
-            )}
+            <button type="button" className="linkish" disabled={busy} onClick={() => { setStep('email'); setPassword(''); setMsg(''); setErr(''); }}>
+              {t('gateChangeEmail')}
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="otp-lead">{t('gateSetPwSub')}</p>
+            <label className="af"><span>{t('gatePwLabel')}</span>
+              <span className="pw">
+                <input type={show ? 'text' : 'password'} required minLength={8} dir="ltr" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="pw-toggle" onClick={() => setShow(!show)}>{show ? t('hidePassword') : t('showPassword')}</button>
+              </span>
+              <small>{t('gateSetPwRules')}</small>
+            </label>
+            <label className="af"><span>{t('gatePwConfirm')}</span>
+              <input type={show ? 'text' : 'password'} required minLength={8} dir="ltr" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
+            </label>
+            <Btn type="submit" disabled={busy || password.length < 8 || password !== pw2}>{t('gateCreateBtn')}</Btn>
+            <button type="button" className="linkish" disabled={busy} onClick={() => { setStep('email'); setPassword(''); setPw2(''); setMsg(''); setErr(''); }}>
+              {t('gateBack')}
+            </button>
           </>
         )}
       </form>
@@ -471,14 +531,28 @@ export function SignInPage() {
     </div>
   );
 
+  const gateTitle = stage === 'code'
+    ? t('gateCodeTitle')
+    : step === 'setpw'
+      ? t('gateSetPwTitle')
+      : mode === 'in'
+        ? (step === 'email' ? t('gateInTitle') : t('gatePwTitle'))
+        : t('gateUpTitle');
+  const gateSub = stage === 'code'
+    ? t('gateCodeSub')
+    : step === 'setpw'
+      ? t('gateSetPwSub')
+      : mode === 'in'
+        ? (step === 'email' ? t('gateInSub') : t('gatePwSub'))
+        : t('gateUpSub');
   return (
     <section className="auth-card" aria-labelledby="auth-title">
-      <h2 id="auth-title" className="auth-title">{stage === 'code' ? t('otpTitle') : mode === 'in' ? t('welcomeBack') : t('createTitle')}</h2>
-      <p className="auth-sub">{appConfig.features.requireLogin ? (appConfig.features.microsoftSignIn ? t('gateNote') : t('gateNoteNoMs')) : t('needAccount')}</p>
+      <h2 id="auth-title" className="auth-title">{gateTitle}</h2>
+      <p className="auth-sub">{gateSub}</p>
 
       <div className="auth-tabs" role="tablist">
-        <button role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => setMode('in')} type="button">{t('tabSignIn')}</button>
-        <button role="tab" aria-selected={mode === 'up'} className={mode === 'up' ? 'on' : ''} onClick={() => setMode('up')} type="button">{t('tabSignUp')}</button>
+        <button role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => { setMode('in'); setStep('email'); setErr(''); setMsg(''); }} type="button">{t('tabSignIn')}</button>
+        <button role="tab" aria-selected={mode === 'up'} className={mode === 'up' ? 'on' : ''} onClick={() => { setMode('up'); setStep('email'); setErr(''); setMsg(''); }} type="button">{t('tabSignUp')}</button>
       </div>
 
       {recent.length > 0 && mode === 'in' && (
@@ -500,31 +574,12 @@ export function SignInPage() {
         </div>
       )}
 
+      {emailForm}
+
       <div className="gate-list">
-        {/* 1 and 2: an email account. Password now; the code step sits behind one switch. */}
-        <button
-          type="button"
-          className={`oauth-btn gate-opt${emailKind === 'google' ? ' on' : ''}`}
-          aria-expanded={emailKind === 'google'}
-          aria-controls="gate-google-email-panel"
-          onClick={() => openEmailDoor('google')}
-          data-testid="opt-google-email"
-        >
-          <GoogleIcon /> <span>{t(mode === 'in' ? 'optGoogleEmailIn' : 'optGoogleEmailUp')}</span>
-        </button>
-        {emailKind === 'google' && emailForm}
-        <button
-          type="button"
-          className={`oauth-btn gate-opt${emailKind === 'microsoft' ? ' on' : ''}`}
-          aria-expanded={emailKind === 'microsoft'}
-          aria-controls="gate-microsoft-email-panel"
-          onClick={() => openEmailDoor('microsoft')}
-          data-testid="opt-microsoft-email"
-        >
-          <MicrosoftIcon /> <span>{t(mode === 'in' ? 'optMicrosoftEmailIn' : 'optMicrosoftEmailUp')}</span>
-        </button>
-        {emailKind === 'microsoft' && emailForm}
-        {/* 3: Google, no password. */}
+        {/* The Google door for an older account, kept apart from the email flow on purpose so it
+            is never mistaken for the way in for an address and a site password. */}
+        <p className="gate-section">{t('gateOldGoogleTitle')}</p>
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
           <GoogleIcon /> <span>{t('optLinkGoogle')}</span>
         </button>

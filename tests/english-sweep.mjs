@@ -92,6 +92,14 @@ await wait(500);
 try {
   await page.waitForSelector('input[type=email]', { timeout: 15000 });
   await page.type('input[type=email]', 'nobody.here@example.com');
+  // The gate asks for the address first and the password on the next screen, so the form is
+  // advanced the way a visitor advances it before the password field exists.
+  await page.evaluate(() => {
+    const f = document.querySelector('form.auth-form') || document.querySelector('form');
+    const b = f && f.querySelector('button[type=submit]');
+    if (b && !b.disabled) b.click();
+  });
+  await page.waitForSelector('input[type=password]', { timeout: 15000 });
   await page.type('input[type=password]', 'WrongPass!123');
   await page.evaluate(() => {
     const f = document.querySelector('form.auth-form') || document.querySelector('form');

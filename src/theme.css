@@ -1340,7 +1340,7 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 }
 
 /* The email and password fields sit under the option they belong to, inside one panel. */
-.gate-list .auth-form {
+.auth-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1350,13 +1350,13 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   border-radius: 14px;
   background: color-mix(in srgb, var(--t-accent) 5%, var(--eai-paper));
 }
-.gate-list .auth-form .af { display: flex; flex-direction: column; gap: 6px; }
-.gate-list .auth-form .pw { display: flex; gap: 8px; align-items: center; }
+.auth-form .af { display: flex; flex-direction: column; gap: 6px; }
+.auth-form .pw { display: flex; gap: 8px; align-items: center; }
 /* The show/hide control is a flex item here, not an overlay: an absolutely positioned button sat
    on top of the field and the typed value ran underneath it, worst in Arabic where the button is
    on the left and the Latin dots start there too. In flow it can never overlap at any width. */
-.gate-list .auth-form .pw input { flex: 1 1 auto; min-width: 0; padding-inline-end: 14px; }
-.gate-list .auth-form .pw-toggle {
+.auth-form .pw input { flex: 1 1 auto; min-width: 0; padding-inline-end: 14px; }
+.auth-form .pw-toggle {
   position: static;
   transform: none;
   inset: auto;
@@ -1369,9 +1369,9 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   padding: 8px 10px;
   cursor: pointer;
 }
-.gate-list .auth-form small { color: var(--eai-muted); font-size: 12px; }
+.auth-form small { color: var(--eai-muted); font-size: 12px; }
 /* Secondary links inside the panel read at the same weight as the other links on the page. */
-.gate-list .auth-form .linkish {
+.auth-form .linkish {
   text-align: start;
   color: var(--eai-ink);
   font-size: 13.5px;
@@ -1380,20 +1380,20 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
   text-underline-offset: 3px;
   padding-inline: 2px;
 }
-.gate-list .auth-form .linkish:disabled { opacity: .45; }
+.auth-form .linkish:disabled { opacity: .45; }
 @media (max-width: 430px) {
-  .gate-list .auth-form { padding: 10px 10px 12px; }
+  .auth-form { padding: 10px 10px 12px; }
   .gate-list .oauth-btn { padding-inline: 12px; }
 }
 
 /* One primary button colour inside the email panel, whichever option opened it. The button
    must not change shade when the visitor switches from the Google option to the Microsoft
    one; that reads as a state change on the gate. */
-.gate-list .auth-form .btn,
-.gate-list .auth-form .btn:hover,
-.gate-list .auth-form .btn:focus,
-.gate-list .auth-form .btn:focus-visible,
-.gate-list .auth-form .btn:active {
+.auth-form .btn,
+.auth-form .btn:hover,
+.auth-form .btn:focus,
+.auth-form .btn:focus-visible,
+.auth-form .btn:active {
   background: var(--t-brand) !important;
   border-color: var(--t-brand) !important;
   color: var(--t-brand-ink, #fff) !important;

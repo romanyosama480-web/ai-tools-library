@@ -225,3 +225,12 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
 }
 .verify-wall .row { margin: 2px 0; }
 .verify-wall .btn { flex: 1 1 160px; }
+
+/* A quiet heading for the one door that is not the email flow, so it is never read as part of it. */
+.gate-section {
+  margin: 18px 0 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.72;
+  text-align: start;
+}

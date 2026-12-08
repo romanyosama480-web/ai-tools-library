@@ -58,8 +58,8 @@ const MESSAGES: Record<NetErrorKind, { ar: string; en: string }> = {
     en: 'The server has a problem right now. Try again in a moment.',
   },
   ratelimit: {
-    ar: 'طلبات كتير في وقت قصير. استنى شوية وجرّب تاني.',
-    en: 'Too many requests in a short time. Wait a moment and try again.',
+    ar: 'طلبات كتير في وقت قصير. استنى دقيقة وجرّب تاني، ومش محتاج تعمل حاجة تانية.',
+    en: 'Too many requests in a short time. Wait a minute and try again. Nothing else is needed.',
   },
   auth: {
     ar: 'الجلسة انتهت أو اتلغت. سجّل دخولك تاني.',

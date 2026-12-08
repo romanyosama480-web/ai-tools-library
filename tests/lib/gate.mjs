@@ -32,19 +32,51 @@ const visibleForm = () => {
   const forms = [...document.querySelectorAll('form.auth-form')];
   return forms.find((f) => f.offsetParent !== null) || forms[0] || null;
 };
-export const typeInGate = async (page, selector, value) => {
-  const ok = await page.evaluate((sel, val) => {
+// The gate asks one thing at a time: the address, then the password (or the code, then a password
+// for a new account). A suite that types a password on arrival is typing into a screen that comes
+// one step later, so this advances the form the way a visitor does and then fills every password
+// field the screen shows (a new account asks for it twice, and a person types it twice).
+const clickContinue = async (page) => {
+  const ok = await page.evaluate(() => {
     const forms = [...document.querySelectorAll('form.auth-form')];
     const form = forms.find((f) => f.offsetParent !== null) || forms[0];
-    const el = form && form.querySelector(sel);
-    if (!el) return false;
-    el.focus();
-    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    set.call(el, val);
-    el.dispatchEvent(new Event('input', { bubbles: true }));
+    const b = form && form.querySelector('button[type=submit]');
+    if (!b || b.disabled) return false;
+    b.click();
     return true;
+  });
+  if (!ok) throw new Error('the gate has no enabled continue button');
+  await new Promise((r) => setTimeout(r, 700));
+};
+export const typeInGate = async (page, selector, value) => {
+  const fill = () => page.evaluate((sel, val) => {
+    const forms = [...document.querySelectorAll('form.auth-form')];
+    const form = forms.find((f) => f.offsetParent !== null) || forms[0];
+    if (!form) return 0;
+    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    const fields = [...form.querySelectorAll(sel)].filter((el) => el.offsetParent !== null);
+    for (const el of fields) {
+      el.focus();
+      set.call(el, val);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    return fields.length;
   }, selector, value);
-  if (!ok) throw new Error(`the visible gate form has no ${selector}`);
+  let n = await fill();
+  if (n === 0) {
+    await clickContinue(page);
+    await page.waitForFunction(
+      (sel) => {
+        const forms = [...document.querySelectorAll('form.auth-form')];
+        const form = forms.find((f) => f.offsetParent !== null) || forms[0];
+        return !!form && [...form.querySelectorAll(sel)].some((el) => el.offsetParent !== null);
+      },
+      { timeout: 15000 },
+      selector,
+    );
+    n = await fill();
+  }
+  if (n === 0) throw new Error(`the visible gate form has no ${selector}`);
 };
 export const submitGate = async (page) => {
   const ok = await page.evaluate(() => {

@@ -216,7 +216,12 @@ await check('owner: the owner address is never walled out, and its unconfirmed c
   await submitGate(page);
   // The configured owner address is the one exception to the wall: it gets in and is told the
   // truth about the claim instead of being locked out of his own site.
-  await page.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 });
+  try {
+    await page.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 });
+  } catch (e) {
+    const dump = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 240));
+    throw new Error(`the owner sign-up stayed on the gate: ${dump}`);
+  }
   await page.goto(`http://127.0.0.1:${PORT}/#/account`, { waitUntil: 'networkidle2' });
   await waitForText('مطالبة الملكية اترفضت');
   // The refusal arrives with the claim answer; the role line comes from the role read that runs
@@ -258,7 +263,7 @@ await check('confirm: a stranger account is walled, can leave the wall, and beco
   await chooseSignUpTab(p2);
   await typeInGate(p2, 'input[type=email]', 'visitor@example.com');
   await typeInGate(p2, 'input[type=password]', PASSWORD);
-  await clickOn(p2, 'إنشاء حساب');
+  await submitGate(p2);
   try {
     await p2.waitForSelector('[data-testid=verify-wall]', { timeout: 25000 });
   } catch (e) {
