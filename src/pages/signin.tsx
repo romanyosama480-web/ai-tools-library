@@ -419,6 +419,7 @@ export function SignInPage() {
             </button>
           </>
         )}
+        {err && <Notice tone="error">{err}</Notice>}
       </form>
   );
   const startTg = async (mode: 'phone' | 'identity') => {
@@ -612,7 +613,6 @@ export function SignInPage() {
 
 
       {msg && <Notice tone="plain">{msg}</Notice>}
-      {err && <Notice tone="error">{err}</Notice>}
     </section>
   );
 }
