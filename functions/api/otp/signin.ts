@@ -102,6 +102,17 @@ const accessToken = async (clientEmail: string, privateKey: string) => {
 
 // The sign-up tab's code door: an address nobody has an account for yet gets one, with no
 // password at all. Its proof is the same six digits, so the account starts verified.
+const markEmailVerified = async (project: string, uid: string, clientEmail: string, privateKey: string) => {
+  const bearer = await accessToken(clientEmail, privateKey);
+  if (!bearer) return false;
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${project}/accounts:update`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ localId: uid, emailVerified: true }),
+  });
+  return r.ok;
+};
+
 const createUser = async (project: string, email: string, clientEmail: string, privateKey: string) => {
   const bearer = await accessToken(clientEmail, privateKey);
   if (!bearer) return '';
@@ -206,6 +217,12 @@ export const onRequestPost = async (context: any) => {
     }
   }
   if (!uid) return json({ ok: false, error: 'no_account' }, 404);
+
+  // The code just came out of that inbox, so the address is proven. Mark the record itself, not
+  // only the token: an account created earlier through the password path is unverified in
+  // Firebase, and a custom token's claims do not survive a refresh, so without this the person
+  // would be walled again about an hour later. The service account here already has the right.
+  await markEmailVerified(sa.project_id, uid, sa.client_email, sa.private_key);
 
   // The session says whether this address has a password, so the account page can name the way
   // in truthfully instead of claiming a password the account does not have.
