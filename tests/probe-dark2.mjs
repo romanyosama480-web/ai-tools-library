@@ -1,0 +1,24 @@
+import puppeteer from 'puppeteer-core';
+const ORIGIN = process.argv[2];
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'] });
+const p = await b.newPage();
+await p.setViewport({ width: 430, height: 932, deviceScaleFactor: 2 });
+await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+await p.goto(ORIGIN + '/#/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForSelector('.tcard', { timeout: 60000 });
+await new Promise((r) => setTimeout(r, 1200));
+const out = await p.evaluate(() => {
+  const card = document.querySelector('.tcard');
+  const cs = getComputedStyle(card);
+  const before = { bgColor: cs.backgroundColor, bgImage: cs.backgroundImage, bg: cs.background.slice(0, 80) };
+  card.style.setProperty('background', 'var(--t-surface)');
+  const afterVar = getComputedStyle(card).backgroundColor;
+  card.style.removeProperty('background');
+  card.style.setProperty('background', '#123456');
+  const afterHex = getComputedStyle(card).backgroundColor;
+  card.style.removeProperty('background');
+  const sheets = [...document.styleSheets].map((s) => (s.href || 'inline') + ':' + (() => { try { return s.cssRules.length; } catch { return 'x'; } })());
+  return { before, afterVar, afterHex, sheets, adopted: (document.adoptedStyleSheets || []).length };
+});
+console.log(JSON.stringify(out, null, 1));
+await b.close();

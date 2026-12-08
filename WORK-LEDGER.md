@@ -999,3 +999,24 @@ Preset then undo: the admin editor carries no undo control of its own (`grep und
 The tokens flip correctly: in dark mode `--t-surface` is #1d1815, `--t-text` #ece5de, `--t-brand` #7fb08a, read on the card itself. The card still paints white, so the name and description sit at 1.52:1. Captures: /downloads/card-light.png and /downloads/card-dark.png.
 
 Not yet named: the built CSS carries exactly one `.tcard` rule, `background: var(--t-surface)`, and a scan of matching rules found none that paints it white, so the winning declaration is coming from somewhere the scan did not reach (possibly an adopted stylesheet). No change made.
+
+## r96: dark mode flips the four area surfaces (2026-12-08 03:30)
+
+The cause of the white card in dark mode: the card's background is
+`.panel, .tcard, .counts .count-grid > div { background: var(--t-card-bg, var(--t-surface)) !important; }`
+and `--t-card-bg` is one of the owner's own tokens, written inline by the theme engine. The dark blocks flip `--t-surface` and eighteen other tokens but never the four area surfaces, so `--t-card-bg` kept its light value and beat the flipped `--t-surface` through the fallback.
+
+Nineteen of the engine's 38 tokens were not flipped in dark. Of those, four are structural and had to move: `--t-card-bg`, `--t-header-bg`, `--t-rail-bg`, `--t-field-bg`. The other fifteen are the brand, accent, status, logo and toast/card-button colours; those are the owner's own choices and stay as they are, which is also why the toast keeps a legible cream on a dark page.
+
+Fix: the four area surfaces are set in both dark blocks (`html[data-theme=dark]` and `html[data-theme=auto]` under the dark media query), matching their base counterparts: card #1d1815, header #171310, rail #1d1815, field #241f1b.
+
+Measured with `tests/light-dark.mjs`:
+
+| | before | after |
+| --- | --- | --- |
+| dark card | rgb(255,255,255) | rgb(29,24,21) |
+| dark card text | 1.52:1 | 4.67:1 |
+| dark card button against the card | 1.07:1 | 6.62:1 |
+| light card and text | unchanged | unchanged (4.32:1) |
+
+Deployed: `index-Ckaz48nM.js`, `index-kt9wjze4.css`, sw `c1a3e0af81f9`, deployment `8fae590b`, served on the second check. Rollback `6d8544ed` (r95). Capture after: /downloads/card-dark-after.png.

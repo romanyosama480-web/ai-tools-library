@@ -560,6 +560,11 @@ html[data-theme=dark] {
   --t-bg: #171310 !important;
   --t-surface: #1d1815 !important;
   --t-surface2: #241f1b !important;
+--t-card-bg: #1d1815 !important;
+  --t-header-bg: #171310 !important;
+  --t-rail-bg: #1d1815 !important;
+  --t-field-bg: #241f1b !important;
+  
   --t-text: #ece5de !important;
   --t-text2: #a89c91 !important;
   --t-line: #3d352e !important;
@@ -594,6 +599,11 @@ html[data-theme=dark] {
   --t-bg: #171310 !important;
     --t-surface: #1d1815 !important;
     --t-surface2: #241f1b !important;
+--t-card-bg: #1d1815 !important;
+    --t-header-bg: #171310 !important;
+    --t-rail-bg: #1d1815 !important;
+    --t-field-bg: #241f1b !important;
+    
     --t-text: #ece5de !important;
     --t-text2: #a89c91 !important;
     --t-line: #3d352e !important;
