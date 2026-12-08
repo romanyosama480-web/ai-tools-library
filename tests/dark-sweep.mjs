@@ -69,6 +69,12 @@ for (const vp of VIEWPORTS) {
     await p.goto(ORIGIN + '/' + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
     // Wait for the app to actually paint. A fixed 1800ms was shorter than the cold boot, so
     // the sweep was measuring half-rendered pages - which is why a 3.61:1 chip read as clean.
+    if (variant === 'forced') {
+      // write the stored choice, then reload so the app boots into it: setting data-theme
+      // after load is overwritten by the app's own theme state.
+      await p.evaluate((t) => localStorage.setItem('eai-theme', t), MODE);
+      await p.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+    }
     let painted = 0;
     for (let i = 0; i < 40; i++) {
       painted = await p.evaluate(() => (document.body.innerText || '').trim().length);

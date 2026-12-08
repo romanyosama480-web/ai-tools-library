@@ -1069,3 +1069,10 @@ Deployed: `index-DSVvlzty.css`, sw `65bf5e00cca2`, deployment `663409af`, served
 - `style.css:450` `html[data-theme=dark] .file-button` outranked the pressed state on ink, so the chip kept cream text on the pressed teal: 3.61:1. Added `html[data-theme=dark] .file-button[aria-pressed="true"]` (teal #3a7f70, ink #fff) and the same for the auto path. Measured 4.72:1 in light and in forced dark on the gate-off build.
 - Sweep blind spots found, in order: (1) the fixed 1800ms wait was shorter than the cold boot, so pages were measured half-painted - replaced with a readiness poll on painted text; (2) the sweep only ever ran the auto path and never the explicit theme choice, where the defect actually lived; (3) setting `data-theme` after load does not hold, the app re-applies its own theme from storage, so a forced pass has to reload after writing `eai-theme`.
 - Still open: the sweep does not yet fail on the old build for this chip. The chip fix itself is proven by direct element measurement; the harness proof is not.
+
+## Sweep teaching, state at r100 (no deploy in this entry)
+- Added tests/pressed-chip.mjs: measures every `[aria-pressed="true"]` control's ink against its composited background on #/settings and #/t/1, in auto and in forced dark, and exits non-zero if any is under the floor.
+- It reports the r99 build clean in both dark paths: chip ink rgb(232,224,216) on rgb(43,36,32) = 11.69:1. That contradicts the 3.61:1 I reported for the same chip on the same build.
+- Cause: the 3.61 reading came from a hybrid state - data-theme=dark set on the document while the app itself still ran its own theme state, so the forced-dark ink rule applied over light-path tokens. A visitor never holds that state. The 3.61 figure was an artifact, like the 1.17 before it.
+- The light chip (white on #73a89a = 2.69:1) is real and fixed in r99. But the sweep still reports 0 in light on the r99 build while a direct measurement of the same element reads 2.69. That silence is unexplained and is the next thing to instrument: dump what measure() returns for that element rather than guessing.
+- Nothing about r100 beyond the chip measurements is claimed.
