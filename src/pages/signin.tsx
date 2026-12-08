@@ -573,7 +573,7 @@ export function SignInPage() {
             <div className="recent-row" key={r.email}>
               <button type="button" className="recent-main" disabled={busy} onClick={() => useRecent(r)}>
                 <span className="avatar" aria-hidden="true">{r.email.slice(0, 1).toUpperCase()}</span>
-                <span className="recent-text"><bdi>{r.email}</bdi><small>{r.provider === 'google' ? t('viaGoogle') : r.provider === 'microsoft' ? t('viaMicrosoft') : t('viaPassword')}</small></span>
+                <span className="recent-text"><bdi>{r.email.includes('@') ? <>{r.email.slice(0, r.email.indexOf('@') + 1)}<wbr />{r.email.slice(r.email.indexOf('@') + 1)}</> : r.email}</bdi><small>{r.provider === 'google' ? t('viaGoogle') : r.provider === 'microsoft' ? t('viaMicrosoft') : t('viaPassword')}</small></span>
               </button>
               <button type="button" className="recent-x" aria-label={t('forget')} onClick={() => {
                 const n = readRecent().filter((x) => x.email !== r.email);
