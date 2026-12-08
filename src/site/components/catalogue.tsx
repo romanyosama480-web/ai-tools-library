@@ -142,7 +142,10 @@ export function Catalogue({ list, title, sub, nav, initialQuery }: { list: Tool[
         </div>
       </div>
 
-      {out.length === 0 && <p className="cat-empty">{tx('مفيش أداة مطابقة. شيل فلتر أو غيّر كلمة البحث.', 'No matching tool. Remove a filter or change the search word.')}</p>}
+      {out.length === 0 && store.catalogPending && !q.trim() && price === 'All'
+        && <p className="cat-empty" data-testid="catalog-pending">{tx('بنجهّز الأدوات… هتظهر هنا واحدة ورا التانية.', 'Getting the tools ready. They appear here as they arrive.')}</p>}
+      {out.length === 0 && !(store.catalogPending && !q.trim() && price === 'All')
+        && <p className="cat-empty">{tx('مفيش أداة مطابقة. شيل فلتر أو غيّر كلمة البحث.', 'No matching tool. Remove a filter or change the search word.')}</p>}
 
       <ul className={view === 'grid' ? 'tgrid' : 'tgrid is-list'} data-testid="tool-grid">
         {out.slice(0, shown).map((t) => {

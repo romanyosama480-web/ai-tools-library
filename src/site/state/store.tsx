@@ -12,7 +12,7 @@ export type Prefs = { lang?: Lang; view: 'cards' | 'compact'; big: boolean; them
 export type CCat = { key: string; ar: string };
 export type SavedView = { name: string; q: string; cat: string; price: string; arabic: string; plat: string; only: string; sort: string };
 export type Inst = 'yes' | 'wip' | 'no' | 'un';
-export type Store = { ord: Record<string, number[]>; moveTo: (cat: string, list: number[], id: number, pos: number) => void; resetOrd: (cat?: string) => void; sel: number[]; setSel: (a: number[]) => void; toggleSel: (id: number) => void; bulk: (act: string, ids: number[]) => void; inst: Record<string, Inst>; setInst: (id: number, v: Inst) => void; favs: number[]; toggleFav: (id: number) => void; cmp: number[]; toggleCmp: (id: number) => void; clearCmp: () => void; prefs: Prefs; setPrefs: (p: Prefs) => void; msg: string; ready: boolean; custom: Tool[]; hidden: number[]; ccats: CCat[]; hcats: string[]; merged: Tool[]; byId: (id: number) => Tool | undefined; addCustom: (t: Omit<Tool, 'id'>) => void; updateCustom: (id: number, patch: Partial<Tool>) => void; delCustom: (id: number) => void; hideTool: (id: number) => void; restoreTool: (id: number) => void; addCat: (ar: string) => void; delCat: (key: string) => void; hideCat: (key: string) => void; restoreCat: (key: string) => void; setCustomAll: (a: Tool[]) => void; setHiddenAll: (a: number[]) => void; setCcatsAll: (a: CCat[]) => void; setHcatsAll: (a: string[]) => void; tags: Record<number, string[]>; notes: Record<number, string>; addTag: (id: number, tag: string) => void; removeTag: (id: number, tag: string) => void; setNote: (id: number, note: string) => void; setTagsAll: (t: Record<number, string[]>) => void; setNotesAll: (n: Record<number, string>) => void; views: SavedView[]; addView: (v: SavedView) => void; delView: (name: string) => void; setViewsAll: (v: SavedView[]) => void; undoCount: number; undo: () => void };
+export type Store = { ord: Record<string, number[]>; moveTo: (cat: string, list: number[], id: number, pos: number) => void; resetOrd: (cat?: string) => void; sel: number[]; setSel: (a: number[]) => void; toggleSel: (id: number) => void; bulk: (act: string, ids: number[]) => void; inst: Record<string, Inst>; setInst: (id: number, v: Inst) => void; favs: number[]; toggleFav: (id: number) => void; cmp: number[]; toggleCmp: (id: number) => void; clearCmp: () => void; prefs: Prefs; setPrefs: (p: Prefs) => void; msg: string; ready: boolean; catalogPending: boolean; custom: Tool[]; hidden: number[]; ccats: CCat[]; hcats: string[]; merged: Tool[]; byId: (id: number) => Tool | undefined; addCustom: (t: Omit<Tool, 'id'>) => void; updateCustom: (id: number, patch: Partial<Tool>) => void; delCustom: (id: number) => void; hideTool: (id: number) => void; restoreTool: (id: number) => void; addCat: (ar: string) => void; delCat: (key: string) => void; hideCat: (key: string) => void; restoreCat: (key: string) => void; setCustomAll: (a: Tool[]) => void; setHiddenAll: (a: number[]) => void; setCcatsAll: (a: CCat[]) => void; setHcatsAll: (a: string[]) => void; tags: Record<number, string[]>; notes: Record<number, string>; addTag: (id: number, tag: string) => void; removeTag: (id: number, tag: string) => void; setNote: (id: number, note: string) => void; setTagsAll: (t: Record<number, string[]>) => void; setNotesAll: (n: Record<number, string>) => void; views: SavedView[]; addView: (v: SavedView) => void; delView: (name: string) => void; setViewsAll: (v: SavedView[]) => void; undoCount: number; undo: () => void };
 export const Ctx = createContext<Store | null>(null);
 export function Provider({ children }: { children: React.ReactNode }) {
   const [favs, setFavs, s1] = useLocalState<number[]>('ailib.favs.v1', []);
@@ -28,16 +28,23 @@ export function Provider({ children }: { children: React.ReactNode }) {
   const [notes, setNotes, s11] = useLocalState<Record<number, string>>('ailib.notes.v1', {});
   const [views, setViews, s12] = useLocalState<SavedView[]>('ailib.views.v1', []);
   const [sel, setSelR] = useState<number[]>([]);
-  // The catalog is data, not code the gate needs. It arrives as its own chunk once the page is up,
-  // so the sign-in form never waits for the library.
+  // The catalog is data, not code the gate needs. A visitor at the sign-in form has no use for 1181
+  // tools, so nothing is requested for it while the gate is up: that download used to race the gate's
+  // own chunk and slow the form down. It is fetched the moment the gate comes down, and the library
+  // says it is coming instead of showing an empty shelf.
   const [tools, setTools] = useState<Tool[]>([]);
+  const [catalogPending, setCatalogPending] = useState(true);
+  const gateUp = useGateUp();
+  const asked = useRef(false);
   useEffect(() => {
+    if (gateUp || asked.current) return;
+    asked.current = true;
     let live = true;
-    const load = () => { void import('../data/tools').then((m) => { if (live) setTools(m.tools); }).catch(() => undefined); };
-    const idle = (window as any).requestIdleCallback;
-    if (typeof idle === 'function') idle(load, { timeout: 800 }); else setTimeout(load, 0);
+    void import('../data/tools')
+      .then((m) => { if (live) { setTools(m.tools); setCatalogPending(false); } })
+      .catch(() => { if (live) setCatalogPending(false); });
     return () => { live = false; };
-  }, []);
+  }, [gateUp]);
   const catalogById = useMemo(() => Object.fromEntries(tools.map((t) => [t.id, t])) as Record<number, Tool>, [tools]);
   const ready = s1.ready && s2.ready && s3.ready && s4.ready && s5.ready && s6.ready && s7.ready && s8.ready && s9.ready && s10.ready && s11.ready && s12.ready;
   // The visitor's own choice wins; until they make one, the account layer's language decides,
@@ -46,7 +53,6 @@ export function Provider({ children }: { children: React.ReactNode }) {
   const lang = prefs.lang || appLang || 'ar';
   setDataLang(lang);
   // The undo toast is the library's own; the sign-in gate keeps it away.
-  const gateUp = useGateUp();
   const merged = useMemo(() => [...tools, ...custom], [custom, lang]);
   const customById = useMemo(() => Object.fromEntries(custom.map((t) => [t.id, t])) as Record<number, Tool>, [custom]);
   const [undoCount, setUndoCount] = useState(0);
@@ -108,7 +114,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
       setSelR(sel.filter((i) => !ids.includes(i)));
     },
     inst, setInst: (id, v) => { if (ready) setInstR({ ...inst, [id]: v }); },
-    favs, cmp, prefs, ready, msg: [s1.message, s2.message, s3.message, s4.message].filter(Boolean)[0] || '',
+    favs, cmp, prefs, ready, catalogPending, msg: [s1.message, s2.message, s3.message, s4.message].filter(Boolean)[0] || '',
     toggleFav: (id) => { if (ready) setFavs(favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]); },
     toggleCmp: (id) => { if (ready) setCmp(cmp.includes(id) ? cmp.filter((x) => x !== id) : cmp.length >= 4 ? cmp : [...cmp, id]); },
     clearCmp: () => { if (ready) setCmp([]); },
