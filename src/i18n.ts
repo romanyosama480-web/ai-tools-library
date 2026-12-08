@@ -114,6 +114,14 @@ const dict = {
   tryAgain: { ar: 'جرّب تاني', en: 'Try again' },
   tgAlreadyLinked: { ar: 'حساب تيليجرام ده مربوط بحساب تاني بالفعل.', en: 'That Telegram account is already attached to another account.' },
   tgSigningIn: { ar: 'بندخّلك على حسابك...', en: 'Signing you in...' },
+  tgNotConfirmed: {
+    ar: 'الجلسة دي اتستخدمت خلاص. ارجع لتيليجرام واضغط الزرار اللي وصلك تاني.',
+    en: 'This session has already been used. Go back to Telegram and tap the button it sent you again.',
+  },
+  tgInAppLine: {
+    ar: 'إنت فاتح الصفحة دي من جوه تيليجرام. انسخ الرابط اللي تحت وافتحه في متصفح الموبايل العادي، وهتدخل هناك.',
+    en: 'You opened this page inside Telegram. Copy the link below and open it in your normal phone browser; the sign-in finishes there.',
+  },
   tgNoKey: {
     ar: 'تم التأكيد. الدخول التلقائي بيتشغّل أول ما مفتاح الخادم يتضاف.',
     en: 'Confirmed. Automatic sign-in switches on once the server key is added.',

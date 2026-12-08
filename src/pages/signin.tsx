@@ -76,6 +76,10 @@ export function SignInPage() {
   const [tgErr, setTgErr] = useState('');
   const [tgBusy, setTgBusy] = useState(false);
   const [tgNoKey, setTgNoKey] = useState(false);
+  // Telegram opens links in its own browser, where the account storage can be blocked. Saying so,
+  // with the link to copy, is kinder than a sign-in that silently does nothing.
+  const [tgInApp, setTgInApp] = useState(false);
+  const [tgShareUrl, setTgShareUrl] = useState('');
   const [msNote, setMsNote] = useState(false);
 
   const resetTg = () => {
@@ -132,9 +136,13 @@ export function SignInPage() {
             t(
               lj.error === 'already_linked'
                 ? 'tgAlreadyLinked'
-                : lj.error === 'expired' || lj.error === 'not_verified'
-                  ? 'phoneExpired'
-                  : 'phoneUnavailable',
+                : lj.error === 'not_configured'
+                  ? 'tgNoKey'
+                  : lj.error === 'expired'
+                    ? 'phoneExpired'
+                    : lj.error === 'not_verified'
+                      ? 'tgNotConfirmed'
+                      : 'phoneUnavailable',
             ),
           );
           setTgStage('expired');
@@ -157,7 +165,17 @@ export function SignInPage() {
           setTgStage('done');
           return;
         }
-        setTgErr(j.error === 'not_verified' ? t('phoneExpired') : t('phoneUnavailable'));
+        setTgErr(
+          t(
+            j.error === 'not_verified'
+              ? 'tgNotConfirmed'
+              : j.error === 'expired'
+                ? 'phoneExpired'
+                : j.error === 'bad_token'
+                  ? 'phoneExpired'
+                  : 'phoneUnavailable',
+          ),
+        );
         setTgStage(j.error === 'not_verified' || j.error === 'expired' ? 'expired' : 'done');
         return;
       }
@@ -248,6 +266,12 @@ export function SignInPage() {
     setTgErr('');
     setTgNote('');
     setTgStage('waiting');
+    try {
+      setTgInApp(/Telegram/i.test(navigator.userAgent));
+      setTgShareUrl(`${window.location.origin}/?tg=${token}`);
+    } catch {
+      /* no navigator: nothing to detect */
+    }
     void checkTg(token).catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -471,6 +495,12 @@ export function SignInPage() {
           {/* Both panels keep only the instruction and the way into Telegram, by the owner's
               word: the page polls and finishes by itself, so the helper lines and the "I am back"
               button are gone from both. */}
+          {tgInApp && (
+            <>
+              <p className="hint" data-testid="tg-inapp">{t('tgInAppLine')}</p>
+              <p className="hint" dir="ltr"><bdi>{tgShareUrl}</bdi></p>
+            </>
+          )}
           {tgNote && <Notice tone="plain">{tgNote}</Notice>}
           <button type="button" className="linkish" onClick={resetTg}>{t('phoneCancel')}</button>
         </>

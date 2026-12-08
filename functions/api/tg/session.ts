@@ -131,8 +131,13 @@ export const onRequestPost = async (context: any) => {
   let claims: Record<string, unknown> = {};
   let shown = '';
 
+  // A session can be asked for a token twice: the tab that opened the door is polling while the
+  // tab the bot's button opened is finishing, and both belong to the same person. A session that
+  // already minted for this same Telegram id mints again for the same uid instead of refusing.
+  const minted = session.status === 'minted';
+
   if (session.mode === 'identity') {
-    if (session.status !== 'identity_confirmed' || !session.tgUserId) {
+    if ((session.status !== 'identity_confirmed' && !minted) || !session.tgUserId) {
       return json({ ok: false, error: 'not_verified' }, 403);
     }
     const tgId = String(session.tgUserId).replace(/[^0-9]/g, '');
@@ -151,7 +156,7 @@ export const onRequestPost = async (context: any) => {
     claims = { telegram_id: tgId, telegram_verified: true };
     shown = session.tgUsername ? `@${session.tgUsername}` : tgId;
   } else {
-    if (session.status !== 'verified' || session.phoneVerifiedBy !== 'telegram' || !session.phone) {
+    if ((session.status !== 'verified' && !minted) || session.phoneVerifiedBy !== 'telegram' || !session.phone) {
       return json({ ok: false, error: 'not_verified' }, 403);
     }
     const digits = String(session.phone).replace(/[^0-9]/g, '');

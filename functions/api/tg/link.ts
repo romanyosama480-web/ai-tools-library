@@ -88,7 +88,9 @@ export const onRequestPost = async (context: any) => {
 
   const session = await readSession(env, token).catch(() => null);
   if (!session) return json({ ok: false, error: 'expired' }, 400);
-  if (session.mode !== 'identity' || session.status !== 'identity_confirmed' || !session.tgUserId) {
+  // Attaching the same identity twice is the same outcome, not an error: the card and the bot's
+  // button can both finish the same session.
+  if (session.mode !== 'identity' || (session.status !== 'identity_confirmed' && session.status !== 'linked') || !session.tgUserId) {
     return json({ ok: false, error: 'not_verified' }, 403);
   }
   const tgId = String(session.tgUserId).replace(/[^0-9]/g, '');
