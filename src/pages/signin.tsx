@@ -588,6 +588,7 @@ export function SignInPage() {
           type="button"
           className="oauth-btn"
           aria-describedby="ms-link-note"
+          aria-label={`${t('gateMsRow')} - ${t('msSoon')}`}
           aria-expanded={msNote}
           onClick={() => setMsNote((v) => !v)}
           data-testid="opt-microsoft-link"

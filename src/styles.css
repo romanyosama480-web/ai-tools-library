@@ -234,3 +234,6 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
   opacity: 0.72;
   text-align: start;
 }
+
+/* The badge sits beside the row's own words, never glued to them for a screen reader. */
+.gate-soon { margin-inline-start: 6px; font-size: 0.78rem; font-weight: 600; opacity: 0.8; }

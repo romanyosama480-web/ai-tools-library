@@ -174,7 +174,7 @@ const dict = {
   gateErrPwShort: { ar: 'كلمة المرور قصيرة. لازم ٨ حروف على الأقل.', en: 'That password is too short. It needs at least 8 characters.' },
   gateErrPwMismatch: { ar: 'الكلمتين مش زي بعض. اكتبهم تاني.', en: 'The two passwords do not match. Type them again.' },
   gateErrTooMany: { ar: 'جرّبت كتير. استنى شوية وجرّب تاني.', en: 'Too many attempts. Wait a moment and try again.' },
-  gateOldGoogleTitle: { ar: 'عندك حساب قديم بجوجل؟', en: 'Have an older Google account?' },
+  gateOldGoogleTitle: { ar: 'طرق تانية للدخول', en: 'Other ways to sign in' },
   gateOldGoogleBtn: { ar: 'ادخل بجوجل', en: 'Sign in with Google' },
   gateGoogleRow: { ar: 'الدخول بجوجل', en: 'Sign in with Google' },
   gateMsRow: { ar: 'الدخول بمايكروسوفت', en: 'Sign in with Microsoft' },
