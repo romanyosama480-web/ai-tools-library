@@ -791,3 +791,27 @@ Three false alarms came from the harness, not the page, and each is now handled 
 3. a control shipped at its maximum (`toast-opacity` at 100) cannot go up either - 1 looked dead.
 The harness now measures on the library page, moves each control whichever way it can, and steps
 it back before using its Default button.
+
+## Item 4, batch 3 - the ready-made groups (proven; one small real defect found)
+
+`tests/theme-groups.mjs`, same harness. 17 ready-made groups: the three ready-made presets
+(navy, warm, ink) and every area's sets - site (navy, warm, ink), brand (forest, navy, oxblood,
+ink), surfaces (ivory, sand, slate, warm), status (standard, soft, deep).
+
+Every one repaints the library: `proven: 17, dead: 0`. The first run called eight of them dead,
+which was the harness again - the panel keeps one area open at a time, so after the first set in
+an area the later ones were not on the page. The harness now re-selects the area before each
+press.
+
+### The defect this batch found
+After a site group is applied, its Default does not put two tokens back where they shipped:
+`--pf-undo-fg` stays at `#3A2A1C` instead of `#3B2A1F`, and `--pf-tact-edge` at `#E2D0B8` instead
+of `#E2CE9C`. Those two - and the toast's other free-hex tokens - ship as exact hex values, but
+the site presets write them as a family+shade pair (brown 900 / brown 200), so the shade wins and
+Default restores the shade, not the hex. The visible effect is a hair's difference in the toast's
+text and the card buttons' edge after anyone uses a site preset and then resets.
+
+Next: decide whether the site presets should touch the toast and card-button tokens at all (they
+are the owner's own picks, not part of the site palette), or whether the preset should carry the
+free hex for them. Then fix, prove with this same test (it already reports "did not return"), and
+ship with before/after.
