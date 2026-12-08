@@ -99,12 +99,13 @@ const diff = (a, b) => {
   return out;
 };
 await toAdmin();
-const SLICE = Number(process.argv[2] || 0);       // 0 = the first half, 1 = the second
+// the run takes about five seconds per slider, so it is driven a range at a time
+const START = Number(process.argv[2] || 0);
+const COUNT = Number(process.argv[3] || 999);
 const all = await page.evaluate(() => [...document.querySelectorAll('[data-testid]')]
   .filter((el) => el.getAttribute('role') === 'slider')
   .map((el) => el.getAttribute('data-testid')));
-const half = Math.ceil(all.length / 2);
-const sliders = SLICE === 0 ? all.slice(0, half) : all.slice(half);
+const sliders = all.slice(START, START + COUNT);
 console.log(`the section carries ${sliders.length} sliders: ${sliders.join(', ')}`);
 
 await home();
@@ -122,7 +123,22 @@ for (const id of sliders) {
     return document.activeElement === el;
   }, id);
   if (!focused) { dead.push({ id, why: 'could not take focus' }); continue; }
-  for (let i = 0; i < 6; i += 1) await page.keyboard.press('ArrowRight');
+  // In Arabic the slider is RTL, so ArrowRight lowers the value and ArrowLeft raises it. A
+  // control already at its minimum looks dead if you only ever press ArrowRight - which is
+  // exactly the false alarm this run produced before the direction was taken into account.
+  const keys = await page.evaluate((tid) => {
+    const el = document.querySelector(`[data-testid="${tid}"]`);
+    if (!el) return { up: 'ArrowRight', down: 'ArrowLeft' };
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const up = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const down = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const now = Number(el.getAttribute('aria-valuenow'));
+    const max = Number(el.getAttribute('aria-valuemax'));
+    // a control shipped at its maximum cannot go up either, so move it the other way
+    return now >= max ? { up: down, down: up } : { up, down };
+  }, id);
+  const { up, down } = keys;
+  for (let i = 0; i < 6; i += 1) await page.keyboard.press(up);
   await wait(200);
   await home();
   const moved = diff(baseline, await snap());
@@ -137,7 +153,7 @@ for (const id of sliders) {
     const el = document.querySelector(`[data-testid="${tid}"]`);
     if (el) el.focus();
   }, id);
-  for (let i = 0; i < 6; i += 1) await page.keyboard.press('ArrowLeft');
+  for (let i = 0; i < 6; i += 1) await page.keyboard.press(down);
   await wait(150);
   const reset = await page.evaluate((tid) => {
     const b = document.querySelector(`[data-testid="${tid}-reset"]`);

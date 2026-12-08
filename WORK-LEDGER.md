@@ -780,10 +780,14 @@ on the library, not on the admin page they live on), comparing the document's cu
 the theme's own attributes and the computed style of a card, its buttons, the view switch, the
 app bar, main and a text field against a baseline taken at the start.
 
-- slice 1 (23 sliders): `THEME-SHAPE-PASS` - 23 of 23 move the page, 0 dead, and every one
-  returns to its default.
-- slice 0 (24 sliders): all 24 moved something real. The "did not return" list from that run was
-  my harness's fault, not the page's: `shape-radius` has no Default button, so stepping it left
-  the radius changed for every later comparison. The harness now steps each slider back before
-  using its Default button. Slice 0 needs one clean re-run under the fixed harness (it takes
-  about 110s, which is why it did not finish inside the last call).
+Final state, four ranges of the fixed harness (`node tests/theme-shape.mjs <start> <count>`):
+0-12 `12 of 12`, 12-24 `12 of 12`, 24-36 `12 of 12`, 36-47 `11 of 11`. All 47 sliders move the
+page and return to their default. No dead slider in the section.
+
+Three false alarms came from the harness, not the page, and each is now handled in the test:
+1. measuring the admin page for controls that act on the library - 12 looked dead;
+2. pressing ArrowRight only: in Arabic the slider is RTL, so ArrowRight lowers the value and a
+   control at its minimum looked dead - 5 looked dead;
+3. a control shipped at its maximum (`toast-opacity` at 100) cannot go up either - 1 looked dead.
+The harness now measures on the library page, moves each control whichever way it can, and steps
+it back before using its Default button.
