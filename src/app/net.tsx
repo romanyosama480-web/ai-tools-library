@@ -222,6 +222,13 @@ export async function netFetch(input: string, init: RequestInit = {}, opts: Fetc
       return res;
     } catch (e) {
       clearTimeout(timer);
+      // A verdict the request already produced keeps its own meaning. The catch below exists to
+      // classify a transport failure; re-classifying a 429 thrown just above would tell the
+      // visitor their connection broke when the server simply said "too many, wait".
+      if (e instanceof NetError) {
+        reportRequest(false, Date.now() - started, e.kind);
+        throw e;
+      }
       const err = e as { name?: string } | null;
       const kind: NetErrorKind =
         err && err.name === 'AbortError'
