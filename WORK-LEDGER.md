@@ -935,3 +935,19 @@ Emulator runs, signed in as the emulator owner.
 Harness correction, mine not the site's: the first theme-combo run failed with "no undo pill after two changes". The undo pill belongs to the site app; the theme editor is the admin app and does not carry it. I split the undo check out to `tests/undo-site.mjs` rather than relabel the assertion.
 
 Production boot, closing the earlier observation: `tests/live-boot.mjs` against the real domain measured the login gate ready in 1120ms at the root and 803ms at `#/explore`, on the r94 bundle. The ~2.8s figure was the local preview server, not production.
+
+## Dark mode, first measurement (2026-12-08 02:50)
+
+`tests/dark-cards.mjs <origin>` with `prefers-color-scheme: dark` on the gate-off build.
+
+Card action button at rest: label rgb(59, 42, 31) on rgb(246, 236, 211), contrast 4.33:1; the button sits 1.07:1 from the card behind it, so only its edge separates it from the surface. Pressed: label rgb(246, 236, 211) on rgb(59, 42, 31), contrast 4.33:1, and 4.65:1 against the card.
+
+Not called a defect yet: the light-mode comparison has not been run, and 1.07:1 against the card may simply be the design in both modes. Next pass measures light and dark side by side.
+
+## The Default-restores-everything question, diagnosis so far (2026-12-08 02:50)
+
+Owner's answer via main: a preset repaints everything including the toast and card-button colours, so the defect is that Default does not return two tokens a preset changed.
+
+What the code says: `colorOf` in `src/theme/engine.ts` already prefers an explicit `spec.hex` over family+shade, and the two tokens do carry the shipped hex in `DEFAULT_TOKENS` (`undoFg` '#3B2A1F', `tactEdge` '#E2CE9C'). `Reset to default` calls `update(DEFAULT_THEME)`. So the shipped default should already come back, which means the stale shade arrives from another layer that Default does not clear (a group or site override written by the preset) rather than from the default table.
+
+Next: read every token's value before a preset, after the preset, and after preset-then-Default, and diff the three lists. That names the layer that keeps the stale value before anything is changed.
