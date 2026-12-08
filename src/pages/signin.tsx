@@ -593,7 +593,7 @@ export function SignInPage() {
             is never mistaken for the way in for an address and a site password. */}
         <p className="gate-section">{t('gateOldGoogleTitle')}</p>
         <button type="button" className="oauth-btn" disabled={busy} onClick={() => run(() => auth.signInGoogle())} data-testid="opt-google-link">
-          <GoogleIcon /> <span>{t('gateGoogleRow')}</span>
+          <span className="oauth-main"><GoogleIcon /> <span>{t('gateGoogleRow')}</span></span>
         </button>
         {/* The Microsoft door: visible with its state written beside it, and its badge contained
             inside the row at every width. */}
@@ -606,7 +606,7 @@ export function SignInPage() {
           onClick={() => setMsNote((v) => !v)}
           data-testid="opt-microsoft-link"
         >
-          <MicrosoftIcon /> <span>{t('gateMsRow')}</span>
+          <span className="oauth-main"><MicrosoftIcon /> <span>{t('gateMsRow')}</span></span>
           <span className="gate-soon" data-testid="ms-link-soon">{t('msSoon')}</span>
         </button>
         {msNote && <p className="gate-wait" id="ms-link-note" data-testid="ms-note-detail">{t('msPendingDetail')}</p>}
@@ -619,7 +619,7 @@ export function SignInPage() {
           onClick={() => { if (phoneDoorOpen) resetTg(); else void startTg('phone'); }}
           data-testid="phone-option"
         >
-          <PhoneIcon /> <span>{t('optPhoneTelegram')}</span>
+          <span className="oauth-main"><PhoneIcon /> <span>{t('optPhoneTelegram')}</span></span>
         </button>
         {phoneDoorOpen && tgPanel}
         <button
@@ -630,7 +630,7 @@ export function SignInPage() {
           onClick={() => { if (tgDoorOpen) resetTg(); else void startTg('identity'); }}
           data-testid="tg-option"
         >
-          <TelegramIcon /> <span>{t('tgIdentityOption')}</span>
+          <span className="oauth-main"><TelegramIcon /> <span>{t('tgIdentityOption')}</span></span>
         </button>
         {tgDoorOpen && tgPanel}
       </div>

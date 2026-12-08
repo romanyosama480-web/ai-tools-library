@@ -253,3 +253,9 @@ html[data-eai-density="compact"] .lib-main .file-group { margin-block: 0.6rem; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* The icon and its label are one item: a row may put the badge on its own line, but the icon
+   never separates from the words it belongs to. */
+.oauth-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
+.oauth-main > span { min-width: 0; }
+.oauth-main svg { flex: none; }
