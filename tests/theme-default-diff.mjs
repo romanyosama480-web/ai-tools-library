@@ -10,7 +10,7 @@ import admin from 'firebase-admin';
 
 const OWNER_EMAIL = 'owner@example.com';
 const PASSWORD = 'Passw0rd!123';
-const PORT = 4178;
+const PORT = 4179;
 process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9399';
 admin.initializeApp({ projectId: 'eai-app' });
 const ROOT = new URL('../dist-emu/', import.meta.url).pathname;
@@ -64,45 +64,106 @@ const toAdmin = async () => {
   await wait(250);
 };
 
-await toAdmin();
 
-const vars = () => page.evaluate(() => {
-  const out = {};
+
+// The controls act on the library, not on the admin page they live on, so every measurement is
+// taken on the home page: the document's custom properties, the theme's own attributes, and the
+// computed style of the things people actually look at.
+const home = async () => {
+  await page.evaluate(() => { location.hash = '#/explore'; });
+  await page.waitForSelector('.tact, .tcard, main', { timeout: 30000 });
+  await wait(900);
+};
+const snap = () => page.evaluate(() => {
+  const vars = {};
   const cs = getComputedStyle(document.documentElement);
-  for (const name of Array.from(cs)) if (name.startsWith('--t-') || name.startsWith('--pf-')) out[name] = cs.getPropertyValue(name).trim();
-  return out;
+  for (const name of Array.from(cs)) if (name.startsWith('--')) vars[name] = cs.getPropertyValue(name).trim();
+  const attrs = {};
+  for (const el of [document.documentElement, document.body]) {
+    for (const a of Array.from(el.attributes)) if (a.name.startsWith('data-')) attrs[`${el.tagName}.${a.name}`] = a.value;
+  }
+  const styles = {};
+  for (const sel of ['.tcard', '.tact', '.trow', '.cat-view button', '.appbar', 'main', 'input[type=text]']) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    const c = getComputedStyle(el);
+    styles[sel] = [c.borderTopLeftRadius, c.borderTopWidth, c.boxShadow, c.fontSize, c.opacity, c.padding, c.margin, c.gap].join('|');
+  }
+  return { vars, attrs, styles };
 });
-const themeJson = () => page.evaluate(() => {
-  const out = {};
-  for (const k of Object.keys(localStorage)) if (/theme/i.test(k)) out[k] = localStorage.getItem(k);
+const diff = (a, b) => {
+  const out = [];
+  for (const k of Object.keys(b.vars)) if (a.vars[k] !== b.vars[k]) out.push(`${k}: ${a.vars[k]} -> ${b.vars[k]}`);
+  for (const k of Object.keys(b.attrs)) if (a.attrs[k] !== b.attrs[k]) out.push(`${k}: ${a.attrs[k]} -> ${b.attrs[k]}`);
+  for (const k of Object.keys(b.styles)) if (a.styles[k] !== b.styles[k]) out.push(`${k}: ${a.styles[k]} -> ${b.styles[k]}`);
   return out;
+};
+
+// The ready-made groups: every one must repaint the library, and Default must put it back.
+const snapGroups = () => page.evaluate(() => {
+  const vars = {};
+  const cs = getComputedStyle(document.documentElement);
+  for (const name of Array.from(cs)) if (name.startsWith('--')) vars[name] = cs.getPropertyValue(name).trim();
+  const styles = {};
+  for (const sel of ['.tcard', '.tact', '.cat-view button', '.appbar', 'main', '.tcard-price']) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    const c = getComputedStyle(el);
+    styles[sel] = [c.backgroundColor, c.color, c.borderTopColor, c.borderTopLeftRadius, c.fontSize, c.boxShadow].join('|');
+  }
+  return { vars, styles };
 });
+const diffGroups = (a, b) => {
+  const out = [];
+  for (const k of Object.keys(b.vars)) if (a.vars[k] !== b.vars[k]) out.push(`${k}: ${a.vars[k]} -> ${b.vars[k]}`);
+  for (const k of Object.keys(b.styles)) if (a.styles[k] !== b.styles[k]) out.push(`${k}: ${a.styles[k]} -> ${b.styles[k]}`);
+  return out;
+};
 
-const a = await vars();
-const areas = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="group-area-"]')].map((e) => e.getAttribute('data-testid').replace('group-area-', '')));
-console.log(`group areas: ${JSON.stringify(areas)}`);
-await page.evaluate((a) => { const b = document.querySelector(`[data-testid="group-area-${a}"]`); if (b) b.click(); }, areas[0]);
-await wait(400);
-const presets = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="preset-"]')].map((e) => e.getAttribute('data-testid')));
-console.log(`presets in ${areas[0]}: ${presets.length}`);
-await page.evaluate((id) => { const b = document.querySelector(`[data-testid="${id}"]`); if (b) b.click(); }, presets[0]);
-await wait(700);
-const b = await vars();
-const themeAfterPreset = await themeJson();
-await page.evaluate(() => { const btn = [...document.querySelectorAll('button')].find((x) => /رجّع الافتراضي|Reset to default/.test(x.textContent)); if (btn) btn.click(); });
-await wait(800);
-const c = await vars();
+// Three lists: shipped, after a ready-made group, and after that group then Default.
+// The first and third must be identical, token for token.
+await toAdmin();
+const areas = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="group-area-"]')].map((el) => el.getAttribute('data-testid').replace('group-area-', '')));
+const sitePresets = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="preset-"]')].map((el) => el.getAttribute('data-testid')));
+await home();
+const shipped = await snapGroups();
 
-const diff = Object.keys(a).filter((k) => a[k] !== c[k]);
-console.log(`tokens differing between the shipped state and preset-then-Default: ${diff.length}`);
-for (const k of diff.slice(0, 12)) console.log(`  ${k}: shipped ${a[k]} -> after Default ${c[k]}`);
-const changedByPreset = Object.keys(a).filter((k) => a[k] !== b[k]);
-console.log(`the preset moved ${changedByPreset.length} properties`);
-console.log('theme keys in storage after the preset: ' + JSON.stringify(Object.keys(themeAfterPreset)));
-const sample = Object.values(themeAfterPreset)[0] || '';
-console.log('theme json starts: ' + sample.slice(0, 300));
+const rows = [];
+const check = async (applyId, restoreId, area, label) => {
+  await toAdmin();
+  if (area) { await page.evaluate((a) => { const b = document.querySelector(`[data-testid="group-area-${a}"]`); if (b) b.click(); }, area); await wait(200); }
+  const applied = await page.evaluate((id) => { const b = document.querySelector(`[data-testid="${id}"]`); if (!b) return false; b.click(); return true; }, applyId);
+  if (!applied) return;
+  await wait(350);
+  await home();
+  const afterPreset = await snapGroups();
+  const moved = diffGroups(shipped, afterPreset);
+  await toAdmin();
+  const restored = await page.evaluate((id) => { const b = document.querySelector(`[data-testid="${id}"]`); if (!b) return false; b.click(); return true; }, restoreId);
+  if (!restored) return;
+  await wait(350);
+  await home();
+  const afterDefault = await snapGroups();
+  const left = diffGroups(shipped, afterDefault);
+  const selected = await page.evaluate(() => [...document.querySelectorAll('[aria-pressed="true"][data-testid], .is-on[data-testid], [aria-selected="true"][data-testid]')].map((e) => e.getAttribute('data-testid')));
+  rows.push({ label, applyId, moved: moved.length, left });
+  console.log(`${label}: moved ${moved.length}, Default left ${left.length}${left.length ? ' -> ' + left.slice(0, 3).join(' ; ') : ''}${left.length ? ' | still marked: ' + JSON.stringify(selected) : ''}`);
+};
 
-console.log(diff.length ? 'DEFAULT-DIFF-FAIL ' + JSON.stringify(diff) : 'DEFAULT-DIFF-PASS every property came back');
+for (const id of sitePresets.filter((p) => p !== 'preset-default')) await check(id, 'preset-default', null, `preset ${id}`);
+for (const area of areas) {
+  await toAdmin();
+  await page.evaluate((a) => { const b = document.querySelector(`[data-testid="group-area-${a}"]`); if (b) b.click(); }, area);
+  await wait(250);
+  const sets = await page.evaluate((a) => [...document.querySelectorAll(`[data-testid^="set-${a}-"]`)].map((el) => el.getAttribute('data-testid')), area);
+  for (const id of sets) if (!/-default$/.test(id)) await check(id, `set-${area}-default`, area, `group ${id}`);
+}
+
+const failing = rows.filter((r) => r.left.length);
+console.log(`\nchecked ${rows.length} controls; ${failing.length} left something behind`);
+if (failing.length) console.log('left behind: ' + JSON.stringify(failing.map((f) => ({ label: f.label, left: f.left })), null, 1));
+ok(failing.length === 0, `${failing.length} controls did not return every token on Default: ${failing.map((f) => f.label).join(', ')}`);
+console.log(problems.length ? 'DEFAULT-DIFF-FAIL' : 'DEFAULT-DIFF-PASS every control returned every token on Default');
 await browser.close();
 server.close();
-process.exit(0);
+process.exit(problems.length ? 1 : 0);

@@ -181,6 +181,13 @@ export function ThemeEditor() {
     const tokens = { ...theme.tokens };
     set.pick.forEach(([key, family, shade]) => {
       if (!SCALES[family]?.[shade]) return;
+      const shipped = DEFAULT_TOKENS[key];
+      // A group that asks for the shipped shade means the shipped colour, exact hex included.
+      // Writing the scale value instead would land one shade away from what the site ships.
+      if (shipped && shipped.family === family && shipped.shade === shade) {
+        tokens[key] = { ...shipped };
+        return;
+      }
       tokens[key] = { ...tokens[key], family, shade, hex: undefined, followInk: false };
     });
     update({ ...theme, tokens });

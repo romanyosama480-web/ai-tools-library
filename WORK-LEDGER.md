@@ -955,3 +955,47 @@ Next: read every token's value before a preset, after the preset, and after pres
 ### Follow-up on the diff attempt (02:51)
 
 Second attempt, this time on the group tabs (`group-area-site` then its four presets): still "the preset moved 0 properties", so nothing was applied and the "0 differences after Default" line proves nothing. `tests/theme-groups.mjs` from batch 3 did apply groups and did catch the defect, so the next pass copies its exact interaction rather than guessing at it. No code changed.
+
+## r95: Default restores every token a preset touched (2026-12-08 03:25)
+
+Owner's answer via main: a preset repaints everything, toast and card-button colours included, so the defect is Default not returning what a preset changed.
+
+Cause, named by the three-list diff: two layers lost the exact hex.
+- `preset()` in src/theme/engine.ts did `delete base.hex` for EVERY token, so a preset wrote family+shade even for the tokens the site ships as an exact hex.
+- `applyGroup` in src/pages/theme-editor.tsx wrote `{family, shade, hex: undefined}` for every token in a group, so the group's own "Default" landed one shade off for the six toast and card-button tokens.
+
+Fixes: `preset()` keeps the shipped spec for tokens the preset does not name and drops the hex only where it sets a shade; `applyGroup` restores the shipped spec (hex included) when the group asks for the shipped family and shade.
+
+Proof, `tests/theme-default-diff.mjs` (emulator, signed in): shipped list, list after the control, list after the control then Default.
+
+| control | moved | left behind after Default |
+| --- | --- | --- |
+| preset-navy | 16 | 0 |
+| preset-warm | 36 | 0 |
+| preset-ink | 16 | 0 |
+| set-site-navy | 16 | 0 |
+| set-site-warm | 36 | 0 |
+| set-site-ink | 16 | 0 |
+
+Before the fix the three `set-site-*` groups left six properties behind every time: `--pf-undo-bg`, `--pf-undo-fg`, `--pf-undo-edge`, `--pf-tact-bg`, `--pf-tact-fg`, `--pf-tact-edge` (shipped #F6ECD3/#3B2A1F/#E2CE9C, restored #EFE4D4/#3A2A1C/#E2D0B8).
+
+`tests/theme-groups.mjs` now passes outright: 17 ready-made groups, 0 dead, 0 did not return. The groups also move 16/36/16 properties now instead of 22/42/22, because they no longer rewrite the six toast and card-button tokens with a near shade of a colour they never named.
+
+Deployed: `index-BYwzgIwZ.js`, sw `1ae133cb254d`, deployment `6d8544ed`, served on the first check. Rollback `52e41adc` (r94).
+
+Preset then undo: the admin editor carries no undo control of its own (`grep undo` in src/pages finds only the toast's own settings). The site's undo pill covers the library's state (list, compare, prefs), not the owner's theme, and `tests/preset-undo.mjs` shows a site undo leaving the theme tokens untouched and the group still applied. The only "undo" for a preset is the Default group, which now returns everything.
+
+## Dark mode: a real defect, cause not yet isolated (2026-12-08 03:29)
+
+`tests/light-dark.mjs` and `tests/probe-dark.mjs` on the gate-off build with `prefers-color-scheme` forced.
+
+| | light | dark |
+| --- | --- | --- |
+| page | white | dark |
+| card surface | rgb(255,255,255) | rgb(255,255,255) |
+| card name ink | rgb(23,58,40), 4.32:1 on the card | rgb(127,176,138), 1.52:1 on the card |
+| card button | rgb(246,236,211) | rgb(246,236,211) |
+
+The tokens flip correctly: in dark mode `--t-surface` is #1d1815, `--t-text` #ece5de, `--t-brand` #7fb08a, read on the card itself. The card still paints white, so the name and description sit at 1.52:1. Captures: /downloads/card-light.png and /downloads/card-dark.png.
+
+Not yet named: the built CSS carries exactly one `.tcard` rule, `background: var(--t-surface)`, and a scan of matching rules found none that paints it white, so the winning declaration is coming from somewhere the scan did not reach (possibly an adopted stylesheet). No change made.

@@ -410,9 +410,12 @@ const preset = (over: Partial<Record<TokenKey, [Family, Shade]>>): Record<TokenK
   Object.keys(DEFAULT_TOKENS).reduce((acc, k) => {
     const key = k as TokenKey;
     const base = { ...DEFAULT_TOKENS[key] };
-    delete base.hex;
     const o = over[key];
-    acc[key] = o ? { ...base, family: o[0], shade: o[1], followInk: base.followInk && o[0] === 'black' && o[1] === '900' } : base;
+    // A token the preset does not touch keeps its shipped colour, including the exact hex a
+    // few of them ship with. Only an overridden token drops the hex, so the chosen shade wins.
+    if (!o) { acc[key] = base; return acc; }
+    delete base.hex;
+    acc[key] = { ...base, family: o[0], shade: o[1], followInk: base.followInk && o[0] === 'black' && o[1] === '900' };
     return acc;
   }, {} as Record<TokenKey, TokenSpec>);
 
