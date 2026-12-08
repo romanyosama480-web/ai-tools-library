@@ -18,13 +18,19 @@ import { Avatar, authErrorKey, initials, readRecent, RECENT_KEY, rememberAccount
 // The linking door, for a person who is already signed in: Telegram gets attached to the
 // account in front of them. It reuses the same server session the sign-in door uses, then
 // hands the session to /api/tg/link with this account's own ID token.
+import { clearPendingTg, readPendingTg, savePendingTg } from './tgPending';
+
 export function LinkTelegramCard() {
   const { t, lang } = useStore();
-  const [stage, setStage] = useState<'idle' | 'waiting' | 'done' | 'expired'>('idle');
-  const [link, setLink] = useState('');
-  const [token, setToken] = useState('');
+  // The same device-held session as the gate: the tab that comes back from Telegram resumes the
+  // session it opened instead of offering to start another one.
+  const [pending] = useState(() => readPendingTg());
+  const [stage, setStage] = useState<'idle' | 'waiting' | 'done' | 'expired'>(pending ? 'waiting' : 'idle');
+  const [link, setLink] = useState(pending ? pending.link : '');
+  const [token, setToken] = useState(pending ? pending.token : '');
   const [shown, setShown] = useState('');
   const [err, setErr] = useState('');
+  const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
 
   const start = async () => {
@@ -40,7 +46,9 @@ export function LinkTelegramCard() {
       if (!r.ok || !j.ok || !j.token || !j.link) throw new Error('start_failed');
       setToken(j.token);
       setLink(j.link);
+      setNote('');
       setStage('waiting');
+      savePendingTg({ token: j.token, mode: 'identity', link: j.link, at: Date.now() });
     } catch (e) {
       setErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
     } finally {
@@ -60,6 +68,7 @@ export function LinkTelegramCard() {
         });
         const j = (await r.json().catch(() => ({}))) as { ok?: boolean; linked?: boolean; telegram?: { shown?: string } };
         if (stop || !j?.ok || !j.linked) return;
+        clearPendingTg();
         setShown(j.telegram?.shown || '');
         setStage('done');
       } catch {
@@ -82,10 +91,12 @@ export function LinkTelegramCard() {
       });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; telegram?: { shown?: string } };
       if (!r.ok || !j.ok) {
+        clearPendingTg();
         setErr(t(j.error === 'already_linked' ? 'tgAlreadyLinked' : j.error === 'expired' ? 'phoneExpired' : 'phoneUnavailable'));
         setStage('expired');
         return;
       }
+      clearPendingTg();
       setShown(j.telegram?.shown || '');
       setStage('done');
     } catch {
@@ -108,6 +119,7 @@ export function LinkTelegramCard() {
           return;
         }
         if (j.status === 'expired' || j.status === 'linked' || j.status === 'minted') {
+          clearPendingTg();
           setStage('expired');
           return;
         }
@@ -123,6 +135,31 @@ export function LinkTelegramCard() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, token]);
+
+  // The button a returning visitor presses: one read, and the link finishes at once.
+  const resume = async () => {
+    setErr('');
+    setNote('');
+    setBusy(true);
+    try {
+      const r = await netFetch(`/api/tg/status?token=${token}`);
+      const j = (await r.json().catch(() => ({}))) as { status?: string };
+      if (j.status === 'identity_confirmed') {
+        await finish(token);
+        return;
+      }
+      if (j.status === 'expired' || j.status === 'linked' || j.status === 'minted') {
+        clearPendingTg();
+        setStage('expired');
+        return;
+      }
+      setNote(t('tgStillWaiting'));
+    } catch (e) {
+      setErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   if (!appConfig.features.tgLink) return null;
 
@@ -145,6 +182,9 @@ export function LinkTelegramCard() {
             <TelegramIcon /> <span>{t('openTelegram')}</span>
           </a>
           <p className="hint">{t('tgIdentityWaitHint')}</p>
+          <p className="hint">{t('tgResumeHint')}</p>
+          <Btn onClick={resume} disabled={busy} data-testid="tg-link-resume">{t('tgResumeBtn')}</Btn>
+          {note && <Notice tone="plain">{note}</Notice>}
         </>
       )}
       {stage === 'done' && (

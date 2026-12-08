@@ -8,6 +8,7 @@ import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '..
 import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net';
 
 import { AccountPanel, LinkTelegramCard } from './account-panel';
+import { clearPendingTg, readPendingTg, savePendingTg } from './tgPending';
 import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount, noteVerifyMail } from './accountShared';
 
 // The provider domains each door speaks for, so a switch can drop the address the other door left.
@@ -50,10 +51,14 @@ export function SignInPage() {
 
   // Two Telegram doors share one state machine: a confirmed number (the fifth option) and a
   // confirmed Telegram account (the sixth option). Both end at the same server-minted session.
-  const [tgMode, setTgMode] = useState<'phone' | 'identity' | null>(null);
-  const [tgStage, setTgStage] = useState<'off' | 'waiting' | 'code' | 'signing' | 'done' | 'expired'>('off');
-  const [tgToken, setTgToken] = useState('');
-  const [tgLink, setTgLink] = useState('');
+  // A session that is still open is restored from the device: a visitor who went to Telegram and
+  // came back to a reloaded tab finds the door open and still listening, instead of a dead screen.
+  const [tgRestored] = useState(() => readPendingTg());
+  const [tgMode, setTgMode] = useState<'phone' | 'identity' | null>(tgRestored ? tgRestored.mode : null);
+  const [tgStage, setTgStage] = useState<'off' | 'waiting' | 'code' | 'signing' | 'done' | 'expired'>(tgRestored ? 'waiting' : 'off');
+  const [tgToken, setTgToken] = useState(tgRestored ? tgRestored.token : '');
+  const [tgLink, setTgLink] = useState(tgRestored ? tgRestored.link : '');
+  const [tgNote, setTgNote] = useState('');
   const [tgShown, setTgShown] = useState('');
   const [tgCode, setTgCode] = useState('');
   const [tgErr, setTgErr] = useState('');
@@ -62,6 +67,8 @@ export function SignInPage() {
   const [msNote, setMsNote] = useState(false);
 
   const resetTg = () => {
+    clearPendingTg();
+    setTgNote('');
     setTgMode(null);
     setTgStage('off');
     setTgToken('');
@@ -122,6 +129,7 @@ export function SignInPage() {
           return;
         }
         setTgShown(lj.telegram?.shown || '');
+        clearPendingTg();
         setTgStage('done');
         return;
       }
@@ -142,10 +150,47 @@ export function SignInPage() {
         return;
       }
       await auth.signInCustom(j.customToken);
+      clearPendingTg();
     } catch (e) {
       setTgErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
       // A dropped connection is not an expired link: keep the token so the retry works.
       setTgStage(isNetError(e) ? 'off' : 'expired');
+    }
+  };
+
+  // One read of what the server knows about this session. The poll calls it, and so does the
+  // "I am back from Telegram" button, so nobody is ever stuck waiting on a timer that stopped.
+  const checkTg = async (tok: string, quiet = false): Promise<void> => {
+    if (!tok) return;
+    const r = await netFetch(`/api/tg/status?token=${tok}`, {}, { timeout: 8000 });
+    const j = (await r.json().catch(() => ({}))) as { status?: string; phone?: string };
+    if (j.status === 'identity_confirmed') {
+      await finishTg(tok);
+      return;
+    }
+    if (j.status === 'code_sent') {
+      setTgShown(j.phone || '');
+      setTgStage('code');
+      return;
+    }
+    if (j.status === 'expired' || j.status === 'minted' || j.status === 'linked') {
+      clearPendingTg();
+      setTgStage('expired');
+      return;
+    }
+    if (!quiet) setTgNote(t('tgStillWaiting'));
+  };
+  // The button the returning visitor presses: no timer, one read, and the door finishes at once.
+  const resumeTg = async () => {
+    setTgErr('');
+    setTgNote('');
+    setTgBusy(true);
+    try {
+      await checkTg(tgToken);
+    } catch (e) {
+      setTgErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
+    } finally {
+      setTgBusy(false);
     }
   };
 
@@ -157,22 +202,7 @@ export function SignInPage() {
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
       try {
-        const r = await netFetch(`/api/tg/status?token=${tgToken}`, {}, { timeout: 8000 });
-        const j = (await r.json().catch(() => ({}))) as { status?: string; phone?: string };
-        if (stop) return;
-        if (j.status === 'identity_confirmed') {
-          void finishTg(tgToken);
-          return;
-        }
-        if (j.status === 'code_sent') {
-          setTgShown(j.phone || '');
-          setTgStage('code');
-          return;
-        }
-        if (j.status === 'expired') {
-          setTgStage('expired');
-          return;
-        }
+        await checkTg(tgToken, true);
       } catch {
         /* keep waiting */
       }
@@ -183,6 +213,7 @@ export function SignInPage() {
       stop = true;
       clearTimeout(timer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tgStage, tgToken]);
 
   if (session) {
@@ -346,7 +377,11 @@ export function SignInPage() {
       setTgLink(j.link);
       setTgCode('');
       setTgShown('');
+      setTgNote('');
       setTgStage('waiting');
+      // Written down before the visitor leaves for Telegram, so the tab that comes back can
+      // pick the same session up again.
+      savePendingTg({ token: j.token, mode, link: j.link, at: Date.now() });
     } catch (e) {
       setTgErr(isNetError(e) ? netMessage(e.kind, lang) : t('phoneUnavailable'));
       setTgStage('off');
@@ -398,6 +433,11 @@ export function SignInPage() {
           <p className="phone-lead">{tgMode === 'identity' ? t('tgIdentityWaitLead') : t('phoneWaitLead')}</p>
           <a className="btn phone-open" href={tgLink} target="_blank" rel="noreferrer">{t('phoneOpenTelegram')}</a>
           <p className="hint">{tgMode === 'identity' ? t('tgIdentityWaitHint') : t('phoneWaitHint')}</p>
+          <p className="hint" data-testid="tg-resume-hint">{t('tgResumeHint')}</p>
+          <Btn type="button" disabled={tgBusy} onClick={resumeTg} data-testid="tg-resume">
+            {t('tgResumeBtn')}
+          </Btn>
+          {tgNote && <Notice tone="plain">{tgNote}</Notice>}
           <button type="button" className="linkish" onClick={resetTg}>{t('phoneCancel')}</button>
         </>
       )}

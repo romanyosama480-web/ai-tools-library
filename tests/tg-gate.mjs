@@ -1,0 +1,246 @@
+// Browser test for the Telegram door, with the Telegram side driven synthetically.
+//   npm run build:emulator
+//   npx firebase emulators:exec --only firestore,auth --project eai-app "node tests/tg-gate.mjs"
+//
+// The point of this suite is the failure a phone actually produces: the visitor presses the row,
+// Telegram takes the screen, the tab comes back reloaded, and the token that was only in React
+// state is gone. So every check reloads the tab between opening the door and finishing it.
+// The stub answers exactly what the deployed Functions answer, and the "bot" is one call that
+// flips the session to identity_confirmed, which is what the webhook writes.
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { join, extname, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+import admin from 'firebase-admin';
+
+const ROOT = new URL('../dist-emu/', import.meta.url).pathname;
+const PORT = 4189;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+
+const sessions = new Map(); // token -> { mode, status, tgId, tgUsername }
+const TG_ID = '777001';
+const json = (res, status, body) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+const readBody = async (req) => { let raw = ''; for await (const c of req) raw += c; try { return JSON.parse(raw || '{}'); } catch { return {}; } };
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
+  const path = url.pathname;
+  if (path === '/api/tg/start') {
+    const body = await readBody(req);
+    const token = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const mode = body.mode === 'identity' ? 'identity' : 'phone';
+    sessions.set(token, { mode, status: 'awaiting_chat' });
+    json(res, 200, { ok: true, mode, token, link: `https://t.me/eaiworld_verify_bot?start=${token}`, bot: 'eaiworld_verify_bot', expiresIn: 900 });
+    return;
+  }
+  if (path === '/api/tg/status') {
+    const s = sessions.get(url.searchParams.get('token') || '');
+    if (!s) { json(res, 200, { ok: true, status: 'expired' }); return; }
+    json(res, 200, { ok: true, status: s.status, mode: s.mode, phone: null, verifiedBy: null });
+    return;
+  }
+  if (path === '/api/tg/session') {
+    const { token } = await readBody(req);
+    const s = sessions.get(token || '');
+    if (!s) { json(res, 400, { ok: false, error: 'expired' }); return; }
+    if (s.status !== 'identity_confirmed') { json(res, 403, { ok: false, error: 'not_verified' }); return; }
+    const uid = `tg_${s.tgId}`;
+    const customToken = await admin.auth().createCustomToken(uid, { telegram_id: s.tgId, telegram_verified: true });
+    s.status = 'minted';
+    json(res, 200, { ok: true, customToken, uid, mode: s.mode, shown: s.tgUsername ? `@${s.tgUsername}` : s.tgId });
+    return;
+  }
+  if (path === '/api/tg/link' || path === '/api/tg/linked') {
+    const auth = String(req.headers.authorization || '');
+    const idToken = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7) : '';
+    let uid = '';
+    try { uid = (await admin.auth().verifyIdToken(idToken)).uid; } catch { json(res, 401, { ok: false, error: 'no_session' }); return; }
+    const db = admin.firestore();
+    if (path === '/api/tg/linked') {
+      const snap = await db.doc(`users/${uid}`).get();
+      const tg = (snap.data() || {}).telegram;
+      if (!tg?.id) { json(res, 200, { ok: true, linked: false }); return; }
+      json(res, 200, { ok: true, linked: true, telegram: { id: tg.id, username: tg.username || '', shown: tg.username ? `@${tg.username}` : tg.id } });
+      return;
+    }
+    const { token } = await readBody(req);
+    const s = sessions.get(token || '');
+    if (!s) { json(res, 400, { ok: false, error: 'expired' }); return; }
+    if (s.status !== 'identity_confirmed') { json(res, 403, { ok: false, error: 'not_verified' }); return; }
+    const link = await db.doc(`tgLinks/${s.tgId}`).get();
+    if (link.exists && link.data()?.uid && link.data().uid !== uid) { json(res, 409, { ok: false, error: 'already_linked' }); return; }
+    await db.doc(`tgLinks/${s.tgId}`).set({ uid, username: s.tgUsername || '', at: new Date() }, { merge: true });
+    await db.doc(`users/${uid}`).set({ telegram: { id: s.tgId, username: s.tgUsername || '', at: new Date() } }, { merge: true });
+    s.status = 'linked';
+    json(res, 200, { ok: true, telegram: { id: s.tgId, username: s.tgUsername || '', shown: s.tgUsername ? `@${s.tgUsername}` : s.tgId } });
+    return;
+  }
+  // the synthetic Telegram: this is the one line the webhook writes
+  if (path === '/__confirm') {
+    const s = sessions.get(url.searchParams.get('token') || '');
+    if (s) { s.status = 'identity_confirmed'; s.tgId = TG_ID; s.tgUsername = 'probe_user'; }
+    json(res, 200, { ok: Boolean(s) });
+    return;
+  }
+  if (path.startsWith('/api/')) { json(res, 200, { ok: true }); return; }
+  try {
+    const file = normalize(join(ROOT, path === '/' ? 'index.html' : decodeURIComponent(path)));
+    const info = await stat(file);
+    const full = info.isDirectory() ? join(file, 'index.html') : file;
+    res.writeHead(200, { 'content-type': MIME[extname(full)] || 'application/octet-stream' });
+    res.end(await readFile(full));
+  } catch { res.writeHead(404).end('not found'); }
+});
+await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+
+process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9399';
+process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8383';
+admin.initializeApp({ projectId: 'eai-app' });
+
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const B = `http://127.0.0.1:${PORT}/`;
+let passed = 0;
+const fails = [];
+const check = async (name, fn) => {
+  try { await fn(); console.log(`PASS  ${name}`); passed += 1; }
+  catch (e) { console.log(`FAIL  ${name} :: ${e.message}`); fails.push(name); }
+};
+const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const pending = (p) => p.evaluate(() => { try { return JSON.parse(localStorage.getItem('eai.tg.pending.v1') || 'null'); } catch { return null; } });
+const set = (p, sel, v, i = 0) => p.evaluate((s, val, idx) => {
+  const el = document.querySelectorAll(s)[idx];
+  const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  el.focus(); setter.call(el, val); el.dispatchEvent(new Event('input', { bubbles: true }));
+}, sel, v, i);
+const newPage = async (width = 390) => {
+  const ctx = await browser.createBrowserContext();
+  const p = await ctx.newPage();
+  await p.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
+  // Seed the profile once per tab. A reload must keep what the page wrote, which is the whole
+  // point of this suite, so the wipe is guarded by a session flag instead of running every load.
+  await p.evaluateOnNewDocument(() => {
+    try {
+      if (!sessionStorage.getItem('eai.tg.seeded')) {
+        localStorage.clear();
+        localStorage.setItem('ailib.prefs.v1', JSON.stringify({ view: 'cards', big: false, lang: 'ar' }));
+        sessionStorage.setItem('eai.tg.seeded', '1');
+      }
+    } catch { /* ignore */ }
+  });
+  return p;
+};
+
+// 1 + 2. signed out: the door opens, and the tab that comes back still has it open
+let gateToken = '';
+await check('signed out: the Telegram row opens a session that survives a reload', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
+  p.on('console', (m) => { if (m.type() === 'error') console.log('      console:', m.text().slice(0, 160)); });
+  p.on('pageerror', (e) => console.log('      pageerror:', String(e).slice(0, 200)));
+  await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
+  try {
+    await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  } catch (e) {
+    const dump = await p.evaluate(() => ({
+      text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300),
+      panel: !!document.querySelector('[data-testid=tg-panel]'),
+      phonePanel: !!document.querySelector('[data-testid=phone-panel]'),
+      pending: localStorage.getItem('eai.tg.pending.v1'),
+      alerts: [...document.querySelectorAll('[role=alert], .notice')].map((x) => x.textContent.trim()).join(' | '),
+    }));
+    throw new Error(`no panel: ${JSON.stringify(dump)}`);
+  }
+  const link = await p.evaluate(() => document.querySelector('[data-testid=tg-panel] a[href*="t.me"]')?.getAttribute('href') || '');
+  assert(/^https:\/\/t\.me\/eaiworld_verify_bot\?start=[0-9a-f]{32}$/.test(link), `the panel does not carry a usable bot link: ${link}`);
+  const saved = await pending(p);
+  assert(saved && /^[0-9a-f]{32}$/.test(saved.token), `no pending session was written: ${JSON.stringify(saved)}`);
+  assert(saved.mode === 'identity', `the session was opened in the wrong mode: ${saved.mode}`);
+  gateToken = saved.token;
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  const after = await pending(p);
+  assert(after?.token === gateToken, `the reloaded tab lost the session: ${JSON.stringify(after)}`);
+  const resume = await p.$('[data-testid=tg-resume]');
+  assert(!!resume, 'the reloaded panel has no "I am back" button');
+  await p.screenshot({ path: '/tmp/tg-resumed-ar-390.png' });
+  await p.close();
+});
+
+// 3. the "I am back" button finishes without waiting for a timer
+await check('signed out: pressing "I am back" after the bot confirmed signs the person in', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
+  await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
+  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  const saved = await pending(p);
+  // the visitor is in Telegram; the bot confirms; the tab comes back reloaded
+  const before = await p.evaluate(() => localStorage.getItem('eai.tg.pending.v1'));
+  await fetch(`${B}__confirm?token=${saved.token}`);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  const stillSaved = await p.evaluate(() => localStorage.getItem('eai.tg.pending.v1'));
+  assert(before === stillSaved, 'the session did not survive the reload');
+  await p.evaluate(() => document.querySelector('[data-testid=tg-resume]').click());
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
+  await p.screenshot({ path: '/tmp/tg-signed-in-ar-390.png' });
+  const user = await admin.auth().getUser(`tg_${TG_ID}`).catch(() => null);
+  assert(!!user, 'no account was created in Auth for the confirmed Telegram identity');
+  assert((await pending(p)) === null, 'the finished session was left on the device');
+  await p.close();
+});
+
+// 4. signed in: the account card attaches the handle, and survives the same reload
+await check('signed in: the account card attaches the Telegram handle after a reload', async () => {
+  const email = 'tg-owner@example.com';
+  await admin.auth().createUser({ email, password: 'Passw0rd!123', emailVerified: true }).catch(() => undefined);
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('input[type=email]', { timeout: 25000 });
+  await set(p, 'input[type=email]', email);
+  await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+  await p.waitForSelector('form.auth-form input[type=password]', { timeout: 20000 });
+  await set(p, 'form.auth-form input[type=password]', 'Passw0rd!123');
+  await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 30000 });
+  await p.goto(`${B}#/account`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-link-card]', { timeout: 25000 });
+  const hasBtn = await p.evaluate(() => !!document.querySelector('[data-testid=tg-link-card] button'));
+  assert(hasBtn, 'the account card has no Telegram button');
+  await p.evaluate(() => document.querySelector('[data-testid=tg-link-card] button').click());
+  await p.waitForSelector('[data-testid=tg-link-resume]', { timeout: 20000 });
+  const saved = await pending(p);
+  assert(saved?.mode === 'identity', `the card did not write a pending session: ${JSON.stringify(saved)}`);
+  await fetch(`${B}__confirm?token=${saved.token}`);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-link-resume]', { timeout: 25000 });
+  await p.evaluate(() => document.querySelector('[data-testid=tg-link-resume]').click());
+  await p.waitForFunction(() => /تم التأكيد|تيليجرام اتأكد|@probe_user/.test(document.body.innerText), { timeout: 30000 });
+  await p.screenshot({ path: '/tmp/tg-linked-ar-390.png' });
+  const uid = (await admin.auth().getUserByEmail(email)).uid;
+  const doc = await admin.firestore().doc(`users/${uid}`).get();
+  assert(doc.data()?.telegram?.id === TG_ID, `the handle was not written to users/${uid}: ${JSON.stringify(doc.data())}`);
+  await p.close();
+});
+
+// 5. a session the server no longer knows says so, and stops being offered
+await check('a dead session is cleared instead of being retried for ever', async () => {
+  const p = await newPage();
+  await p.goto(`${B}#/signin`, { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('[data-testid=tg-option]', { timeout: 25000 });
+  await p.evaluate(() => document.querySelector('[data-testid=tg-option]').click());
+  await p.waitForSelector('[data-testid=tg-resume]', { timeout: 25000 });
+  const saved = await pending(p);
+  sessions.delete(saved.token); // the server forgot it (expired)
+  await p.evaluate(() => document.querySelector('[data-testid=tg-resume]').click());
+  await p.waitForFunction(() => /انتهت الجلسة|expired/i.test(document.body.innerText), { timeout: 20000 });
+  assert((await pending(p)) === null, 'a dead session was left on the device');
+  await p.close();
+});
+
+await browser.close();
+server.close();
+console.log(`\n${passed}/${passed + fails.length} passed`);
+if (fails.length) { console.log('failed: ' + fails.join('; ')); process.exit(1); }
