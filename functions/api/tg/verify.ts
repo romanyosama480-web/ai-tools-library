@@ -3,8 +3,9 @@
 // match the session is marked verified and carries the number Telegram vouched for.
 // Nothing about an account is decided here.
 
+import { readSa, readSession, writeSession } from './_store';
+
 const MAX_ATTEMPTS = 5;
-const TTL_SECONDS = 900;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -30,29 +31,21 @@ export const onRequestPost = async (context: any) => {
     return json({ ok: false, error: 'bad_request' }, 400);
   }
   if (!/^[0-9a-f]{32}$/.test(token) || code.length !== 6) return json({ ok: false, error: 'bad_request' }, 400);
-  if (!env?.OTP_CODES) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!readSa(env)) return json({ ok: false, error: 'not_configured' }, 503);
 
-  const key = `tgsess:${token}`;
-  const raw = await env.OTP_CODES.get(key);
-  if (!raw) return json({ ok: false, error: 'expired' }, 400);
-
-  const session = JSON.parse(raw) as Record<string, any>;
+  const session = await readSession(env, token).catch(() => null);
+  if (!session) return json({ ok: false, error: 'expired' }, 400);
   if (session.status !== 'code_sent') return json({ ok: false, error: 'no_code' }, 400);
   if ((session.attempts || 0) >= MAX_ATTEMPTS) {
-    await env.OTP_CODES.delete(key);
+    await writeSession(env, token, { ...session, status: 'too_many' });
     return json({ ok: false, error: 'too_many' }, 429);
   }
 
   if ((await sha256(code)) !== session.hash) {
-    session.attempts = (session.attempts || 0) + 1;
-    await env.OTP_CODES.put(key, JSON.stringify(session), { expirationTtl: TTL_SECONDS });
+    await writeSession(env, token, { ...session, attempts: (session.attempts || 0) + 1 });
     return json({ ok: false, error: 'wrong' }, 400);
   }
 
-  await env.OTP_CODES.put(
-    key,
-    JSON.stringify({ ...session, status: 'verified', hash: null, verifiedAt: Date.now() }),
-    { expirationTtl: TTL_SECONDS },
-  );
+  await writeSession(env, token, { ...session, status: 'verified', hash: null });
   return json({ ok: true, phone: session.phone, verifiedBy: session.phoneVerifiedBy });
 };

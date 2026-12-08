@@ -2,6 +2,8 @@
 // What the waiting browser tab asks while the visitor is in Telegram. It never
 // returns the code, and it only returns the number once the code was accepted.
 
+import { readSa, readSession } from './_store';
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -18,12 +20,10 @@ export const onRequestGet = async (context: any) => {
   const { request, env } = context;
   const token = new URL(request.url).searchParams.get('token') || '';
   if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: false, error: 'bad_token' }, 400);
-  if (!env?.OTP_CODES) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!readSa(env)) return json({ ok: false, error: 'not_configured' }, 503);
 
-  const raw = await env.OTP_CODES.get(`tgsess:${token}`);
-  if (!raw) return json({ ok: true, status: 'expired' });
-
-  const session = JSON.parse(raw) as Record<string, any>;
+  const session = await readSession(env, token).catch(() => null);
+  if (!session) return json({ ok: true, status: 'expired' });
   return json({
     ok: true,
     status: session.status,

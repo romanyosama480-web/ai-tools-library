@@ -7,11 +7,14 @@
 //   mode 'identity' no code at all: opening the link from a Telegram account is the proof
 //
 // Bindings (Cloudflare Pages -> Settings):
-//   OTP_CODES          KV namespace: holds the session and the hashed code
+//   FIREBASE_SA        the service account JSON: the session store (see _store.ts)
 //   TELEGRAM_BOT_TOKEN secret, the bot's token from BotFather
 //   TG_BOT_USERNAME    the bot's username without the @ (defaults to eaiworld_verify_bot)
+//   TG_SITE_URL        where the bot's button sends the visitor (defaults to https://eai-world.pages.dev)
 
-const TTL_SECONDS = 900;
+import { readSa, TTL_MS, writeSession } from './_store';
+
+const TTL_SECONDS = TTL_MS / 1000;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -34,15 +37,13 @@ export const onRequestPost = async (context: any) => {
   } catch {
     /* no body: the phone mode */
   }
-  if (!env?.OTP_CODES || !env?.TELEGRAM_BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!readSa(env) || !env?.TELEGRAM_BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
 
   const bot = String(env.TG_BOT_USERNAME || 'eaiworld_verify_bot').replace(/^@/, '');
   const id = token();
-  await env.OTP_CODES.put(
-    `tgsess:${id}`,
-    JSON.stringify({ status: 'awaiting_chat', mode, createdAt: Date.now() }),
-    { expirationTtl: TTL_SECONDS },
-  );
+  const now = Date.now();
+  const written = await writeSession(env, id, { mode, status: 'awaiting_chat', createdAt: now, updatedAt: now });
+  if (!written) return json({ ok: false, error: 'not_configured' }, 503);
 
   return json({
     ok: true,

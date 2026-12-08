@@ -9,7 +9,9 @@
 //   - one Telegram identity belongs to one account: a second account asking for the same
 //     identity is refused with already_linked, and nothing is written.
 //
-// Bindings: OTP_CODES (KV), FIREBASE_SA (secret, the service account JSON).
+// Bindings: FIREBASE_SA (the session store, see _store.ts).
+
+import { readSa, readSession, writeSession } from './_store';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -82,11 +84,10 @@ export const onRequestPost = async (context: any) => {
     return json({ ok: false, error: 'bad_request' }, 400);
   }
   if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: false, error: 'bad_token' }, 400);
-  if (!env?.OTP_CODES || !env?.FIREBASE_SA) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!readSa(env)) return json({ ok: false, error: 'not_configured' }, 503);
 
-  const raw = await env.OTP_CODES.get(`tgsess:${token}`);
-  if (!raw) return json({ ok: false, error: 'expired' }, 400);
-  const session = JSON.parse(raw) as Record<string, any>;
+  const session = await readSession(env, token).catch(() => null);
+  if (!session) return json({ ok: false, error: 'expired' }, 400);
   if (session.mode !== 'identity' || session.status !== 'identity_confirmed' || !session.tgUserId) {
     return json({ ok: false, error: 'not_verified' }, 403);
   }
@@ -165,9 +166,7 @@ export const onRequestPost = async (context: any) => {
   if (!writeUser.ok) return json({ ok: false, error: 'link_failed' }, 502);
 
   // One session, one link: the session is spent.
-  await env.OTP_CODES.put(`tgsess:${token}`, JSON.stringify({ ...session, status: 'linked' }), {
-    expirationTtl: 900,
-  });
+  await writeSession(env, token, { ...session, status: 'linked' });
 
   return json({ ok: true, telegram: { id: tgId, username, shown } });
 };

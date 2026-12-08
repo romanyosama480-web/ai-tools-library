@@ -6,11 +6,14 @@
 //      6-digit code, keeps only its hash in KV, and sends the code into that chat.
 //   3. anything else   -> silence. No replies, no echoes, no conversation.
 //
-// Bindings: OTP_CODES (KV), TELEGRAM_BOT_TOKEN (secret), TG_WEBHOOK_SECRET (secret,
-// the same value passed to setWebhook's secret_token).
+// Bindings: FIREBASE_SA (the session store, see _store.ts), TELEGRAM_BOT_TOKEN (secret),
+// TG_WEBHOOK_SECRET (secret, the same value passed to setWebhook's secret_token),
+// TG_SITE_URL (where the button sends the visitor, defaults to https://eai-world.pages.dev).
 
-const TTL_SECONDS = 900;
+import { chatIndex, getDoc, readSa, readSession, setDoc, writeSession } from './_store';
+
 const MAX_ATTEMPTS = 5;
+const siteUrl = (env: any) => String(env?.TG_SITE_URL || 'https://eai-world.pages.dev').replace(/\/$/, '');
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -44,15 +47,6 @@ const send = (env: any, chatId: number | string, text: string, replyMarkup?: unk
     }),
   });
 
-const sessionKey = (token: string) => `tgsess:${token}`;
-
-const readSession = async (env: any, token: string) => {
-  const raw = await env.OTP_CODES.get(sessionKey(token));
-  return raw ? (JSON.parse(raw) as Record<string, any>) : null;
-};
-
-const writeSession = (env: any, token: string, value: Record<string, any>) =>
-  env.OTP_CODES.put(sessionKey(token), JSON.stringify(value), { expirationTtl: TTL_SECONDS });
 
 export const onRequestPost = async (context: any) => {
   const { request, env } = context;
@@ -60,7 +54,7 @@ export const onRequestPost = async (context: any) => {
   // Telegram sends this header back on every call when setWebhook was given a secret.
   const secret = request.headers.get('x-telegram-bot-api-secret-token') || '';
   if (!env?.TG_WEBHOOK_SECRET || secret !== env.TG_WEBHOOK_SECRET) return json({ ok: false }, 401);
-  if (!env?.OTP_CODES || !env?.TELEGRAM_BOT_TOKEN) return json({ ok: false }, 503);
+  if (!readSa(env) || !env?.TELEGRAM_BOT_TOKEN) return json({ ok: false }, 503);
 
   let update: any = null;
   try {
@@ -80,7 +74,7 @@ export const onRequestPost = async (context: any) => {
   if (text.startsWith('/start')) {
     const token = text.split(/\s+/)[1] || '';
     if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: true });
-    const session = await readSession(env, token);
+    const session = await readSession(env, token).catch(() => null);
     if (!session || session.status !== 'awaiting_chat') return json({ ok: true });
 
     // Telegram identity: opening the link from that account is the whole proof. No code,
@@ -94,12 +88,16 @@ export const onRequestPost = async (context: any) => {
         tgUsername: message.from?.username || null,
         confirmedAt: Date.now(),
       });
-      await send(env, chatId, 'تم التأكيد. ارجع للموقع.\nConfirmed. Go back to the site.');
+      // One message, one button. Tapping it opens the site with the token in the URL, and the site
+      // finishes the sign-in on load, so nothing depends on a browser tab still watching a timer.
+      await send(env, chatId, 'تم التأكيد. اضغط الزرار ده وهتدخل على طول.\nConfirmed. Tap the button and you are in.', {
+        inline_keyboard: [[{ text: 'ادخل على EAI World / Open the site', url: `${siteUrl(env)}/?tg=${token}` }]],
+      });
       return json({ ok: true });
     }
 
     await writeSession(env, token, { ...session, status: 'awaiting_contact', chatId, fromId });
-    await env.OTP_CODES.put(`tgchat:${chatId}`, token, { expirationTtl: TTL_SECONDS });
+    await setDoc(env, chatIndex(chatId), { token, at: Date.now() });
     await send(
       env,
       chatId,
@@ -123,8 +121,9 @@ export const onRequestPost = async (context: any) => {
 
     // The chat index says which browser session this chat opened, so one chat only
     // ever advances its own session and no other visitor's.
-    const token = (await env.OTP_CODES.get(`tgchat:${chatId}`)) || '';
-    const session = token ? await readSession(env, token) : null;
+    const chatDoc = await getDoc(env, chatIndex(chatId)).catch(() => null);
+    const token = String(chatDoc?.token || '');
+    const session = token ? await readSession(env, token).catch(() => null) : null;
     if (!token || !session || session.status !== 'awaiting_contact' || session.chatId !== chatId) {
       return json({ ok: true });
     }

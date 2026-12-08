@@ -7,7 +7,9 @@
 // that opened the link> - and for nothing else. There is no parameter that names a uid, no
 // email path, no owner path. If the session was not confirmed through Telegram, nothing is signed.
 //
-// Bindings: OTP_CODES (KV), FIREBASE_SA (secret, the service account JSON).
+// Bindings: FIREBASE_SA (the session store, see _store.ts).
+
+import { readSa, readSession, writeSession } from './_store';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -118,12 +120,10 @@ export const onRequestPost = async (context: any) => {
     return json({ ok: false, error: 'bad_request' }, 400);
   }
   if (!/^[0-9a-f]{32}$/.test(token)) return json({ ok: false, error: 'bad_token' }, 400);
-  if (!env?.OTP_CODES || !env?.FIREBASE_SA) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!readSa(env)) return json({ ok: false, error: 'not_configured' }, 503);
 
-  const raw = await env.OTP_CODES.get(`tgsess:${token}`);
-  if (!raw) return json({ ok: false, error: 'expired' }, 400);
-
-  const session = JSON.parse(raw) as Record<string, any>;
+  const session = await readSession(env, token).catch(() => null);
+  if (!session) return json({ ok: false, error: 'expired' }, 400);
 
   // The two doors, and only these two. A phone session needs the code Telegram sent into
   // that chat; an identity session needs the /start that arrived from that Telegram account.
@@ -172,9 +172,7 @@ export const onRequestPost = async (context: any) => {
   const customToken = await signJwt(sa.client_email, sa.private_key, uid, claims);
 
   // One session, one account: the session is spent.
-  await env.OTP_CODES.put(`tgsess:${token}`, JSON.stringify({ ...session, status: 'minted' }), {
-    expirationTtl: 900,
-  });
+  await writeSession(env, token, { ...session, status: 'minted' });
 
   return json({ ok: true, customToken, uid, mode: session.mode || 'phone', shown });
 };
