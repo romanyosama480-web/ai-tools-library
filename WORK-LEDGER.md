@@ -923,3 +923,15 @@ Before the fix the same harness read 4 vs 10 for "ai", 43 vs 78 for "photo", 97 
 No regressions: `tests/library-controls.mjs` passes, `tests/combo-library.mjs` passes and now reports the same 10 tools in both languages with filter, search, sort and list view all applied, and `tests/combo-cards.mjs` passes (buttons invert without navigating, card body opens the tool, fast scroll opens nothing, in both views).
 
 Deployed: `index-CgeKCeA9.js`, sw `05dc30264f1a`, deployment `52e41adc`, main domain served the new filename on the first check. Rollback `28a19728` (r93).
+
+## Combination check 2: colour and font across a language switch, and undo on the site (2026-12-08 02:49)
+
+Emulator runs, signed in as the emulator owner.
+
+`tests/theme-combo.mjs`: set the first colour token (bg) to #112233 -> six custom properties take it (`--ds-bg2, --t-bg, --ds-raised, --eai-ivory, --ds-page, --ds-background-2`). Then a different text face ("الافتراضي" -> "خط النظام"). Then the language switch to English: the colour is still #112233 in all six, and the face is still System. Nothing is lost by changing the reading language.
+
+`tests/undo-site.mjs`: on the site, pressing a card's add button takes it from aria-pressed false to true and raises the pill "تراجع عن آخر تغيير (1)"; pressing the pill puts the button back to false and the pill disappears.
+
+Harness correction, mine not the site's: the first theme-combo run failed with "no undo pill after two changes". The undo pill belongs to the site app; the theme editor is the admin app and does not carry it. I split the undo check out to `tests/undo-site.mjs` rather than relabel the assertion.
+
+Production boot, closing the earlier observation: `tests/live-boot.mjs` against the real domain measured the login gate ready in 1120ms at the root and 803ms at `#/explore`, on the r94 bundle. The ~2.8s figure was the local preview server, not production.
