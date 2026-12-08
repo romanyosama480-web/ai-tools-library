@@ -295,26 +295,39 @@ await check('admin data: invites are invisible to partial owners and users', asy
 //    Firebase creates the account before anyone proves they own the address, so the UI hides the
 //    site and these rules refuse the same token's reads. Both halves are tested.
 // ---------------------------------------------------------------------------
-await check('wall: an unconfirmed account cannot read the library', () => assertFails(getDoc(doc(unconfirmed(), 'tools/1'))));
+// Verification is no longer a wall: an email/password account that has not confirmed its
+// address is a signed-in person for reading, so the site works the moment they sign in. What it
+// still cannot do is claim an identity it has not proved.
+await check('verify: an unconfirmed account reads the library', () => assertSucceeds(getDoc(doc(unconfirmed(), 'tools/1'))));
 
-await check('wall: an unconfirmed Microsoft-provider token is refused the same way', () =>
-  assertFails(getDoc(doc(db('unverifiedUid', { email: 'anyone@outlook.com', email_verified: false, firebase: { sign_in_provider: 'microsoft.com' } }), 'tools/1'))),
+await check('verify: an unconfirmed Microsoft-provider token reads the library too', () =>
+  assertSucceeds(getDoc(doc(db('unverifiedUid', { email: 'anyone@outlook.com', email_verified: false, firebase: { sign_in_provider: 'microsoft.com' } }), 'tools/1'))),
 );
 
-await check('wall: an unconfirmed account cannot read the owners register', () => assertFails(getDoc(doc(unconfirmed(), 'meta/owners'))));
+await check('verify: an unconfirmed account reads the owners register', () => assertSucceeds(getDoc(doc(unconfirmed(), 'meta/owners'))));
 
-await check('wall: an unconfirmed account cannot create its own member record', () =>
-  assertFails(setDoc(doc(unconfirmed(), 'members/unverifiedUid'), { role: 'user', email: 'anyone@gmail.com' })),
+await check('verify: an unconfirmed account creates its own member record', () =>
+  assertSucceeds(setDoc(doc(unconfirmed(), 'members/unverifiedUid'), { role: 'user', email: 'anyone@gmail.com' })),
 );
 
-await check('wall: an unconfirmed account cannot read or write its own preferences', async () => {
-  await assertFails(setDoc(doc(unconfirmed(), 'users/unverifiedUid'), { lang: 'en' }));
-  await assertFails(getDoc(doc(unconfirmed(), 'users/unverifiedUid')));
+await check('verify: an unconfirmed account reads and writes its own preferences', async () => {
+  await assertSucceeds(setDoc(doc(unconfirmed(), 'users/unverifiedUid'), { lang: 'en' }));
+  await assertSucceeds(getDoc(doc(unconfirmed(), 'users/unverifiedUid')));
 });
 
-await check('wall: an unconfirmed account cannot read the settings schema', async () => {
+await check('verify: an unconfirmed account cannot write a member record that is not its own', () =>
+  assertFails(setDoc(doc(unconfirmed(), 'members/otherUid'), { role: 'user', email: 'anyone@gmail.com' })),
+);
+
+await check('verify: an unconfirmed account cannot make itself a full owner', () =>
+  assertFails(setDoc(doc(unconfirmed(), 'meta/owners'), { owners: ['unverifiedUid'] })),
+);
+
+await check('verify: a signed-out caller still cannot read the library', () => assertFails(getDoc(doc(anon(), 'tools/1'))));
+
+await check('verify: an unconfirmed account reads the settings schema', async () => {
   await seed((x) => setDoc(doc(x, 'settingsSchema/s1'), def));
-  await assertFails(getDoc(doc(unconfirmed(), 'settingsSchema/s1')));
+  await assertSucceeds(getDoc(doc(unconfirmed(), 'settingsSchema/s1')));
 });
 
 await check('wall: an unconfirmed account cannot read another person\'s member record or list the roster', async () => {
@@ -386,8 +399,11 @@ await check('telegram: a phone-verified account cannot write a different number'
 await check('telegram: neither can claim the owners register', () =>
   assertFails(setDoc(doc(tgUser(), 'meta/owners'), { owners: ['tg_4242'] })));
 
-await check('telegram: an unverified custom token is still outside the wall', () =>
-  assertFails(getDoc(doc(db('phone_200970000001', { firebase: { sign_in_provider: 'custom' } }), 'tools/1'))));
+await check('telegram: an unverified custom token reads the library but cannot claim the owners register', async () => {
+  const tok = db('phone_200970000001', { firebase: { sign_in_provider: 'custom' } });
+  await assertSucceeds(getDoc(doc(tok, 'tools/1')));
+  await assertFails(setDoc(doc(tok, 'meta/owners'), { owners: ['phone_200970000001'] }));
+});
 
 await env.cleanup();
 
