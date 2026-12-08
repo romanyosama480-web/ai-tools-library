@@ -71,9 +71,6 @@ export const appConfig = {
     // Phone sign-in stays off until there is a free SMS route. While it is false nothing renders,
     // so a visitor never sees a half-built option.
     phoneSignIn: (import.meta.env.VITE_PHONE_SIGNIN || '0') === '1',
-    // Email codes need a sender that reaches any inbox. Until one exists the sign-up uses
-    // Firebase's own verification email, so the switch stays off and nothing looks broken.
-    otpCodes: (import.meta.env.VITE_OTP_CODES || '0') === '1',
     // Telegram can be attached to the account that is already signed in, not only used to open a
     // separate one. Off by default: the linking door is new and nothing on the live sign-in path
     // depends on it.

@@ -51,7 +51,10 @@ export interface AuthAdapter {
   readonly name: string;
   current(): Session | null;
   onChange(cb: (s: Session | null) => void): () => void;
-  signUpEmail(email: string, password: string, name?: string): Promise<void>;
+  // Creates the account and asks Firebase to mail the confirmation link. The account exists
+  // either way, so the result says whether that mail actually went out: the wall tells the truth
+  // about it instead of promising a link that never left.
+  signUpEmail(email: string, password: string, name?: string): Promise<{ verifySent: boolean }>;
   signInEmail(email: string, password: string): Promise<void>;
   signInGoogle(): Promise<void>;
   signInMicrosoft(): Promise<void>;
@@ -89,12 +92,24 @@ const providerOf = (u: FbUserLike): Session['provider'] => {
 const verifySettings = (): ActionCodeSettings | undefined => {
   try {
     const url = `${window.location.origin}/`;
-    return /^https?:\/\//.test(url) ? { url, handleCodeInApp: false } : undefined;
+    if (!/^https?:\/\//.test(url)) return undefined;
+    return { url, handleCodeInApp: false };
   } catch {
     return undefined;
   }
 };
+// The mail and the page it opens follow the language the site is in, so an Arabic visitor is not
+// dropped onto an English "COMPLETE VERIFICATION" page.
+const applyMailLang = (a: { languageCode: string | null }): void => {
+  try {
+    const lang = typeof document !== 'undefined' ? document.documentElement.lang : '';
+    if (lang === 'ar' || lang === 'en') a.languageCode = lang;
+  } catch {
+    /* leave the project default */
+  }
+};
 const sendVerify = async (user: User): Promise<void> => {
+  applyMailLang(firebaseReady().auth);
   const settings = verifySettings();
   try {
     await sendEmailVerification(user, settings);
@@ -153,9 +168,16 @@ function firebaseAuth(): AuthAdapter {
     signUpEmail: async (email, password, name) => {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       if (name) await updateProfile(cred.user, { displayName: name });
-      // Best effort: the account exists either way, and the account page always offers the
-      // "send verification email" button again if this one never arrives.
-      await sendVerify(cred.user).catch(() => undefined);
+      // Firebase mails the link itself: no third-party sender, no key, no monthly quota of 200.
+      // A failed send is reported, not swallowed: the wall then says it could not send and that
+      // pressing again is safe.
+      let verifySent = true;
+      try {
+        await sendVerify(cred.user);
+      } catch {
+        verifySent = false;
+      }
+      return { verifySent };
     },
     signInEmail: async (email, password) => {
       await signInWithEmailAndPassword(auth, email, password);
@@ -192,7 +214,17 @@ function firebaseAuth(): AuthAdapter {
       await auth.authStateReady();
     },
     resetPassword: async (email) => {
-      await sendPasswordResetEmail(auth, email);
+      applyMailLang(firebaseReady().auth);
+      const settings = verifySettings();
+      try {
+        await sendPasswordResetEmail(auth, email, settings);
+      } catch (e: any) {
+        // A deploy domain Firebase has not authorised must not cost the person their reset mail:
+        // only that refusal is retried without the return address.
+        const code = String(e?.code || '');
+        if (!settings || !/continue-uri/.test(code)) throw e;
+        await sendPasswordResetEmail(auth, email);
+      }
     },
     sendVerificationEmail: async () => {
       if (!auth.currentUser) throw new Error('no-session');
@@ -238,7 +270,10 @@ function localAuth(): AuthAdapter {
       cb(session);
       return () => subs.delete(cb);
     },
-    signUpEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
+    signUpEmail: async (email) => {
+      set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null });
+      return { verifySent: true };
+    },
     setPassword: async () => undefined,
     signInEmail: async (email) => set({ uid: 'demo-' + email, email, name: null, emailVerified: true, provider: 'local', photo: null }),
     signInGoogle: async () => set({ uid: 'demo-google', email: 'demo@google.local', name: 'Demo', emailVerified: true, provider: 'local', photo: null }),

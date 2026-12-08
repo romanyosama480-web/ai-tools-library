@@ -8,7 +8,7 @@ import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '..
 import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net';
 
 import { AccountPanel, LinkTelegramCard } from './account-panel';
-import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount } from './accountShared';
+import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount, noteVerifyMail } from './accountShared';
 
 // The provider domains each door speaks for, so a switch can drop the address the other door left.
 const GOOGLE_DOMAINS = ['gmail.com', 'googlemail.com'];
@@ -25,33 +25,28 @@ export function SignInPage() {
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [recent, setRecent] = useState<Recent[]>(readRecent());
-  // Email sign-up is two steps: ask for a code, then create the account only once the code is
-  // right. Nothing is created for an address nobody has proved they can read.
-  const [stage, setStage] = useState<'form' | 'code'>(draft.stage === 'code' ? 'code' : 'form');
-  const [code, setCode] = useState('');
   const [emailKind, setEmailKind] = useState<'any' | 'google' | 'microsoft'>('any');
-  // Set when the visitor took the code door instead of typing a password. Sign-up then makes
-  // the account from the code alone, so there is no password to ask for.
-  const [codeOnly, setCodeOnly] = useState(Boolean(draft.codeOnly));
-  // One decision per screen: the address first, then either the password or the code, and for a
-  // new account the password is chosen only after the code has proved the address.
+  // One decision per screen: the address first, then the password. A new account picks its
+  // password before the account exists; Firebase creates it and mails the confirmation link
+  // straight after. Nobody gets in until that link is used, and the wall does the holding.
   const [step, setStep] = useState<'email' | 'password' | 'setpw'>('email');
   const [pw2, setPw2] = useState('');
-  // The code screen says when a new code can be asked for, so nobody sits tapping a dead button.
-  const [resendIn, setResendIn] = useState(0);
+  // A reset link is a mail as well, so it gets the same countdown instead of a button that can be
+  // tapped ten times.
+  const [resetIn, setResetIn] = useState(0);
   useEffect(() => {
-    if (stage !== 'code' || resendIn <= 0) return;
-    const id = window.setTimeout(() => setResendIn((n) => n - 1), 1000);
+    if (resetIn <= 0) return;
+    const id = window.setTimeout(() => setResetIn((n) => n - 1), 1000);
     return () => window.clearTimeout(id);
-  }, [stage, resendIn]);
+  }, [resetIn]);
   // Whatever step the person reached is written down, so a reload does not start them over.
   useEffect(() => {
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ email, mode, stage, codeOnly } satisfies Draft));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ email, mode } satisfies Partial<Draft>));
     } catch {
       /* storage blocked: the form still works for this visit */
     }
-  }, [email, mode, stage, codeOnly]);
+  }, [email, mode]);
 
   // Two Telegram doors share one state machine: a confirmed number (the fifth option) and a
   // confirmed Telegram account (the sixth option). Both end at the same server-minted session.
@@ -80,9 +75,7 @@ export function SignInPage() {
   // One tap opens a door and the same tap closes it again. Nothing in this gate is a one-way
   // trip, so a person who opened the wrong row gets out with the control they used to get in.
   const openEmailDoor = (kind: 'google' | 'microsoft') => {
-    setStage('form');
-    setCode('');
-    setCodeOnly(false);
+    setStep('email');
     const next = emailKind === kind ? 'any' : kind;
     setEmailKind(next);
     // Switching doors must not carry the other provider's address into this one: tapping the
@@ -219,10 +212,6 @@ export function SignInPage() {
         requestAnimationFrame(() => document.querySelector('.gate [role="alert"], .gate .notice')?.scrollIntoView({ block: 'center' }));
         return;
       }
-      if (raw.startsWith('otp')) {
-        setErr(t(raw as any));
-        return;
-      }
       const key = authErrorKey(String(e?.code || ''));
       setErr(key === 'errOther' ? `${t(key)} ${String(e?.code || e?.message || e)}` : t(key));
       requestAnimationFrame(() => document.querySelector('.gate [role="alert"], .gate .notice')?.scrollIntoView({ block: 'center' }));
@@ -230,89 +219,22 @@ export function SignInPage() {
       setBusy(false);
     }
   };
-  const otpErrorKey = (raw: string): import('../i18n').TKey => {
-    switch (raw) {
-      case 'wrong':
-        return 'otpWrong';
-      case 'expired':
-        return 'otpExpired';
-      case 'too_many':
-        return 'otpTooMany';
-      case 'rate_limited':
-        return 'otpRateLimited';
-      case 'not_configured':
-        return 'otpNotConfigured';
-      case 'bad_email':
-        return 'otpBadEmail';
-      case 'no_account':
-        return 'otpNoAccount';
-      default:
-        return 'otpSendFailed';
-    }
-  };
-  const postOtp = async (path: 'send' | 'verify') => {
-    const r = await netFetch(`/api/otp/${path}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(path === 'send' ? { email } : { email, code: code.trim() }),
-    });
-    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-    if (j.error === 'offline') throw new NetError('offline');
-    if (!r.ok || !j.ok) throw new Error(otpErrorKey(String(j.error || 'send_failed')));
-  };
-  // The code door, on the sign-in tab: the same six digits that prove the address also open
-  // the account that address belongs to. The server decides whose account that is.
-  const signInWithCode = async (create: boolean) => {
-    const r = await netFetch('/api/otp/signin', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email, code: code.trim(), create }),
-    });
-    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; customToken?: string; error?: string };
-    if (j.error === 'offline') throw new NetError('offline');
-    if (!r.ok || !j.ok || !j.customToken) throw new Error(`otp_${String(j.error || 'send_failed')}`);
-    await auth.signInCustom(j.customToken);
-    setStage('form');
-    setCode('');
-  };
+  // Firebase mails the reset link itself, so no sender of ours sits in this path.
+  const sendReset = () =>
+    run(async () => {
+      await auth.resetPassword(email.trim());
+      setResetIn(60);
+    }, t('resetSent'));
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (stage === 'code') {
-      if (mode === 'in') {
-        run(() => signInWithCode(false));
-        return;
-      }
-      run(async () => {
-        await postOtp('verify');
-        setStage('form');
-        // The code is kept until the account exists: it is what creates the address as verified.
-        setPassword('');
-        setPw2('');
-        setStep('setpw');
-      });
-      return;
-    }
     if (step === 'email') {
       if (!email.trim()) {
         setErr(t('gateErrEmail'));
         return;
       }
-      if (mode === 'in') {
-        setErr('');
-        setMsg('');
-        setStep('password');
-        return;
-      }
-      if (!appConfig.features.otpCodes) {
-        setStep('setpw');
-        return;
-      }
-      run(async () => {
-        setCodeOnly(false);
-        await postOtp('send');
-        setStage('code');
-        setResendIn(30);
-      }, t('otpSent'));
+      setErr('');
+      setMsg('');
+      setStep(mode === 'in' ? 'password' : 'setpw');
       return;
     }
     if (step === 'password') {
@@ -320,7 +242,9 @@ export function SignInPage() {
         setErr(t('gateErrWrongPw'));
         return;
       }
-      run(() => auth.signInEmail(email, password));
+      // Firebase does let an unconfirmed address sign in, and the gate then holds the person on
+      // the confirmation wall until the link in the mail has been used.
+      run(() => auth.signInEmail(email.trim(), password));
       return;
     }
     if (password.length < 8) {
@@ -332,48 +256,18 @@ export function SignInPage() {
       return;
     }
     run(async () => {
-      if (appConfig.features.otpCodes && code) {
-        // The code already proved the address. The server creates the account with that address
-        // verified and signs the person in, and the password is then set on that account, so
-        // nobody is asked to prove an address they just proved.
-        await signInWithCode(true);
-        await auth.setPassword(password);
-      } else {
-        await auth.signUpEmail(email, password);
-      }
-      setStage('form');
+      const { verifySent } = await auth.signUpEmail(email.trim(), password);
+      // The account exists whether or not the mail went out. When it did not, the wall says so in
+      // plain words and its resend button is the fix, so nothing here is a dead end.
+      noteVerifyMail(Date.now(), !verifySent);
       setStep('email');
-      setCode('');
       setPassword('');
       setPw2('');
     });
   };
   const emailForm = (
       <form className="auth-form" id={emailKind === 'microsoft' ? 'gate-microsoft-email-panel' : 'gate-google-email-panel'} onSubmit={submit} data-testid="email-form">
-        {stage === 'code' ? (
-          <>
-            <p className="otp-lead" dir="ltr"><bdi>{email}</bdi></p>
-            <label className="af"><span>{t('gateCodeLabel')}</span>
-              <input
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                dir="ltr"
-                maxLength={6}
-                value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              />
-            </label>
-            <Btn type="submit" disabled={busy || code.length !== 6}>{t('gateCodeVerify')}</Btn>
-            {err && <Notice tone="error">{err}</Notice>}
-            <button type="button" className="linkish" data-testid="otp-resend" disabled={busy || resendIn > 0} onClick={() => run(async () => { await postOtp('send'); setResendIn(30); }, t('otpSent'))}>
-              {resendIn > 0 ? `${t('gateCodeWait')} ${resendIn}` : t('gateCodeResend')}
-            </button>
-            <button type="button" className="linkish" data-testid="otp-back" disabled={busy} onClick={() => { setStage('form'); setStep('email'); setCodeOnly(false); setCode(''); setMsg(''); setErr(''); }}>
-              {t('gateBack')}
-            </button>
-          </>
-        ) : step === 'email' ? (
+        {step === 'email' ? (
           <>
             <label className="af"><span>{t('gateEmailLabel')}</span>
               <input
@@ -387,6 +281,7 @@ export function SignInPage() {
                 onChange={(e) => setEmail(e.target.value)}
               />
               <small>{t('gateEmailHint')}</small>
+              {mode === 'up' && <small data-testid="signup-email-next">{t('gateSignupEmailNext')}</small>}
             </label>
             <Btn type="submit" disabled={busy || !email.trim()}>{t('gateContinue')}</Btn>
             {err && <Notice tone="error">{err}</Notice>}
@@ -402,8 +297,8 @@ export function SignInPage() {
             </label>
             <Btn type="submit" disabled={busy || !password}>{t('gateSignInBtn')}</Btn>
             {err && <Notice tone="error">{err}</Notice>}
-            <button type="button" className="linkish" data-testid="code-instead" disabled={busy} onClick={() => run(async () => { setCodeOnly(true); await postOtp('send'); setStage('code'); setResendIn(30); }, t('otpSent'))}>
-              {t('gateForgot')}
+            <button type="button" className="linkish" data-testid="forgot-password" disabled={busy || resetIn > 0} onClick={sendReset}>
+              {resetIn > 0 ? `${t('resetWait')} ${resetIn}` : t('gateForgot')}
             </button>
             <button type="button" className="linkish" disabled={busy} onClick={() => { setStep('email'); setPassword(''); setMsg(''); setErr(''); }}>
               {t('gateChangeEmail')}
@@ -411,7 +306,7 @@ export function SignInPage() {
           </>
         ) : (
           <>
-            <p className="otp-lead">{t('gateSetPwSub')}</p>
+            <p className="otp-lead">{t('gateSetPwLead')}</p>
             <label className="af"><span>{t('gatePwLabel')}</span>
               <span className="pw">
                 <input type={show ? 'text' : 'password'} required minLength={8} dir="ltr" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -422,6 +317,7 @@ export function SignInPage() {
             <label className="af"><span>{t('gatePwConfirm')}</span>
               <input type={show ? 'text' : 'password'} required minLength={8} dir="ltr" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
             </label>
+            <p className="hint" data-testid="signup-next">{t('gateSignupNext')}</p>
             {/* The button stays available once both fields have something in them, so a mismatch
                 is explained in words beside the fields instead of leaving a dead button. */}
             <Btn type="submit" disabled={busy || password.length < 8 || pw2.length < 8}>{t('gateCreateBtn')}</Btn>
@@ -543,20 +439,16 @@ export function SignInPage() {
     </div>
   );
 
-  const gateTitle = stage === 'code'
-    ? t('gateCodeTitle')
-    : step === 'setpw'
-      ? t('gateSetPwTitle')
-      : mode === 'in'
-        ? (step === 'email' ? t('gateInTitle') : t('gatePwTitle'))
-        : t('gateUpTitle');
-  const gateSub = stage === 'code'
-    ? t('gateCodeSub')
-    : step === 'setpw'
-      ? t('gateSetPwSub')
-      : mode === 'in'
-        ? (step === 'email' ? t('gateInSub') : t('gatePwSub'))
-        : t('gateUpSub');
+  const gateTitle = step === 'setpw'
+    ? t('gateSetPwTitle')
+    : mode === 'in'
+      ? (step === 'email' ? t('gateInTitle') : t('gatePwTitle'))
+      : t('gateUpTitle');
+  const gateSub = step === 'setpw'
+    ? t('gateSetPwSub')
+    : mode === 'in'
+      ? (step === 'email' ? t('gateInSub') : t('gatePwSub'))
+      : t('gateUpSub');
   return (
     <section className="auth-card" aria-labelledby="auth-title">
       <h2 id="auth-title" className="auth-title">{gateTitle}</h2>

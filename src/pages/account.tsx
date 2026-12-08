@@ -7,7 +7,7 @@ import { Badge, Btn, Notice } from '../ui/kit';
 import { GoogleIcon, MailIcon, MicrosoftIcon, PhoneIcon, TelegramIcon } from '../ui/authicons';
 import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net';
 
-import { Avatar, authErrorKey, initials, readRecent, RECENT_KEY, rememberAccount } from './accountShared';
+import { Avatar, authErrorKey, initials, readRecent, RECENT_KEY, rememberAccount, VERIFY_SEND_FAILED, VERIFY_SENT_AT, VERIFY_MAIL_EVENT } from './accountShared';
 
 // The sign-in door lives in its own file now; every existing import of it still works.
 import { SignInPage } from './signin';
@@ -42,6 +42,29 @@ export function VerifyEmailWall() {
   const [still, setStill] = useState(false);
   const [err, setErr] = useState('');
   const [left, setLeft] = useState(0);
+  // True when the confirmation mail could not be sent while the account was being created. Read
+  // once, on mount: the gate hands the person straight here from the sign-up screen.
+  const [sendFailed, setSendFailed] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      let at = 0;
+      let failed = false;
+      try {
+        at = Number(sessionStorage.getItem(VERIFY_SENT_AT) || 0);
+        failed = sessionStorage.getItem(VERIFY_SEND_FAILED) === '1';
+      } catch {
+        /* storage blocked: the resend button below is still the way out */
+      }
+      setSendFailed(failed);
+      // A link was just mailed by the sign-up screen, so the countdown starts from that send
+      // rather than from zero: the same second must not fire a second mail.
+      const spent = at ? Math.max(0, Math.floor((Date.now() - at) / 1000)) : 60;
+      if (spent < 60) setLeft(60 - spent);
+    };
+    read();
+    window.addEventListener(VERIFY_MAIL_EVENT, read);
+    return () => window.removeEventListener(VERIFY_MAIL_EVENT, read);
+  }, []);
 
   // A short wait between sends: the mail provider rate-limits hard, and a person who taps twice
   // should get a clear countdown instead of a "too many requests" error.
@@ -60,8 +83,18 @@ export function VerifyEmailWall() {
       await guarded(sendVerification(), 20000);
       setSent(t('verificationSent'));
       setLeft(60);
+      setSendFailed(false);
+      try {
+        sessionStorage.removeItem(VERIFY_SEND_FAILED);
+        sessionStorage.setItem(VERIFY_SENT_AT, String(Date.now()));
+      } catch {
+        /* storage blocked */
+      }
     } catch (e: any) {
-      setErr(isNetError(e) ? netMessage(e.kind, lang) : `${t('verificationFailed')} ${String(e?.code || e?.message || e)}`);
+      // Not "server problem, try later": a mail that did not go out is a mail that did not go
+      // out, and pressing again is the fix, so the screen says exactly that.
+      setSendFailed(true);
+      setErr(isNetError(e) ? netMessage(e.kind, lang) : t('verificationFailed'));
     } finally {
       setBusy(null);
     }
@@ -93,6 +126,7 @@ export function VerifyEmailWall() {
       <h2 className="auth-title">{t('verifyTitle')}</h2>
       <p className="auth-sub">{t('verifyLead')}</p>
       {session?.email ? <p className="verify-mail"><bdi>{session.email}</bdi></p> : null}
+      {sendFailed && <Notice tone="error">{t('verifySendFailed')}</Notice>}
       <p className="auth-sub">{t('verifySteps')}</p>
       <div className="row">
         <Btn disabled={busy !== null || left > 0} onClick={doSend}>
