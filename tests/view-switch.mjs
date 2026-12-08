@@ -45,8 +45,14 @@ for (const lang of ['ar', 'en']) {
   await page.evaluateOnNewDocument((l) => {
     try { localStorage.setItem('ailib.prefs.v1', JSON.stringify({ view: 'cards', big: false, lang: l })); } catch { /* ignore */ }
   }, lang);
-  await page.goto(ORIGIN + '/#/', { waitUntil: 'networkidle2', timeout: 60000 });
+  // networkidle2 is a network condition, not a rendering one: the gate-off build can hold a
+  // connection open (fonts, preview keep-alive) and the navigation then times out before the
+  // switch is ever measured. Wait for the document, then for the appbar and the font set.
+  await page.goto(ORIGIN + '/#/', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('[data-testid=appbar]', { timeout: 60000 });
+  // The switch lives in the library toolbar, which renders after the appbar; waiting for it is the
+  // condition that actually matters, instead of hoping a fixed delay covered the render.
+  await page.waitForSelector('.cat-view', { timeout: 60000 });
   await wait(2000);
   // Fonts change the segment widths, and on a cold runner the Arabic face can land after the fixed
   // wait. Wait for the font set, then for two identical measurements, before asserting anything.

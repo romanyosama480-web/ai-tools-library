@@ -13,6 +13,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import admin from 'firebase-admin';
+import { openEmailForm, typeInGate, submitGate, chooseSignInTab } from './lib/gate.mjs';
 
 const OWNER_EMAIL = 'owner@example.com';
 const PASSWORD = 'Passw0rd!123';
@@ -75,18 +76,47 @@ const open = async (email, width = 1280) => {
   p.on('pageerror', (e) => errors.push(String(e)));
   await p.setViewport({ width, height: 900 });
   await p.goto(`http://127.0.0.1:${PORT}/#/`, { waitUntil: 'networkidle2' });
-  await p.waitForSelector('input[type=email]', { timeout: 15000 });
-  await p.type('input[type=email]', email);
-  await p.type('input[type=password]', PASSWORD);
-  await p.evaluate(() => document.querySelector('form.auth-form button[type=submit]').click());
-  await p.waitForSelector('.file-nav', { timeout: 25000 });
+  // The gate is provider-first and keeps both forms mounted: open the email route, take the
+  // sign-in tab, and type through the form the visitor can actually see.
+  await openEmailForm(p);
+  await chooseSignInTab(p);
+  await typeInGate(p, 'input[type=email]', email);
+  await typeInGate(p, 'input[type=password]', PASSWORD);
+  await submitGate(p);
+  // Signed in means the gate is gone; .file-nav only exists on the library route.
+  await p.waitForFunction(() => !document.querySelector('[data-testid=login-gate]'), { timeout: 25000 });
   return p;
 };
 const go = async (p, hash) => { await p.evaluate(() => { location.hash = '#/about'; }); await new Promise((r) => setTimeout(r, 600)); await p.goto(`http://127.0.0.1:${PORT}/#${hash}`, { waitUntil: 'networkidle2' }); await new Promise((r) => setTimeout(r, 1500)); };
+
+// The admin page is tabbed: the settings builder and the requests panel live on المحتوى, the
+// invite box and the owner list on الفريق. A check must open the tab it is about first.
+const openTab = async (p, which) => {
+  const ok = await p.evaluate((w) => { const el = document.querySelector(`[data-testid=admin-tab-${w}]`); if (!el) return false; el.click(); return true; }, which);
+  assert(ok, `the admin tab "${which}" was not found`);
+  await new Promise((r) => setTimeout(r, 1500));
+};
+// The app has no native selects by design; its own picker is a button that opens a list.
+const pickOption = async (p, currentLabel, optionLabel) => {
+  const opened = await p.evaluate((l) => {
+    const b = [...document.querySelectorAll('button')].find((x) => (x.textContent || '').trim().includes(l));
+    if (!b) return false; b.click(); return true;
+  }, currentLabel);
+  assert(opened, `the picker showing "${currentLabel}" was not found`);
+  await new Promise((r) => setTimeout(r, 400));
+  const chosen = await p.evaluate((l) => {
+    const el = [...document.querySelectorAll('button, [role=option], li')].find((x) => (x.textContent || '').trim() === l);
+    if (!el) return false; el.click(); return true;
+  }, optionLabel);
+  assert(chosen, `the option "${optionLabel}" was not found`);
+  await new Promise((r) => setTimeout(r, 500));
+};
 const text = (p) => p.evaluate(() => document.body.innerText);
 const click = async (p, needle) => { const ok = await p.evaluate((n) => { const el = [...document.querySelectorAll('button')].find((b) => (b.textContent || '').includes(n) && !b.disabled); if (!el) return false; el.click(); return true; }, needle); assert(ok, `button "${needle}" not found`); };
 const typeByLabel = async (p, label, value) => { const h = await p.evaluateHandle((l) => { const sp = [...document.querySelectorAll('label.field span')].find((s) => s.textContent.includes(l)); return sp ? sp.parentElement.querySelector('input,textarea') : null; }, label); const el = h.asElement(); assert(el, `field "${label}" not found`); await el.click({ clickCount: 3 }); await el.type(value); };
-const waitText = (p, n, t = 15000) => p.waitForFunction((x) => document.body.innerText.includes(x), { timeout: t }, n);
+// A request row appears when the panel's live listener delivers it; on a loaded emulator that can
+// take longer than 15s, so wait long enough for the real condition instead of failing early.
+const waitText = (p, n, t = 40000) => p.waitForFunction((x) => document.body.innerText.includes(x), { timeout: t }, n);
 const docs = async (col) => (await fs.collection(col).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
 
 const plain = await open('plain@example.com');
@@ -113,14 +143,25 @@ await check('settings: settings choice mapped to a library preference applies (t
 const partial = await open('partial@example.com');
 await check('matrix: a partial owner sees Admin, the settings builder and requests, but not the add-owner box', async () => {
   await go(partial, '/admin');
+  await openTab(partial, 'content');
   assert(await partial.$('[data-testid=schema-builder]') && await partial.$('[data-testid=requests-panel]'), 'panels missing');
+  await openTab(partial, 'team');
   assert(!(await partial.$('.invite-box')), 'invite box visible to a partial owner');
   const t = await text(partial);
   assert(!t.includes('إضافة شخص'), 'add-person box visible to a partial owner');
 });
 await check('requests: a partial owner asks to become full owner and to add a partial owner', async () => {
+  await openTab(partial, 'content');
   await click(partial, 'اطلب تبقى مالك كامل');
-  await waitText(partial, 'عايز يبقى مالك كامل');
+  // The partial owner sees their own request row ("الطلب ترقية لمالك كامل" + منتظر); the wording
+  // the full owner sees is on the owner's page, not here.
+  try {
+    await waitText(partial, 'الطلب ترقية لمالك كامل');
+  } catch (e) {
+    const dump = await partial.evaluate(() => { const rp = document.querySelector('[data-testid=requests-panel]'); return (rp ? rp.innerText : 'NO-PANEL').replace(/\s+/g, ' ').slice(0, 300); });
+    const stored = (await fs.collection('requests').get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+    throw new Error(`no request row on the partial owner's panel :: ${dump} :: stored=${JSON.stringify(stored).slice(0, 200)}`);
+  }
   await typeByLabel(partial, 'إيميل مالك جزئي جديد', 'newpartial@outlook.com');
   await click(partial, 'اطلب إضافته');
   await waitText(partial, 'newpartial@outlook.com');
@@ -130,7 +171,7 @@ await check('requests: a partial owner asks to become full owner and to add a pa
   assert(owners.length === 1 && !owners.includes(partialUid), 'nothing may change before approval');
 });
 await check('builder: a partial owner adds a setting; a normal user sees it', async () => {
-  await partial.select('[data-testid=schema-builder] select', 'toggle');
+  await pickOption(partial, 'اختيار', 'تشغيل/إيقاف');
   await typeByLabel(partial, 'المفتاح', 'dense_cards');
   await typeByLabel(partial, 'الاسم بالعربي', 'كروت مزدحمة');
   await typeByLabel(partial, 'الاسم بالإنجليزي', 'Busy cards');
@@ -143,6 +184,7 @@ await check('builder: a partial owner adds a setting; a normal user sees it', as
 });
 await check('builder: hiding a setting removes it from everyone, deleting too', async () => {
   await go(partial, '/admin');
+  await openTab(partial, 'content');
   await partial.evaluate(() => { const li = document.querySelector('[data-setting-row=leading]'); [...li.querySelectorAll('button')].find((b) => b.textContent.includes('إخفاء')).click(); });
   await new Promise((r) => setTimeout(r, 1500));
   await go(plain, '/settings');
@@ -176,6 +218,7 @@ await check('counts: owners and partial owners see accurate live totals; a norma
     return { total: ids.size, full: ow.length, partial: partialN, owners: ow.length + partialN, users: ids.size - ow.length - partialN };
   };
   await go(owner, '/admin');
+  await openTab(owner, 'overview');
   let e = await expect();
   assert((await num(owner, 'count-total')) === e.total && (await num(owner, 'count-users')) === e.users && (await num(owner, 'count-full')) === e.full && (await num(owner, 'count-partial')) === e.partial && (await num(owner, 'count-owners')) === e.owners, 'counts wrong ' + JSON.stringify(e));
   await fs.doc('members/liveNew1').set({ role: 'user', email: 'live1@example.com' });
@@ -183,23 +226,27 @@ await check('counts: owners and partial owners see accurate live totals; a norma
   await fs.doc('members/liveNew1').delete();
   await owner.waitForFunction((n) => Number(document.querySelector('[data-testid=count-total]')?.textContent) === n, { timeout: 10000 }, e.total);
   await go(partial, '/admin');
+  await openTab(partial, 'overview');
   assert((await num(partial, 'count-total')) === e.total, 'partial owner sees wrong total');
   await go(plain, '/admin');
   assert(!(await plain.$('[data-testid=user-counts]')), 'counts shown to a normal user');
 });
 await check('matrix: a full owner sees the add-person box and the pending requests', async () => {
   await go(owner, '/admin');
+  await openTab(owner, 'team');
   assert(await owner.$('.invite-box'), 'invite box missing for a full owner');
+  await openTab(owner, 'content');
   const t = await text(owner);
   assert(t.includes('partial@example.com عايز يبقى مالك كامل') && t.includes('newpartial@outlook.com'), 'requests missing');
 });
 await check('requests: approving add_partial creates an invite; approving promote_self makes the partial owner a full owner', async () => {
-  await owner.waitForSelector('[data-request=add_partial]', { timeout: 15000 });
+  await openTab(owner, 'content');
+  await owner.waitForSelector('[data-request=add_partial]', { timeout: 40000 });
   await owner.waitForFunction(() => { const li = document.querySelector('[data-request=add_partial]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.includes('قبول')); if (!b) return false; b.click(); return true; }, { timeout: 15000 });
   await waitText(owner, 'اتقبل الطلب');
   const inv = await docs('invites');
   assert(inv.some((i) => i.id === 'newpartial@outlook.com' && i.role === 'partial_owner'), 'invite missing');
-  await owner.waitForSelector('[data-request=promote_self]', { timeout: 15000 });
+  await owner.waitForSelector('[data-request=promote_self]', { timeout: 40000 });
   await owner.waitForFunction(() => { const li = document.querySelector('[data-request=promote_self]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.includes('قبول')); if (!b) return false; b.click(); return true; }, { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 2000));
   const owners = (await fs.doc('meta/owners').get()).data().owners;
@@ -209,8 +256,13 @@ await check('requests: approving add_partial creates an invite; approving promot
 await check('last owner: the only remaining owner cannot be removed from the page', async () => {
   await fs.doc('meta/owners').set({ owners: [ownerUid] });
   await go(owner, '/admin');
-  const disabled = await owner.evaluate(() => { const b = [...document.querySelectorAll('li')].filter((l) => l.querySelector('.badge-accent') && l.querySelector('.btn-danger')).map((l) => l.querySelector('.btn-danger').disabled); return b; });
-  assert(disabled.length > 0 && disabled.every(Boolean), 'remove is enabled for the last owner: ' + disabled.join());
+  await openTab(owner, 'team');
+  // Identify the row by the owner's own address, not by a badge class that can be restyled away.
+  const rows = await owner.evaluate(() => [...document.querySelectorAll('li')]
+    .filter((l) => (l.textContent || '').includes('boss@example.com') && l.querySelector('.btn-danger'))
+    .map((l) => ({ disabled: l.querySelector('.btn-danger').disabled, text: (l.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) })));
+  assert(rows.length > 0, 'no remove button found on the owner row at all');
+  assert(rows.every((r) => r.disabled), 'remove is enabled for the last owner: ' + JSON.stringify(rows));
 });
 
 for (const w of [390]) {
