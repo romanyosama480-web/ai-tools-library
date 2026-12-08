@@ -18,12 +18,12 @@ const dict = {
   continueWithMicrosoft: { ar: 'الدخول بمايكروسوفت', en: 'Continue with Microsoft' },
   gateTitle: { ar: 'سجّل دخولك عشان تدخل المكتبة', en: 'Sign in to enter the library' },
   gateNote: {
-    ar: 'لازم حساب عشان تشوف الموقع وتستخدمه. ادخل بجوجل أو مايكروسوفت أو بتيليجرام، أو اعمل حساب ببريد إلكتروني (جوجل، مايكروسوفت/Outlook، أو أي بريد إلكتروني) وكلمة مرور، وبعدها بنبعتلك رابط تأكيد على البريد الإلكتروني.',
-    en: 'An account is required to view and use this site. Continue with Google, Microsoft or Telegram, or create an account with an email (Google, Microsoft/Outlook or any other) and a password; we then send a verification link to that address.',
+    ar: 'لازم حساب عشان تشوف الموقع وتستخدمه. اكتب بريدك الإلكتروني وكلمة المرور بتاعته: لو الاتنين صح هتدخل على طول، أو يتعملك حساب جديد على طول. ولو مش عايز تكتب كلمة المرور دي أو مش فاكرها، اطلب رمز على بريدك واكتبه وهتدخل بيه.',
+    en: 'An account is required to view and use this site. Type your email address and its password: if both are right you go straight in, or the account is created right away. If you would rather not type that password, or you cannot remember it, ask for a code on that email and enter it instead.',
   },
   gateNoteNoMs: {
-    ar: 'لازم حساب عشان تشوف الموقع وتستخدمه. ادخل بجوجل أو بتيليجرام، أو اعمل حساب ببريد إلكتروني (أي بريد إلكتروني، بما فيه Outlook) وكلمة مرور، وبعدها بنبعتلك رابط تأكيد على البريد الإلكتروني.',
-    en: 'An account is required to view and use this site. Continue with Google or Telegram, or create an account with any email (including Outlook) and a password; we then send a verification link to that address.',
+    ar: 'لازم حساب عشان تشوف الموقع وتستخدمه. اكتب بريدك الإلكتروني وكلمة المرور بتاعته: لو الاتنين صح هتدخل على طول، أو يتعملك حساب جديد على طول. ولو مش عايز تكتب كلمة المرور دي أو مش فاكرها، اطلب رمز على بريدك واكتبه وهتدخل بيه.',
+    en: 'An account is required to view and use this site. Type your email address and its password: if both are right you go straight in, or the account is created right away. If you would rather not type that password, or you cannot remember it, ask for a code on that email and enter it instead.',
   },
   verifyTitle: { ar: 'أكّد بريدك الإلكتروني الأول', en: 'Confirm your email first' },
   verifyLead: {

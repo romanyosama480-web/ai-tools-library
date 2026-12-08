@@ -10,6 +10,10 @@ import { NetError, guarded, isNetError, netFetch, netMessage } from '../app/net'
 import { AccountPanel, LinkTelegramCard } from './account-panel';
 import { Avatar, authErrorKey, DRAFT_KEY, type Draft, initials, readDraft, readRecent, type Recent, RECENT_KEY, rememberAccount } from './accountShared';
 
+// The provider domains each door speaks for, so a switch can drop the address the other door left.
+const GOOGLE_DOMAINS = ['gmail.com', 'googlemail.com'];
+const OTHER_PROVIDER_DOMAINS = ['outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'outlook.sa'];
+
 export function SignInPage() {
   const { t, session, lang } = useStore();
   const draft = readDraft();
@@ -68,7 +72,16 @@ export function SignInPage() {
     setStage('form');
     setCode('');
     setCodeOnly(false);
-    setEmailKind(emailKind === kind ? 'any' : kind);
+    const next = emailKind === kind ? 'any' : kind;
+    setEmailKind(next);
+    // Switching doors must not carry the other provider's address into this one: tapping the
+    // Microsoft row while the field holds someone@gmail.com used to leave the gmail address
+    // sitting under a placeholder that asks for outlook.com.
+    if (next !== 'any') {
+      const domain = (email.split('@')[1] || '').toLowerCase();
+      const other = next === 'google' ? OTHER_PROVIDER_DOMAINS : GOOGLE_DOMAINS;
+      if (domain && other.includes(domain)) setEmail('');
+    }
   };
   // A Telegram door keeps its own row in place and puts its panel under it, so the row itself
   // is the close control. Same for the two email doors above.
