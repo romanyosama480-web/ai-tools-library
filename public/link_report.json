@@ -1,24 +1,20 @@
 {
- "checked_at": "2026-12-11",
+ "checked_at": "2026-12-12",
  "total_with_url": 1170,
  "no_url": 11,
  "counts": {
-  "ok": 1099,
-  "blocked": 60,
-  "dead": 6,
+  "ok": 1101,
+  "blocked": 59,
+  "dead": 5,
   "unclear": 5
  },
- "failing_first_time": [
-  629,
-  804,
-  1013
- ],
+ "failing_first_time": [],
  "suspects": [
   {
    "id": 148,
    "name": "LOVO",
    "url": "https://lovo.ai",
-   "fails": 6,
+   "fails": 7,
    "code": 402,
    "error": null
   },
@@ -26,7 +22,7 @@
    "id": 490,
    "name": "ClinicalKey AI",
    "url": "https://www.clinicalkey.ai",
-   "fails": 6,
+   "fails": 7,
    "code": null,
    "error": "TimeoutError"
   },
@@ -34,7 +30,7 @@
    "id": 503,
    "name": "LegalOn",
    "url": "https://www.legalon.com",
-   "fails": 6,
+   "fails": 7,
    "code": null,
    "error": "DNS"
   },
@@ -42,7 +38,7 @@
    "id": 516,
    "name": "QuickBooks Online",
    "url": "https://quickbooks.intuit.com",
-   "fails": 6,
+   "fails": 7,
    "code": null,
    "error": "TimeoutError"
   },
@@ -50,15 +46,23 @@
    "id": 579,
    "name": "Smartzip",
    "url": "https://www.smartzip.com",
-   "fails": 6,
+   "fails": 7,
    "code": null,
    "error": "SSLError"
+  },
+  {
+   "id": 629,
+   "name": "Microsoft Copilot Studio",
+   "url": "https://www.microsoft.com/microsoft-copilot/microsoft-copilot-studio",
+   "fails": 2,
+   "code": 404,
+   "error": null
   },
   {
    "id": 694,
    "name": "ServiceNow CSM",
    "url": "https://www.servicenow.com",
-   "fails": 6,
+   "fails": 7,
    "code": null,
    "error": "TimeoutError"
   },
@@ -66,7 +70,7 @@
    "id": 814,
    "name": "Skye",
    "url": "https://apps.apple.com/us/app/skye-personal-ai-agent/id6748042747",
-   "fails": 6,
+   "fails": 7,
    "code": 404,
    "error": null
   },
@@ -74,10 +78,18 @@
    "id": 1010,
    "name": "Poly Pals: Buzz Any Character",
    "url": "https://apps.apple.com/us/app/poly-pals-buzz-any-character/id1671341729",
-   "fails": 6,
+   "fails": 7,
+   "code": 404,
+   "error": null
+  },
+  {
+   "id": 1013,
+   "name": "AI Translator:Voice&Text&Photo",
+   "url": "https://apps.apple.com/us/app/ai-translator-voice-text-photo/id6462119099",
+   "fails": 2,
    "code": 404,
    "error": null
   }
  ],
- "duration_seconds": 34.6
+ "duration_seconds": 32.7
 }
