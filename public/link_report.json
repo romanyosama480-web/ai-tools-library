@@ -1,22 +1,20 @@
 {
- "checked_at": "2026-12-29",
+ "checked_at": "2026-12-30",
  "total_with_url": 1170,
  "no_url": 11,
  "counts": {
-  "ok": 1094,
-  "blocked": 61,
-  "dead": 9,
-  "unclear": 6
+  "ok": 1089,
+  "blocked": 69,
+  "dead": 7,
+  "unclear": 5
  },
- "failing_first_time": [
-  669
- ],
+ "failing_first_time": [],
  "suspects": [
   {
    "id": 111,
    "name": "Higgsfield",
    "url": "https://higgsfield.ai",
-   "fails": 7,
+   "fails": 8,
    "code": null,
    "error": "HTTPException"
   },
@@ -24,7 +22,7 @@
    "id": 148,
    "name": "LOVO",
    "url": "https://lovo.ai",
-   "fails": 24,
+   "fails": 25,
    "code": 402,
    "error": null
   },
@@ -32,7 +30,7 @@
    "id": 306,
    "name": "Flowise",
    "url": "https://flowiseai.com",
-   "fails": 16,
+   "fails": 17,
    "code": null,
    "error": "DNS"
   },
@@ -40,7 +38,7 @@
    "id": 490,
    "name": "ClinicalKey AI",
    "url": "https://www.clinicalkey.ai",
-   "fails": 24,
+   "fails": 25,
    "code": null,
    "error": "TimeoutError"
   },
@@ -48,7 +46,7 @@
    "id": 503,
    "name": "LegalOn",
    "url": "https://www.legalon.com",
-   "fails": 24,
+   "fails": 25,
    "code": null,
    "error": "DNS"
   },
@@ -56,7 +54,7 @@
    "id": 516,
    "name": "QuickBooks Online",
    "url": "https://quickbooks.intuit.com",
-   "fails": 24,
+   "fails": 25,
    "code": null,
    "error": "TimeoutError"
   },
@@ -64,7 +62,7 @@
    "id": 579,
    "name": "Smartzip",
    "url": "https://www.smartzip.com",
-   "fails": 24,
+   "fails": 25,
    "code": null,
    "error": "SSLError"
   },
@@ -72,7 +70,7 @@
    "id": 814,
    "name": "Skye",
    "url": "https://apps.apple.com/us/app/skye-personal-ai-agent/id6748042747",
-   "fails": 24,
+   "fails": 25,
    "code": 404,
    "error": null
   },
@@ -80,7 +78,7 @@
    "id": 918,
    "name": "Chatbot AI - Smart Search Bot",
    "url": "https://apps.apple.com/us/app/chatbot-ai-smart-search-bot/id6476502171",
-   "fails": 13,
+   "fails": 14,
    "code": 404,
    "error": null
   },
@@ -88,7 +86,7 @@
    "id": 946,
    "name": "MyMood AI: AI Photo Generator",
    "url": "https://apps.apple.com/us/app/mymood-ai-ai-photo-generator/id1669952628",
-   "fails": 14,
+   "fails": 15,
    "code": 404,
    "error": null
   },
@@ -96,23 +94,7 @@
    "id": 980,
    "name": "RizzKey -AI Emoji Keyboard",
    "url": "https://apps.apple.com/us/app/rizzkey-ai-emoji-keyboard/id6475035053",
-   "fails": 12,
-   "code": 404,
-   "error": null
-  },
-  {
-   "id": 1007,
-   "name": "GenZArt: AI Image Generator",
-   "url": "https://apps.apple.com/us/app/genzart-ai-image-generator/id1669915100",
-   "fails": 11,
-   "code": 404,
-   "error": null
-  },
-  {
-   "id": 1010,
-   "name": "Poly Pals: Buzz Any Character",
-   "url": "https://apps.apple.com/us/app/poly-pals-buzz-any-character/id1671341729",
-   "fails": 24,
+   "fails": 13,
    "code": 404,
    "error": null
   },
@@ -120,7 +102,7 @@
    "id": 1013,
    "name": "AI Translator:Voice&Text&Photo",
    "url": "https://apps.apple.com/us/app/ai-translator-voice-text-photo/id6462119099",
-   "fails": 19,
+   "fails": 20,
    "code": 404,
    "error": null
   }
